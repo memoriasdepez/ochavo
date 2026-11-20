@@ -58,9 +58,16 @@ import './personality.css';
 import './laboratory.css';
 import './growth-lab.css';
 import './technical-charts.css';
+// Game look: must stay the last stylesheet.
+import './arcade.css';
 import * as technicalCharts from './technical-charts.js';
 import {renderCalculator,mountCalculator} from './exercise-calculator.js';
 import '@fontsource-variable/nunito';
+import '@fontsource-variable/baloo-2';
+import '@fontsource-variable/rubik';
+import {mascot as coinMascot,COIN_MARK} from './mascot.js';
+import {mountGameHud,createDailyStore} from './game-hud.js';
+import {paintNav} from './arcade-icons.js';
 
 window.lucide={createIcons:options=>createIcons({...options,icons:{Lock,Route,BookOpen,FlaskConical,ChartNoAxesCombined,Layers,Blocks,UserRound,BriefcaseBusiness,Store,Globe,Repeat,Scale,ChartPie,Network,KeyRound,CircleDollarSign,Vote,Building2,Landmark,ShieldCheck,Coins,Monitor,Factory,Play,Search,ChartColumnIncreasing,Trophy,Flag,ChevronRight,Check,Sprout,Hourglass,FastForward,Gem,ChartCandlestick,Receipt,Server,Settings,Puzzle,Laptop,Flame,Zap,Cpu,Palette,ShoppingBasket,House,Plane,CreditCard,Fuel,Warehouse,Pill,FileSearch,MousePointer2,ArrowLeftRight,Map,CalendarDays,Languages,Filter,Leaf,ListChecks,PieChart,RefreshCw,Split,Mail,Chip:Cpu}})};
 const android=isAndroidNative();
@@ -211,14 +218,18 @@ window.OchavoLaboratory=createLaboratory({
   main:document.getElementById('br-main'),
   canUse:()=>window.virutaAccess.canLearn()&&!window.BroteCourse?.isBusy(),
   onIcons:()=>window.lucide.createIcons({attrs:{width:20,height:20}}),
-  mascot:()=>'<div class="br-mascot" aria-hidden="true"><div class="br-leaf"></div><div class="br-leaf other"></div><div class="br-seed"><span class="br-mouth"></span></div></div>'
+  mascot:()=>coinMascot('think')
 });
 window.OchavoCourseContent=createCourseContent({
   course:JSON.parse(document.getElementById('br-course').textContent),
   lessons:JSON.parse(document.getElementById('br-invest-lessons').textContent),
   exams:JSON.parse(document.getElementById('br-exams').textContent)
 });
+window.OchavoMascot=coinMascot;
 await import('./course.js');
+for(const mark of document.querySelectorAll('.br-brand-mark'))mark.innerHTML=COIN_MARK;
+paintNav();
+window.OchavoHud=mountGameHud({getUser:()=>view.user,canLearn:()=>window.virutaAccess.canLearn()});
 async function reconcileGame(){
  if(reconciling)return reconciling;
  if(!gameStore.getView().canSpend)return;
@@ -360,7 +371,7 @@ ui=mountAccountUI({
   onDeleteAccount:password=>action(()=>deleteAccountWithProgress({
     user:cloud.auth.currentUser,
     authenticate:user=>reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,password)),
-    removeProgress:async uid=>{await cloud.backend.remove(uid);await cloud.welcome.remove(uid);await feedbackBackend.remove(uid);await gameBackend.remove(uid);await referrals.remove(uid);},deleteIdentity:deleteUser,
+    removeProgress:async uid=>{createDailyStore(localStorage,uid).forget();await cloud.backend.remove(uid);await cloud.welcome.remove(uid);await feedbackBackend.remove(uid);await gameBackend.remove(uid);await referrals.remove(uid);},deleteIdentity:deleteUser,
     getCurrentUser:()=>cloud.auth.currentUser,store:combinedStore
   }))
 });

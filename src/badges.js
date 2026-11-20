@@ -1,7 +1,7 @@
 import {WORLD_COUNT,trackForExam,worldNumber} from './tracks.js';
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-export const GEM_SVG='<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 5h16l6 9-14 14L2 14Z" fill="#d6b5f3" stroke="#76519d" stroke-width="2" stroke-linejoin="round"/><path d="m8 5 4 9 4 14 4-14 4-9M2 14h28M12 14l4-9 4 9" stroke="#76519d" stroke-width="1.5" stroke-linejoin="round"/><path d="m8 5 4 9H2Z" fill="#f4e9ff"/></svg>';
+export const GEM_SVG='<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 5h16l6 9-14 14L2 14Z" fill="#7fd3fb" stroke="#1484c4" stroke-width="2" stroke-linejoin="round"/><path d="m8 5 4 9 4 14 4-14 4-9M2 14h28M12 14l4-9 4 9" stroke="#1484c4" stroke-width="1.5" stroke-linejoin="round"/><path d="m8 5 4 9H2Z" fill="#d8f3ff"/></svg>';
 export const HEART_SVG='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 4.5 16.5C-3 9 7-1 16 8c9-9 19 1 11.5 8.5Z" fill="currentColor"/><path d="M7 10q2-3 5-1" fill="none" stroke="white" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"/></svg>';
 export const FIRE_SVG='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M17 2c3 7 10 10 10 17a11 11 0 0 1-22 0c0-5 3-8 6-11-1 7 3 7 4 3 1-3 1-6 2-9Z" fill="#ed9944"/><path d="M17 16c1 4 5 5 5 8a6 6 0 0 1-12 0c0-3 4-5 7-8Z" fill="#ffe098"/></svg>';
 
