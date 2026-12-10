@@ -2,7 +2,6 @@
 // While a world is still being written, the previous version of that world is
 // used (moved to the new IDs) so the app keeps working; --strict forbids that.
 import {readFile,writeFile,access} from 'node:fs/promises';
-import {pathToFileURL} from 'node:url';
 import {compileWorld,START,WORLD_START,REVISION} from './crypto-v3/compile.mjs';
 const root=new URL('../',import.meta.url);
 const strict=process.argv.includes('--strict');
@@ -13,7 +12,7 @@ for(let n=1;n<=30;n++){
   const file=new URL(`scripts/crypto-v3/world-${String(n).padStart(2,'0')}.mjs`,root);
   const exists=await access(file).then(()=>true,()=>false);
   if(exists){
-    const src=(await import(pathToFileURL(file.pathname).href)).default;
+    const src=(await import(file.href)).default;
     const w=compileWorld(n,src);
     if(w.problems.length){problems.push(...w.problems);continue;}
     groups.push(w.group);lessons.push(...w.lessons);exams.push(w.exam);for(const s of w.sources)sources.set(s.url,s);

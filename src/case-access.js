@@ -12,7 +12,10 @@ export function createCaseAccess({db,getUser,getGame,api={doc,getDocFromServer}}
     if(!record.exists())throw Error('Este caso todavía no está disponible. Reinténtalo más tarde.');
     const value=record.data();
     let content;
-    try{content=typeof value.caseJson==='string'?JSON.parse(value.caseJson):null;}catch{content=null;}
+    try{
+      const current=typeof value.caseJson==='string'?JSON.parse(value.caseJson):null;
+      content=current?.id!==metadata.id&&typeof value.archivedCaseJson==='string'?JSON.parse(value.archivedCaseJson):current;
+    }catch{content=null;}
     if(value.schemaVersion!==1||content?.id!==metadata.id||content?.world!==metadata.world||(metadata.revision&&content?.revision!==metadata.revision)||!Array.isArray(content?.steps)||content.steps.length!==6)throw Error('El caso necesita una actualización.');
     return content;
   }

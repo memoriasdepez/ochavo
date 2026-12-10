@@ -46,22 +46,25 @@ before(async()=>{
 after(async()=>{if(environment){await environment.clearFirestore();await environment.cleanup();}if(directory){await unlink(join(directory,'seed.json')).catch(error=>{if(error.code!=='ENOENT')throw error;});await rmdir(directory);}});
 const check=(name,fn)=>test(name,{skip:!enabled},fn);
 
-check('actual seed exports 174 protected string documents and REST accepts every nested table',async()=>{
-  assert.equal(records.length,174);assert.equal(new Set(records.map(r=>r.path)).size,174);
+check('actual seed exports 204 protected string documents and REST accepts every nested table',async()=>{
+  assert.equal(records.length,204);assert.equal(new Set(records.map(r=>r.path)).size,204);
+  const legacyCrypto=JSON.parse(await readFile(new URL('../src/content/cases-crypto-v2.json',import.meta.url),'utf8')).cases;
   let tables=0;
   const db=environment.authenticatedContext('premium',{email_verified:true}).firestore();
   const access=createCaseAccess({db,getUser:()=>({uid:'premium',emailVerified:true}),getGame:()=>({premium:true})});
   for(const original of originals){
     const record=records.find(r=>r.path==='premiumCases/case-'+(original.world+1));
-    assert.deepEqual(Object.keys(record.data).sort(),['caseJson','schemaVersion']);
+    const legacy=legacyCrypto.find(item=>item.world===original.world);
+    assert.deepEqual(Object.keys(record.data).sort(),legacy?['archivedCaseJson','caseJson','schemaVersion']:['caseJson','schemaVersion']);
     assert.equal(record.data.schemaVersion,1);assert.equal(typeof record.data.caseJson,'string');
     const server=await getDocFromServer(doc(db,record.path));assert.equal(server.exists(),true);
     assert.deepEqual(server.data(),record.data);
+    if(legacy)assert.deepEqual(JSON.parse(server.data().caseJson),legacy);
     assert.deepEqual(await access.load({id:original.id,world:original.world,...(original.revision?{revision:original.revision}:{})}),original);
     tables+=nestedRows(original);
   }
   assert.ok(tables>0,'The real authored fixtures must exercise nested table rows.');
-  console.log(`Verified 174 cases and ${tables} nested-row tables through REST and protected server reads.`);
+  console.log(`Verified 204 cases and ${tables} nested-row tables through REST and protected server reads.`);
 });
 check('caseJson payload remains unreadable to free, expired, unverified, deleted and anonymous accounts',async()=>{
   const clients=[environment.authenticatedContext('free',{email_verified:true}).firestore(),environment.authenticatedContext('expired',{email_verified:true}).firestore(),environment.authenticatedContext('unverified',{email_verified:false}).firestore(),environment.authenticatedContext('deleted',{email_verified:true}).firestore(),environment.unauthenticatedContext().firestore()];
@@ -70,7 +73,7 @@ check('caseJson payload remains unreadable to free, expired, unverified, deleted
 check('protected server reads reject stale revisions for new cases in every path and across the retired technical gap',async()=>{
   const db=environment.authenticatedContext('premium',{email_verified:true}).firestore();
   const access=createCaseAccess({db,getUser:()=>({uid:'premium',emailVerified:true}),getGame:()=>({premium:true})});
-  for(const world of [45,95,115,145,148,174]){
+  for(const world of [45,95,145,148,174,175,204]){
     const original=originals.find(item=>item.world===world);assert.ok(original);
     assert.deepEqual(await access.load({id:original.id,world,revision:'cases-2026-10'}),original);
     await assert.rejects(access.load({id:original.id,world,revision:'cases-stale'}),/actualización/);

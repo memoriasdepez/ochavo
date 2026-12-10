@@ -26,7 +26,7 @@ test('other users, unverified, anonymous and signed-out clients cannot read or f
   await assertFails(getDocs(collection(db(),'feedbackReports')));
 });
 test('invalid dates, extra identity or answer fields, wrong bounds and incomplete schema are rejected',async()=>{
-  for(const patch of [{ownerUid:'B'},{email:'private@test.invalid'},{createdAt:Timestamp.fromMillis(1)},{message:'corto'},{message:'x'.repeat(2001)},{category:'bad'},{context:{...context,answers:[2]}},{context:{...context,stepIndex:8}},{context:{...context,lessonId:1750}},{context:{...context,worldId:175}},{context:{...context,track:'unknown'}},{context:{...context,questionIndex:10}}])await assertFails(setDoc(doc(db(),path),{...payload(),...patch}));
+  for(const patch of [{ownerUid:'B'},{email:'private@test.invalid'},{createdAt:Timestamp.fromMillis(1)},{message:'corto'},{message:'x'.repeat(2001)},{category:'bad'},{context:{...context,answers:[2]}},{context:{...context,stepIndex:8}},{context:{...context,lessonId:2050}},{context:{...context,worldId:205}},{context:{...context,track:'unknown'}},{context:{...context,questionIndex:10}}])await assertFails(setDoc(doc(db(),path),{...payload(),...patch}));
 });
 test('technical lessons can report their precise location through the real backend',async()=>{
   const user={uid:'A',emailVerified:true},d=db(),backend=createFeedbackBackend({db:d,getUser:()=>user});

@@ -10,9 +10,15 @@ const read=async name=>JSON.parse(await readFile(new URL('src/content/'+name+'.j
 const cases=(await Promise.all(CASE_PARTS.map(read))).flatMap(x=>x.cases);
 const lessons=(await Promise.all(COURSE_PARTS.map(read))).flatMap(x=>x.lessons);
 validateCases(cases,{lessons});
+const legacyCryptoByWorld=new Map((await read('cases-crypto-v2')).cases.map(item=>[item.world,item]));
 // Cases contain nested table arrays, which Firestore cannot store as native arrays.
-// Preserve the authored payload exactly inside the same protected document.
-const records=cases.map(item=>({path:'premiumCases/case-'+(item.world+1),data:{schemaVersion:1,caseJson:JSON.stringify(item)}}));
+// Older clients still read caseJson using the original 2025 identifier and revision.
+const records=cases.map(item=>{
+  const legacy=legacyCryptoByWorld.get(item.world);
+  const data={schemaVersion:1,caseJson:JSON.stringify(legacy??item)};
+  if(legacy)data.archivedCaseJson=JSON.stringify(item);
+  return {path:'premiumCases/case-'+(item.world+1),data};
+});
 const out=process.argv.indexOf('--out');
 if(out>=0){if(!process.argv[out+1])throw Error('Falta destino.');await writeFile(process.argv[out+1],JSON.stringify({records},null,2)+'\n');}
 if(process.argv.includes('--publish')){
