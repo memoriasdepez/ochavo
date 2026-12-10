@@ -8,7 +8,8 @@ export const GOALS=[[40,'Tranquila','1 lección al día'],[80,'Constante','2 lec
 const stepCost=level=>100+40*(level-1);
 
 export function levelFromXp(xp){
- let level=1,floor=0,value=Math.max(0,Math.floor(Number(xp)||0));
+ const parsed=Number(xp);
+ let level=1,floor=0,value=Number.isFinite(parsed)?Math.max(0,Math.floor(parsed)):0;
  while(value>=floor+stepCost(level)){floor+=stepCost(level);level++;}
  const need=stepCost(level);
  return {level,into:value-floor,need,pct:Math.round((value-floor)/need*100),rank:rankFor(level)};
@@ -36,13 +37,29 @@ export function mountGameHud({root=document,getUser=()=>null,canLearn=()=>false,
  if(!header||!xpEl)return null;
  const hud=document.createElement('div');hud.className='oc-hud';header.append(hud);
  const toast=document.createElement('div');toast.className='oc-levelup';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');(root.querySelector('#brote-preview')||document.body).append(toast);
- let store=null,uid=null,toastTimer=0,open=false,lastEarn=0;
+ let store=null,uid=null,toastTimer=0,goalTimer=0,open=false,lastEarn=0;
  const user=()=>{const u=getUser();return u&&!u.isAnonymous&&u.uid?u.uid:null;};
- const ensure=()=>{const id=user();if(id!==uid){uid=id;store=id?createDailyStore(storage,id):null;}return store;};
+ function clearNotifications(){
+  clearTimeout(toastTimer);
+  clearTimeout(goalTimer);
+  toast.classList.remove('show');
+  toast.replaceChildren();
+  open=false;
+  lastEarn=0;
+ }
+ function ensure(){
+  const id=canLearn()?user():null;
+  if(id!==uid){
+   clearNotifications();
+   uid=id;
+   store=id?createDailyStore(storage,id):null;
+  }
+  return store;
+ }
  const xp=()=>Number(xpEl.textContent)||0;
  function say(html){toast.innerHTML=html;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),4200);}
  function render(){
-  if(!canLearn()||!ensure()){hud.hidden=true;hud.innerHTML='';return;}
+  if(!ensure()){hud.hidden=true;hud.innerHTML='';return;}
   hud.hidden=false;
   const lv=levelFromXp(xp()),d=store.get(),dpct=d.xp/d.goal;
   // Levels only go up; a lower value is just progress that has not loaded yet.
@@ -59,7 +76,7 @@ export function mountGameHud({root=document,getUser=()=>null,canLearn=()=>false,
  document.addEventListener('keydown',e=>{if(open&&e.key==='Escape'){open=false;render();hud.querySelector('.oc-daily')?.focus();}});
  document.addEventListener('click',e=>{if(open&&!hud.contains(e.target)){open=false;render();}});
  document.addEventListener('ochavo:xp',e=>{
-  if(!canLearn()||!ensure())return;
+  if(!ensure())return;
   lastEarn=Date.now();
   const before=store.get(),after=store.add(e.detail?.amount||0);
   const card=root.querySelector('.br-celebrate,.br-exam-result,#br-main .br-page');
@@ -69,10 +86,17 @@ export function mountGameHud({root=document,getUser=()=>null,canLearn=()=>false,
    const stats=card.querySelector('.br-summary-stats'),xpChip=stats?'':`<span class="oc-chip oc-chip-xp"><b>+${e.detail?.amount||0}</b> XP</span>`,chips=xpChip||perfect?`<div class="oc-xp-chips">${xpChip}${perfect?'<span class="oc-chip oc-chip-perfect">¡Sin fallos!</span>':''}</div>`:'';
    (stats||card.querySelector('h1'))?.insertAdjacentHTML('afterend',`<div class="oc-xp-earned">${chips}<div class="oc-goal-line"><span>Meta diaria</span><div class="oc-level-track"><i style="width:${pct}%"></i></div><b>${Math.min(after.xp,after.goal)}/${after.goal}</b></div></div>`);
   }
-  if(before.xp<before.goal&&after.xp>=after.goal)setTimeout(()=>say(`${mascot('cheer')}<div><strong>¡Meta diaria cumplida!</strong><span>${after.goal} XP hoy. Así se construye el hábito.</span></div>`),900);
+  if(before.xp<before.goal&&after.xp>=after.goal){
+   const earnedFor=uid;
+   clearTimeout(goalTimer);
+   goalTimer=setTimeout(()=>{
+    if(!ensure()||uid!==earnedFor)return;
+    say(`${mascot('cheer')}<div><strong>¡Meta diaria cumplida!</strong><span>${after.goal} XP hoy. Así se construye el hábito.</span></div>`);
+   },900);
+  }
   render();
  });
  new MutationObserver(render).observe(xpEl,{childList:true,characterData:true,subtree:true});
  render();
- return {render,forget(){store?.forget();uid=null;store=null;render();}};
+ return {render};
 }

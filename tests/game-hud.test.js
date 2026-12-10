@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {levelFromXp,rankFor,createDailyStore,dayKey} from '../src/game-hud.js';
+import {levelFromXp,rankFor,createDailyStore,dayKey,mountGameHud} from '../src/game-hud.js';
 import {coinSVG,mascot} from '../src/mascot.js';
 
 const memory=()=>{const m=new Map();return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),m};};
@@ -26,6 +26,56 @@ test('daily XP is per account, resets each day and keeps the chosen goal', ()=>{
   assert.equal(dayKey(now),'2026-11-21');
   a.forget();assert.equal(s.getItem('ochavo:hud:uid-a'),null);
   s.setItem('ochavo:hud:uid-b','{broken');assert.equal(b.get().xp,0);
+});
+
+test('a pending daily goal notification is discarded when learning access is lost', t => {
+  t.mock.timers.enable({apis: ['setTimeout']});
+  const classes = new Set();
+  const toast = {
+    setAttribute() {},
+    replaceChildren() { this.innerHTML = ''; },
+    classList: {add: name => classes.add(name), remove: name => classes.delete(name)}
+  };
+  const hud = {addEventListener() {}};
+  const nodes = {
+    '.br-header': {append() {}},
+    '#br-xp': {textContent: '0'},
+    '#brote-preview': {append() {}}
+  };
+  const elements = [hud, toast];
+  const document = Object.assign(new EventTarget(), {
+    createElement: () => elements.shift(),
+    querySelector: selector => nodes[selector] ?? null
+  });
+  globalThis.document = document;
+  globalThis.MutationObserver = class {observe() {}};
+  t.after(() => {
+    delete globalThis.document;
+    delete globalThis.MutationObserver;
+  });
+
+  const storage = memory();
+  let uid = 'uid-a';
+  let hasAccess = true;
+  const controls = mountGameHud({root: document, getUser: () => ({uid}), canLearn: () => hasAccess, storage});
+  const completeGoal = () => document.dispatchEvent(new CustomEvent('ochavo:xp', {detail: {amount: 80}}));
+
+  completeGoal();
+  hasAccess = false;
+  controls.render();
+  assert.equal(hud.hidden, true);
+  hasAccess = true;
+  controls.render();
+  t.mock.timers.tick(900);
+  assert.equal(classes.has('show'), false);
+  assert.equal(createDailyStore(storage, 'uid-a').get().xp, 80);
+
+  uid = 'uid-b';
+  controls.render();
+  completeGoal();
+  t.mock.timers.tick(900);
+  assert.equal(classes.has('show'), true);
+  assert.match(toast.innerHTML, /Meta diaria cumplida/);
 });
 
 test('the mascot is decorative and keeps the layout hook', ()=>{

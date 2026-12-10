@@ -141,7 +141,7 @@ function renderAccess(access){
   if(key!==lastAccess){
     adResultGeneration++;lessonAds.reset();adAdapter?.reset();
     if(lastAccess.startsWith('open:')&&key!==lastAccess){motion.reset();social?.reset();privacyUI?.reset();feedbackUI?.reset();window.OchavoLaboratory?.reset();caseAccess.clear();window.BroteCourse?.clearPremium?.();}
-    lastAccess=key;window.BroteCourse?.refreshAccess?.();
+    lastAccess=key;window.BroteCourse?.refreshAccess?.();window.OchavoHud?.render();
     if(access.canLearn)void adAdapter?.prepare();
   }
 }
