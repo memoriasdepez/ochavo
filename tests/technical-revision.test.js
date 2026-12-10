@@ -24,7 +24,7 @@ const draft=()=>({choice:null,selected:[],order:[],matches:{},vars:{},number:'',
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 
 test('the fourth path retains stable IDs and rewards while hiding the redundant third world',()=>{
- assert.equal(LESSON_COUNT,1750);assert.equal(WORLD_COUNT,175);assert.equal(current.length,290);
+ assert.equal(LESSON_COUNT,2050);assert.equal(WORLD_COUNT,205);assert.equal(current.length,290);
  assert.deepEqual(technical.lessonIds,Array.from({length:300},(_,i)=>1450+i).filter(id=>id<1470||id>=1480));
  assert.deepEqual(technical.groupIds,Array.from({length:30},(_,i)=>145+i).filter(id=>id!==147));
  // All active pathways are now revised. Historical curricula must stay byte-identical.

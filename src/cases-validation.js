@@ -83,7 +83,8 @@ export function validateCases(input, { lessons = [] } = {}) {
       if (step.figure) { figure(step.figure, place); figures++; }
       if (step.type === 'learn') {
         check(text(step.takeaway) && step.body.split(/\s+/u).length >= 60, place + ' substantial explanation');
-        check(!bodies.has(step.body), place + ' repeated explanation'); bodies.add(step.body);
+        // Archived copies keep their original wording; only current cases must be distinct.
+        if (active) { check(!bodies.has(step.body), place + ' repeated explanation'); bodies.add(step.body); }
         check(step.terms === undefined || Array.isArray(step.terms) && step.terms.every(term => text(term.word) && text(term.meaning)), place + ' terms');
         explained += '\n' + step.body + '\n' + (step.terms || []).map(term => term.word + ': ' + term.meaning).join('\n');
         if (step.explore) {

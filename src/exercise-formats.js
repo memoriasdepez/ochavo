@@ -178,7 +178,8 @@ export function activityInput(a,d,kind,value,indexRaw){
   }
   if(kind==='slider'&&a.kind==='slider'){
     const n=Number(value);if(!Number.isFinite(n)||n<a.min||n>a.max)return false;
-    d.number=String(n);d.vars.exerciseTouched=1;return true;
+    // Comma decimals: «0.098» would otherwise be read as the thousands-grouped 98.
+    d.number=String(n).replace('.',',');d.vars.exerciseTouched=1;return true;
   }
   if(kind==='word'&&a.kind==='short'&&typeof a.answer==='string'){d.vars.exerciseText=String(value).slice(0,48);return true;}
   if(kind==='number'&&a.kind==='short'&&typeof a.answer==='number'){d.number=String(value).slice(0,32);return true;}

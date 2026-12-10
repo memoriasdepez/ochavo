@@ -7,11 +7,14 @@ import {TRACKS,CASE_WORLD_IDS,CASE_IDS,CASE_COUNT,worldNumber} from '../src/trac
 import {activeCases,orderedCases,caseHistory,caseProgressKey,caseWorldLabel} from '../src/case-catalog.js';
 import {createGameCatalog,emptyGame,emptyCommerce,applyGameCommand,GAME_CONFIG} from '../src/game-domain.js';
 
+const range=(start,count)=>Array.from({length:count},(_,i)=>start+i);
 const read=name=>JSON.parse(readFileSync(new URL('../src/content/'+name+'.json',import.meta.url),'utf8'));
-const all=CASE_PARTS.flatMap(name=>read(name).cases),historic=LEGACY_CASE_PARTS.flatMap(name=>read(name).cases);
+const all=CASE_PARTS.flatMap(name=>read(name).cases),legacy=LEGACY_CASE_PARTS.flatMap(name=>read(name).cases),historic=legacy.filter(c=>c.world<45),archived2025=legacy.filter(c=>c.world>=115&&c.world<145);
+// Cripto 2025 (worlds 115–144) became history in December 2026; its rewards stay published.
+const crypto2026Keys=new Set(Object.keys(read('game-catalog-crypto-2026')));
+const publishedCurrentWorlds=[...TRACKS[0].groupIds,...TRACKS[1].groupIds,...range(115,30),...TRACKS[3].groupIds];
 const parts=COURSE_PARTS.map(read),catalog=createGameCatalog({lessons:parts.flatMap(p=>p.lessons),exams:parts.flatMap(p=>p.exams)});
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
-const range=(start,count)=>Array.from({length:count},(_,i)=>start+i);
 
 test('every historical and current case cover has an icon registered by the real client',()=>{
  const main=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
@@ -20,9 +23,10 @@ test('every historical and current case cover has an icon registered by the real
 });
 
 test('all 129 current worlds have a new case aligned to their ten stable lesson IDs',()=>{
- const current=activeCases(all),worlds=TRACKS.flatMap(t=>t.groupIds);
- assert.equal(CASE_COUNT,174);assert.equal(current.length,129);assert.equal(historic.length,45);
- assert.deepEqual(CASE_WORLD_IDS,[...range(0,45),...worlds]);assert.deepEqual(CASE_IDS,CASE_WORLD_IDS.map(id=>'case-'+(id+1)));
+ const current=activeCases(all),worlds=[...TRACKS[0].groupIds,...TRACKS[1].groupIds,...TRACKS[3].groupIds,...TRACKS[2].groupIds];
+ assert.equal(CASE_COUNT,204);assert.equal(current.length,129);assert.equal(historic.length,45);assert.equal(archived2025.length,30);
+ assert.deepEqual(CASE_WORLD_IDS,[...range(0,45),...TRACKS[0].groupIds,...TRACKS[1].groupIds,...range(115,30),...TRACKS[3].groupIds,...TRACKS[2].groupIds]);
+ assert.deepEqual(archived2025.map(c=>c.id),range(11,30).map(n=>'crypto-'+n));assert.deepEqual(CASE_IDS,CASE_WORLD_IDS.map(id=>'case-'+(id+1)));
  assert.equal(CASE_IDS.includes('case-148'),false);
  assert.deepEqual(current.map(c=>c.world),worlds);
  for(const item of current){
@@ -31,7 +35,7 @@ test('all 129 current worlds have a new case aligned to their ten stable lesson 
   assert.equal(item.revision,'cases-2026-10');assert.deepEqual(item.lessonIds,range(item.world*10,10));
   assert.ok(item.lessonIds.every(id=>track.lessonIds.includes(id)));assert.ok(item.learningGoals.length>=2);
  }
- assert.equal(new Set(all.map(caseProgressKey)).size,174);
+ assert.equal(new Set(all.map(caseProgressKey)).size,204);
  assert.equal(caseProgressKey(current.find(c=>c.id==='technical-v2-3')),'case-149');
 });
 
@@ -53,11 +57,12 @@ test('catalogue helpers separate historical work from ordered current worlds wit
 });
 
 test('game catalogue only adds the 258 new case entries and retains every old published reward unchanged',()=>{
- const newIds=new Set(TRACKS.flatMap(t=>t.groupIds).flatMap(world=>['case-'+(world+1),'complete-case-'+(world+1)]));
- assert.equal(newIds.size,258);assert.equal(Object.keys(catalog).length,9379+258+3);
+ const newIds=new Set(publishedCurrentWorlds.flatMap(world=>['case-'+(world+1),'complete-case-'+(world+1)]));
+ assert.equal(newIds.size,258);assert.equal(Object.keys(catalog).length,9379+258+3+crypto2026Keys.size);
+ assert.equal([...crypto2026Keys].every(key=>catalog[key]),true);
  for(const id of newIds)assert.ok(catalog[id],id);
  assert.equal(catalog['case-148'],undefined);assert.equal(catalog['complete-case-148'],undefined);
- const previous=Object.fromEntries(Object.entries(catalog).filter(([key])=>!newIds.has(key)&&!['answer-453-9','answer-462-9','answer-471-9'].includes(key)).sort(([a],[b])=>a.localeCompare(b)));
+ const previous=Object.fromEntries(Object.entries(catalog).filter(([key])=>!newIds.has(key)&&!crypto2026Keys.has(key)&&!['answer-453-9','answer-462-9','answer-471-9'].includes(key)).sort(([a],[b])=>a.localeCompare(b)));
  assert.equal(Object.keys(previous).length,9379);
  assert.equal(hash(previous),'8b94256061fccf6e4ea36f8ffa9075cc47c2957741e782d03acb7adaa6c795a7');
  for(const world of CASE_WORLD_IDS)assert.equal(catalog['case-'+(world+1)].requiredClaim,'exam-'+world);

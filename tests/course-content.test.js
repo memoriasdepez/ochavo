@@ -10,15 +10,16 @@ export const courseManifest=()=>({course:slot('br-course'),lessons:slot('br-inve
 export const filePayload=url=>JSON.parse(readFileSync(new URL('../public'+url,import.meta.url),'utf8'));
 const respond=url=>({ok:true,json:async()=>filePayload(url)});
 
-test('initial HTML contains metadata, not exercise bodies; 175 hashed worlds preserve active content and history',()=>{
+test('initial HTML contains metadata, not exercise bodies; 205 hashed worlds preserve active content and history',()=>{
  const {course,lessons,exams}=courseManifest();
- assert.equal(lessons.length,1750);assert.equal(exams.length,175);assert.equal(course.worldFiles.length,175);
+ assert.equal(lessons.length,2050);assert.equal(exams.length,205);assert.equal(course.worldFiles.length,205);
  assert.ok(lessons.every(l=>l.steps.every(s=>!('body' in s)&&!('answer' in s)&&!('activity' in s))));
  const publicCases=slot('br-cases'),caseBytes=Buffer.byteLength(JSON.stringify(publicCases));
- assert.equal(publicCases.length,174);
+ assert.equal(publicCases.length,204);
  assert.ok(publicCases.every(c=>!('steps' in c)&&!('sources' in c)), 'Paid case content must not enter the HTML');
  assert.ok(caseBytes<175_000, 'The extended case catalogue must remain metadata only');
- assert.ok(Buffer.byteLength(html)-caseBytes<950_000, 'The lesson metadata budget must not grow with the cases');
+ // Raised in December 2026: 300 new Cripto lessons are added while the 2025 ones stay as history.
+ assert.ok(Buffer.byteLength(html)-caseBytes<1_180_000, 'The lesson metadata budget must not grow with the cases');
  for(const track of TRACKS){
    const files=course.worldFiles.filter(f=>track.groupIds.includes(f.id));
    assert.deepEqual(files.map(f=>f.id),track.groupIds);

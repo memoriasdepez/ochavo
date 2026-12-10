@@ -22,8 +22,9 @@ test('the editorial change preserves historical content, introductory worlds and
  assert.equal(hash(exams[45]),baseline.stocksFirstExam);
  assert.equal(hash(lessons.slice(1450,1480)),baseline.technicalFirstWorlds);
  assert.equal(hash(exams.slice(145,148)),baseline.technicalFirstExams);
- assert.equal(hash(lessons.map(x=>[x.id,x.title,x.prerequisites])),baseline.titles);
- assert.equal(hash(course.groups),baseline.groups);
+ // Lessons 1750+ and worlds 175+ are the December 2026 Cripto course; everything before stays exact.
+ assert.equal(hash(lessons.slice(0,1750).map(x=>[x.id,x.title,x.prerequisites])),baseline.titles);
+ assert.equal(hash(course.groups.slice(0,175)),baseline.groups);
 });
 
 test('Stocks world two teaches interpretation, evidence and decisions alongside six useful calculations',()=>{
@@ -67,7 +68,7 @@ test('revision metadata is available before fetching a world, so stale answers n
 });
 
 test('all four paths restart incompatible attempts without deleting completion or exam history',()=>{
- for(const id of [460,950,1150,1480,1600]){
+ for(const id of [460,950,1750,1480,1600]){
   const track=TRACKS.find(t=>t.lessonIds.includes(id)),prior=track.lessonIds.filter(n=>n<id);
   const completed=Object.fromEntries([...prior,0,450].map(n=>[n,{firstTry:3}]));
   const passedExams=Object.fromEntries(track.groupIds.filter(n=>n<Math.floor(id/10)).map(n=>[n,{best:9,attempts:1,passed:true}]));

@@ -469,8 +469,11 @@ function visualMarkup(type,vars){ensureVars(type,vars);const controls=(configs[t
 function bars(labels,values,unit='',alternate=false){const max=Math.max(...values.map(Math.abs),1);return `<div class="br-horizontal" role="img" aria-label="${esc(labels.map((l,i)=>l+': '+fmt(values[i],Number.isInteger(values[i])?0:2)+' '+unit).join('; '))}">${labels.map((label,i)=>`<div class="br-bar-row"><div class="br-bar-head"><span>${esc(label)}</span><strong>${fmt(values[i],Number.isInteger(values[i])?0:2)} ${esc(unit)}</strong></div><div class="br-bar-track"><div class="br-bar-fill ${values[i]<0?'negative':alternate&&i%2?'alt':''}" style="width:${Math.abs(values[i])/max*100}%"></div></div></div>`).join('')}</div>`;}
 function figureMarkup(f){
  if(f.kind==='candles')return window.OchavoCandles.render(f);
+ if(window.OchavoCryptoVisuals?.handles(f))return window.OchavoCryptoVisuals.render(f);
  const title=f.caption?`<p class="br-viz-title">${esc(f.caption)}</p>`:'';
  if(f.kind==='table')return `<div class="br-visual br-figure-table">${title}<div class="br-table-scroll" tabindex="0" role="region" aria-label="${esc(f.caption||'Tabla del ejemplo')}"><table><thead><tr>${f.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${f.rows.map(row=>`<tr>${row.map((v,i)=>i===0?`<th scope="row">${esc(v)}</th>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+ // A figure this build cannot draw is skipped rather than breaking the lesson.
+ if(f.kind!=='flow'&&!Array.isArray(f.labels))return '';
  if(f.kind==='flow')return `<div class="br-visual">${title}<ol class="br-flow">${f.items.map(item=>`<li>${esc(item)}</li>`).join('')}</ol></div>`;
  return `<div class="br-visual" style="margin-top:0;margin-bottom:17px">${title}${bars(f.labels,f.values,f.unit,true)}${f.values.some(v=>v<0)?'<p class="br-note">La longitud muestra la magnitud. El signo distingue valores positivos y negativos.</p>':''}</div>`;
 }

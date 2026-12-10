@@ -1,11 +1,12 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {createWebAnalytics,analyticsChoice,ANALYTICS_KEY,ANALYTICS_MAX_AGE,cleanAnalyticsParams} from '../src/web-analytics.js';
 const storage=()=>{const data=new Map();return {getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v),data};};
-test('current technical IDs fit the anonymous event allowlist without extending other fields',()=>{
+test('current IDs (including the 2026 Cripto course) fit the anonymous event allowlist without extending other fields',()=>{
  assert.deepEqual(cleanAnalyticsParams({track:'technical',lesson_id:1749,world_id:174,case_id:44,score:10,email:'private'}),{learning_track:'technical',lesson_id:1749,world_id:174,case_id:44,score:10});
- assert.deepEqual(cleanAnalyticsParams({lesson_id:1750,world_id:175,case_id:45,score:11}),{case_id:45});
- for(const id of [45,95,115,145,146,148,174])assert.deepEqual(cleanAnalyticsParams({case_id:id}),{case_id:id});
- for(const id of [-1,147,175,45.5,'45',NaN])assert.deepEqual(cleanAnalyticsParams({case_id:id}),{});
+ assert.deepEqual(cleanAnalyticsParams({track:'crypto',lesson_id:2049,world_id:204,case_id:204}),{learning_track:'crypto',lesson_id:2049,world_id:204,case_id:204});
+ assert.deepEqual(cleanAnalyticsParams({lesson_id:2050,world_id:205,case_id:45,score:11}),{case_id:45});
+ for(const id of [45,95,115,145,146,148,174,175,204])assert.deepEqual(cleanAnalyticsParams({case_id:id}),{case_id:id});
+ for(const id of [-1,147,205,45.5,'45',NaN])assert.deepEqual(cleanAnalyticsParams({case_id:id}),{});
 });
 function fixture(enabled=true){const s=storage(),calls=[],disabled=[],deleted=[];let loads=0;const a=createWebAnalytics({enabled,id:'G-TEST',storage:s,origin:'https://ochavo.app',now:()=>100000,loadTag:async()=>{loads++;return (...args)=>calls.push(args);},disable:v=>disabled.push(v),clearCookies:()=>deleted.push(true)});return {a,s,calls,disabled,deleted,loads:()=>loads};}
 test('no Analytics code or event loads without an affirmative choice, including native',async()=>{for(const enabled of [true,false]){const f=fixture(enabled);await f.a.start();await f.a.track('login');assert.equal(f.loads(),0);assert.equal(f.a.choice(),null);}const f=fixture(false);await f.a.choose(true);assert.equal(f.loads(),0);});

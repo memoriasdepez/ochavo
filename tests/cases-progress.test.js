@@ -23,7 +23,7 @@ test('legacy snapshots migrate with fresh empty case state and supported pages r
 });
 
 test('case IDs, six-step sessions and completion counts are bounded; active cases are independent of the path selector',()=>{
- const clean=sanitizeSnapshot(snapshot({track:'etfs',group:10,completedCases:{'case-1':{firstTry:3},'case-10':{firstTry:4},'case-15':{firstTry:2},'case-20':{firstTry:1},'case-148':{},'case-176':{},'case-0':{},'case-01':{}},
+ const clean=sanitizeSnapshot(snapshot({track:'etfs',group:10,completedCases:{'case-1':{firstTry:3},'case-10':{firstTry:4},'case-15':{firstTry:2},'case-20':{firstTry:1},'case-148':{},'case-206':{},'case-0':{},'case-01':{}},
   caseSessions:[draftSession('case-1'),draftSession('case-15',5),draftSession('case-20'),draftSession('case-148'),draftSession('case-11',6),['case-12',0,[]]],activeCaseId:'case-15'}));
  assert.deepEqual(clean.completedCases,{'case-1':{firstTry:3},'case-10':{firstTry:0},'case-15':{firstTry:2},'case-20':{firstTry:1}});
  assert.deepEqual(clean.caseSessions.map(s=>s[0]),['case-1','case-15','case-20']);assert.equal(clean.activeCaseId,'case-15');

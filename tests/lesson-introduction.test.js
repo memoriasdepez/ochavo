@@ -12,7 +12,9 @@ const passedExams=Object.fromEntries(TRACKS.flatMap(t=>t.groupIds).map(id=>[id,{
 for(const track of TRACKS)test(`${track.id}: every repeated introduction opens the first explanation in one click`,()=>{
  const app=mount({...emptySnapshot(),track:track.id,completed,passedExams});
  const repeated=track.lessonIds.filter(id=>repeats(lessons[id]));
- assert.ok(repeated.length);
+ // The December 2026 Cripto course never repeats its summary in the first screen.
+ assert.ok(repeated.length||track.id==='crypto');
+ if(!repeated.length)return;
  for(const id of repeated){
   app.click({detail:String(id)});
   assert.equal(app.main.dataset.view,'lesson',`Lesson ${id}`);

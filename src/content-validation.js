@@ -1,5 +1,6 @@
 import {TRACKS,trackForLesson,trackForExam,LESSON_COUNT,WORLD_COUNT} from './tracks.js';
 import {validateActivity} from './exercise-formats.js';
+import {isCryptoFigure,validateCryptoFigure} from './crypto-visuals.js';
 const check=(ok,message)=>{if(!ok)throw Error(message);};
 const text=v=>typeof v==='string'&&v.trim().length>0;
 function figure(f,where){
@@ -13,6 +14,7 @@ function figure(f,where){
     if(f.comparison)figure(f.comparison,where+' comparison');
     return;
   }
+  if(isCryptoFigure(f)){validateCryptoFigure(f,where);return;}
   if(f.kind==='table'){check(Array.isArray(f.headers)&&f.headers.length>=2&&f.headers.every(text),where+' table headers');check(Array.isArray(f.rows)&&f.rows.length>0&&f.rows.every(r=>r.length===f.headers.length&&r.every(v=>typeof v==='number'||text(v))),where+' table rows');}
   else if(f.kind==='flow')check(Array.isArray(f.items)&&f.items.length>=1&&f.items.every(text),where+' flow');
   else check(Array.isArray(f.labels)&&f.labels.every(text)&&Array.isArray(f.values)&&f.values.length===f.labels.length&&f.values.every(Number.isFinite),where+' figure');

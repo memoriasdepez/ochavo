@@ -17,9 +17,22 @@ function expectedSlot(html,id){
 
 test('the rebuilt curriculum and all 175 world payloads reproduce the published reference',()=>{
   const expected=text(reference+'index.html'),actual=text('index.html');
-  for(const id of ['br-invest-lessons','br-reading-support','br-exams','br-course','br-cases']){
-    assert.deepEqual(slot(actual,id),expectedSlot(expected,id),'Published metadata: '+id);
-  }
+  // December 2026: the Cripto course moved to lessons 1750–2049 and worlds 175–204. Everything
+  // published before is still compared exactly; additions are only allowed after it.
+  assert.deepEqual(slot(actual,'br-reading-support'),expectedSlot(expected,'br-reading-support'),'Published metadata: br-reading-support');
+  assert.deepEqual(slot(actual,'br-invest-lessons').slice(0,1750),expectedSlot(expected,'br-invest-lessons'),'Published metadata: br-invest-lessons');
+  assert.deepEqual(slot(actual,'br-exams').slice(0,175),expectedSlot(expected,'br-exams'),'Published metadata: br-exams');
+  const oldCourse=expectedSlot(expected,'br-course'),newCourse=slot(actual,'br-course');
+  for(const key of ['blockSize','examPassCount','courseComplete','continuation'])assert.deepEqual(newCourse[key],oldCourse[key],'course.'+key);
+  assert.deepEqual(newCourse.groups.slice(0,175),oldCourse.groups,'course.groups');
+  assert.deepEqual(newCourse.worldFiles.filter(w=>w.id<175),oldCourse.worldFiles,'course.worldFiles');
+  assert.deepEqual(newCourse.tracks.filter(t=>t.id!=='crypto'),oldCourse.tracks.filter(t=>t.id!=='crypto'),'course.tracks');
+  assert.deepEqual(newCourse.legacyTracks.filter(t=>t.lessonIds[0]!==1150),oldCourse.legacyTracks,'course.legacyTracks');
+  assert.deepEqual(newCourse.legacyTracks.find(t=>t.lessonIds[0]===1150).lessonIds,oldCourse.tracks.find(t=>t.id==='crypto').lessonIds,'Cripto 2025 kept as history');
+  for(const key of ['sources','glossary'])assert.deepEqual(newCourse[key].slice(0,oldCourse[key].length),oldCourse[key],'course.'+key);
+  const oldCases=expectedSlot(expected,'br-cases'),newCases=slot(actual,'br-cases');
+  const strip=({id,revision,lessonIds,learningGoals,...rest})=>rest;
+  for(const item of oldCases){const now=newCases.find(c=>c.world===item.world);if(item.world>=115&&item.world<145)assert.deepEqual(strip(now),strip(item),'Archived case '+item.world);else assert.deepEqual(now,item,'Case '+item.world);}
   const worlds=expectedSlot(expected,'br-course').worldFiles;
   assert.equal(worlds.length,175);
   for(const world of worlds){

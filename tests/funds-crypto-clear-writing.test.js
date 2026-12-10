@@ -64,8 +64,9 @@ test('long paragraphs gain sentence breaks while numbers, emphasis and rendering
  assert.ok(reformatted>=10);
 });
 
-test('compatible ETF and Cripto attempts keep step, partial answers, history and pending reward identifiers across cloud sync',()=>{
- for(const [track,points] of [['etfs',[2,58,115,172,200]],['crypto',[2,75,137,185,235,294,300]]]){
+// Cripto 2025 attempts are history since the December 2026 rewrite (see crypto-revision.test.js).
+test('compatible ETF attempts keep step, partial answers, history and pending reward identifiers across cloud sync',()=>{
+ for(const [track,points] of [['etfs',[2,58,115,172,200]]]){
   const start=track==='etfs'?950:1150,firstGroup=start/10;
   for(const point of points){
    const id=start+point-1,previous=old.before[track].lessons[point-1];

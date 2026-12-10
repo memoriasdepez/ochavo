@@ -1,0 +1,330 @@
+W1: Qué es una criptomoneda y qué compras realmente | Fundamentos de las criptomonedas
+   - Qué es un activo digital
+   - Qué diferencia una criptomoneda del dinero de tu banco
+   - Moneda, token, red y proyecto: conceptos distintos
+   - Criptomonedas con red propia y tokens de otras redes
+   - Qué derechos puede dar un token
+   - Por qué tener un token no significa ser accionista
+   - Para qué se utilizan las criptomonedas
+   - Utilidad del proyecto frente a valor de su moneda
+   - Qué puedes ganar y qué puedes perder
+   - Caso práctico: identificar qué estás comprando
+W2: Cómo funciona una blockchain | Fundamentos de las criptomonedas
+   - Qué es un registro de transacciones
+   - Compartir un registro entre participantes
+   - Cómo se representan los saldos
+   - Qué contiene una transacción
+   - Qué es un bloque
+   - Cómo se enlazan los bloques
+   - Qué hace un nodo
+   - Cómo se comprueba que una operación cumple las reglas
+   - Qué puede comprobarse en una blockchain
+   - Caso práctico: seguir una operación por el registro
+W3: Minería, validadores y seguridad de la red | Fundamentos de las criptomonedas
+   - Por qué una red necesita acordar su historial
+   - Qué es un mecanismo de consenso
+   - Cómo funciona la prueba de trabajo
+   - Qué hacen los mineros
+   - Cómo funciona la prueba de participación
+   - Qué hacen los validadores
+   - Recompensas, comisiones e incentivos
+   - Qué significa que una transacción sea definitiva
+   - Concentración y posibles ataques a la red
+   - Caso práctico: comparar la seguridad de dos redes
+W4: Monederos, claves y custodia | Fundamentos de las criptomonedas
+   - Qué guarda realmente un monedero
+   - Direcciones públicas y claves privadas
+   - Qué permite una firma digital
+   - Qué es una frase de recuperación
+   - Custodia propia frente a custodia de una plataforma
+   - Monederos conectados y almacenamiento sin conexión
+   - Monederos físicos
+   - Copias de seguridad y recuperación
+   - Qué ocurre si pierdes el acceso
+   - Simulación: elegir una forma de custodia
+W5: Cómo enviar, recibir y comprobar una transacción | Fundamentos de las criptomonedas
+   - Identificar el activo y la red
+   - Comprobar la dirección de destino
+   - Referencias adicionales: etiquetas y memos
+   - Calcular el importe y las comisiones
+   - Qué significa pagar gas
+   - Operaciones pendientes y confirmaciones
+   - Leer el resultado en un explorador
+   - Transacciones fallidas y comisiones consumidas
+   - Qué comprobar antes de enviar una cantidad mayor
+   - Simulación: preparar y verificar una transferencia
+W6: Cómo evitar estafas y proteger tus activos | Fundamentos de las criptomonedas
+   - Suplantaciones y enlaces falsos
+   - Aplicaciones y extensiones maliciosas
+   - Falsos equipos de soporte
+   - Promesas de rentabilidad garantizada
+   - Tokens falsos y contratos imitadores
+   - Qué revisar antes de firmar un mensaje
+   - Permisos para gastar tus tokens
+   - Cómo revisar y retirar autorizaciones
+   - Qué hacer cuando sospechas que una cuenta está comprometida
+   - Caso práctico: detectar una operación sospechosa
+W7: Cómo se compran y venden las criptomonedas | Mercado y economía de los tokens
+   - Plataformas centralizadas y mercados descentralizados
+   - Qué representa un par de negociación
+   - Precio de compra, precio de venta y diferencial
+   - Órdenes de mercado
+   - Órdenes limitadas
+   - Volumen, profundidad y liquidez
+   - Deslizamiento entre el precio esperado y el ejecutado
+   - Comisiones de negociación y retirada
+   - Riesgos de mantener activos en una plataforma
+   - Simulación: comparar el coste de dos operaciones
+W8: Oferta, capitalización y desbloqueos de tokens | Mercado y economía de los tokens
+   - Precio por unidad y tamaño del activo
+   - Oferta en circulación
+   - Oferta total y oferta máxima
+   - Cómo calcular la capitalización
+   - Qué representa la valoración totalmente diluida
+   - Emisión de nuevas unidades
+   - Calendarios de desbloqueo
+   - Reparto entre equipo, inversores y comunidad
+   - Quema de tokens y sus límites
+   - Caso práctico: comparar dos tokens con precios distintos
+W9: Cómo interpretar rentabilidad, volatilidad y liquidez | Mercado y economía de los tokens
+   - Ganancia en dinero y ganancia en porcentaje
+   - Rentabilidad después de comisiones
+   - Medir el resultado en euros, dólares o criptomonedas
+   - Volatilidad y movimientos extremos
+   - Caídas desde máximos
+   - Cuánto necesitas ganar para recuperar una pérdida
+   - Por qué el volumen anunciado no garantiza liquidez
+   - Cómo cambia el coste al vender una posición grande
+   - Riesgos compartidos entre distintos tokens
+   - Caso práctico: calcular el resultado y el coste de salida
+W10: Cómo estudiar la economía de un token | Mercado y economía de los tokens
+   - Para qué necesita el proyecto su token
+   - Quién necesita comprarlo o utilizarlo
+   - Quién recibe las nuevas unidades
+   - Emisión, circulación y posibles presiones de venta
+   - Recompensas pagadas con ingresos o con nuevos tokens
+   - Qué derechos recibe quien posee el token
+   - Recompras, quemas y reparto de ingresos
+   - Tesorería y financiación del proyecto
+   - Por qué el uso del proyecto puede no beneficiar al token
+   - Caso práctico: dibujar los flujos económicos de un token
+W11: Contratos inteligentes y aplicaciones descentralizadas | Aplicaciones y funcionamiento avanzado
+   - Qué es un contrato inteligente
+   - Qué significa ejecutar reglas mediante código
+   - Cómo se conecta un monedero a una aplicación
+   - Firmar un mensaje frente a enviar una transacción
+   - Contratos que pueden actualizarse
+   - Permisos de administración
+   - Qué hacen los oráculos
+   - Auditorías de código y sus límites
+   - Dependencias que pueden provocar un fallo
+   - Caso práctico: analizar los permisos de una aplicación
+W12: Stablecoins: respaldo, reembolso y pérdida de paridad | Aplicaciones y funcionamiento avanzado
+   - Qué intenta mantener estable una stablecoin
+   - Stablecoins respaldadas por activos tradicionales
+   - Stablecoins respaldadas por criptoactivos
+   - Diseños basados en incentivos y mecanismos algorítmicos
+   - Qué contiene la reserva
+   - Quién puede solicitar un reembolso
+   - Precio de mercado frente a valor de reembolso
+   - Por qué puede perderse la paridad
+   - Riesgos del emisor, de la reserva y de la red
+   - Caso práctico: comparar dos monedas estables
+W13: Staking: recompensas, bloqueos y riesgos | Aplicaciones y funcionamiento avanzado
+   - Qué significa participar en la seguridad de una red
+   - Validar directamente o delegar
+   - Cómo se calculan las recompensas
+   - Comisiones del validador o del servicio
+   - Rentabilidad anunciada frente a resultado real
+   - Emisión y dilución del token
+   - Plazos de retirada y periodos de bloqueo
+   - Penalizaciones y riesgos operativos
+   - Staking líquido y riesgos adicionales
+   - Caso práctico: calcular el resultado de participar
+W14: Intercambios descentralizados y provisión de liquidez | Aplicaciones y funcionamiento avanzado
+   - Qué es un intercambio descentralizado
+   - Libros de órdenes y reservas compartidas
+   - Cómo funciona un creador de mercado automatizado
+   - Cómo cambia el precio al intercambiar
+   - Qué significa aportar liquidez
+   - Comisiones que reciben los proveedores
+   - Pérdida frente a mantener los activos por separado
+   - Liquidez concentrada y rangos de precios
+   - Incentivos adicionales y sostenibilidad del rendimiento
+   - Caso práctico: comparar aportar liquidez y mantener los tokens
+W15: Préstamos, garantías y liquidaciones en DeFi | Aplicaciones y funcionamiento avanzado
+   - Cómo funciona un protocolo de préstamos
+   - Depositar activos y recibir intereses
+   - Pedir prestado utilizando una garantía
+   - Relación entre préstamo y valor de la garantía
+   - Qué determina el tipo de interés
+   - Qué ocurre cuando cae la garantía
+   - Cómo se ejecuta una liquidación
+   - Riesgos de oráculos y falta de liquidez
+   - Cómo se transmiten los problemas entre protocolos
+   - Caso práctico: someter un préstamo a una caída de precios
+W16: Capas de escalado y puentes entre redes | Aplicaciones y funcionamiento avanzado
+   - Por qué una red necesita aumentar su capacidad
+   - Redes base y capas adicionales
+   - Qué operaciones se ejecutan en cada capa
+   - Cómo se comprueba el trabajo de una capa adicional
+   - Quién ordena las transacciones
+   - Disponibilidad de datos y dependencias
+   - Cómo funcionan los puentes
+   - Activos originales y representaciones en otras redes
+   - Riesgos y condiciones para volver a la red de origen
+   - Caso práctico: seguir un activo al cambiar de red
+W17: Cómo investigar un proyecto con datos | Investigación y decisiones
+   - Qué problema intenta resolver
+   - Documentación, código y fuentes oficiales
+   - Equipo, financiación y gobierno del proyecto
+   - Direcciones activas frente a usuarios reales
+   - Operaciones, volumen y actividad incentivada
+   - Comisiones pagadas e ingresos del protocolo
+   - Qué mide el valor total bloqueado
+   - Reservas visibles y obligaciones que faltan
+   - Competidores, incidentes y cambios del proyecto
+   - Caso práctico: construir una ficha de investigación
+W18: Cómo evaluar el valor y los riesgos de una criptomoneda | Investigación y decisiones
+   - Separar hechos, promesas y estimaciones
+   - Identificar qué puede sostener la demanda
+   - Relacionar actividad y derechos del token
+   - Cuándo tiene sentido analizar flujos económicos
+   - Comparar proyectos sin mezclar modelos distintos
+   - Construir escenarios de oferta y demanda
+   - Examinar liquidez y condiciones de salida
+   - Medir concentración y exposición conjunta
+   - Definir qué haría cambiar tu conclusión
+   - Caso práctico: redactar una tesis con preguntas pendientes
+W19: Bitcoin: oferta, minería y uso de BTC | Criptomonedas y proyectos concretos
+   - Qué problema intenta resolver Bitcoin
+   - Qué representa tener BTC
+   - Cómo funcionan sus transacciones
+   - Minería y seguridad de la red
+   - Emisión, límite de oferta y halvings
+   - Comisiones e incentivos de los mineros
+   - Nodos y cambios de las reglas
+   - Pagos en la red base y soluciones adicionales
+   - Argumentos sobre su valor y riesgos que debes contrastar
+   - Caso práctico: elaborar una ficha de Bitcoin
+W20: Ethereum: contratos inteligentes y economía de ETH | Criptomonedas y proyectos concretos
+   - Diferencia entre Ethereum y ether
+   - Qué permite ejecutar Ethereum
+   - Para qué se utiliza ETH
+   - Gas y comisiones de las transacciones
+   - Validadores y prueba de participación
+   - Emisión y quema de ETH
+   - Staking y alternativas de participación
+   - Aplicaciones y capas de escalado
+   - Relación entre actividad, demanda de ETH y riesgos
+   - Caso práctico: elaborar una ficha de Ethereum
+W21: Solana: aplicaciones, validadores y economía de SOL | Criptomonedas y proyectos concretos
+   - Qué intenta ofrecer Solana
+   - Para qué se utiliza SOL
+   - Cómo se procesan y ordenan las operaciones
+   - Validadores y requisitos de funcionamiento
+   - Comisiones y capacidad de la red
+   - Emisión, distribución y staking
+   - Aplicaciones y actividad del ecosistema
+   - Cómo medir uso sin confundirlo con incentivos
+   - Disponibilidad, concentración y otros riesgos
+   - Caso práctico: elaborar una ficha de Solana
+W22: BNB: usos del token y relación con su ecosistema | Criptomonedas y proyectos concretos
+   - Qué es BNB y cómo ha evolucionado
+   - Diferenciar BNB, BNB Chain y Binance
+   - Para qué se utiliza BNB en las redes
+   - Otros usos dentro de su ecosistema
+   - Validadores y funcionamiento de la red
+   - Oferta y mecanismos de quema
+   - Aplicaciones y actividad económica
+   - Qué depende del token y qué depende de una empresa
+   - Concentración, gobernanza y riesgos externos
+   - Caso práctico: elaborar una ficha de BNB
+W23: XRP: pagos, oferta y funcionamiento de XRP Ledger | Criptomonedas y proyectos concretos
+   - Diferenciar XRP, XRP Ledger y Ripple
+   - Qué operaciones permite XRP Ledger
+   - Para qué se utiliza XRP
+   - Cómo se validan las transacciones
+   - Comisiones y condiciones de uso
+   - Oferta y distribución del token
+   - Bloqueos, liberaciones y posibles efectos en la circulación
+   - Uso en pagos frente a anuncios de acuerdos
+   - Adopción, control y riesgos que debes investigar
+   - Caso práctico: elaborar una ficha de XRP
+W24: Cardano: funcionamiento, participación y economía de ADA | Criptomonedas y proyectos concretos
+   - Qué intenta ofrecer Cardano
+   - Para qué se utiliza ADA
+   - Cómo representa y procesa las transacciones
+   - Prueba de participación y grupos de staking
+   - Delegación y recompensas
+   - Oferta, reservas y distribución
+   - Contratos inteligentes y aplicaciones
+   - Gobierno y financiación del desarrollo
+   - Adopción, competencia y riesgos
+   - Caso práctico: elaborar una ficha de Cardano
+W25: Avalanche: redes, aplicaciones y economía de AVAX | Criptomonedas y proyectos concretos
+   - Qué intenta ofrecer Avalanche
+   - Para qué se utiliza AVAX
+   - Cómo se organiza su arquitectura
+   - Cómo se acuerdan las transacciones
+   - Validadores y participación
+   - Oferta, emisión y comisiones
+   - Redes y aplicaciones de su ecosistema
+   - Conexiones entre redes y sus dependencias
+   - Cómo estudiar la relación entre uso y demanda de AVAX
+   - Caso práctico: elaborar una ficha de Avalanche
+W26: Polkadot: redes conectadas y economía de DOT | Criptomonedas y proyectos concretos
+   - Qué problema intenta resolver Polkadot
+   - Para qué se utiliza DOT
+   - Cómo se organiza una red de redes
+   - Qué significa compartir seguridad
+   - Cómo se comunican sus distintas cadenas
+   - Validadores, nominación y staking
+   - Oferta y emisión de DOT
+   - Gobierno y asignación de recursos
+   - Actividad, demanda del token y riesgos
+   - Caso práctico: elaborar una ficha de Polkadot
+W27: Chainlink: oráculos, servicios y economía de LINK | Criptomonedas y proyectos concretos
+   - Qué problema resuelve un oráculo
+   - Qué servicios ofrece Chainlink
+   - Para qué se utiliza LINK
+   - Cómo llegan los datos a un contrato
+   - Operadores, fuentes y calidad de la información
+   - Pagos por servicios y recompensas
+   - Participación mediante staking y sus condiciones
+   - Servicios de comunicación entre redes
+   - Relación entre adopción, economía de LINK y riesgos
+   - Caso práctico: elaborar una ficha de Chainlink
+W28: Dogecoin: pagos, emisión y efecto de la comunidad | Criptomonedas y proyectos concretos
+   - Origen y propósito de Dogecoin
+   - Para qué se utiliza DOGE
+   - Cómo funcionan sus transacciones
+   - Minería y seguridad de la red
+   - Emisión continua y evolución de la oferta
+   - Comisiones y uso para pagos
+   - Comunidad, atención pública y demanda
+   - Uso comprobable frente a popularidad
+   - Concentración, volatilidad y riesgos
+   - Caso práctico: elaborar una ficha de Dogecoin
+W29: Tether: cómo funciona USDT y qué sostiene su paridad | Criptomonedas y proyectos concretos
+   - Qué intenta representar USDT
+   - Quién emite el token
+   - Cómo se crean y retiran unidades
+   - En qué redes circula
+   - USDT original frente a versiones trasladadas mediante puentes
+   - Qué documentos describen las reservas
+   - Condiciones y acceso al reembolso
+   - Precio de mercado y posibles pérdidas de paridad
+   - Riesgos del emisor, de las reservas y de las redes
+   - Caso práctico: analizar USDT en un escenario de tensión
+W30: USD Coin: cómo funciona USDC y cómo analizar sus riesgos | Criptomonedas y proyectos concretos
+   - Qué intenta representar USDC
+   - Quién emite el token
+   - Cómo se crean y retiran unidades
+   - Qué activos respaldan sus reservas
+   - Cómo interpretar los informes sobre las reservas
+   - USDC nativo frente a versiones trasladadas mediante puentes
+   - Condiciones y acceso al reembolso
+   - Controles del emisor y dependencias bancarias
+   - Comparar USDC y USDT con los mismos criterios
+   - Caso práctico: comparar monedas estables y decidir qué investigar después

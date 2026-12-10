@@ -9,6 +9,24 @@
     ]
   },
   {
+    "term": "2FA",
+    "definition": "Verificación en dos pasos: además de la contraseña, se pide un segundo dato, como un código temporal.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Acceso remoto",
+    "definition": "Programa que permite a otra persona ver y manejar tu ordenador o tu móvil a distancia.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Acción",
     "definition": "Una parte de la propiedad de una empresa. Puede subir o bajar de valor y no garantiza un beneficio.",
     "aliases": [],
@@ -48,6 +66,15 @@
     "example": "Comprar una acción te hace accionista; comprar un producto de esa empresa no.",
     "tracks": [
       "stocks",
+      "crypto"
+    ]
+  },
+  {
+    "term": "ACPR",
+    "definition": "Autoridad de Control Prudencial y de Resolución, el supervisor de bancos y entidades de pago de Francia.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
       "crypto"
     ]
   },
@@ -132,12 +159,48 @@
     ]
   },
   {
+    "term": "Acuñar",
+    "definition": "Crear unidades nuevas de un token. En inglés se dice mint.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "ADX",
     "definition": "Indicador que resume la fuerza del movimiento direccional según su cálculo. No indica por sí solo si la dirección es alcista o bajista.",
     "aliases": [],
     "example": "Un ADX elevado puede acompañar una tendencia ascendente o descendente.",
     "tracks": [
       "technical"
+    ]
+  },
+  {
+    "term": "Agregador",
+    "definition": "Web que recopila y ordena datos de muchas redes y proyectos.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Airdrop",
+    "definition": "Reparto gratuito de tokens, a menudo a quienes usaron una aplicación antes de cierta fecha.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Al contado",
+    "definition": "Que compra el activo real, no contratos sobre su precio futuro.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -162,6 +225,24 @@
     "tracks": []
   },
   {
+    "term": "Almacenamiento en frío",
+    "definition": "Forma de guardar las claves en un aparato que no se conecta a internet.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Alpenglow",
+    "definition": "Consenso de Solana activado en octubre de 2026. Su parte Votor sustituyó a TowerBFT.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Alto rendimiento",
     "definition": "Categoría de deuda con calificaciones inferiores al grado de inversión.",
     "aliases": [],
@@ -184,9 +265,7 @@
       "Creador de mercado automatizado"
     ],
     "example": "Una compra grande respecto a las reservas puede cambiar mucho el precio de ejecución.",
-    "tracks": [
-      "crypto"
-    ]
+    "tracks": []
   },
   {
     "term": "Amortización anticipada",
@@ -226,6 +305,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "crypto",
       "technical"
     ]
   },
@@ -250,7 +330,9 @@
     "definition": "Tiempo transcurrido desde su observación o actualización.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Anualizar",
@@ -258,7 +340,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks"
+      "stocks",
+      "crypto"
     ]
   },
   {
@@ -291,6 +374,15 @@
     ]
   },
   {
+    "term": "Aplicación descentralizada",
+    "definition": "Aplicación cuya lógica y fondos están en contratos inteligentes de una blockchain, aunque se use a través de una web. En inglés, dapp.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Aportación definida",
     "definition": "Plan cuyo compromiso principal consiste en aportaciones acordadas.",
     "aliases": [],
@@ -298,8 +390,27 @@
     "tracks": []
   },
   {
+    "term": "Aprobación",
+    "definition": "Permiso que firmas para que una aplicación pueda mover un token tuyo, hasta una cantidad o sin límite.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "crypto"
+    ]
+  },
+  {
     "term": "Arbitraje",
     "definition": "Operación que intenta aprovechar diferencias de precio de activos o derechos equivalentes.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Arbitrajista",
+    "definition": "Persona o programa que compra donde algo está más barato y lo vende donde está más caro, igualando los precios.",
     "aliases": [],
     "example": "",
     "tracks": []
@@ -310,6 +421,15 @@
     "aliases": [],
     "example": "",
     "tracks": []
+  },
+  {
+    "term": "ASIC",
+    "definition": "Máquina diseñada para una sola tarea. En minería, calcular huellas lo más rápido posible.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Asignación",
@@ -339,6 +459,40 @@
     "tracks": []
   },
   {
+    "term": "Ataque del 51 %",
+    "definition": "Ataque de quien controla más de la mitad de la potencia o de la garantía de una red para reescribir bloques recientes.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Ataque sándwich",
+    "definition": "Maniobra en la que alguien compra justo antes que tú y vende justo después, aprovechando el movimiento de precio que provoca tu operación.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Ataque Sybil",
+    "definition": "Engaño que consiste en crear muchas identidades falsas para controlar una votación o una red.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Atestación",
+    "definition": "Informe de una firma contable externa que confirma que, en una fecha concreta, existían ciertos activos.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "ATR",
     "definition": "Promedio suavizado del rango verdadero, que incorpora amplitud y huecos respecto al cierre anterior. Mide amplitud, no dirección.",
     "aliases": [
@@ -360,6 +514,15 @@
     ]
   },
   {
+    "term": "Auditoría de código",
+    "definition": "Revisión del código de un contrato hecha por especialistas externos para encontrar fallos antes de que alguien los aproveche.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Auditoría técnica",
     "definition": "Examen de un sistema con alcance y método definidos.",
     "aliases": [],
@@ -367,11 +530,22 @@
     "tracks": []
   },
   {
+    "term": "Auto-Burn",
+    "definition": "Quema trimestral de BNB cuya cantidad sale de una fórmula con los bloques producidos y el precio medio de BNB.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Autocustodia",
     "definition": "Gestión propia de la capacidad de autorizar movimientos.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Autonomía financiera",
@@ -468,6 +642,15 @@
     "tracks": []
   },
   {
+    "term": "Base del ahorro",
+    "definition": "Parte del IRPF donde se suman, entre otras cosas, las ganancias y pérdidas por vender inversiones, con su propia escala de tipos.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Base fiscal",
     "definition": "Importe atribuido al activo o pasivo para determinar efectos fiscales.",
     "aliases": [],
@@ -496,7 +679,6 @@
     "tracks": [
       "stocks",
       "etfs",
-      "crypto",
       "technical"
     ]
   },
@@ -595,7 +777,27 @@
     "definition": "Separación entre posibles continuaciones de un historial.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "BIP",
+    "definition": "Bitcoin Improvement Proposal: documento público que propone un cambio en Bitcoin.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Blanqueo de capitales",
+    "definition": "Hacer pasar por legal dinero que procede de actividades delictivas.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Blob",
@@ -626,6 +828,13 @@
     ]
   },
   {
+    "term": "BNB Smart Chain (BSC)",
+    "definition": "La red principal del ecosistema BNB Chain. Permite contratos inteligentes y sus comisiones se pagan en BNB.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
     "term": "Bolsa",
     "definition": "Mercado organizado donde se negocian inversiones.",
     "aliases": [],
@@ -633,8 +842,16 @@
     "tracks": [
       "stocks",
       "etfs",
+      "crypto",
       "technical"
     ]
+  },
+  {
+    "term": "Bonificación de liquidación",
+    "definition": "Porcentaje extra de garantía que recibe el liquidador. Para el prestatario es una penalización.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
   },
   {
     "term": "Bono",
@@ -643,7 +860,8 @@
     "example": "",
     "tracks": [
       "stocks",
-      "etfs"
+      "etfs",
+      "crypto"
     ]
   },
   {
@@ -662,6 +880,15 @@
     "example": "",
     "tracks": [
       "stocks"
+    ]
+  },
+  {
+    "term": "Bot",
+    "definition": "Programa que hace operaciones de forma automática, sin una persona detrás de cada una.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -738,12 +965,33 @@
     ]
   },
   {
+    "term": "Caída desde máximos",
+    "definition": "Porcentaje que ha bajado un precio desde su punto más alto. En inglés, drawdown.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "etfs",
+      "crypto"
+    ]
+  },
+  {
+    "term": "Caída máxima",
+    "definition": "Mayor caída desde un máximo hasta un mínimo dentro de un periodo.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "etfs",
+      "crypto"
+    ]
+  },
+  {
     "term": "Caja",
     "definition": "Dinero disponible de una empresa en efectivo y cuentas bancarias.",
     "aliases": [],
     "example": "Empezar con 100 €, cobrar 50 € y pagar 30 € deja 120 €, sin otros movimientos.",
     "tracks": [
-      "stocks"
+      "stocks",
+      "crypto"
     ]
   },
   {
@@ -769,6 +1017,15 @@
     "example": "",
     "tracks": [
       "stocks"
+    ]
+  },
+  {
+    "term": "Calendario de desbloqueo",
+    "definition": "Plan que fija cuándo y cuántos tokens bloqueados pasan a poder venderse. En inglés, vesting.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -818,7 +1075,6 @@
     "tracks": [
       "stocks",
       "etfs",
-      "crypto",
       "technical"
     ]
   },
@@ -839,6 +1095,24 @@
     "aliases": [],
     "example": "",
     "tracks": []
+  },
+  {
+    "term": "Capa 1",
+    "definition": "Red base con sus propios validadores, que guarda el registro final. Por ejemplo, Ethereum.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Capa 2",
+    "definition": "Red construida sobre una capa 1 que procesa operaciones más baratas y anota sus resultados en ella.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Capital del préstamo",
@@ -888,7 +1162,9 @@
     "definition": "Precio por unidad multiplicado por la oferta en circulación considerada.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Capitalizar",
@@ -952,11 +1228,29 @@
     "definition": "Con un centro principal de control o decisión.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Cesta de creación",
     "definition": "Conjunto de activos o dinero requerido para crear un bloque de participaciones.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "CFTC",
+    "definition": "Comisión de Comercio de Futuros de Materias Primas de EE. UU., regulador que vigila los mercados de derivados y, en algunos casos, de criptomonedas.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Chiringuito financiero",
+    "definition": "Entidad que ofrece servicios de inversión sin la autorización necesaria.",
     "aliases": [],
     "example": "",
     "tracks": []
@@ -985,6 +1279,7 @@
     "tracks": [
       "stocks",
       "etfs",
+      "crypto",
       "technical"
     ]
   },
@@ -996,11 +1291,39 @@
     "tracks": []
   },
   {
+    "term": "Clave de staking",
+    "definition": "Clave de tu monedero que la red usa para saber en qué grupo delegas y adónde enviar tus recompensas.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Clave privada",
     "definition": "Dato secreto que permite autorizar operaciones de los activos o cuentas correspondientes.",
     "aliases": [],
     "example": "Quien obtiene tu clave puede autorizar movimientos. No debes compartirla para recibir un pago.",
     "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Clave pública",
+    "definition": "Número calculado a partir de la clave privada. Sirve para comprobar las firmas y para obtener la dirección.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Cliente",
+    "definition": "Programa que ejecuta un validador para participar en la red.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
       "crypto"
     ]
   },
@@ -1018,6 +1341,15 @@
     "example": "",
     "tracks": [
       "stocks"
+    ]
+  },
+  {
+    "term": "CNMV",
+    "definition": "Comisión Nacional del Mercado de Valores: el supervisor español de los mercados y, desde MiCA, de los proveedores de servicios de criptoactivos.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -1064,6 +1396,15 @@
     "tracks": []
   },
   {
+    "term": "Código abierto",
+    "definition": "Programa cuyo código puede leer, revisar y usar cualquiera.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Cohorte",
     "definition": "Grupo definido por una condición y un momento comunes para seguir su evolución.",
     "aliases": [],
@@ -1094,6 +1435,13 @@
     "tracks": []
   },
   {
+    "term": "Collator",
+    "definition": "Participante de una parachain que reúne operaciones y propone bloques para que los validadores de la relay chain los comprueben.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
     "term": "Comisión",
     "definition": "Pago por una operación o servicio según sus condiciones.",
     "aliases": [],
@@ -1110,7 +1458,18 @@
     "definition": "Coste asociado a procesar una operación conforme a la red.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Comité constitucional",
+    "definition": "Grupo que comprueba si cada propuesta de gobierno de Cardano respeta la constitución.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Comité de disponibilidad",
@@ -1147,7 +1506,15 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
+      "stocks"
+    ]
+  },
+  {
+    "term": "Compatible con Ethereum",
+    "definition": "Que puede ejecutar los mismos contratos inteligentes que Ethereum, con pocos o ningún cambio.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
       "crypto"
     ]
   },
@@ -1172,6 +1539,13 @@
   {
     "term": "Composición de programas",
     "definition": "Uso de unos programas por otros para formar una operación.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Compromiso (pledge)",
+    "definition": "ADA propio que el operador de un grupo se compromete a delegar en él.",
     "aliases": [],
     "example": "",
     "tracks": []
@@ -1258,7 +1632,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks"
+      "stocks",
+      "crypto"
     ]
   },
   {
@@ -1323,6 +1698,13 @@
     "tracks": []
   },
   {
+    "term": "Contrato del token",
+    "definition": "Programa en la red que crea un token y lleva la cuenta de sus saldos. Su dirección es única.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
     "term": "Contrato inteligente",
     "definition": "Programa ejecutado por una red según sus reglas.",
     "aliases": [],
@@ -1372,7 +1754,18 @@
     "definition": "Reproducción de los datos, sin crear unidades nuevas.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Coretime",
+    "definition": "Tiempo de uso de un núcleo de Polkadot: capacidad para que la red procese los bloques de una parachain.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Correlación",
@@ -1380,7 +1773,8 @@
     "aliases": [],
     "example": "Dos activos que suelen caer a la vez pueden diversificar menos de lo que sugiere tener nombres distintos.",
     "tracks": [
-      "etfs"
+      "etfs",
+      "crypto"
     ]
   },
   {
@@ -1428,7 +1822,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks"
+      "stocks",
+      "crypto"
     ]
   },
   {
@@ -1519,12 +1914,28 @@
     "tracks": []
   },
   {
+    "term": "Creador (maker)",
+    "definition": "Quien deja una orden esperando en el libro y añade liquidez.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
     "term": "Creador de mercado",
     "definition": "Entidad que ofrece precios de compra y venta.",
     "aliases": [],
     "example": "",
     "tracks": [
       "etfs",
+      "crypto"
+    ]
+  },
+  {
+    "term": "Creador de mercado automático",
+    "definition": "Programa que fija el precio de un fondo con una fórmula, sin personas que pongan órdenes. En inglés, AMM.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
       "crypto"
     ]
   },
@@ -1567,7 +1978,9 @@
     "definition": "Técnicas matemáticas para verificar información y autorizaciones.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Criptomoneda",
@@ -1578,6 +1991,13 @@
       "crypto",
       "technical"
     ]
+  },
+  {
+    "term": "Crowdloan",
+    "definition": "Sistema ya retirado en el que los usuarios bloqueaban DOT para ayudar a un proyecto a ganar una subasta de parachain.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
   },
   {
     "term": "Cruce de medias",
@@ -1602,6 +2022,27 @@
     "example": "",
     "tracks": [
       "stocks"
+    ]
+  },
+  {
+    "term": "Cuenta",
+    "definition": "En Solana, cada espacio de la cadena que guarda un saldo o unos datos: un monedero, un token, un programa.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "etfs",
+      "crypto",
+      "technical"
+    ]
+  },
+  {
+    "term": "Cuenta de staking",
+    "definition": "Cuenta especial de Solana desde la que se delega SOL a un validador.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -1630,6 +2071,13 @@
     "tracks": []
   },
   {
+    "term": "Cuota de admisión",
+    "definition": "Pago fijo de 0,8 SOL por época que hace cada validador que vota. Se quema.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
     "term": "Cuota de mercado",
     "definition": "Proporción de ventas o unidades de una empresa dentro de un mercado definido.",
     "aliases": [],
@@ -1644,7 +2092,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "etfs"
+      "etfs",
+      "crypto"
     ]
   },
   {
@@ -1701,6 +2150,16 @@
     "tracks": []
   },
   {
+    "term": "Deflación",
+    "definition": "Aquí, periodo en el que la cantidad total de una moneda disminuye.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "crypto"
+    ]
+  },
+  {
     "term": "Delegación de voto",
     "definition": "Autorización para que otra parte ejerza una capacidad de voto bajo condiciones.",
     "aliases": [],
@@ -1714,6 +2173,24 @@
     "example": "",
     "tracks": [
       "stocks",
+      "crypto"
+    ]
+  },
+  {
+    "term": "Demanda de uso",
+    "definition": "Compras de un token para usar el servicio para el que sirve.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Demanda especulativa",
+    "definition": "Compras de un token con la esperanza de venderlo más caro.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
       "crypto"
     ]
   },
@@ -1732,6 +2209,20 @@
     "tracks": [
       "etfs"
     ]
+  },
+  {
+    "term": "Depósito en garantía (escrow)",
+    "definition": "Fondos bloqueados en la red que solo se liberan al llegar una fecha o cumplirse una condición.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Depósito mínimo",
+    "definition": "Saldo de SOL que una cuenta debe mantener según los datos que guarda. Se recupera al cerrarla.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
   },
   {
     "term": "Derecho de uso",
@@ -1780,7 +2271,9 @@
     "definition": "Grado en que el control se reparte entre participantes independientes.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Descontar",
@@ -1789,8 +2282,7 @@
     "example": "",
     "tracks": [
       "stocks",
-      "etfs",
-      "crypto"
+      "etfs"
     ]
   },
   {
@@ -1861,6 +2353,7 @@
     "aliases": [],
     "example": "Dos series con media de 20 € pueden tener distinta desviación si una oscila mucho más.",
     "tracks": [
+      "crypto",
       "technical"
     ]
   },
@@ -1894,11 +2387,29 @@
     ]
   },
   {
+    "term": "Deuda incobrable",
+    "definition": "Deuda que ya no cubre ninguna garantía. La acaba asumiendo el protocolo o sus depositantes.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Devolución de capital",
     "definition": "Reparto que devuelve parte del dinero que ya tenías invertido; por sí solo no es una ganancia nueva.",
     "aliases": [],
     "example": "",
     "tracks": []
+  },
+  {
+    "term": "DEX",
+    "definition": "Intercambio descentralizado: aplicación hecha con contratos inteligentes que permite cambiar un token por otro sin una empresa intermediaria.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Diario de operaciones",
@@ -1973,6 +2484,17 @@
     ]
   },
   {
+    "term": "Dificultad",
+    "definition": "Lo exigente que es la condición que debe cumplir la huella de un bloque. Más dificultad significa más intentos de media.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "crypto",
+      "technical"
+    ]
+  },
+  {
     "term": "Dilución",
     "definition": "Reducción de una participación relativa al aumentar el total.",
     "aliases": [],
@@ -2006,6 +2528,24 @@
       "etfs",
       "crypto",
       "technical"
+    ]
+  },
+  {
+    "term": "Dirección activa",
+    "definition": "Dirección que ha hecho al menos una operación en el periodo que se mide.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Dirección del contrato",
+    "definition": "Identificador único de un token en la red. Es lo que distingue el token original de cualquier copia con el mismo nombre.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -2073,7 +2613,8 @@
     "example": "Diez empresas del mismo sector pueden depender del mismo problema. Hay que mirar qué riesgos comparten.",
     "tracks": [
       "stocks",
-      "etfs"
+      "etfs",
+      "crypto"
     ]
   },
   {
@@ -2095,6 +2636,7 @@
     "tracks": [
       "stocks",
       "etfs",
+      "crypto",
       "technical"
     ]
   },
@@ -2118,11 +2660,23 @@
     ]
   },
   {
+    "term": "Doble conteo",
+    "definition": "Sumar dos veces el mismo dinero cuando un recibo de un depósito se vuelve a depositar en otro protocolo.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "crypto"
+    ]
+  },
+  {
     "term": "Doble gasto",
     "definition": "Intento de gastar las mismas unidades más de una vez.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Doble suelo",
@@ -2143,12 +2697,39 @@
     ]
   },
   {
+    "term": "Documento técnico",
+    "definition": "Texto en el que un proyecto explica cómo funciona su red o token, para qué sirve y cómo se reparten las unidades. En inglés, whitepaper.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Doji",
     "definition": "Vela cuya apertura y cierre están muy próximos según una tolerancia definida. No predice por sí sola una dirección.",
     "aliases": [],
     "example": "Abrir a 20 € y cerrar a 20,05 € puede formar un doji, incluso con máximo de 23 € y mínimo de 18 €.",
     "tracks": [
       "technical"
+    ]
+  },
+  {
+    "term": "Dominio",
+    "definition": "Nombre de una web, como criptonia.com. Lo que va delante con puntos son partes de ese mismo dominio.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "DON",
+    "definition": "Red de oráculos descentralizada: grupo de operadores de nodos independientes que obtienen y publican datos juntos.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -2163,7 +2744,34 @@
     "definition": "Caída desde un máximo anterior hasta un valor posterior del capital o del precio, según la serie medida.",
     "aliases": [],
     "example": "Pasar de un máximo de 1.000 € a 800 € supone un drawdown del 20 %.",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "DRep",
+    "definition": "Representante delegado: persona o entidad que vota en el gobierno de Cardano con el poder de voto que le delegan quienes tienen ADA.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Drop",
+    "definition": "La unidad más pequeña de XRP. Un millón de drops forman 1 XRP.",
+    "aliases": [],
+    "example": "",
     "tracks": []
+  },
+  {
+    "term": "Duplicado de SIM",
+    "definition": "Fraude en el que alguien consigue una tarjeta SIM con tu número de teléfono para recibir tus llamadas y SMS.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Duración",
@@ -2217,6 +2825,15 @@
     "tracks": []
   },
   {
+    "term": "Economía de un token",
+    "definition": "Cómo se crean, reparten, usan y retiran las unidades de un token. En inglés, tokenomics.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Efectivo de la actividad",
     "definition": "Dinero generado o consumido por los cobros y pagos del funcionamiento habitual.",
     "aliases": [],
@@ -2231,7 +2848,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks"
+      "stocks",
+      "crypto"
     ]
   },
   {
@@ -2292,6 +2910,17 @@
     ]
   },
   {
+    "term": "Emisor",
+    "definition": "Empresa que crea y destruye los tokens de una moneda estable y gestiona su reserva.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "etfs",
+      "crypto"
+    ]
+  },
+  {
     "term": "En especie",
     "definition": "Entrega mediante activos en lugar de solo efectivo.",
     "aliases": [],
@@ -2313,6 +2942,25 @@
     "tracks": []
   },
   {
+    "term": "Entre pares",
+    "definition": "De persona a persona, sin un intermediario central.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto",
+      "technical"
+    ]
+  },
+  {
+    "term": "Envenenamiento de direcciones",
+    "definition": "Truco en el que un estafador envía una cantidad mínima desde una dirección parecida a una que usas, para que la copies por error.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Envolvente alcista",
     "definition": "Pauta donde el cuerpo alcista de una vela cubre el cuerpo bajista anterior según las reglas usadas.",
     "aliases": [],
@@ -2328,6 +2976,36 @@
     "example": "No basta con tener un mínimo más bajo: debes comparar los dos cuerpos.",
     "tracks": [
       "technical"
+    ]
+  },
+  {
+    "term": "Época",
+    "definition": "Grupo de 32 ranuras en Ethereum.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "crypto"
+    ]
+  },
+  {
+    "term": "Era",
+    "definition": "Periodo de unas 24 horas en Polkadot tras el cual se calculan recompensas y se actualiza el conjunto de validadores.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "crypto",
+      "technical"
+    ]
+  },
+  {
+    "term": "ERC-20",
+    "definition": "Estándar de Ethereum para tokens intercambiables, en los que todas las unidades son iguales.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -2394,12 +3072,39 @@
     ]
   },
   {
+    "term": "Espera obligatoria",
+    "definition": "Plazo fijo, por ejemplo de 7 días, entre que se aprueba un cambio en un contrato y se aplica. En inglés, timelock.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Esperanza matemática",
     "definition": "Resultado medio teórico de ponderar cada resultado por su probabilidad. Depende de estimaciones y costes.",
     "aliases": [],
     "example": "50 % de ganar 20 € y 50 % de perder 10 € dan una esperanza de 5 € antes de costes. Una operación individual puede perder.",
     "tracks": [
       "technical"
+    ]
+  },
+  {
+    "term": "Esquema piramidal",
+    "definition": "Fraude en el que se cobra sobre todo por captar a nuevos participantes, que a su vez deben captar a otros.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Esquema Ponzi",
+    "definition": "Fraude que paga supuestas ganancias a los participantes antiguos con el dinero de los nuevos.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -2481,7 +3186,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "etfs"
+      "etfs",
+      "crypto"
     ]
   },
   {
@@ -2491,7 +3197,8 @@
     "example": "Comprar un ETF de acciones es comprar una parte de un fondo que posee esas acciones, no una rentabilidad garantizada.",
     "tracks": [
       "stocks",
-      "etfs"
+      "etfs",
+      "crypto"
     ]
   },
   {
@@ -2504,12 +3211,30 @@
     ]
   },
   {
+    "term": "Etiqueta de destino",
+    "definition": "Número que se añade a un pago en XRP Ledger para indicar a qué cliente pertenece dentro de una dirección compartida. En inglés, destination tag.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "ETN",
     "definition": "Título de deuda cotizado cuyos pagos se vinculan a una referencia según unas condiciones.",
     "aliases": [],
     "example": "",
     "tracks": [
       "etfs"
+    ]
+  },
+  {
+    "term": "eUTXO",
+    "definition": "Modelo UTXO extendido de Cardano: cada salida puede llevar datos y estar protegida por una regla de un contrato.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -2529,12 +3254,22 @@
     "tracks": []
   },
   {
+    "term": "EVM",
+    "definition": "Máquina virtual de Ethereum: el entorno que ejecuta los contratos de la misma forma en todos los nodos.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Excepcional",
     "definition": "Algo poco habitual que no se presupone repetible.",
     "aliases": [],
     "example": "",
     "tracks": [
       "stocks",
+      "crypto",
       "technical"
     ]
   },
@@ -2575,6 +3310,15 @@
     ]
   },
   {
+    "term": "Explorador de bloques",
+    "definition": "Web que permite consultar el registro de una blockchain: transacciones, direcciones y bloques.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Exposición",
     "definition": "Grado en que un resultado depende de un activo, sistema o contraparte.",
     "aliases": [],
@@ -2587,11 +3331,31 @@
     ]
   },
   {
+    "term": "Exposición conjunta",
+    "definition": "Situación en la que varias inversiones dependen de la misma causa y tienden a ganar o perder a la vez.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "etfs",
+      "crypto"
+    ]
+  },
+  {
     "term": "Extensión de Fibonacci",
     "definition": "Proyección de distancias proporcionales más allá de un recorrido seleccionado.",
     "aliases": [],
     "example": "Plantea referencias posibles, no precios objetivos asegurados.",
     "tracks": []
+  },
+  {
+    "term": "Extensión del navegador",
+    "definition": "Pequeño programa que se añade al navegador, como Chrome o Firefox, para darle funciones extra. Muchos monederos funcionan así.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Factor",
@@ -2610,7 +3374,9 @@
     "definition": "Relación entre garantía ajustada por umbral y deuda en un modelo de préstamo.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Factor de valor",
@@ -2663,11 +3429,38 @@
     ]
   },
   {
+    "term": "Fianza",
+    "definition": "Tokens que alguien deja bloqueados como garantía y que puede perder si no cumple.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Ficha de dinero electrónico",
+    "definition": "Criptoactivo que, según MiCA, mantiene un valor estable replicando una sola moneda oficial. En inglés, e-money token o EMT.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Ficha del activo",
     "definition": "Conjunto de referencias que distingue la unidad analizada.",
     "aliases": [],
     "example": "",
     "tracks": []
+  },
+  {
+    "term": "FIFO",
+    "definition": "Del inglés «first in, first out»: primero en entrar, primero en salir. Se considera que se venden antes las unidades compradas antes.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Finalidad",
@@ -2767,7 +3560,8 @@
     "example": "",
     "tracks": [
       "stocks",
-      "etfs"
+      "etfs",
+      "crypto"
     ]
   },
   {
@@ -2794,7 +3588,18 @@
     "definition": "Reservas de activos que un programa utiliza para ofrecer intercambios.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Fondo del mercado monetario",
+    "definition": "Fondo que invierte en activos muy seguros y a muy corto plazo, como letras del Tesoro, para que su valor apenas cambie.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Fondo indexado",
@@ -2842,7 +3647,9 @@
     "definition": "Documento o registro directamente relacionado con el hecho examinado.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Fuentes y usos",
@@ -2866,6 +3673,13 @@
     "tracks": []
   },
   {
+    "term": "Ganancia latente",
+    "definition": "Ganancia que aparece en pantalla pero todavía no se ha cobrado porque no se ha vendido.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
     "term": "Ganancia media",
     "definition": "Promedio de lo ganado en las operaciones ganadoras, bajo la base de cálculo elegida.",
     "aliases": [],
@@ -2875,8 +3689,26 @@
     ]
   },
   {
+    "term": "Ganancia o pérdida patrimonial",
+    "definition": "Diferencia entre lo que obtienes al transmitir un bien, como una criptomoneda, y lo que te costó.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Ganancia puntual",
     "definition": "Beneficio de una operación concreta que no das por repetida en los próximos años.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks"
+    ]
+  },
+  {
+    "term": "Ganancia realizada",
+    "definition": "Ganancia que se ha cobrado al vender.",
     "aliases": [],
     "example": "",
     "tracks": [
@@ -2932,6 +3764,15 @@
     "tracks": []
   },
   {
+    "term": "Gestor de contraseñas",
+    "definition": "Aplicación que crea contraseñas largas y distintas para cada web y las guarda protegidas con una contraseña principal.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Gestora",
     "definition": "Entidad que administra el fondo y sigue sus reglas de inversión.",
     "aliases": [],
@@ -2957,6 +3798,40 @@
     "tracks": []
   },
   {
+    "term": "Grupo de minería",
+    "definition": "Unión de mineros que suman su potencia y se reparten las recompensas según lo que aporta cada uno.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Grupo de staking",
+    "definition": "Servidor de Cardano que gestiona un operador, produce bloques y reparte recompensas entre quienes delegan en él.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Gwei",
+    "definition": "Fracción de ETH usada para expresar el precio del gas: mil millones de gwei hacen 1 ETH.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Halving",
+    "definition": "Reducción a la mitad de la recompensa por bloque de Bitcoin, que ocurre cada 210.000 bloques.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Harami",
     "definition": "Pauta de dos velas donde el segundo cuerpo queda dentro del primero, bajo unas reglas.",
     "aliases": [],
@@ -2970,7 +3845,18 @@
     "definition": "Resultado de una función que transforma datos en una huella de tamaño determinado. Sirve para comprobar coincidencias y detectar cambios.",
     "aliases": [],
     "example": "Cambiar un dato de un bloque cambia su hash; eso no demuestra que el dato original fuera verdadero.",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Hash de la transacción",
+    "definition": "Código único que identifica una operación en la red. También se llama TxID.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Hashrate",
@@ -2994,7 +3880,6 @@
     "tracks": [
       "stocks",
       "etfs",
-      "crypto",
       "technical"
     ]
   },
@@ -3005,6 +3890,15 @@
     "example": "Un histograma de MACD cerca de cero indica que esas líneas se aproximan, no asegura un giro del precio.",
     "tracks": [
       "technical"
+    ]
+  },
+  {
+    "term": "Hoja de ruta",
+    "definition": "Calendario de planes futuros que publica un proyecto. En inglés, roadmap.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -3065,6 +3959,15 @@
     ]
   },
   {
+    "term": "Huella (hash)",
+    "definition": "Código corto que se calcula a partir de unos datos. Cambia por completo si los datos cambian lo más mínimo.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Identificador de transacción",
     "definition": "Referencia técnica con la que se busca una operación.",
     "aliases": [],
@@ -3077,6 +3980,15 @@
     "aliases": [],
     "example": "",
     "tracks": []
+  },
+  {
+    "term": "Impacto en el precio",
+    "definition": "Diferencia entre el precio de pantalla y el precio medio que pagas, causada por el tamaño de tu propio cambio.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Importe contable",
@@ -3125,7 +4037,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks"
+      "stocks",
+      "crypto"
     ]
   },
   {
@@ -3196,8 +4109,25 @@
     "example": "Si una cesta pasa de 100 € a 103 €, ha subido un 3 %.",
     "tracks": [
       "stocks",
-      "etfs"
+      "etfs",
+      "crypto"
     ]
+  },
+  {
+    "term": "Inflación de oferta",
+    "definition": "Porcentaje en que aumenta el número de unidades de una moneda en un periodo, normalmente un año.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Inflación de una moneda",
+    "definition": "Ritmo al que aumenta el número total de monedas de una red, por ejemplo un 4 % al año.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
   },
   {
     "term": "Inflación implícita",
@@ -3212,7 +4142,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks"
+      "stocks",
+      "crypto"
     ]
   },
   {
@@ -3223,13 +4154,20 @@
     "tracks": []
   },
   {
-    "term": "Ingreso del servicio",
-    "definition": "Cobros atribuibles al servicio bajo el criterio y periodo definidos.",
+    "term": "Ingreso del protocolo",
+    "definition": "Parte de las comisiones que se queda el propio proyecto, normalmente en su tesorería.",
     "aliases": [],
     "example": "",
     "tracks": [
       "crypto"
     ]
+  },
+  {
+    "term": "Ingreso del servicio",
+    "definition": "Cobros atribuibles al servicio bajo el criterio y periodo definidos.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
   },
   {
     "term": "Ingresos",
@@ -3259,6 +4197,22 @@
     ]
   },
   {
+    "term": "Inmutable",
+    "definition": "Que no se puede cambiar. Se dice de un contrato cuyo código queda fijo al publicarse.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Intercambio descentralizado",
+    "definition": "Programa que funciona en una red y permite cambiar tokens directamente desde tu monedero. En inglés, DEX.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Interés",
     "definition": "Pago acordado por prestar dinero.",
     "aliases": [],
@@ -3276,7 +4230,8 @@
     "example": "Con 100 € y un 10 % constante, pasas a 110 € el primer año y a 121 € el segundo. El segundo año ganas 11 €, no 10 €.",
     "tracks": [
       "stocks",
-      "etfs"
+      "etfs",
+      "crypto"
     ]
   },
   {
@@ -3291,9 +4246,7 @@
     "definition": "Pantalla o herramienta con la que se prepara una interacción.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "crypto"
-    ]
+    "tracks": []
   },
   {
     "term": "Intermediario",
@@ -3313,6 +4266,7 @@
     "example": "",
     "tracks": [
       "stocks",
+      "crypto",
       "technical"
     ]
   },
@@ -3372,7 +4326,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "etfs"
+      "etfs",
+      "crypto"
     ]
   },
   {
@@ -3386,11 +4341,70 @@
     ]
   },
   {
+    "term": "Kilobyte",
+    "definition": "Unidad de tamaño de datos. Las comisiones se calculan según cuánto ocupa la operación, no según cuánto dinero envía.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "KYC",
+    "definition": "Del inglés «know your customer», conoce a tu cliente: comprobación de la identidad de un cliente antes de darle servicio.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "L1 de Avalanche",
+    "definition": "Red propia que un proyecto lanza dentro del ecosistema Avalanche, con sus reglas y validadores. Antes se llamaba subnet.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Lamport",
+    "definition": "Fracción de SOL: 0,000000001 SOL.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Latencia",
     "definition": "Tiempo entre dos etapas definidas del procesamiento de una operación.",
     "aliases": [],
     "example": "",
     "tracks": []
+  },
+  {
+    "term": "Latido (heartbeat)",
+    "definition": "Tiempo máximo entre dos actualizaciones, aunque el precio no cambie.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Letra del Tesoro",
+    "definition": "Deuda a corto plazo, normalmente de menos de un año, que emite un Estado. Las de EE. UU. se consideran muy seguras y fáciles de vender.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Libro blanco",
+    "definition": "Documento que describe un criptoactivo, su proyecto y sus riesgos. Es el nombre que usa MiCA para el documento técnico (whitepaper).",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Libro de órdenes",
@@ -3402,13 +4416,29 @@
     ]
   },
   {
-    "term": "Límite autorizado",
-    "definition": "Cantidad máxima que un permiso permite utilizar bajo sus condiciones.",
+    "term": "Líder",
+    "definition": "Validador que tiene el turno de producir el bloque en una ranura.",
     "aliases": [],
     "example": "",
     "tracks": [
       "crypto"
     ]
+  },
+  {
+    "term": "Lightning Network",
+    "definition": "Segunda capa de Bitcoin para pagos rápidos y baratos mediante canales que se abren y cierran en la cadena principal.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Límite autorizado",
+    "definition": "Cantidad máxima que un permiso permite utilizar bajo sus condiciones.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
   },
   {
     "term": "Límite de trabajo",
@@ -3429,12 +4459,32 @@
     ]
   },
   {
+    "term": "Línea de confianza",
+    "definition": "Permiso que una cuenta de XRPL da para aceptar un token concreto de un emisor concreto, hasta un límite.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Línea de señal",
     "definition": "Media del propio indicador para compararlo con su recorrido reciente. En MACD suele ser una media exponencial.",
     "aliases": [],
     "example": "Un cruce del MACD con su señal no es un cruce del precio con una media.",
     "tracks": [
       "technical"
+    ]
+  },
+  {
+    "term": "Liquidación",
+    "definition": "Venta forzosa de parte de la garantía para devolver parte de la deuda cuando el préstamo deja de estar bien cubierto.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "etfs",
+      "crypto"
     ]
   },
   {
@@ -3459,6 +4509,24 @@
     "tracks": []
   },
   {
+    "term": "Liquidación en cascada",
+    "definition": "Cadena en la que unas liquidaciones bajan el precio de la garantía y provocan otras nuevas.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Liquidador",
+    "definition": "Persona o programa que devuelve parte de la deuda de un préstamo liquidable y recibe a cambio garantía con una bonificación.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Liquidez",
     "definition": "Facilidad para comprar o vender una cantidad sin esperar mucho ni provocar un gran cambio en el precio.",
     "aliases": [],
@@ -3473,6 +4541,43 @@
   {
     "term": "Liquidez concentrada",
     "definition": "Liquidez que participa en intercambios dentro de un intervalo de precios definido.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Lote",
+    "definition": "Grupo de operaciones que un rollup procesa y publica juntas.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "crypto"
+    ]
+  },
+  {
+    "term": "Lovelace",
+    "definition": "La unidad más pequeña de ADA. Un millón de lovelaces forman 1 ADA.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "LTV",
+    "definition": "Relación entre el préstamo y el valor de la garantía. Un LTV del 40 % significa que debes el 40 % de lo que vale tu garantía.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "LTV máximo",
+    "definition": "Límite que fija el protocolo: no puedes pedir prestado por encima de ese porcentaje del valor de tu garantía.",
     "aliases": [],
     "example": "",
     "tracks": [
@@ -3535,8 +4640,7 @@
     "aliases": [],
     "example": "Estimar un valor de 100 € y pagar 80 € deja un margen del 20 % respecto al valor estimado. No garantiza una ganancia.",
     "tracks": [
-      "stocks",
-      "crypto"
+      "stocks"
     ]
   },
   {
@@ -3586,7 +4690,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks"
+      "stocks",
+      "crypto"
     ]
   },
   {
@@ -3629,7 +4734,18 @@
     "definition": "Conjunto de reglas que ajusta oferta o incentivos para intentar alcanzar un objetivo.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Mecanismo de consenso",
+    "definition": "Reglas del programa de una red que deciden quién propone cada bloque y cómo se acepta.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Mecanismo económico del token",
@@ -3681,12 +4797,51 @@
     ]
   },
   {
+    "term": "Mediana",
+    "definition": "Valor que queda en el centro cuando se ordenan los datos de menor a mayor.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "etfs",
+      "crypto"
+    ]
+  },
+  {
     "term": "Mejor oferta",
     "definition": "Condición más favorable de un lado del libro en un momento.",
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks"
+      "stocks",
+      "crypto"
+    ]
+  },
+  {
+    "term": "Memecoin",
+    "definition": "Criptomoneda cuyo principal atractivo es un meme, una broma o una comunidad, sin un uso concreto que la sostenga.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Memo",
+    "definition": "Dato adicional de un envío que algunas redes y plataformas usan para identificar al destinatario.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Mempool",
+    "definition": "Lista de operaciones firmadas que esperan a ser incluidas en un bloque.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -3730,8 +4885,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "etfs",
-      "crypto"
+      "etfs"
     ]
   },
   {
@@ -3740,7 +4894,22 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
+      "stocks"
+    ]
+  },
+  {
+    "term": "Métrica por usuario",
+    "definition": "Cifra total dividida entre el número de usuarios o direcciones activas, para comparar proyectos de distinto tamaño.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "MEV",
+    "definition": "Valor máximo extraíble: lo que se puede ganar decidiendo el orden de las operaciones de un bloque, o cuáles entran.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
       "crypto"
     ]
   },
@@ -3751,6 +4920,33 @@
     "example": "",
     "tracks": [
       "stocks"
+    ]
+  },
+  {
+    "term": "Mezclador",
+    "definition": "Servicio que mezcla fondos de muchas personas para ocultar de dónde vienen. Algunos se han usado para blanquear dinero robado.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "MiCA",
+    "definition": "Reglamento europeo de mercados de criptoactivos. Regula, entre otras cosas, a las empresas que prestan servicios con cripto.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Minería conjunta",
+    "definition": "Técnica que permite usar el mismo trabajo de minado para asegurar dos redes a la vez. En inglés, merged mining o AuxPoW.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -3832,6 +5028,24 @@
     "tracks": []
   },
   {
+    "term": "Moneda estable",
+    "definition": "Token diseñado para mantener un valor fijo frente a una moneda tradicional, normalmente el dólar.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Moneda estable algorítmica",
+    "definition": "Moneda estable que intenta mantener la paridad con reglas e incentivos, sin una reserva completa en dinero.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Moneda funcional",
     "definition": "Moneda del entorno económico principal de una entidad.",
     "aliases": [],
@@ -3841,6 +5055,24 @@
   {
     "term": "Monedero",
     "definition": "Herramienta para consultar cuentas e interactuar con sus operaciones.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Monedero caliente",
+    "definition": "Monedero cuyas claves están en un aparato conectado a internet, como una app del móvil.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Monedero físico",
+    "definition": "Aparato dedicado a guardar claves y firmar transacciones sin que la clave privada salga de él. En inglés, hardware wallet.",
     "aliases": [],
     "example": "",
     "tracks": [
@@ -3862,7 +5094,17 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "etfs"
+      "etfs",
+      "crypto"
+    ]
+  },
+  {
+    "term": "Muestreo aleatorio",
+    "definition": "Preguntar a unos pocos elegidos al azar para conocer la opinión del conjunto.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -3872,6 +5114,15 @@
     "example": "",
     "tracks": [
       "etfs"
+    ]
+  },
+  {
+    "term": "Multifirma",
+    "definition": "Cartera que necesita la firma de varias personas para mover fondos.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -3889,7 +5140,6 @@
     "tracks": [
       "stocks",
       "etfs",
-      "crypto",
       "technical"
     ]
   },
@@ -3938,6 +5188,15 @@
     ]
   },
   {
+    "term": "NFT",
+    "definition": "Token no fungible: unidad única que no se puede intercambiar por otra igual.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Nocional",
     "definition": "Importe de referencia usado para calcular los pagos de un contrato; no equivale necesariamente al dinero invertido.",
     "aliases": [],
@@ -3952,6 +5211,22 @@
     "tracks": [
       "crypto"
     ]
+  },
+  {
+    "term": "Nodo completo",
+    "definition": "Ordenador que guarda la cadena y comprueba por sí mismo que cada bloque cumple las reglas.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Nominador",
+    "definition": "Persona que respalda con su DOT a uno o varios validadores para que sean elegidos, a cambio de parte de las recompensas.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
   },
   {
     "term": "Nominal",
@@ -3995,6 +5270,24 @@
     ]
   },
   {
+    "term": "OFAC",
+    "definition": "Oficina de Control de Activos Extranjeros del Tesoro de EE. UU. Publica la lista de personas y entidades sancionadas.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Oferta circulante",
+    "definition": "Unidades de un token que están en manos del público y se pueden negociar hoy.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Oferta en circulación",
     "definition": "Unidades consideradas disponibles según una metodología y una fecha.",
     "aliases": [],
@@ -4006,6 +5299,15 @@
   {
     "term": "Oferta máxima",
     "definition": "Límite de unidades previsto por las reglas, cuando existe.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Oferta total",
+    "definition": "Unidades que ya se han creado, estén bloqueadas o en circulación.",
     "aliases": [],
     "example": "",
     "tracks": [
@@ -4029,6 +5331,22 @@
   {
     "term": "Operación firmada",
     "definition": "Datos de una operación acompañados por su autorización.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Operaciones ficticias",
+    "definition": "Compras y ventas que alguien hace consigo mismo para inflar el volumen. En inglés, wash trading.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Operador de nodo",
+    "definition": "Equipo que mantiene un ordenador de Chainlink conectado, consulta datos y los envía a la red.",
     "aliases": [],
     "example": "",
     "tracks": []
@@ -4105,6 +5423,24 @@
       "etfs",
       "crypto",
       "technical"
+    ]
+  },
+  {
+    "term": "Par de negociación",
+    "definition": "Las dos monedas que se intercambian en un mercado, como ETH/EUR.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Parachain",
+    "definition": "Red conectada a Polkadot, con sus propias funciones, que comparte la seguridad de la relay chain.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -4275,6 +5611,15 @@
     ]
   },
   {
+    "term": "Pérdida impermanente",
+    "definition": "Diferencia entre el valor de tu parte en un fondo y el valor que tendrían los mismos tokens guardados, causada por un cambio de precio.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Pérdida media",
     "definition": "Promedio de las pérdidas en las operaciones perdedoras, indicando si se expresan como importes positivos o negativos.",
     "aliases": [],
@@ -4303,11 +5648,45 @@
     ]
   },
   {
+    "term": "Periodo de desvinculación",
+    "definition": "Tiempo de espera desde que pides salir del staking hasta que puedes usar tus monedas. En inglés, unbonding.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Periodo de espera",
+    "definition": "Tiempo inicial en el que no se libera nada. En inglés, cliff.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Periodo de medición",
     "definition": "Intervalo durante el que se calcula un resultado.",
     "aliases": [],
     "example": "",
     "tracks": []
+  },
+  {
+    "term": "Permiso de gasto",
+    "definition": "Autorización que das a un contrato para mover cierta cantidad de tus tokens. En inglés, approval.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Permuta",
+    "definition": "Cambiar un bien por otro sin usar dinero, como cambiar ETH por BTC.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Peso",
@@ -4319,6 +5698,15 @@
       "etfs",
       "crypto",
       "technical"
+    ]
+  },
+  {
+    "term": "Phishing",
+    "definition": "Engaño en el que alguien se hace pasar por una entidad de confianza para que entres en una web falsa y le des tus datos.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -4343,11 +5731,49 @@
     "tracks": []
   },
   {
+    "term": "Plan de salida",
+    "definition": "Reglas escritas antes de invertir que dicen qué harás si ocurren ciertos hechos o el precio llega a ciertos niveles.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Planck",
+    "definition": "Unidad más pequeña de DOT: la diezmilmillonésima parte de un DOT.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Plataforma centralizada",
+    "definition": "Empresa que permite comprar y vender criptomonedas y custodia los saldos de sus clientes. En inglés, exchange.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Plataforma de intercambio",
+    "definition": "Empresa que permite comprar y vender criptomonedas, como Binance. También se llama exchange.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Plazo de espera",
     "definition": "Tiempo obligatorio antes de ejecutar un cambio autorizado.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Política de inversión",
@@ -4388,6 +5814,15 @@
     "tracks": []
   },
   {
+    "term": "PoSA",
+    "definition": "Prueba de participación con autoridad: los validadores se eligen por el BNB en staking y se turnan para producir bloques.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Posición larga",
     "definition": "En este contrato, posición que gana si sube el índice y pierde si baja.",
     "aliases": [],
@@ -4426,13 +5861,21 @@
     ]
   },
   {
+    "term": "Precio de liquidación",
+    "definition": "Precio de la garantía en el que el factor de salud llega a 1 y el préstamo puede empezar a liquidarse.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Precio de referencia",
     "definition": "Dato elegido de forma explícita para valorar una cantidad.",
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
-      "crypto"
+      "stocks"
     ]
   },
   {
@@ -4518,6 +5961,16 @@
     ]
   },
   {
+    "term": "Prestatario",
+    "definition": "Persona que pide prestado.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "crypto"
+    ]
+  },
+  {
     "term": "Presupuesto de riesgo",
     "definition": "Límite de impacto aceptado para un escenario y objetivo definidos.",
     "aliases": [],
@@ -4541,7 +5994,6 @@
     "tracks": [
       "stocks",
       "etfs",
-      "crypto",
       "technical"
     ]
   },
@@ -4562,6 +6014,15 @@
     "example": "",
     "tracks": [
       "stocks"
+    ]
+  },
+  {
+    "term": "Primary Network",
+    "definition": "Red principal de Avalanche, donde vive AVAX y que coordina a todas las demás.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -4598,13 +6059,20 @@
     "tracks": []
   },
   {
-    "term": "Producto constante",
-    "definition": "Modelo en que el producto de dos reservas permanece fijo durante un intercambio sin comisiones.",
+    "term": "Procesador de pagos",
+    "definition": "Empresa que cobra en criptomonedas por cuenta de una tienda y le entrega el dinero en euros u otra moneda.",
     "aliases": [],
     "example": "",
     "tracks": [
       "crypto"
     ]
+  },
+  {
+    "term": "Producto constante",
+    "definition": "Modelo en que el producto de dos reservas permanece fijo durante un intercambio sin comisiones.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
   },
   {
     "term": "Profundidad",
@@ -4617,8 +6085,44 @@
     ]
   },
   {
+    "term": "Programa malicioso",
+    "definition": "Software instalado sin que lo sepas que espía o cambia lo que haces en tu dispositivo. También se llama malware.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Propina",
+    "definition": "Cantidad extra por unidad de gas que pagas para dar prioridad a tu operación.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Protocolo",
     "definition": "Conjunto de reglas con las que funciona una red.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Protocolo de préstamos",
+    "definition": "Aplicación DeFi formada por contratos inteligentes que reúne depósitos y concede préstamos con reglas automáticas.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Proveedor de liquidez",
+    "definition": "Persona que deposita dos tokens en un fondo para que otros puedan cambiar, a cambio de una parte de las comisiones.",
     "aliases": [],
     "example": "",
     "tracks": [
@@ -4640,7 +6144,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks"
+      "stocks",
+      "crypto"
     ]
   },
   {
@@ -4660,6 +6165,24 @@
     "tracks": []
   },
   {
+    "term": "Prueba de fraude",
+    "definition": "Demostración, presentada en la capa 1, de que el resultado de un lote es incorrecto.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Prueba de historia",
+    "definition": "Secuencia de huellas digitales calculadas una tras otra que sirve de reloj verificable. En inglés, Proof of History.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Prueba de participación",
     "definition": "Mecanismo en el que participantes comprometen unidades para intervenir en el consenso.",
     "aliases": [],
@@ -4673,7 +6196,9 @@
     "definition": "Comprobación de determinadas reservas con un alcance y un momento concretos. No demuestra por sí sola todas las obligaciones del servicio.",
     "aliases": [],
     "example": "Mostrar 100 € de activos no permite saber si el servicio debe 80 € o 200 € a sus clientes.",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Prueba de tensión",
@@ -4705,6 +6230,15 @@
     "example": "",
     "tracks": [
       "stocks",
+      "crypto"
+    ]
+  },
+  {
+    "term": "Puente oficial",
+    "definition": "Contrato del propio rollup para mover fondos entre la capa 1 y la capa 2.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
       "crypto"
     ]
   },
@@ -4763,11 +6297,22 @@
     "tracks": []
   },
   {
+    "term": "Quemar",
+    "definition": "Enviar unidades a un lugar del que no pueden salir o eliminarlas del registro, de modo que nadie pueda volver a usarlas.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Quita",
     "definition": "Reducción acordada o establecida del importe de una obligación.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Rango de una vela",
@@ -4786,6 +6331,22 @@
     "tracks": [
       "technical"
     ]
+  },
+  {
+    "term": "Ranura",
+    "definition": "Periodo de 12 segundos en el que se puede proponer un bloque en Ethereum. En inglés, slot.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Ranura saltada",
+    "definition": "Ranura en la que el líder no produce bloque.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
   },
   {
     "term": "Recibo de participación",
@@ -4807,6 +6368,29 @@
   {
     "term": "Recompensa de validación",
     "definition": "Unidades recibidas según las reglas por participar en tareas del consenso.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Recompensa del bloque",
+    "definition": "Monedas nuevas que reciben, según las reglas de la red, quienes crean un bloque válido.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Recompensa por fallos",
+    "definition": "Pago que ofrece un proyecto a quien descubra y avise de un fallo de seguridad. En inglés, bug bounty.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Recompensas de liquidez",
+    "definition": "Tokens extra que un proyecto reparte a los proveedores para atraerlos. Su valor depende del precio de ese token.",
     "aliases": [],
     "example": "",
     "tracks": []
@@ -4840,6 +6424,23 @@
   {
     "term": "Reconstitución",
     "definition": "Revisión que determina qué inversiones entran o salen de un índice.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Recorte",
+    "definition": "Castigo a un validador que actúa de forma deshonesta: pierde parte de su garantía y es expulsado. En inglés, slashing.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "crypto"
+    ]
+  },
+  {
+    "term": "Recorte (slashing)",
+    "definition": "Penalización en la que un validador pierde parte del DOT que tiene en staking por comportarse mal.",
     "aliases": [],
     "example": "",
     "tracks": []
@@ -4912,6 +6513,13 @@
     "tracks": []
   },
   {
+    "term": "Referendo en cadena",
+    "definition": "Votación registrada en la propia red; si se aprueba, el cambio se aplica automáticamente.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
     "term": "Refinanciación",
     "definition": "Sustitución o renovación de financiación, sujeta a condiciones futuras.",
     "aliases": [],
@@ -4973,9 +6581,7 @@
     "definition": "Condiciones que una operación debe cumplir para ser aceptada.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "crypto"
-    ]
+    "tracks": []
   },
   {
     "term": "Reinversión",
@@ -4994,7 +6600,8 @@
     "example": "",
     "tracks": [
       "stocks",
-      "etfs"
+      "etfs",
+      "crypto"
     ]
   },
   {
@@ -5025,6 +6632,15 @@
     "tracks": []
   },
   {
+    "term": "Relay chain",
+    "definition": "Red central de Polkadot. Sus validadores protegen a todas las redes conectadas.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Remuneración en acciones",
     "definition": "Compensación por servicios mediante acciones o derechos vinculados a su valor.",
     "aliases": [],
@@ -5041,11 +6657,22 @@
     "tracks": []
   },
   {
+    "term": "Rendimiento anual",
+    "definition": "Porcentaje que se espera recibir en un año sobre lo que se tiene en staking. En staking suele ser variable.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Rendimiento neto",
     "definition": "Resultado después de los costes y pérdidas incluidos en el cálculo.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Rendimiento útil",
@@ -5072,7 +6699,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks"
+      "stocks",
+      "crypto"
     ]
   },
   {
@@ -5090,6 +6718,17 @@
     "tracks": [
       "stocks",
       "etfs"
+    ]
+  },
+  {
+    "term": "Rentabilidad neta",
+    "definition": "Rentabilidad después de restar todas las comisiones y costes.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "etfs",
+      "crypto"
     ]
   },
   {
@@ -5140,6 +6779,24 @@
     ]
   },
   {
+    "term": "Reparto gratuito",
+    "definition": "Entrega de tokens sin coste a quien cumple ciertas condiciones, como usar una aplicación. En inglés, airdrop.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Repetidor (relayer)",
+    "definition": "Servicio que recoge un mensaje firmado en una red y lo entrega en otra. No puede falsificarlo, pero si falla, el mensaje se retrasa.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Réplica física",
     "definition": "Forma de seguir un índice manteniendo directamente inversiones como las que lo componen.",
     "aliases": [],
@@ -5158,8 +6815,44 @@
     ]
   },
   {
+    "term": "Repo",
+    "definition": "Préstamo a muy corto plazo, normalmente de un día, garantizado con deuda pública. Se usa para invertir liquidez con poco riesgo.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Repositorio",
+    "definition": "Lugar donde se guarda el código de un programa con el historial de todos sus cambios.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Requisito",
     "definition": "Condición que una solución debe cumplir en el caso concreto.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "etfs",
+      "technical"
+    ]
+  },
+  {
+    "term": "Rescate",
+    "definition": "Retirada del instrumento mediante un pago según sus condiciones.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Reserva",
+    "definition": "Conjunto de activos, como efectivo y deuda pública, que el emisor guarda para respaldar los tokens.",
     "aliases": [],
     "example": "",
     "tracks": [
@@ -5170,11 +6863,20 @@
     ]
   },
   {
-    "term": "Rescate",
-    "definition": "Retirada del instrumento mediante un pago según sus condiciones.",
+    "term": "Reserva del protocolo",
+    "definition": "Parte de los intereses que se queda el protocolo, por ejemplo para cubrir pérdidas.",
     "aliases": [],
     "example": "",
     "tracks": []
+  },
+  {
+    "term": "Reserva mínima",
+    "definition": "Cantidad de XRP que una cuenta debe mantener y no puede gastar mientras exista.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Reservas",
@@ -5194,6 +6896,7 @@
     "example": "Varias subidas detenidas cerca de 30 € permiten estudiar esa zona, pero no la convierten en un techo seguro.",
     "tracks": [
       "stocks",
+      "crypto",
       "technical"
     ]
   },
@@ -5217,8 +6920,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
-      "crypto"
+      "stocks"
     ]
   },
   {
@@ -5252,7 +6954,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks"
+      "stocks",
+      "crypto"
     ]
   },
   {
@@ -5342,6 +7045,15 @@
     "tracks": [
       "stocks",
       "technical"
+    ]
+  },
+  {
+    "term": "Revocar",
+    "definition": "Retirar un permiso que diste antes. En una red, se hace firmando una nueva operación.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -5440,6 +7152,15 @@
     ]
   },
   {
+    "term": "Rollup optimista",
+    "definition": "Rollup que da por válido cada lote salvo que alguien presente una prueba de fraude durante un plazo.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Rotación",
     "definition": "Actividad de compra y venta dentro de la cartera.",
     "aliases": [],
@@ -5472,12 +7193,30 @@
     ]
   },
   {
+    "term": "Rug pull",
+    "definition": "Estafa en la que los creadores de un token retiran el dinero o venden sus reservas de golpe, y el precio se hunde.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Ruptura",
     "definition": "Movimiento que supera una referencia según unas reglas, como un cierre fuera de una zona.",
     "aliases": [],
     "example": "Tocar 30,10 € durante el día no es igual que cerrar por encima si tu regla exige un cierre.",
     "tracks": [
       "technical"
+    ]
+  },
+  {
+    "term": "Sala de espera",
+    "definition": "Lugar público donde esperan las operaciones firmadas que aún no han entrado en un bloque. En inglés, mempool.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -5498,7 +7237,59 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks"
+    ]
+  },
+  {
+    "term": "Salida no gastada",
+    "definition": "En Bitcoin, cada cantidad recibida que todavía no se ha usado para pagar. Funciona como un billete de valor exacto.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "sat/vB",
+    "definition": "Satoshis por byte virtual: el precio de cada unidad de espacio que ocupa tu operación en el bloque.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Satoshi",
+    "definition": "La unidad más pequeña de bitcoin: 0,00000001 BTC.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Saturación",
+    "definition": "Tamaño a partir del cual un grupo de staking no gana más recompensas aunque reciba más ADA delegado.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
       "stocks",
+      "crypto"
+    ]
+  },
+  {
+    "term": "Scrypt",
+    "definition": "Algoritmo de prueba de trabajo que usan Litecoin y Dogecoin. Es distinto del que usa Bitcoin (SHA-256).",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "SEC",
+    "definition": "Comisión de Bolsa y Valores de EE. UU., que supervisa los mercados de valores de ese país.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
       "crypto"
     ]
   },
@@ -5510,6 +7301,7 @@
     "tracks": [
       "stocks",
       "etfs",
+      "crypto",
       "technical"
     ]
   },
@@ -5577,6 +7369,7 @@
     "example": "Si solo guardas los gráficos que encajan con tu hipótesis, tu revisión puede resultar engañosa.",
     "tracks": [
       "stocks",
+      "crypto",
       "technical"
     ]
   },
@@ -5594,7 +7387,9 @@
     "definition": "Identificador que no utiliza directamente el nombre civil.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Símbolo",
@@ -5654,6 +7449,15 @@
     ]
   },
   {
+    "term": "Sobregarantía",
+    "definition": "Depositar como garantía más valor del que se recibe prestado, para tener margen si la garantía pierde valor.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Sobreventa",
     "definition": "Etiqueta cuando un indicador cae bajo un umbral definido. No demuestra que el activo sea barato ni que vaya a subir.",
     "aliases": [],
@@ -5679,8 +7483,7 @@
     "aliases": [],
     "example": "Poseer activos valiosos no garantiza poder pagar una factura mañana si no puedes convertirlos en dinero a tiempo.",
     "tracks": [
-      "stocks",
-      "crypto"
+      "stocks"
     ]
   },
   {
@@ -5720,6 +7523,15 @@
     ]
   },
   {
+    "term": "Staking líquido",
+    "definition": "Forma de staking en la que recibes un token que representa tus monedas en staking y que puedes vender o usar mientras tanto.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Subsidio de bloque",
     "definition": "Unidades nuevas que las reglas permiten crear para remunerar un bloque.",
     "aliases": [],
@@ -5733,7 +7545,6 @@
     "example": "",
     "tracks": [
       "stocks",
-      "crypto",
       "technical"
     ]
   },
@@ -5751,9 +7562,7 @@
     "definition": "Intento de presentarse como otra persona o servicio.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "crypto"
-    ]
+    "tracks": []
   },
   {
     "term": "Supuesto",
@@ -5762,8 +7571,7 @@
     "example": "",
     "tracks": [
       "stocks",
-      "etfs",
-      "crypto"
+      "etfs"
     ]
   },
   {
@@ -5787,7 +7595,9 @@
     "definition": "Componente del precio por gas que el protocolo ajusta y quema.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Tarifa de prioridad",
@@ -5896,8 +7706,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
-      "crypto"
+      "stocks"
     ]
   },
   {
@@ -5910,6 +7719,24 @@
     ]
   },
   {
+    "term": "Tesorería",
+    "definition": "Reserva de tokens o dinero que guarda el proyecto para pagar su desarrollo y otros gastos futuros.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "The Merge",
+    "definition": "La fusión de 2022 con la que Ethereum pasó de prueba de trabajo a prueba de participación.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Ticker",
     "definition": "Nombre corto de negociación usado en un mercado para localizar un título. Puede variar entre mercados.",
     "aliases": [],
@@ -5917,6 +7744,17 @@
     "tracks": [
       "stocks",
       "etfs"
+    ]
+  },
+  {
+    "term": "Tipo de cambio",
+    "definition": "Cuántas unidades de una moneda hacen falta para comprar una unidad de otra; por ejemplo, cuántos dólares vale 1 €.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "stocks",
+      "etfs",
+      "crypto"
     ]
   },
   {
@@ -5933,7 +7771,8 @@
     "example": "",
     "tracks": [
       "stocks",
-      "etfs"
+      "etfs",
+      "crypto"
     ]
   },
   {
@@ -5946,8 +7785,74 @@
     ]
   },
   {
+    "term": "Token de dinero electrónico",
+    "definition": "En MiCA, criptoactivo que intenta mantener un valor estable con referencia a una sola moneda oficial, como el dólar o el euro.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Token envuelto",
+    "definition": "Token creado en una red para representar otro token bloqueado en otra red o guardado por un custodio. Por ejemplo, WBTC.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Token líquido de staking",
+    "definition": "Token que recibes al aportar ETH a un fondo común y que representa tu parte; se puede mover o vender.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Token nativo",
+    "definition": "Token creado y gestionado por la propia red de Cardano, sin un contrato que lleve sus saldos.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Tokens de depósito",
+    "definition": "Tokens que recibe el depositante como recibo de su parte del fondo y de los intereses acumulados.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Tokens de participación",
+    "definition": "Tokens que recibe un proveedor como recibo de su parte del fondo. Se devuelven para retirar. En inglés, LP tokens.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Tolerancia al deslizamiento",
+    "definition": "Porcentaje máximo que aceptas recibir de menos respecto a lo esperado antes de que la operación se cancele.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Tolerancia de deslizamiento",
     "definition": "Límite aceptado de empeoramiento respecto de una estimación de ejecución.",
+    "aliases": [],
+    "example": "",
+    "tracks": []
+  },
+  {
+    "term": "Tomador (taker)",
+    "definition": "Quien ejecuta su orden contra las que ya están en el libro.",
     "aliases": [],
     "example": "",
     "tracks": []
@@ -5957,7 +7862,9 @@
     "definition": "Trabajo de cálculo representado por un historial de bloques.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Tracking difference",
@@ -6048,6 +7955,15 @@
     ]
   },
   {
+    "term": "Umbral de desviación",
+    "definition": "Porcentaje de cambio a partir del cual se publica un precio nuevo.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Umbral de liquidación",
     "definition": "Fracción de la garantía valorada que una regla utiliza para determinar elegibilidad de liquidación.",
     "aliases": [],
@@ -6062,6 +7978,24 @@
     "aliases": [],
     "example": "",
     "tracks": []
+  },
+  {
+    "term": "Unidad de cómputo",
+    "definition": "Medida del trabajo de cálculo que consume una operación en Solana.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "Unidad de gas",
+    "definition": "Medida del trabajo que una operación pide a la red. Un envío simple usa pocas; un contrato complejo, muchas.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Unidad de riesgo",
@@ -6079,7 +8013,9 @@
     "definition": "Activo propio que utiliza una red para determinadas funciones.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Universo",
@@ -6092,6 +8028,15 @@
     ]
   },
   {
+    "term": "UNL",
+    "definition": "Lista de validadores en los que un servidor de XRPL confía para decidir qué operaciones aceptar.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
     "term": "Utilidad",
     "definition": "Lo que una unidad permite hacer según sus condiciones.",
     "aliases": [],
@@ -6099,7 +8044,6 @@
     "tracks": [
       "stocks",
       "etfs",
-      "crypto",
       "technical"
     ]
   },
@@ -6120,6 +8064,15 @@
     "example": "",
     "tracks": [
       "stocks"
+    ]
+  },
+  {
+    "term": "UTXO",
+    "definition": "Salida de una operación que todavía no se ha gastado: cada «trozo» de bitcoin que puedes usar.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -6162,8 +8115,7 @@
     "example": "",
     "tracks": [
       "stocks",
-      "etfs",
-      "crypto"
+      "etfs"
     ]
   },
   {
@@ -6224,6 +8176,15 @@
     "example": "",
     "tracks": [
       "stocks"
+    ]
+  },
+  {
+    "term": "Valor total bloqueado (TVL)",
+    "definition": "Suma del valor de los activos depositados en los contratos de un protocolo en un momento dado.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
     ]
   },
   {
@@ -6385,7 +8346,9 @@
     "definition": "Liberación gradual de una asignación bajo unas condiciones y fechas.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Vida útil",
@@ -6461,7 +8424,9 @@
       "Cartera digital"
     ],
     "example": "Recuperar una wallet con una frase compatible puede restaurar acceso a sus claves. Proteger esa frase es esencial.",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Warrant",
@@ -6469,6 +8434,24 @@
     "aliases": [],
     "example": "",
     "tracks": []
+  },
+  {
+    "term": "Wei",
+    "definition": "La fracción más pequeña de ETH: 0,000000000000000001 ETH.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
+  },
+  {
+    "term": "XCM",
+    "definition": "Formato común de mensajes que usan las redes de Polkadot para enviarse instrucciones, como transferir activos.",
+    "aliases": [],
+    "example": "",
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "YTM",

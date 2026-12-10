@@ -20,8 +20,8 @@ test('1750 current and historical completions, 175 exams and 45 cases fit the cl
   completed:Object.fromEntries(Array.from({length:1750},(_,id)=>[id,{firstTry:id%5}])),
   passedExams:Object.fromEntries(Array.from({length:175},(_,id)=>[id,{best:8,attempts:1}])),
   completedCases:Object.fromEntries(Array.from({length:45},(_,id)=>['case-'+(id+1),{firstTry:3}])),
-  sessions:[1149,1449,949,1749].map(id=>[id,7,Array.from({length:8},()=>draft)]),activeId:1749,activeByTrack:{stocks:949,etfs:1149,crypto:1449,technical:1749},
-  exam:exam(174),examSessions:{stocks:exam(94),etfs:exam(114),crypto:exam(144),technical:exam(174)},archivedExamSessions:{34:exam(34)}};
+  sessions:[1149,2049,949,1749].map(id=>[id,7,Array.from({length:8},()=>draft)]),activeId:1749,activeByTrack:{stocks:949,etfs:1149,crypto:2049,technical:1749},
+  exam:exam(174),examSessions:{stocks:exam(94),etfs:exam(114),crypto:exam(204),technical:exam(174)},archivedExamSessions:{34:exam(34)}};
  const envelope=makeEnvelope(input),restored=mergeProgress(null,JSON.parse(JSON.stringify(envelope))).snapshot;
  assert.equal(Object.keys(restored.completed).length,1750);assert.equal(Object.keys(restored.passedExams).length,175);assert.equal(Object.keys(restored.completedCases).length,45);
  assert.equal(restored.sessions.length,4);assert.equal(restored.exam.id,174);assert.equal(restored.group,174);assert.equal(restored.mapTarget,'br-point-1749');assert.equal(restored.archivedExamSessions[34].id,34);
@@ -42,12 +42,12 @@ test('all 200 original lesson and 20 exam achievements survive; all three previo
  assert.deepEqual(Object.keys(restored.examSessions),[]);assert.equal(restored.archivedExamSessions[9].id,9);assert.equal(restored.archivedExamSessions[14].id,14);assert.equal(restored.archivedExamSessions[19].id,19);assert.equal(restored.sessions.length,3);
 });
 test('concurrent drafts and exams in different paths merge independently',()=>{
- const base=makeEnvelope({...emptySnapshot(),sessions:[session(450),session(950),session(1150)],activeId:450,activeByTrack:{stocks:450,etfs:950,crypto:1150},exam:exam(45),examSessions:{stocks:exam(45),etfs:exam(95),crypto:exam(115)}},null,100);
+ const base=makeEnvelope({...emptySnapshot(),sessions:[session(450),session(950),session(1750)],activeId:450,activeByTrack:{stocks:450,etfs:950,crypto:1750},exam:exam(45),examSessions:{stocks:exam(45),etfs:exam(95),crypto:exam(175)}},null,100);
  const a=copy(base.snapshot);a.track='etfs';a.group=95;a.activeId=950;a.exam=exam(95,6);a.examSessions.etfs=a.exam;a.sessions.find(s=>s[0]===950)[1]=5;
- const b=copy(base.snapshot);b.track='crypto';b.group=115;b.activeId=1150;b.exam=exam(115,8);b.examSessions.crypto=b.exam;b.sessions.find(s=>s[0]===1150)[1]=7;
+ const b=copy(base.snapshot);b.track='crypto';b.group=175;b.activeId=1750;b.exam=exam(175,8);b.examSessions.crypto=b.exam;b.sessions.find(s=>s[0]===1750)[1]=7;
  const merged=mergeProgress(makeEnvelope(a,base,200),makeEnvelope(b,base,300));
- assert.equal(merged.snapshot.sessions.find(s=>s[0]===950)[1],5);assert.equal(merged.snapshot.sessions.find(s=>s[0]===1150)[1],7);
- assert.equal(merged.snapshot.examSessions.etfs.step,6);assert.equal(merged.snapshot.examSessions.crypto.step,8);assert.equal(merged.snapshot.examSessions.stocks.step,1);assert.equal(merged.snapshot.track,'crypto');assert.equal(merged.snapshot.exam.id,115);
+ assert.equal(merged.snapshot.sessions.find(s=>s[0]===950)[1],5);assert.equal(merged.snapshot.sessions.find(s=>s[0]===1750)[1],7);
+ assert.equal(merged.snapshot.examSessions.etfs.step,6);assert.equal(merged.snapshot.examSessions.crypto.step,8);assert.equal(merged.snapshot.examSessions.stocks.step,1);assert.equal(merged.snapshot.track,'crypto');assert.equal(merged.snapshot.exam.id,175);
 });
 test('clearing one path exam never erases another and a stale draft cannot resurrect it',()=>{
  const base=makeEnvelope({...emptySnapshot(),exam:exam(45),examSessions:{stocks:exam(45),etfs:exam(95)}},null,100);
@@ -57,16 +57,16 @@ test('clearing one path exam never erases another and a stale draft cannot resur
  assert.equal(mergeProgress(merged,base).snapshot.examSessions.stocks,undefined);
 });
 test('path bounds reject crossed navigation, invalid IDs and mismatched exam owners',()=>{
- const clean=sanitizeSnapshot({...emptySnapshot(),track:'etfs',group:115,mapTarget:'br-point-1159',activeId:1150,activeByTrack:{etfs:1150},sessions:[session(1150),session(1750)],exam:exam(115),examSessions:{etfs:exam(115),crypto:exam(115)}});
- assert.equal(clean.group,95);assert.equal(clean.mapTarget,null);assert.equal(clean.activeId,null);assert.equal(clean.exam,null);assert.equal(clean.examSessions.etfs,undefined);assert.equal(clean.examSessions.crypto.id,115);assert.equal(clean.sessions.length,1);
+ const clean=sanitizeSnapshot({...emptySnapshot(),track:'etfs',group:175,mapTarget:'br-point-1759',activeId:1750,activeByTrack:{etfs:1750},sessions:[session(1750),session(2050)],exam:exam(175),examSessions:{etfs:exam(175),crypto:exam(175)}});
+ assert.equal(clean.group,95);assert.equal(clean.mapTarget,null);assert.equal(clean.activeId,null);assert.equal(clean.exam,null);assert.equal(clean.examSessions.etfs,undefined);assert.equal(clean.examSessions.crypto.id,175);assert.equal(clean.sessions.length,1);
 });
 
 test('four-digit current map targets roundtrip while invalid and cross-path targets are removed',()=>{
- for(const [track,targets] of [['etfs',[999,1000,1149]],['crypto',[1150,1300,1449]],['technical',[1450,1600,1749]]])for(const lesson of targets){
+ for(const [track,targets] of [['etfs',[999,1000,1149]],['crypto',[1750,1900,2049]],['technical',[1450,1600,1749]]])for(const lesson of targets){
   const result=mergeProgress(null,makeEnvelope({...emptySnapshot(),track,group:Math.floor(lesson/10),mapTarget:'br-point-'+lesson})).snapshot;
   assert.equal(result.mapTarget,'br-point-'+lesson);
  }
- for(const target of ['br-point-1450','br-point-001150','br-point-1150.5','br-point-99999999','br-point-1149'])assert.equal(sanitizeSnapshot({...emptySnapshot(),track:'crypto',mapTarget:target}).mapTarget,null);
+ for(const target of ['br-point-1450','br-point-001150','br-point-1750.5','br-point-99999999','br-point-1149'])assert.equal(sanitizeSnapshot({...emptySnapshot(),track:'crypto',mapTarget:target}).mapTarget,null);
 });
 
 test('technical drafts and exams merge independently from all existing paths',()=>{

@@ -37,10 +37,10 @@ test('intro shortcut persists as a strict boolean and merges across devices with
 test('sanitizeSnapshot rejects invalid versions and out-of-range identifiers', () => {
   for (const input of [null, 7, [], { version: 4 }, { version: '5' }]) assert.deepEqual(sanitizeSnapshot(input), emptySnapshot());
   const clean = sanitizeSnapshot(snapshot({
-    page: 'exam', group: 175, mapTarget: 'br-world-175', activeId: 1750,
-    completed: { '-1': {}, 0: { firstTry: 3 }, 49: { firstTry: 4 }, 1750: {}, '01': {} },
-    passedExams: { 0: { best: 7, attempts: 2, passed: true }, 4: { best: 8, passed: false }, 175: { best: 10 }, 2: { best: 99 } },
-    sessions: [session(-1), session(0), session(1750)],
+    page: 'exam', group: 205, mapTarget: 'br-world-205', activeId: 2050,
+    completed: { '-1': {}, 0: { firstTry: 3 }, 49: { firstTry: 4 }, 2050: {}, '01': {} },
+    passedExams: { 0: { best: 7, attempts: 2, passed: true }, 4: { best: 8, passed: false }, 205: { best: 10 }, 2: { best: 99 } },
+    sessions: [session(-1), session(0), session(2050)],
   }));
   assert.equal(clean.page, 'map');
   assert.equal(clean.group, 45);

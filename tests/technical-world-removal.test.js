@@ -19,10 +19,10 @@ test('retiring the duplicate world changes display order without reusing any les
  assert.deepEqual(technical.lessonIds,[...range(1450,20),...range(1480,270)]);
  assert.deepEqual(technical.groupIds,[145,146,...range(148,27)]);
  assert.equal(ACTIVE_LESSON_COUNT,1290);assert.equal(ACTIVE_WORLD_COUNT,129);
- assert.equal(LESSON_COUNT,1750);assert.equal(WORLD_COUNT,175);
+ assert.equal(LESSON_COUNT,2050);assert.equal(WORLD_COUNT,205);
  const allLessons=ALL_TRACKS.flatMap(t=>t.lessonIds),allWorlds=ALL_TRACKS.flatMap(t=>t.groupIds);
- assert.equal(new Set(allLessons).size,1750);assert.equal(allLessons.length,1750);
- assert.equal(new Set(allWorlds).size,175);assert.equal(allWorlds.length,175);
+ assert.equal(new Set(allLessons).size,2050);assert.equal(allLessons.length,2050);
+ assert.equal(new Set(allWorlds).size,205);assert.equal(allWorlds.length,205);
  assert.equal(technical.lessonIds[technical.lessonIds.indexOf(1469)+1],1480);
  assert.equal(lessonNumber(1469),20);assert.equal(lessonNumber(1480),21);assert.equal(lessonNumber(1749),290);
  assert.equal(worldNumber(146),2);assert.equal(worldNumber(148),3);assert.equal(worldNumber(174),29);
@@ -58,7 +58,7 @@ test('completed withdrawn points, pending answers, exam history and earned badge
   assert.equal(snapshot.activeId,null);assert.equal(snapshot.activeByTrack.technical,undefined);assert.equal(snapshot.exam,null);assert.equal(snapshot.mapTarget,'br-point-1480');assert.equal(snapshot.group,148);
  }
  assert.deepEqual(validateSkippedWorlds([146,147,148]),[146,147,148]);
- const badges=badgeCatalog(Array.from({length:175},()=>({short:'Mundo'}))),historic=badges.find(b=>b.id==='world-147');
+ const badges=badgeCatalog(Array.from({length:205},()=>({short:'Mundo'}))),historic=badges.find(b=>b.id==='world-147');
  assert.equal(historic.mark,'03');assert.match(historic.description,/mundo 3/);
  const catalog=createGameCatalog(published),wallet={...emptyGame(),gems:421,badges:['world-147'],passedExamIds:['exam-147'],passedExams:1,completedLessons:5};
  const repeated=applyGameCommand(wallet,{kind:'lesson',target:'lesson-1470'},{day:'2026-10-09',entry:catalog['lesson-1470'],existingClaims:['lesson-1470']});

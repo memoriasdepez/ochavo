@@ -27,8 +27,8 @@ service cloud.firestore {
           && c.keys().hasOnly(['page','track','lessonId','worldId','stepIndex','stepCount','questionIndex','exerciseKind','appVersion','platform'])
           && c.page in ['map','detail','lesson','exam-detail','exam','exam-result','case-lesson','cases','profile','lab','help']
           && c.track in ['','stocks','etfs','crypto','technical']
-          && c.lessonId is int && c.lessonId >= -1 && c.lessonId < 1750
-          && c.worldId is int && c.worldId >= -1 && c.worldId < 175
+          && c.lessonId is int && c.lessonId >= -1 && c.lessonId < 2050
+          && c.worldId is int && c.worldId >= -1 && c.worldId < 205
           && c.stepIndex is int && c.stepIndex >= -1 && c.stepIndex < c.stepCount
           && c.stepCount is int && c.stepCount >= 0 && c.stepCount <= 50
           && c.questionIndex is int && c.questionIndex >= -1 && c.questionIndex < 10

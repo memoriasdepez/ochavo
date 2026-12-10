@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {isCryptoFigure,renderCryptoFigure} from '../src/crypto-visuals.js';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {emptySnapshot} from '../src/progress.js';
@@ -24,7 +25,7 @@ export function mount(snapshot=emptySnapshot(),skippedWorldIds=null,laboratory=n
   main.querySelector=selector=>selector==='#br-number'?number:selector==='#br-viz-output'?null:node(selector);
   main.querySelectorAll=()=>[];
   const root={querySelector:node,querySelectorAll:()=>[],contains:()=>true,addEventListener:(type,handler)=>{handlers[type]=handler;}};
-  const window={OchavoExercises:exerciseFormats,OchavoMatchArrows:matchArrows,OchavoCandles:technicalCharts,OchavoCalculator:{render:renderCalculator},OchavoGrowthLab:{render:renderGrowthLab,readValues:()=>null},virutaAccess:{canLearn:()=>true},broteStore:{getSnapshot:()=>copy(snapshot),save:p=>{saved=copy(p);return true;}}};
+  const window={OchavoCryptoVisuals:{handles:isCryptoFigure,render:renderCryptoFigure},OchavoExercises:exerciseFormats,OchavoMatchArrows:matchArrows,OchavoCandles:technicalCharts,OchavoCalculator:{render:renderCalculator},OchavoGrowthLab:{render:renderGrowthLab,readValues:()=>null},virutaAccess:{canLearn:()=>true},broteStore:{getSnapshot:()=>copy(snapshot),save:p=>{saved=copy(p);return true;}}};
   if(laboratory)window.OchavoLaboratory=laboratory;
   if(skippedWorldIds)window.virutaGame={getView:()=>({skippedWorldIds,canPlay:true})};
   vm.runInNewContext(source,{window,document:{getElementById:id=>id==='brote-preview'?root:{textContent:data[id]}},TextEncoder,requestAnimationFrame:callback=>callback()});

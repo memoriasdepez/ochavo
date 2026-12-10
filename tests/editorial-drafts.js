@@ -6,9 +6,9 @@ export function packedEditorial(step){
   if(a.rows)return {m:Object.fromEntries(a.rows.map((r,i)=>[i,String(r.answer)])),v};
   if(a.answers)return {s:a.answers,v};
   if(['clues','audio','intruder','hotspot','sequence','reverse'].includes(a.kind))return {c:a.answer,v};
-  if(['sort','build'].includes(a.kind))return {o:a.answer,v};
+  if(['sort','build'].includes(a.kind))return {o:a.answer,v:{...v,exerciseTouched:1}};
   if(a.kind==='allocate')return {v:{...v,exerciseAlloc:a.answer}};
-  if(a.kind==='slider')return {n:String(a.answer),v:{...v,exerciseTouched:1}};
+  if(a.kind==='slider')return {n:String(a.answer).replace('.',','),v:{...v,exerciseTouched:1}};
   if(a.kind==='interval')return {m:{0:String(a.answer[0]),1:String(a.answer[1])},v};
   return typeof a.answer==='number'?{n:String(a.answer).replace('.',','),v}:{v:{...v,exerciseText:a.answer}};
  }

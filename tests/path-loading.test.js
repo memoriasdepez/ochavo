@@ -45,7 +45,7 @@ test('first two worlds load; each scroll adds two in order without duplicate dow
  app.nearEnd();app.nearEnd();await settle();assert.deepEqual(app.worlds,[45,46,47,48]);assert.equal(app.requests.length,4);
  app.nearEnd();await settle();assert.deepEqual(app.worlds,[45,46,47,48,49,50]);
  app.click({track:'etfs'});await settle();assert.deepEqual(app.worlds,[95,96]);
- app.click({track:'crypto'});await settle();assert.deepEqual(app.worlds,[115,116]);
+ app.click({track:'crypto'});await settle();assert.deepEqual(app.worlds,[175,176]);
  const count=app.requests.length;app.click({track:'stocks'});await settle();assert.deepEqual(app.worlds,[45,46]);assert.equal(app.requests.length,count);
 });
 test('initial or repeated observer notifications do not load worlds without a new downward scroll near the footer',async()=>{
@@ -146,8 +146,8 @@ test('an available unloaded point bypasses its repeated introduction only after 
 });
 
 test('the last crypto lesson opens exactly its final pair and earlier pairs can be loaded',async()=>{
- const snapshot={...emptySnapshot(),track:'crypto',group:144,mapTarget:'br-point-1449'};
- const app=mount(snapshot);await settle();assert.deepEqual(app.worlds,[143,144]);assert.equal(app.requests.length,2);
- app.click({pathPrevious:''});await settle();assert.deepEqual(app.worlds,[141,142,143,144]);
- app.click({nav:'lab'});app.click({nav:'map'});await settle();assert.deepEqual(app.worlds,[143,144]);assert.equal(app.saved.mapTarget,'br-point-1449');
+ const snapshot={...emptySnapshot(),track:'crypto',group:204,mapTarget:'br-point-2049'};
+ const app=mount(snapshot);await settle();assert.deepEqual(app.worlds,[203,204]);assert.equal(app.requests.length,2);
+ app.click({pathPrevious:''});await settle();assert.deepEqual(app.worlds,[201,202,203,204]);
+ app.click({nav:'lab'});app.click({nav:'map'});await settle();assert.deepEqual(app.worlds,[203,204]);assert.equal(app.saved.mapTarget,'br-point-2049');
 });

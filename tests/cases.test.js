@@ -12,10 +12,10 @@ const lessons = (await Promise.all(COURSE_PARTS.map(content))).flatMap(part => p
 const verify = values => validateCases(values, { lessons });
 const edited = change => { const copy = structuredClone(cases); change(copy); return copy; };
 
-test('174 cases cover 129 current worlds and preserve the 45 historical identities', () => {
+test('204 cases cover 129 current worlds and preserve 75 historical identities', () => {
   assert.equal(verify(cases), true);
   assert.deepEqual(cases.map(item => item.world),CASE_WORLD_IDS);
-  assert.deepEqual(cases.filter(item=>isArchivedWorld(item.world)).reduce((sum, item) => ({ ...sum, [item.track]: (sum[item.track] || 0) + 1 }), {}), { stocks: 25, etfs: 10, crypto: 10 });
+  assert.deepEqual(cases.filter(item=>isArchivedWorld(item.world)).reduce((sum, item) => ({ ...sum, [item.track]: (sum[item.track] || 0) + 1 }), {}), { stocks: 25, etfs: 10, crypto: 40 });
   assert.deepEqual(cases.filter(item=>!isArchivedWorld(item.world)).reduce((sum, item) => ({ ...sum, [item.track]: (sum[item.track] || 0) + 1 }), {}), { stocks: 50, etfs: 20, crypto: 30,technical:29 });
 });
 
@@ -32,8 +32,8 @@ test('the public case catalogue contains no premium explanation or answer keys',
 test('case identities cannot collide or migrate into another path', () => {
   assert.throws(() => verify(edited(copy => { copy[1].id = copy[0].id; })), /Duplicate/);
   assert.throws(() => verify(edited(copy => { copy[10].track = 'crypto'; })), /world\/track/);
-  assert.throws(() => verify(edited(copy => { copy[0].world = 175; })), /world\/track/);
-  assert.throws(() => verify(cases.slice(1)), /174 study cases/);
+  assert.throws(() => verify(edited(copy => { copy[0].world = 205; })), /world\/track/);
+  assert.throws(() => verify(cases.slice(1)), /204 study cases/);
 });
 
 test('each case preserves three substantial explanations alternating with three varied challenges', () => {

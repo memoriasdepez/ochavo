@@ -33,7 +33,11 @@ for(const track of ALL_TRACKS)for(const id of track.groupIds){
   course.worldFiles.push({id,lessonIds,url:'/course/'+name});
 }
 course.worldFiles.sort((a,b)=>a.id-b.id);
-course.glossary=[...new Map([...base.readingSupport.glossary,...lessons.flatMap(l=>l.steps.flatMap(s=>(s.terms||[]).map(t=>[t.word,t.meaning])))].map(([word,meaning])=>[word.toLocaleLowerCase('es'),[word,meaning]])).values()];
+const termsOf=list=>list.flatMap(l=>l.steps.flatMap(s=>(s.terms||[]).map(t=>[t.word,t.meaning])));
+const glossaryMap=new Map([...base.readingSupport.glossary,...termsOf(lessons.filter(l=>l.id<1750))].map(([word,meaning])=>[word.toLocaleLowerCase('es'),[word,meaning]]));
+// The 2026 Cripto course only adds words that were not defined before; it never redefines them.
+for(const [word,meaning] of termsOf(lessons.filter(l=>l.id>=1750))){const key=word.toLocaleLowerCase('es');if(!glossaryMap.has(key))glossaryMap.set(key,[word,meaning]);}
+course.glossary=[...glossaryMap.values()];
 await buildDictionary({course,lessons});
 // Most short labels equal the title; avoid shipping the same string twice.
 // The course runtime restores that alias before using the initial metadata.
