@@ -37,3 +37,28 @@
 #brote-preview#brote-preview .br-clean .br-ex-answer{font-size:19px;line-height:1.45;font-weight:600}
 #brote-preview#brote-preview .br-clean .br-ex-repair label.br-ex-cell{padding:0;border:0;background:none;min-height:0}
 #brote-preview#brote-preview .br-clean .br-ex-repair select{width:100%;font-size:18px;min-height:54px}
+/* Ajustes por tipo de ejercicio. */
+#brote-preview#brote-preview .br-clean :is(.br-order-row,.br-order-row span,.br-ex-sort li,.br-ex-sort li>span){font-size:18px;line-height:1.35;font-weight:600}
+#brote-preview#brote-preview .br-clean :is(.br-ex-grid,.br-ex-chart,.br-ex-diff-row) :is(button,span,b){overflow-wrap:normal;word-break:normal;hyphens:auto}
+#brote-preview#brote-preview .br-clean .br-ex-grid :is(button,button span){font-size:16px}
+#brote-preview#brote-preview .br-clean .br-ex-chart button span:not(.br-ex-bar){font-size:13px;line-height:1.2}
+#brote-preview#brote-preview .br-clean .br-ex-chart button b{font-size:15px}
+#brote-preview#brote-preview .br-clean .br-ex-chart figcaption{font-size:15px}
+#brote-preview#brote-preview .br-clean .br-ex-diff-row small{font-size:14px;font-weight:700}
+#brote-preview#brote-preview .br-clean .br-ex-diff-row span{font-size:17px}
+#brote-preview#brote-preview .br-clean .br-ex-allocation>div,#brote-preview#brote-preview .br-clean .br-ex-allocation strong{font-size:18px}
+#brote-preview#brote-preview .br-clean .br-ex-allocation output{font-size:20px;min-width:24px;text-align:center}
+#brote-preview#brote-preview .br-clean .br-ex-budget{font-size:16px}
+#brote-preview#brote-preview .br-clean .br-ex-diagram>.br-ex-budget,#brote-preview#brote-preview .br-clean .br-ex-connector{display:none}
+#brote-preview#brote-preview .br-clean .br-ex-diagram{display:grid;gap:12px}
+#brote-preview#brote-preview .br-clean .br-ex-node{display:flex;gap:12px;align-items:flex-start;padding:14px;border:2px solid var(--oc-line);border-radius:16px}
+#brote-preview#brote-preview .br-clean .br-ex-node label.br-ex-cell{flex:1;padding:0;border:0;background:none;display:grid;gap:8px}
+#brote-preview#brote-preview .br-clean .br-ex-node label.br-ex-cell>span{font-weight:700}
+#brote-preview#brote-preview .br-clean .br-ex-node select{width:100%}
+#brote-preview#brote-preview .br-clean :is([data-exercise-kind="slider"],[data-exercise-kind="short"]) .br-ex-note{display:none}
+#brote-preview#brote-preview .br-clean .br-ex-short{font-size:16px}
+#brote-preview#brote-preview .br-clean .br-ex-short input{font-size:22px;margin-top:8px}
+#brote-preview#brote-preview .br-clean .br-ex-range{font-size:18px}
+/* El botón de pistas no debe parecer una respuesta. */
+#brote-preview#brote-preview .br-clean .br-ex-clues>button{width:auto;min-height:44px;padding:10px 16px;border:2px dashed var(--oc-blue,#1cb0f6);background:transparent;color:var(--oc-blue-ink,#1899d6);font-size:16px;font-weight:700;margin:0 0 16px}
+#brote-preview#brote-preview .br-clean .br-ex-clues li{font-size:18px;line-height:1.4;margin-bottom:6px}
