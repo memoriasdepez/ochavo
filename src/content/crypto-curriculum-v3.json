@@ -159,41 +159,39 @@
    "title": "Qué es una criptomoneda",
    "short": "Qué es una criptomoneda",
    "subtitle": "Qué es una criptomoneda y qué compras realmente",
-   "summary": "Una criptomoneda es un saldo apuntado en un registro digital que comparten miles de ordenadores. No hay billetes ni archivos que guardar: lo que tienes es una anotación que dice cuántas unidades controlas.",
-   "takeaway": "Una criptomoneda es una anotación en un registro compartido, no un objeto ni un archivo.",
+   "summary": "Una criptomoneda es un saldo apuntado en un registro digital que copian miles de ordenadores. No hay billetes ni archivos: solo un apunte que dice cuánto controlas.",
+   "takeaway": "Una criptomoneda es un apunte en un registro compartido, no un objeto.",
    "minutes": 5,
    "prerequisites": [],
    "story": {
     "scene": "Qué es una criptomoneda",
-    "text": "Lucía quiere comprar su primera criptomoneda. Antes, quiere entender qué es exactamente."
+    "text": "Lucía quiere comprar su primera criptomoneda. Pero ¿qué es exactamente?"
    },
-   "editorialRevision": "crypto-v3-2026-12",
+   "editorialRevision": "crypto-v3-2026-12-limpio",
+   "clean": true,
    "steps": [
     {
      "type": "learn",
      "title": "Un apunte, no una moneda",
-     "body": "Imagina un cuaderno de cuentas que tienen copiado miles de personas a la vez. Cada línea dice algo como «Lucía: 2 unidades». Una **criptomoneda** es eso: un saldo apuntado en un registro digital compartido.\n\nNo existe una moneda física ni un archivo en tu móvil. Lo que «tienes» es una anotación que la red reconoce como tuya.",
+     "body": "Una **criptomoneda** es un saldo apuntado en un registro digital. Ese registro no lo guarda un banco: lo copian miles de ordenadores a la vez.\n\nNo hay moneda física ni archivo en tu móvil. Solo un apunte.",
      "takeaway": "Tener cripto es tener un saldo apuntado en un registro compartido.",
      "figure": {
       "kind": "compare",
-      "caption": "Dos formas de apuntar dinero",
       "columns": [
        {
-        "title": "Tu cuenta del banco",
+        "title": "Banco",
         "tone": "neutral",
         "items": [
-         "El banco lleva el registro",
-         "Una sola empresa lo guarda",
-         "Si hay un error, lo corrige el banco"
+         "Lo apunta tu banco",
+         "Una sola empresa"
         ]
        },
        {
-        "title": "Una criptomoneda",
+        "title": "Cripto",
         "tone": "neutral",
         "items": [
-         "La red lleva el registro",
-         "Miles de ordenadores tienen copia",
-         "Las reglas del programa deciden qué vale"
+         "Lo copian miles de ordenadores",
+         "No hay un dueño del registro"
         ]
        }
       ]
@@ -201,40 +199,40 @@
     },
     {
      "type": "choice",
-     "title": "¿Dónde está el saldo de Lucía?",
-     "body": "Lucía compra 0,5 unidades de una criptomoneda. Marcos le pregunta dónde están guardadas exactamente.",
+     "title": "¿Qué frase es falsa?",
+     "body": "Lucía compra 0,5 unidades de una criptomoneda.",
      "activity": {
       "kind": "intruder",
-      "instruction": "Tres frases describen bien dónde está el saldo. Toca la que es falsa.",
+      "instruction": "Toca la frase falsa.",
       "options": [
-       "Está apuntado en el registro que comparte la red.",
-       "Muchos ordenadores guardan una copia de ese registro.",
-       "Hay un archivo con la moneda dentro de su móvil."
+       "Su saldo está apuntado en el registro.",
+       "Su móvil guarda un archivo con la moneda.",
+       "Muchos ordenadores copian ese registro."
       ],
-      "answer": 2,
-      "title": "¿Dónde está el saldo de Lucía?",
-      "prompt": "Lucía compra 0,5 unidades de una criptomoneda. Marcos le pregunta dónde están guardadas exactamente."
+      "answer": 1,
+      "title": "¿Qué frase es falsa?",
+      "prompt": "Lucía compra 0,5 unidades de una criptomoneda."
      },
-     "hint": "Recuerda que no existe ningún objeto ni archivo con la moneda dentro.",
-     "explanation": "El saldo de Lucía es una anotación en el registro compartido. Su móvil no contiene la moneda: como mucho, guarda la forma de demostrar que ese saldo es suyo.",
+     "hint": "Piensa si existe algún archivo con la moneda dentro.",
+     "explanation": "Su saldo es un apunte en el registro compartido. El móvil no guarda la moneda.",
      "options": [
       {
-       "text": "Está apuntado en el registro que comparte la red."
+       "text": "Su saldo está apuntado en el registro."
       },
       {
-       "text": "Muchos ordenadores guardan una copia de ese registro."
+       "text": "Su móvil guarda un archivo con la moneda."
       },
       {
-       "text": "Hay un archivo con la moneda dentro de su móvil."
+       "text": "Muchos ordenadores copian ese registro."
       }
      ],
-     "answer": 2
+     "answer": 1
     },
     {
      "type": "learn",
      "title": "Por qué se llama «cripto»",
-     "body": "«Cripto» viene de **criptografía**: matemáticas para proteger información. La red la usa para dos cosas.\n\nPrimero, para que solo tú puedas mover tu saldo, con una especie de firma digital imposible de falsificar. Segundo, para que nadie pueda cambiar los apuntes antiguos sin que el resto lo note.",
-     "takeaway": "La criptografía protege quién puede mover el saldo y que los apuntes no se alteren.",
+     "body": "«Cripto» viene de **criptografía**: matemáticas que protegen información.\n\nGracias a ella, solo tú puedes mover tu saldo. Y nadie puede cambiar los apuntes antiguos sin que se note.",
+     "takeaway": "La criptografía protege quién mueve el saldo y que los apuntes no cambien.",
      "terms": [
       {
        "word": "Criptografía",
@@ -243,24 +241,23 @@
      ],
      "figure": {
       "kind": "flow",
-      "caption": "Para qué sirve la criptografía en una criptomoneda",
       "items": [
-       "Tú firmas una orden con tu clave secreta",
-       "La red comprueba la firma sin conocer tu clave",
-       "Si la firma es válida, el apunte se añade al registro"
+       "Firmas con tu clave",
+       "La red comprueba la firma",
+       "Se apunta el envío"
       ]
      }
     },
     {
      "type": "choice",
-     "title": "Para qué sirve la «cripto»",
-     "body": "Comprueba qué hace la criptografía en una criptomoneda.",
+     "title": "¿Verdadero o falso?",
+     "body": "¿Qué hace la criptografía?",
      "activity": {
       "kind": "truth",
-      "instruction": "Marca cada frase como verdadera o falsa.",
+      "instruction": "Marca cada frase.",
       "rows": [
        {
-        "label": "Permite que solo el dueño pueda mover su saldo.",
+        "label": "Solo el dueño puede mover su saldo.",
         "options": [
          "Verdadero",
          "Falso"
@@ -268,27 +265,19 @@
         "answer": 0
        },
        {
-        "label": "Hace que el precio de la moneda no pueda bajar.",
+        "label": "Impide que el precio baje.",
         "options": [
          "Verdadero",
          "Falso"
         ],
         "answer": 1
-       },
-       {
-        "label": "Ayuda a que nadie cambie los apuntes antiguos a escondidas.",
-        "options": [
-         "Verdadero",
-         "Falso"
-        ],
-        "answer": 0
        }
       ],
-      "title": "Para qué sirve la «cripto»",
-      "prompt": "Comprueba qué hace la criptografía en una criptomoneda."
+      "title": "¿Verdadero o falso?",
+      "prompt": "¿Qué hace la criptografía?"
      },
-     "hint": "La criptografía protege firmas y apuntes. ¿Tiene algo que ver con el precio?",
-     "explanation": "La criptografía protege quién puede mover el saldo y la integridad del registro. El precio depende de lo que la gente esté dispuesta a pagar, y puede bajar.",
+     "hint": "Protege firmas y apuntes. ¿Tiene algo que ver con el precio?",
+     "explanation": "Protege quién mueve el saldo y los apuntes. El precio puede bajar igualmente.",
      "options": [
       {
        "text": "Verdadero"
@@ -301,26 +290,22 @@
     },
     {
      "type": "learn",
-     "title": "Nadie la emite como un banco",
-     "body": "Los euros los emite el Banco Central Europeo y tu banco te los debe. Con una criptomoneda como Bitcoin no hay una entidad que la emita ni que te deba nada.\n\nLas nuevas unidades salen según reglas escritas en el programa de la red. Por ejemplo, el programa de Bitcoin fija que nunca habrá más de **21 millones** de bitcoins.",
-     "takeaway": "Las reglas del programa deciden cuántas unidades se crean, no un banco.",
+     "title": "Nadie la emite",
+     "body": "Los euros los emite el Banco Central Europeo. Bitcoin no tiene a nadie detrás: las nuevas unidades salen según las reglas de su programa.\n\nEsas reglas dicen que nunca habrá más de **21 millones** de bitcoins.",
+     "takeaway": "Las reglas del programa deciden cuántas unidades hay, no un banco.",
      "figure": {
       "kind": "table",
-      "caption": "Quién responde de cada saldo",
       "headers": [
        "Saldo",
-       "Quién lo crea",
        "Quién te lo debe"
       ],
       "rows": [
        [
-        "100 € en tu cuenta",
-        "El sistema bancario",
+        "100 € en el banco",
         "Tu banco"
        ],
        [
         "0,01 bitcoin",
-        "Las reglas de la red",
         "Nadie"
        ]
       ]
@@ -328,87 +313,77 @@
     },
     {
      "type": "match",
-     "title": "Quién está detrás",
-     "body": "Relaciona cada saldo con quién lo respalda.",
+     "title": "¿Quién responde?",
+     "body": "Une cada saldo con quién responde si algo sale mal.",
      "pairs": [
       {
-       "left": "200 € en una cuenta corriente",
-       "right": "Te los debe tu banco"
+       "left": "100 € en el banco",
+       "right": "Tu banco"
       },
       {
-       "left": "0,3 unidades de Bitcoin",
-       "right": "Nadie te los debe; los controlas tú"
+       "left": "0,3 bitcoins",
+       "right": "Nadie"
       },
       {
-       "left": "Billete de 20 €",
-       "right": "Lo emite el banco central"
+       "left": "Un billete de 20 €",
+       "right": "El banco central"
       }
      ],
-     "hint": "Pregúntate en cada caso: si algo sale mal, ¿hay alguien que tenga que devolverte el dinero?",
-     "explanation": "Un depósito es una deuda del banco contigo y un billete lo emite el banco central. Un saldo en Bitcoin no es una deuda de nadie: si pierdes el acceso, nadie está obligado a devolvértelo."
+     "hint": "Pregúntate si alguien tiene que devolverte el dinero.",
+     "explanation": "El banco te debe tu depósito y el banco central emite los billetes. Un saldo en bitcoin no es una deuda de nadie."
     },
     {
      "type": "learn",
      "title": "Lo que compras es control",
-     "body": "Cuando Lucía compra una criptomoneda, lo que consigue es **el control** de un saldo en el registro: el poder de enviarlo a otra persona.\n\nNo compra una parte de una empresa ni un derecho a cobrar nada. Si pierde la forma de demostrar que el saldo es suyo, nadie puede devolvérselo.",
-     "takeaway": "Comprar cripto es comprar el control de un saldo, con lo bueno y lo malo.",
+     "body": "Al comprar cripto, Lucía consigue **el control** de un saldo: el poder de enviarlo a otra persona.\n\nNo compra una parte de una empresa. Y si pierde el acceso, nadie se lo devuelve.",
+     "takeaway": "Comprar cripto es comprar el control de un saldo.",
      "figure": {
-      "kind": "meter",
-      "caption": "Quién responde si algo sale mal",
-      "label": "Responsabilidad de Lucía",
-      "min": 0,
-      "max": 100,
-      "value": 90,
-      "unit": " %",
-      "zones": [
+      "kind": "compare",
+      "columns": [
        {
-        "from": 0,
-        "to": 33,
-        "label": "Banco",
-        "tone": "good"
+        "title": "Sí compras",
+        "tone": "good",
+        "items": [
+         "El control de un saldo"
+        ]
        },
        {
-        "from": 33,
-        "to": 66,
-        "label": "Compartida",
-        "tone": "warn"
-       },
-       {
-        "from": 66,
-        "to": 100,
-        "label": "Tú",
-        "tone": "bad"
+        "title": "No compras",
+        "tone": "bad",
+        "items": [
+         "Parte de una empresa",
+         "Una garantía"
+        ]
        }
-      ],
-      "note": "Escala orientativa: con una criptomoneda que guardas tú, casi toda la responsabilidad es tuya."
+      ]
      }
     },
     {
      "type": "order",
-     "title": "Resume lo aprendido",
-     "body": "Ordena los bloques para formar una definición correcta.",
+     "title": "Forma la definición",
+     "body": "¿Qué es una criptomoneda?",
      "activity": {
       "kind": "build",
-      "instruction": "Toca los bloques en orden para construir la frase.",
+      "instruction": "Toca los bloques en orden.",
       "items": [
-       "que comparten muchos ordenadores,",
-       "Una criptomoneda es un saldo apuntado en un registro",
-       "y la controla quien tiene su clave."
+       "es un saldo apuntado",
+       "Una criptomoneda",
+       "en un registro compartido."
       ],
       "answer": [
        1,
        0,
        2
       ],
-      "title": "Resume lo aprendido",
-      "prompt": "Ordena los bloques para formar una definición correcta."
+      "title": "Forma la definición",
+      "prompt": "¿Qué es una criptomoneda?"
      },
-     "hint": "Empieza por «Una criptomoneda es…» y termina diciendo quién la controla.",
-     "explanation": "Una criptomoneda es un saldo apuntado en un registro que comparten muchos ordenadores, y la controla quien tiene su clave. Esta idea es la base de todo el curso.",
+     "hint": "Empieza por «Una criptomoneda…».",
+     "explanation": "Una criptomoneda es un saldo apuntado en un registro compartido. Es la base de todo el curso.",
      "items": [
-      "que comparten muchos ordenadores,",
-      "Una criptomoneda es un saldo apuntado en un registro",
-      "y la controla quien tiene su clave."
+      "es un saldo apuntado",
+      "Una criptomoneda",
+      "en un registro compartido."
      ],
      "answer": [
       1,
@@ -423,43 +398,43 @@
    "title": "En qué se diferencia de tu dinero del banco",
    "short": "En qué se diferencia de tu dinero del banco",
    "subtitle": "Qué es una criptomoneda y qué compras realmente",
-   "summary": "Tu dinero del banco es una deuda que el banco tiene contigo, protegida por normas y por un fondo de garantía. Una criptomoneda no es una deuda de nadie: su valor cambia cada minuto y nadie garantiza que puedas recuperar lo que pagaste.",
-   "takeaway": "En el banco te deben euros; con una criptomoneda tienes unidades cuyo valor nadie garantiza.",
+   "summary": "Tu dinero del banco es una deuda del banco contigo, con garantía. Una criptomoneda no es una deuda de nadie y su precio cambia cada minuto.",
+   "takeaway": "En el banco te deben euros; el valor de una criptomoneda no lo garantiza nadie.",
    "minutes": 5,
    "prerequisites": [
     1750
    ],
    "story": {
     "scene": "En qué se diferencia de tu dinero del banco",
-    "text": "Marcos dice que tener bitcoin es como tener euros en otra cuenta. Lucía no está tan segura."
+    "text": "Marcos dice que tener bitcoin es como tener euros en el banco. ¿Tiene razón?"
    },
-   "editorialRevision": "crypto-v3-2026-12",
+   "editorialRevision": "crypto-v3-2026-12-limpio",
+   "clean": true,
    "steps": [
     {
      "type": "learn",
-     "title": "Tu banco te debe dinero",
-     "body": "Cuando ves 500 € en tu cuenta, en realidad el banco **te debe** 500 €. Y en España, si el banco quiebra, un fondo de garantía protege los depósitos hasta 100.000 € por persona y entidad.\n\nAdemás, 1 € siempre vale 1 €: tu saldo en euros no sube ni baja por sí solo.",
-     "takeaway": "Un depósito es una deuda del banco contigo, con garantía y valor estable en euros.",
+     "title": "Tu banco te debe tu dinero",
+     "body": "Si tienes 500 € en el banco, el banco **te debe** 500 €. Si quiebra, un fondo de garantía te cubre hasta 100.000 €.\n\nAdemás, 1 € siempre vale 1 €.",
+     "takeaway": "Un depósito es una deuda del banco contigo, con garantía.",
      "figure": {
       "kind": "compare",
-      "caption": "Depósito en euros frente a criptomoneda",
       "columns": [
        {
-        "title": "Depósito en euros",
+        "title": "Euros en el banco",
         "tone": "good",
         "items": [
-         "El banco te lo debe",
+         "Te los debe el banco",
          "Garantía hasta 100.000 €",
-         "1 € siempre vale 1 €"
+         "Valor estable"
         ]
        },
        {
-        "title": "Criptomoneda",
+        "title": "Cripto",
         "tone": "bad",
         "items": [
-         "Nadie te la debe",
-         "Sin fondo de garantía",
-         "Su precio en euros cambia cada minuto"
+         "No te la debe nadie",
+         "Sin garantía",
+         "Su precio cambia"
         ]
        }
       ]
@@ -467,56 +442,48 @@
     },
     {
      "type": "choice",
-     "title": "Separa las dos cosas",
-     "body": "Clasifica cada característica según a qué se refiere.",
+     "title": "¿Euros o cripto?",
+     "body": "Clasifica cada frase.",
      "activity": {
       "kind": "classify",
-      "instruction": "Toca cada tarjeta y elige su grupo.",
+      "instruction": "Elige el grupo de cada frase.",
       "rows": [
        {
-        "label": "Un fondo protege hasta 100.000 €",
+        "label": "Garantía hasta 100.000 €",
         "options": [
-         "Depósito en euros",
-         "Criptomoneda"
+         "Euros",
+         "Cripto"
         ],
         "answer": 0
        },
        {
-        "label": "Su precio puede caer un 20 % en un día",
+        "label": "Puede caer un 20 % en un día",
         "options": [
-         "Depósito en euros",
-         "Criptomoneda"
+         "Euros",
+         "Cripto"
         ],
         "answer": 1
-       },
-       {
-        "label": "Una entidad está obligada a devolvértelo",
-        "options": [
-         "Depósito en euros",
-         "Criptomoneda"
-        ],
-        "answer": 0
        },
        {
         "label": "Lo controla quien tiene la clave",
         "options": [
-         "Depósito en euros",
-         "Criptomoneda"
+         "Euros",
+         "Cripto"
         ],
         "answer": 1
        }
       ],
-      "title": "Separa las dos cosas",
-      "prompt": "Clasifica cada característica según a qué se refiere."
+      "title": "¿Euros o cripto?",
+      "prompt": "Clasifica cada frase."
      },
-     "hint": "Piensa en quién responde: ¿hay una entidad obligada o depende solo de ti y del mercado?",
-     "explanation": "El depósito es una deuda garantizada y estable en euros. La criptomoneda no tiene garantía, cambia de precio y depende de quién controla la clave.",
+     "hint": "¿Hay una entidad obligada a responder o depende de ti?",
+     "explanation": "Los euros del banco tienen garantía y valor estable. La cripto no tiene garantía y depende de tu clave.",
      "options": [
       {
-       "text": "Depósito en euros"
+       "text": "Euros"
       },
       {
-       "text": "Criptomoneda"
+       "text": "Cripto"
       }
      ],
      "answer": 0
@@ -524,11 +491,11 @@
     {
      "type": "learn",
      "title": "El precio cambia todo el rato",
-     "body": "Una criptomoneda no tiene un precio fijo en euros. Su precio es lo que alguien paga por ella en cada momento, y puede moverse mucho en pocas horas.\n\nSi Lucía compra por 100 € y al día siguiente el precio baja un 15 %, sus unidades valdrán 85 €. Tiene **las mismas unidades**, pero valen menos euros.",
-     "takeaway": "Mantener las mismas unidades no significa mantener el mismo valor en euros.",
+     "body": "Una criptomoneda no tiene un precio fijo. Vale lo que alguien pague por ella en cada momento.\n\nSi el precio baja un 15 %, Lucía tiene **las mismas unidades**, pero valen menos euros.",
+     "takeaway": "Las mismas unidades pueden valer menos euros.",
      "figure": {
       "kind": "line",
-      "caption": "Valor de la compra de Lucía durante una semana (ejemplo inventado)",
+      "caption": "Ejemplo inventado",
       "values": [
        100,
        108,
@@ -558,35 +525,35 @@
     },
     {
      "type": "numeric",
-     "title": "Calcula el valor nuevo",
-     "body": "Lucía compra una criptomoneda por 200 €. Al día siguiente el precio baja un 15 %. ¿Cuántos euros valen ahora sus unidades?",
+     "title": "¿Cuánto vale ahora?",
+     "body": "Lucía compra por 200 €. Al día siguiente el precio baja un 15 %. ¿Cuántos euros vale lo que tiene?",
      "answer": 170,
      "unit": "€",
      "tolerance": 0.5,
      "calculator": true,
-     "hint": "Calcula primero el 15 % de 200 € y réstalo.",
-     "explanation": "El 15 % de 200 € son 30 €. 200 − 30 = 170 €. Lucía conserva las mismas unidades, pero ahora valen 170 €."
+     "hint": "Calcula el 15 % de 200 € y réstalo.",
+     "explanation": "El 15 % de 200 € son 30 €. 200 − 30 = 170 €."
     },
     {
      "type": "learn",
      "title": "Sin garantía si algo falla",
-     "body": "Si una plataforma de criptomonedas quiebra o te roban el acceso, el fondo de garantía de depósitos **no te cubre**: no es un depósito bancario.\n\nPor eso, antes de comprar, hay que asumir que el dinero que pones puede perderse en parte o del todo.",
-     "takeaway": "Las criptomonedas no tienen la garantía de los depósitos.",
+     "body": "Si una plataforma de cripto quiebra o te roban el acceso, el fondo de garantía **no te cubre**.\n\nAntes de comprar, asume que puedes perder parte o todo el dinero que pongas.",
+     "takeaway": "La cripto no tiene la garantía de los depósitos.",
      "figure": {
       "kind": "timeline",
-      "caption": "Qué pasa si una plataforma quiebra (ejemplo inventado)",
+      "caption": "Ejemplo inventado",
       "events": [
        {
         "when": "Día 1",
-        "label": "La plataforma deja de permitir retiradas"
+        "label": "No deja sacar dinero"
        },
        {
         "when": "Día 3",
-        "label": "Se declara en quiebra"
+        "label": "Quiebra"
        },
        {
         "when": "Meses después",
-        "label": "Los clientes reclaman como acreedores, sin garantía de recuperar todo",
+        "label": "Los clientes reclaman, sin garantía de cobrar",
         "highlight": true
        }
       ]
@@ -595,18 +562,17 @@
     {
      "type": "choice",
      "title": "Corrige a Marcos",
-     "body": "Marcos ha escrito tres frases. Cada una tiene una palabra que la hace falsa.",
+     "body": "Cada frase tiene una palabra equivocada.",
      "activity": {
       "kind": "repair",
-      "instruction": "Elige la palabra que hace correcta cada frase.",
+      "instruction": "Elige la palabra correcta.",
       "rows": [
        {
-        "label": "El fondo de garantía cubre siempre las criptomonedas.",
+        "label": "El fondo de garantía cubre siempre la cripto.",
         "wrongWord": "siempre",
         "options": [
          "no",
-         "también",
-         "casi siempre"
+         "también"
         ],
         "answer": 0
        },
@@ -615,67 +581,47 @@
         "wrongWord": "unidades",
         "options": [
          "valor en euros",
-         "la clave",
-         "el registro"
-        ],
-        "answer": 0
-       },
-       {
-        "label": "Un saldo en bitcoin es una deuda de mi banco.",
-        "wrongWord": "de mi banco",
-        "options": [
-         "de nadie",
-         "del Estado",
-         "de la plataforma"
+         "la clave"
         ],
         "answer": 0
        }
       ],
       "title": "Corrige a Marcos",
-      "prompt": "Marcos ha escrito tres frases. Cada una tiene una palabra que la hace falsa."
+      "prompt": "Cada frase tiene una palabra equivocada."
      },
-     "hint": "En cada frase, piensa en qué cambia y qué no: unidades, valor y quién debe algo.",
-     "explanation": "El fondo de garantía no cubre criptomonedas. Si el precio baja, pierdes valor en euros, no unidades. Y un saldo en bitcoin no es una deuda de nadie.",
+     "hint": "Distingue entre unidades y valor en euros.",
+     "explanation": "El fondo no cubre la cripto. Si el precio baja, pierdes valor en euros, no unidades.",
      "options": [
       {
        "text": "no"
       },
       {
        "text": "también"
-      },
-      {
-       "text": "casi siempre"
       }
      ],
      "answer": 0
     },
     {
      "type": "learn",
-     "title": "Entonces, ¿son dinero?",
-     "body": "Una criptomoneda puede usarse para pagar si la otra persona la acepta. Pero en España casi nadie fija precios en bitcoin y su valor cambia demasiado para usarla como el euro.\n\nPor eso muchas personas la ven más como un **activo arriesgado** que como dinero del día a día.",
-     "takeaway": "Se puede pagar con cripto, pero su precio variable la hace poco práctica como dinero diario.",
+     "title": "Entonces, ¿es dinero?",
+     "body": "Puedes pagar con cripto si la otra persona la acepta. Pero casi nadie pone precios en bitcoin y su valor cambia demasiado.\n\nPor eso muchas personas la ven como un **activo arriesgado**, no como dinero del día a día.",
+     "takeaway": "Se puede pagar con cripto, pero es poco práctica como dinero diario.",
      "figure": {
       "kind": "table",
-      "caption": "Las tres funciones del dinero",
       "headers": [
-       "Función",
+       "Para…",
        "Euro",
        "Bitcoin"
       ],
       "rows": [
        [
         "Pagar",
-        "Lo acepta todo el mundo",
-        "Solo quien quiera"
-       ],
-       [
-        "Medir precios",
-        "Precios en €",
-        "Casi nadie fija precios en BTC"
+        "Casi siempre",
+        "Si te lo aceptan"
        ],
        [
         "Guardar valor",
-        "Estable a corto plazo",
+        "Estable",
         "Muy variable"
        ]
       ]
@@ -683,32 +629,28 @@
     },
     {
      "type": "choice",
-     "title": "Elige la pregunta correcta",
-     "body": "Lee la respuesta de una experta y elige qué le preguntaron.",
+     "title": "¿Qué le preguntaron?",
+     "body": "Una experta responde así:",
      "activity": {
       "kind": "reverse",
-      "instruction": "Elige la pregunta que encaja con esta respuesta.",
-      "response": "«Puedes usarla para pagar si te la aceptan, pero su precio cambia tanto que pocas tiendas fijan precios con ella.»",
+      "instruction": "Elige la pregunta.",
+      "response": "«Se puede, pero su precio cambia tanto que pocas tiendas la usan.»",
       "options": [
-       "¿Funciona bien bitcoin como dinero del día a día?",
-       "¿Cuántos bitcoins existirán como máximo?",
-       "¿Quién guarda el registro de bitcoin?"
+       "¿Sirve bitcoin para pagar en el día a día?",
+       "¿Cuántos bitcoins habrá como máximo?"
       ],
       "answer": 0,
-      "title": "Elige la pregunta correcta",
-      "prompt": "Lee la respuesta de una experta y elige qué le preguntaron."
+      "title": "¿Qué le preguntaron?",
+      "prompt": "Una experta responde así:"
      },
-     "hint": "La respuesta habla de pagar en tiendas y de precios. ¿Qué pregunta trata ese tema?",
-     "explanation": "La respuesta explica que se puede pagar pero que es poco práctico como dinero diario por su volatilidad. Eso responde a si funciona como dinero del día a día.",
+     "hint": "La respuesta habla de tiendas y de precios.",
+     "explanation": "Explica que se puede pagar, pero que es poco práctico por lo que cambia su precio.",
      "options": [
       {
-       "text": "¿Funciona bien bitcoin como dinero del día a día?"
+       "text": "¿Sirve bitcoin para pagar en el día a día?"
       },
       {
-       "text": "¿Cuántos bitcoins existirán como máximo?"
-      },
-      {
-       "text": "¿Quién guarda el registro de bitcoin?"
+       "text": "¿Cuántos bitcoins habrá como máximo?"
       }
      ],
      "answer": 0

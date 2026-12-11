@@ -1,0 +1,39 @@
+/* Formato limpio de lección (prueba en Cripto 1 y 2): menos capas de texto y letra más grande.
+   Se activa con lesson.clean y solo afecta a la pantalla de la lección. */
+#brote-preview#brote-preview .br-clean{--clean-text:19px}
+#brote-preview#brote-preview .br-clean .br-lesson-top{margin-bottom:22px}
+#brote-preview#brote-preview .br-clean .br-story{margin:0 0 26px;padding-left:66px}
+#brote-preview#brote-preview .br-clean .br-story>p{font-size:17px;line-height:1.45;font-weight:600}
+#brote-preview#brote-preview .br-clean h2{font-size:28px;line-height:1.2;margin:0 0 12px;letter-spacing:-.2px}
+#brote-preview#brote-preview .br-clean .br-body{font-size:var(--clean-text);line-height:1.55;font-weight:500;margin:0 0 22px;color:var(--br-ink)}
+#brote-preview#brote-preview .br-clean .br-body strong{font-weight:800;color:var(--br-ink)}
+/* El título ya dice qué hacer: fuera instrucciones repetidas. */
+#brote-preview#brote-preview .br-clean :is(.br-ex-instruction,.br-select-instruction){display:none}
+#brote-preview#brote-preview .br-clean .br-new-exercise{margin-top:0}
+/* Opciones grandes y fáciles de tocar. */
+#brote-preview#brote-preview .br-clean :is(.br-choice,.br-ex-card,.br-ex-cell,.br-ex-node,.br-order-row){font-size:18px;line-height:1.35;font-weight:600;padding:16px 16px;min-height:58px}
+#brote-preview#brote-preview .br-clean .br-new-exercise :is(button,select,label,p,span,li){font-size:18px;line-height:1.35}
+#brote-preview#brote-preview .br-clean .br-new-exercise button{min-height:54px}
+#brote-preview#brote-preview .br-clean .br-match-row label{font-size:18px;font-weight:700;margin-bottom:8px;display:block}
+#brote-preview#brote-preview .br-clean .br-match-row select{font-size:18px;min-height:56px}
+#brote-preview#brote-preview .br-clean .br-match-row .br-note:empty{display:none}
+#brote-preview#brote-preview .br-clean .br-number-wrap input{font-size:24px}
+#brote-preview#brote-preview .br-clean .br-number-wrap+.br-note{display:none}
+/* Gráficos: menos marco y texto legible. */
+#brote-preview#brote-preview .br-clean .br-activity{margin-top:4px}
+#brote-preview#brote-preview .br-clean .br-visual{font-size:16px;border:0;padding:0;background:none;box-shadow:none}
+#brote-preview#brote-preview .br-clean .br-visual :is(li,td,th,p,span,div){font-size:16px;line-height:1.4}
+#brote-preview#brote-preview .br-clean .br-visual :is(h3,h4,strong,th){font-size:17px}
+#brote-preview#brote-preview .br-clean .br-viz-title{font-size:14px;color:var(--br-muted)}
+#brote-preview#brote-preview .br-clean .br-feedback :is(strong,p){font-size:18px;line-height:1.45}
+#brote-preview#brote-preview .br-clean .br-actions{margin-top:26px}
+#brote-preview#brote-preview .br-clean .br-action-row .br-link{font-size:16px}
+#brote-preview#brote-preview .br-clean .br-new-exercise legend{font-size:18px;line-height:1.35;font-weight:700;color:var(--br-ink);padding:0 4px;margin-bottom:6px}
+#brote-preview#brote-preview .br-clean .br-new-exercise fieldset{padding:14px 12px 12px}
+/* Etiquetas repetidas: se ocultan a la vista, pero siguen ahí para los lectores de pantalla. */
+#brote-preview#brote-preview .br-clean :is(.br-ex-repair label>span,.br-slider-label){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#brote-preview#brote-preview .br-clean .br-ex-repair>div>p:first-child{font-size:19px;font-weight:600;color:var(--br-ink)}
+#brote-preview#brote-preview .br-clean .br-ex-note{font-size:16px;color:var(--br-muted)}
+#brote-preview#brote-preview .br-clean .br-ex-answer{font-size:19px;line-height:1.45;font-weight:600}
+#brote-preview#brote-preview .br-clean .br-ex-repair label.br-ex-cell{padding:0;border:0;background:none;min-height:0}
+#brote-preview#brote-preview .br-clean .br-ex-repair select{width:100%;font-size:18px;min-height:54px}

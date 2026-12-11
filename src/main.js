@@ -66,6 +66,7 @@ import * as technicalCharts from './technical-charts.js';
 import {renderCalculator,mountCalculator} from './exercise-calculator.js';
 import {isCryptoFigure,renderCryptoFigure} from './crypto-visuals.js';
 import './crypto-visuals.css';
+import './clean-lesson.css';
 import '@fontsource-variable/nunito';
 import '@fontsource-variable/baloo-2';
 import '@fontsource-variable/rubik';

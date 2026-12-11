@@ -100,7 +100,7 @@ export function compileWorld(number,src){
   if(plainChoice>1)fail(where+' has more than one plain multiple-choice question');
   if(figures<2)fail(where+` has ${figures} visuals; needs at least 2 (figures in steps or explore options)`);
   return {id,title:l.title,short:l.short||l.title,subtitle:l.subtitle||src.world.title,summary:l.summary,takeaway:l.takeaway,minutes:l.minutes||5,
-   prerequisites:id===START?[]:[id-1],story:{scene:l.scene||l.title,text:l.hook||l.takeaway},editorialRevision:REVISION,steps};
+   prerequisites:id===START?[]:[id-1],story:{scene:l.scene||l.title,text:l.hook||l.takeaway},editorialRevision:l.revision||REVISION,...(l.clean?{clean:true}:{}),steps};
  });
  if(kindsInWorld.size<10)fail(`${W} uses ${kindsInWorld.size} exercise kinds overall; needs at least 10 of: ${[...PLAIN,...Object.keys(FORMAT_LABELS)].join(', ')}`);
  if(answerSlots.length>=6){const counts=answerSlots.reduce((m,a)=>(m[a]=(m[a]||0)+1,m),{});const top=Math.max(...Object.values(counts));if(top/answerSlots.length>0.5)fail(`${W}: correct answers are too predictable (${top} of ${answerSlots.length} in the same position)`);}
