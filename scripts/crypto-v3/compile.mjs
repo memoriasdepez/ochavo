@@ -3,7 +3,7 @@
 import {validateActivity,FORMAT_LABELS} from '../../src/exercise-formats.js';
 import {isCryptoFigure,validateCryptoFigure} from '../../src/crypto-visuals.js';
 
-export const START=1750, WORLD_START=175, REVISION='crypto-v3-2026-12';
+export const START=1750, WORLD_START=175, REVISION='crypto-v3-2026-12-limpio';
 const ROW=['classify','truth','repair','table','diagram'],ORDER=['sort','build'],LIST=['all','grid','differences'],CHOICE=['intruder','hotspot','sequence','audio','reverse','clues'];
 const PLAIN=['choice','multi','match','order','numeric'];
 const BANNED=[/busca qué dato/i,/justifica tu respuesta/i,/lorem/i,/\bTODO\b/,/situación inventada para aprender/i,/\bXXX\b/];
@@ -100,7 +100,7 @@ export function compileWorld(number,src){
   if(plainChoice>1)fail(where+' has more than one plain multiple-choice question');
   if(figures<2)fail(where+` has ${figures} visuals; needs at least 2 (figures in steps or explore options)`);
   return {id,title:l.title,short:l.short||l.title,subtitle:l.subtitle||src.world.title,summary:l.summary,takeaway:l.takeaway,minutes:l.minutes||5,
-   prerequisites:id===START?[]:[id-1],story:{scene:l.scene||l.title,text:l.hook||l.takeaway},editorialRevision:l.revision||REVISION,...(l.clean?{clean:true}:{}),steps};
+   prerequisites:id===START?[]:[id-1],story:{scene:l.scene||l.title,text:l.hook||l.takeaway},editorialRevision:REVISION,clean:true,steps};
  });
  if(kindsInWorld.size<10)fail(`${W} uses ${kindsInWorld.size} exercise kinds overall; needs at least 10 of: ${[...PLAIN,...Object.keys(FORMAT_LABELS)].join(', ')}`);
  if(answerSlots.length>=6){const counts=answerSlots.reduce((m,a)=>(m[a]=(m[a]||0)+1,m),{});const top=Math.max(...Object.values(counts));if(top/answerSlots.length>0.5)fail(`${W}: correct answers are too predictable (${top} of ${answerSlots.length} in the same position)`);}
