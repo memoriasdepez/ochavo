@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Base adaptive icon for Android 8 through 12L. Android 13 adds a themed layer. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/brote_lime" />
+    <background android:drawable="@drawable/ochavo_background" />
     <foreground android:drawable="@drawable/brote_mark" />
 </adaptive-icon>

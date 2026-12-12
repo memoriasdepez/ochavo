@@ -19,3 +19,9 @@ src/content/technical-curriculum-v1.json filter=lfs diff=lfs merge=lfs -text
 
 # Short synthesized cues ship with every checkout, including CI without LFS.
 public/sounds/*.wav -filter -diff -merge -text
+
+# These small app icons are required by native builds, including CI without LFS.
+ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png -filter -diff -merge -text
+ios/App/App/Assets.xcassets/BrandMark.imageset/viruta-mark.png -filter -diff -merge -text
+assets/brand/icono-google-play-512.png -filter -diff -merge -text
+android/app/src/main/res/drawable-xxxhdpi/brote_mark.png -filter -diff -merge -text

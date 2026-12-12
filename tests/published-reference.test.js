@@ -22,8 +22,8 @@ test('the rebuilt curriculum and all 175 world payloads reproduce the published 
   assert.deepEqual(slot(actual,'br-reading-support'),expectedSlot(expected,'br-reading-support'),'Published metadata: br-reading-support');
   // December 2026: Acciones, ETFs and Análisis técnico moved to the clean format. Only their steps
   // and revision change; ids, titles, order and prerequisites stay as published.
-  const cleanLesson=l=>/\+limpio-2026-12$/.test(l?.editorialRevision||'');
-  const withoutClean=list=>list.map(l=>{if(!cleanLesson(l))return l;const {steps,editorialRevision,...rest}=l,before=editorialRevision.replace(/\+?limpio-2026-12$/,'');return before?{...rest,editorialRevision:before}:rest;});
+  const cleanLesson=l=>/\+limpio-2026-12(?:\+texto-0364)?$/.test(l?.editorialRevision||'');
+  const withoutClean=list=>list.map(l=>{if(!cleanLesson(l))return l;const {steps,editorialRevision,...rest}=l,before=editorialRevision.replace(/\+?limpio-2026-12(?:\+texto-0364)?$/,'');return before?{...rest,editorialRevision:before}:rest;});
   const cleanIds=new Set(slot(actual,'br-invest-lessons').filter(cleanLesson).map(l=>l.id));
   assert.deepEqual(withoutClean(slot(actual,'br-invest-lessons').slice(0,1750)),expectedSlot(expected,'br-invest-lessons').map(l=>{if(!cleanIds.has(l?.id))return l;const {steps,...rest}=l;return rest;}),'Published metadata: br-invest-lessons');
   assert.deepEqual(slot(actual,'br-exams').slice(0,175),expectedSlot(expected,'br-exams'),'Published metadata: br-exams');
@@ -51,7 +51,7 @@ test('the rebuilt curriculum and all 175 world payloads reproduce the published 
 test('current lesson and exam copy addresses the learner without named characters and preserves grading',()=>{
   const course=slot(text('index.html'),'br-course');
   const current=new Set(course.tracks.flatMap(track=>track.groupIds));
-  const names=/\b(?:Luc[ií]a|Marcos|Pablo|Raúl|Nora|Óscar|Marta|Dani|Paula|Ana|Sara|Alejandro|Eva|Javier|Carla)\b/u;
+  const names=/\b(?:Luc[ií]a|Clara|Marcos|Pablo|Raúl|Nora|Óscar|Marta|Dani|Paula|Ana|Sara|Alejandro|Eva|Javier|Carla)\b/u;
   // Test decoded strings separately so a name after an escaped newline is still detected.
   function checkText(data,where){
     if(typeof data==='string')assert.doesNotMatch(data,names,where);
@@ -71,5 +71,18 @@ test('current lesson and exam copy addresses the learner without named character
   for(const track of course.tracks)assert.doesNotMatch(track.story,names);
   for(const name of ['stocks-v2','etfs-v2','crypto-v3','technical-v1']){
     checkText(JSON.parse(text('src/content/cases-'+name+'.json')),'Character in cases '+name);
+  }
+});
+
+test('0.36.4 restarts only the 231 revised lessons and leaves exam drafts intact',()=>{
+  const html=text('index.html');
+  const lessons=slot(html,'br-invest-lessons');
+  const revised=lessons.filter(l=>l.editorialRevision?.endsWith('+texto-0364'));
+  assert.equal(revised.length,231);
+  assert.ok(revised.some(l=>l.id===498));
+  assert.ok(!slot(html,'br-exams').some(e=>e.editorialRevision?.endsWith('+texto-0364')));
+  for(const w of slot(html,'br-course').worldFiles){
+    for(const lesson of JSON.parse(text('public'+w.url)).lessons)
+      assert.equal(lesson.editorialRevision,lessons[lesson.id].editorialRevision);
   }
 });

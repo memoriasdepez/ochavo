@@ -16,6 +16,23 @@ const lessons=parts.flatMap(p=>p.lessons),exams=parts.flatMap(p=>p.exams),groups
 applyExerciseVariety(lessons,[...await read('exercise-variety'),...await read('stocks-variety-v2'),...await read('etfs-variety-v2'),...await read('crypto-variety-v2')]);
 // Formato limpio (diciembre de 2026): última etapa de Acciones, ETFs y Análisis técnico.
 applyCleanCourses(lessons,await loadCleanWorlds(),exams);
+// Only lessons edited since 0.36.3 invalidate an unfinished attempt. IDs and rewards stay stable.
+const revisedLessons0364=[
+  450,451,452,453,454,455,456,457,458,459,460,461,462,463,464,465,466,467,
+  468,469,470,471,472,473,474,475,476,477,478,479,480,481,482,483,484,485,
+  486,487,488,489,490,491,492,493,494,495,496,497,498,499,500,501,502,503,
+  504,505,506,507,508,509,511,514,521,523,524,526,533,542,547,558,575,579,
+  583,591,592,618,621,623,627,628,631,637,641,663,664,667,671,672,677,683,
+  697,732,737,744,747,758,762,807,816,826,831,833,834,841,842,843,847,848,
+  864,866,867,880,896,899,926,931,932,943,953,956,958,959,960,964,965,978,
+  988,992,998,999,1014,1015,1025,1027,1042,1045,1052,1058,1059,1065,1066,1071,1085,1094,
+  1122,1136,1144,1450,1451,1467,1482,1483,1484,1485,1496,1500,1510,1520,1523,1531,1534,1544,
+  1545,1551,1563,1565,1567,1572,1581,1584,1590,1593,1595,1597,1600,1603,1604,1620,1632,1636,
+  1637,1651,1660,1665,1672,1676,1677,1680,1683,1687,1691,1699,1701,1706,1713,1714,1733,1734,
+  1735,1744,1751,1753,1755,1756,1764,1773,1774,1800,1803,1816,1819,1826,1833,1835,1842,1857,
+  1862,1865,1895,1915,1924,1931,1944,1956,1963,1965,1967,1973,2007,2014,2035,
+];
+for(const id of revisedLessons0364)lessons[id].editorialRevision+='+texto-0364';
 const caseParts=await Promise.all(CASE_PARTS.map(read));
 const cases=caseParts.flatMap(part=>part.cases);
 // Only the catalogue is public. Full explanations and answer keys live in protected Firestore documents.

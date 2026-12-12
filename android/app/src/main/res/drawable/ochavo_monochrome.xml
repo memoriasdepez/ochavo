@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed launchers use alpha only. Keep the rim, eye, wink and smile as cutouts. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1024" android:viewportHeight="1024">
+    <group android:pivotX="512" android:pivotY="512" android:rotation="-9"
+        android:scaleX="0.667" android:scaleY="0.667">
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+            android:pathData="M512,70a428,441 0,1 0,0 882a428,441 0,1 0,0 -882Z
+                M512,139a355,355 0,1 0,0 710a355,355 0,1 0,0 -710Z
+                M512,189a305,305 0,1 0,0 610a305,305 0,1 0,0 -610Z
+                M512,398C466,346 420,323 366,323C288,323 234,378 234,452C234,526 289,582 366,582C422,582 467,546 512,490C557,546 602,582 658,582C735,582 790,526 790,452C790,378 736,323 658,323C604,323 558,346 512,398Z
+                M479,442C445,397 407,372 366,372C318,372 284,407 284,452C284,498 319,532 366,532C410,532 442,492 479,442Z
+                M545,442C579,397 617,372 658,372C706,372 740,407 740,452C740,498 705,532 658,532C614,532 582,492 545,442Z
+                M338,429a27,27 0,0 1,54 0v50a27,27 0,0 1,-54 0Z
+                M632,429a27,27 0,0 1,54 0v50a27,27 0,0 1,-54 0Z
+                M394,640C372,620 400,584 426,604Q516,668 601,593C625,570 660,602 635,629Q524,733 394,640Z" />
+    </group>
+</vector>
