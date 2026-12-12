@@ -16,7 +16,6 @@
   --product-purple: light-dark(#eee5fd, #40354d);
   --product-focus: light-dark(#436b2a, #d4f89a);
   --product-error: light-dark(#883d29, #ffd0bd);
-  color-scheme: light dark;
   font: 600 16px/1.55 'Nunito Variable', 'Nunito', ui-rounded, system-ui, sans-serif;
   color: var(--product-ink);
 }

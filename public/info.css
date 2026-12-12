@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #f3f5ed;
   --paper: #fffef9;
   --ink: #223c2d;
@@ -53,10 +53,6 @@ p { margin-block: 0 16px; }
 .br-legal-button:hover { filter: brightness(.97); }
 .public-footer { display: flex; justify-content: space-between; gap: 12px; padding-block: 0 32px; color: var(--muted); font-size: .78rem; }
 .public-footer p { margin: 0; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #14221b; --paper: #1b2c22; --ink: #edf5e6; --muted: #b3c4ae; --line: #3b5140; --accent: #c9ed86; --link: #cfeda9; --soft: #2d4130; --focus: #efc65e; }
-  .public-nav a[aria-current] { color: #223c2d; }
-}
 @media (max-width: 780px) {
   .public-header, .public-layout, .public-footer { width: min(720px, calc(100% - 28px)); }
   .public-layout { grid-template-columns: 1fr; gap: 18px; padding-top: 0; }

@@ -49,7 +49,10 @@ async function withDocument(run) {
   }
   document = {body: new Element('body'), activeElement: null, createElement: tag => new Element(tag), getElementById: id => descendants(document.body).find(node => node.id === id)};
   for (const id of ['br-account-slot', 'br-sync-slot']) { const slot = new Element('div'); slot.id = id; document.body.append(slot); }
-  const values = {document, HTMLElement: Element, requestAnimationFrame: callback => callback()};
+  document.documentElement = new Element('html');
+  const storage = new Map();
+  const localStorage = {getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value)};
+  const values = {document, localStorage, HTMLElement: Element, requestAnimationFrame: callback => callback()};
   const prior = new Map(Object.keys(values).map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
   for (const [key, value] of Object.entries(values)) Object.defineProperty(globalThis, key, {configurable: true, writable: true, value});
   const all = () => descendants(document.body);
@@ -365,5 +368,29 @@ test('a failed logout reports the error and remains available for another attemp
     assert.ok(all().filter(node=>node.tagName==='BUTTON'&&node.textContent==='Cerrar sesión').every(node=>!node.disabled));
     await ui.logout();
     assert.equal(exits,2);
+  });
+});
+
+test('the dark theme requires an explicit choice and belongs to the signed-in account', async () => {
+  await withDocument(async ({input}) => {
+    const ui = mountAccountUI();
+    const login = uid => ui.update({ready: true, configured: true, user: {uid}});
+    login('first');
+    const toggle = input('dark-theme');
+    assert.equal(document.documentElement.dataset.theme, 'light');
+    toggle.checked = true;
+    toggle.dispatchEvent(new Event('change'));
+    assert.equal(document.documentElement.dataset.theme, 'dark');
+    ui.update({user: null});
+    assert.equal(document.documentElement.dataset.theme, 'light');
+    login('second');
+    assert.equal(toggle.checked, false);
+    login('first');
+    assert.equal(toggle.checked, true);
+    toggle.checked = false;
+    toggle.dispatchEvent(new Event('change'));
+    ui.update({user: null});
+    login('first');
+    assert.equal(document.documentElement.dataset.theme, 'light');
   });
 });

@@ -479,6 +479,29 @@ export function mountAccountUI(callbacks = {}) {
   identity.append(displayName, email, verificationLabel);
   profile.append(identity);
 
+  const themeCard = el("div", "br-account-card");
+  const themeLabel = el("label", "br-account-confirmation");
+  const darkTheme = el("input", "br-account-checkbox");
+  darkTheme.type = "checkbox";
+  darkTheme.id = `${prefix}-dark-theme`;
+  themeLabel.htmlFor = darkTheme.id;
+  themeLabel.append(darkTheme, el("span", "", "Usar tema oscuro"));
+  themeCard.append(el("h3", "br-account-subtitle", "Apariencia"), themeLabel,
+    el("p", "br-account-help", "Se guarda para tu cuenta en este dispositivo."));
+  profile.append(themeCard);
+
+  const themeKey = uid => "ochavo:theme:" + uid;
+  function applyTheme(dark) {
+    darkTheme.checked = dark;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  }
+  darkTheme.addEventListener("change", () => {
+    if (!view.user?.uid) return;
+    applyTheme(darkTheme.checked);
+    try { localStorage.setItem(themeKey(view.user.uid), darkTheme.checked ? "dark" : "light"); }
+    catch { /* The preference still applies for this session. */ }
+  });
+
   function profileAction(label, name, box = notices) {
     const node = button(label);
     control(node, () => locked() || (name !== 'onLogout' && !canUseAccount()) || !view.user || !available(name) || (name === 'onRetrySync' && view.status === 'deletion-pending'));
@@ -675,7 +698,14 @@ export function mountAccountUI(callbacks = {}) {
     const priorEmail = string(view.user?.email);
     const priorSignedIn = Boolean(view.user);
     const priorRequired = Boolean(view.accessRequired);
+    const priorUid = view.user?.uid;
     view = { ...view, ...next };
+    if (priorUid !== view.user?.uid) {
+      let dark = false;
+      try { dark = Boolean(view.user?.uid) && localStorage.getItem(themeKey(view.user.uid)) === "dark"; }
+      catch { /* Use the default when browser storage is unavailable. */ }
+      applyTheme(dark);
+    }
     if (view.accessRequired) gateReleasePending = false;
     else if (priorRequired) gateReleasePending = true;
     if (priorSignedIn !== Boolean(view.user) || priorEmail !== string(view.user?.email)) {
