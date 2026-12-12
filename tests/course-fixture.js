@@ -26,6 +26,9 @@ export function fullCourseTestData({previousRevision=false,beforeClean=false}={}
    data['br-exams'][payload.exam.id]=payload.exam;
  }
  if(beforeClean){
+   // The pre-clean fixtures also predate the second-person wording of the exams.
+   const originalExams=COURSE_PARTS.flatMap(name=>JSON.parse(readFileSync(new URL('src/content/'+name+'.json',app),'utf8')).exams);
+   for(const exam of originalExams)if(exam.id<175)data['br-exams'][exam.id]=exam;
    const before=lessonsBeforeClean(),all=data['br-invest-lessons'];
    for(const [i,lesson] of all.entries())if(lesson?.clean&&lesson.id<1750)all[i]=before[lesson.id];
  }

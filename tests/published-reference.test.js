@@ -47,3 +47,23 @@ test('the rebuilt curriculum and all 175 world payloads reproduce the published 
     assert.equal(text('public/'+path),text((revision.worldFiles[world.id]?continuity:reference)+path),'Published world '+world.id);
   }
 });
+
+test('current lesson and exam copy addresses the learner without named characters and preserves grading',()=>{
+  const course=slot(text('index.html'),'br-course');
+  const current=new Set(course.tracks.flatMap(track=>track.groupIds));
+  const names=/\b(?:Luc[ií]a|Marcos|Pablo|Raúl|Nora|Óscar|Marta|Dani|Paula|Ana|Sara|Alejandro|Eva|Javier|Carla)\b/u;
+  const keys=step=>[step.type,step.answer,step.answers,step.tolerance,step.reviewLesson];
+  const originals=expectedSlot(text(reference+'index.html'),'br-course').worldFiles;
+  for(const file of course.worldFiles.filter(w=>current.has(w.id))){
+    const world=JSON.parse(text('public'+file.url));
+    assert.doesNotMatch(JSON.stringify(world),names,'Character in world '+file.id);
+    if(file.id<175){
+      const exam=JSON.parse(text('public'+originals[file.id].url)).exam;
+      assert.deepEqual(world.exam.steps.map(keys),exam.steps.map(keys),'Exam scoring '+file.id);
+    }
+  }
+  for(const track of course.tracks)assert.doesNotMatch(track.story,names);
+  for(const name of ['stocks-v2','etfs-v2','crypto-v3','technical-v1']){
+    assert.doesNotMatch(text('src/content/cases-'+name+'.json'),names,'Character in cases '+name);
+  }
+});

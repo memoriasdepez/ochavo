@@ -26,7 +26,7 @@ export default {track:'etfs',world:96,lessons:[
   {"type":"learn","title":"Repartir no crea dinero","body":"Cuando un fondo reparte, ese dinero **sale del fondo**. Si nada más cambia, el valor de la participación baja en lo que se ha pagado.\n\nNo es dinero extra: pasa del fondo a tu cuenta.","takeaway":"Tras un reparto, la participación vale menos."},
   {"type":"numeric","title":"¿Cuánto vale tras el reparto?","body":"Una participación vale 50 €. El fondo reparte 2 € por participación y nada más cambia.","answer":48,"unit":"€","tolerance":0.02,"calculator":true,"explanation":"Los 2 € salen del fondo: 50 − 2 = 48 €. Tienes 48 € invertidos y 2 € en tu cuenta.","hint":"El dinero repartido sale del valor de la participación."},
   {"type":"learn","title":"Elige según el destino","body":"Si quieres que los ingresos **sigan invertidos**, encaja la acumulación. Si quieres **cobrarlos**, la distribución.\n\nAntes de comprar, confirma qué hace con los ingresos la clase concreta que eliges.","takeaway":"Elige la clase según qué quieres hacer con los ingresos."},
-  {"type":"choice","title":"¿Qué clase le encaja a Eva?","body":"Eva quiere que los dividendos sigan invertidos sin cobrarlos.","options":[{"text":"Distribución"},{"text":"Acumulación"},{"text":"Da igual, son iguales"}],"answer":1,"explanation":"La acumulación reinvierte los ingresos dentro del fondo, que es lo que quiere Eva.","hint":"Eva no quiere cobrar nada en su cuenta."},
+  {"type":"choice","title":"¿Qué clase encaja con tu objetivo?","body":"Quieres que los dividendos sigan invertidos sin cobrarlos en tu cuenta.","options":[{"text":"Distribución"},{"text":"Acumulación"},{"text":"Da igual, son iguales"}],"answer":1,"explanation":"La clase de acumulación reinvierte los ingresos dentro del fondo, como buscas en este caso.","hint":"Quieres mantener el dinero dentro del fondo."},
   {"type":"learn","title":"Compara bien las dos clases","body":"Tras un reparto, la clase de distribución tiene **un precio menor**. Para compararlas, suma el dinero que pagó.\n\nAun así, los **impuestos** y los costes pueden hacer que sus resultados netos sean distintos.","takeaway":"Suma lo repartido antes de comparar precios."},
   {"type":"choice","title":"¿Verdadero o falso?","body":"Dos clases con la misma cartera. Una ha repartido y ahora tiene menor precio.","explanation":"El menor precio se debe al dinero pagado. Para comparar, hay que sumarlo.","hint":"¿Adónde fue el dinero que falta?","activity":{"kind":"truth","rows":[{"label":"Su menor precio prueba peor gestión.","options":["Verdadero","Falso"],"answer":1},{"label":"Hay que sumar el dinero que repartió.","options":["Verdadero","Falso"],"answer":0}],"instruction":"Verdadero o falso."}}
  ]},
@@ -46,7 +46,7 @@ export default {track:'etfs',world:96,lessons:[
   {"type":"learn","title":"Resta los costes aparte","body":"Si pagaste una comisión **fuera del saldo**, réstala al final.\n\nCon un total de 330 € (cobros incluidos), 300 € invertidos y 3 € de comisión aparte: 330 − 300 − 3 = **27 €**.","takeaway":"Resta las comisiones pagadas aparte."},
   {"type":"numeric","title":"¿Cuál es tu ganancia neta?","body":"Tu total final, cobros incluidos, es 330 €. Invertiste 300 € y pagaste 3 € de comisión fuera de ese total.","answer":27,"tolerance":0.02,"unit":"€","hint":"Resta al total lo invertido y la comisión.","explanation":"330 − 300 − 3 = 27 €. La comisión pagada aparte reduce la ganancia.","calculation":{"operation":"net","operands":[330,300,3]},"calculator":true},
   {"type":"learn","title":"Meter dinero no es ganar","body":"Si haces **aportaciones** después de empezar, el saldo sube, pero no por la inversión.\n\nPara calcular la ganancia, suma todo lo que has metido y réstalo del valor final.","takeaway":"Una aportación no es una ganancia."},
-  {"type":"choice","title":"¿Verdadero o falso?","body":"El saldo de Nora subió después de que ingresara 500 € más.","explanation":"Parte de la subida es el dinero que metió. Hay que separarlo para ver lo que ganó.","hint":"¿Qué parte del saldo puso la propia Nora?","activity":{"kind":"truth","rows":[{"label":"Toda la subida es ganancia.","options":["Verdadero","Falso"],"answer":1},{"label":"Hay que restar los 500 € que metió.","options":["Verdadero","Falso"],"answer":0}],"instruction":"Verdadero o falso."}},
+  {"type":"choice","title":"¿Verdadero o falso?","body":"Tu saldo subió después de que ingresaras 500 € más.","explanation":"Parte de la subida procede de tu ingreso. Sepáralo para calcular cuánto has ganado.","hint":"¿Qué parte del saldo aportaste tú?","activity":{"kind":"truth","rows":[{"label":"Toda la subida es ganancia.","options":["Verdadero","Falso"],"answer":1},{"label":"Debes restar los 500 € que ingresaste.","options":["Verdadero","Falso"],"answer":0}],"instruction":"Verdadero o falso."}},
   {"type":"learn","title":"¿Ya está descontado?","body":"Algunos costes **ya están dentro** del valor del fondo, como sus gastos corrientes. Otros, como la comisión del intermediario, se cobran **aparte**.\n\nResta solo los que no estén ya descontados.","takeaway":"No restes dos veces el mismo coste."},
   {"type":"choice","title":"¿Lo restas o no?","body":"Dos costes de tu inversión en un ETF.","explanation":"Los gastos del fondo ya están en su valor. La comisión del intermediario se paga aparte.","hint":"Busca cuál ya está dentro del valor final.","activity":{"kind":"classify","rows":[{"label":"Gastos del fondo","options":["Ya descontado","Restar aparte"],"answer":0},{"label":"Comisión del intermediario","options":["Ya descontado","Restar aparte"],"answer":1}],"instruction":"Clasifica cada coste."}}
  ]},
@@ -54,13 +54,13 @@ export default {track:'etfs',world:96,lessons:[
   {"type":"learn","title":"Ganancias que generan ganancias","body":"Si las ganancias **siguen invertidas**, también producen rendimientos. Es el **interés compuesto**.\n\nCada año, el cambio se aplica al saldo acumulado, no solo a lo que pusiste al principio.","takeaway":"Cada rendimiento se calcula sobre el saldo anterior."},
   {"type":"choice","title":"¿Verdadero o falso?","body":"Inviertes 100 € y el primer año ganas 10 €. No sacas nada.","explanation":"El segundo año el cambio se aplica a 110 €, porque la ganancia sigue invertida.","hint":"¿Cuánto hay invertido al empezar el segundo año?","activity":{"kind":"truth","rows":[{"label":"El segundo año se calcula sobre 110 €.","options":["Verdadero","Falso"],"answer":0},{"label":"El segundo año se calcula sobre 100 €.","options":["Verdadero","Falso"],"answer":1}],"instruction":"Verdadero o falso."}},
   {"type":"learn","title":"También con las pérdidas","body":"El interés compuesto funciona igual cuando hay **pérdidas**.\n\nEl dinero reinvertido queda expuesto a lo que pase después. Si el mercado cae, también cae.","takeaway":"Lo reinvertido sube y baja con el fondo."},
-  {"type":"choice","title":"¿Qué le pasa a Raúl?","body":"Raúl reinvierte un dividendo y después el mercado cae.","options":[{"text":"El dividendo está protegido"},{"text":"El dividendo también cae"},{"text":"Recupera la caída al reinvertir"}],"answer":1,"explanation":"Al reinvertirlo, el dividendo forma parte de la inversión y sufre la caída como el resto.","hint":"El dinero reinvertido ya está dentro del fondo."},
+  {"type":"choice","title":"¿Qué ocurre con tu dividendo?","body":"Reinviertes un dividendo y después el mercado cae.","options":[{"text":"El dividendo está protegido"},{"text":"El dividendo también cae"},{"text":"Recuperas la caída al reinvertir"}],"answer":1,"explanation":"Al reinvertirlo, el dividendo forma parte de la inversión y sufre la caída como el resto.","hint":"El dinero reinvertido ya está dentro del fondo."},
   {"type":"learn","title":"Una tasa fija es un supuesto","body":"Los ejemplos usan una **tasa fija**, como un 5 % cada año, para ver el mecanismo.\n\nEn la realidad, la rentabilidad cambia cada año y no se conoce de antemano. Es una hipótesis, no una promesa.","takeaway":"La tasa fija del ejemplo no es una promesa."},
   {"type":"multi","title":"¿Qué es cierto?","body":"Un simulador supone un 5 % anual durante 20 años. Marca dos.","options":[{"text":"Sirve para entender el mecanismo"},{"text":"Garantiza ese resultado"},{"text":"La rentabilidad real será distinta"}],"answers":[0,2],"explanation":"Una tasa fija ayuda a entender el efecto compuesto, pero la realidad varía cada año.","hint":"Un supuesto no es una promesa."},
   {"type":"learn","title":"Cómo se calcula","body":"Pasa la tasa a decimal y multiplica el capital por **1 + tasa**, una vez por cada año.\n\nCon 100 € al 10 %: 100 × 1,10 = 110 €; 110 × 1,10 = **121 €**.","takeaway":"Capital × (1 + tasa), una vez por año.","figure":{"kind":"flow","items":["Empiezas con 100 €","Año 1: 100 × 1,10 = 110 €","Año 2: 110 × 1,10 = 121 €"]}},
   {"type":"numeric","title":"¿Cuánto tienes a los 2 años?","body":"Inviertes 200 € con una tasa supuesta del 5 % anual, fija y sin costes, durante 2 años.","answer":220.5,"tolerance":0.02,"unit":"€","hint":"Multiplica 200 por 1,05 dos veces.","explanation":"200 × 1,05 = 210 €; 210 × 1,05 = 220,50 €. El segundo año ganas 10,50 €, no 10 €.","calculation":{"operation":"compound","operands":[200,5,2]},"calculator":true}
  ]},
- {id:966,title:"Cómo afectan los costes al resultado",steps:[
+ {id:966,summaryFromIntro:true,title:"Cómo afectan los costes al resultado",steps:[
   {"type":"learn","title":"Dentro o fuera del fondo","body":"Los costes reducen lo que conservas. Algunos **ya están dentro** del valor del fondo, como sus gastos anuales.\n\nOtros los cobra **aparte** el intermediario, como la comisión por comprar.","takeaway":"Unos costes están dentro del valor; otros, fuera."},
   {"type":"choice","title":"¿Dónde se cobra?","body":"Dos costes de un ETF.","explanation":"Los gastos anuales se descuentan del valor del fondo. La comisión de compra la cobra el intermediario.","hint":"¿Lo cobra el fondo o quien te vende?","activity":{"kind":"classify","rows":[{"label":"Gastos anuales del fondo","options":["Dentro del valor","Aparte"],"answer":0},{"label":"Comisión por comprar","options":["Dentro del valor","Aparte"],"answer":1}],"instruction":"Clasifica cada coste."}},
   {"type":"learn","title":"No restes dos veces","body":"Si una cifra dice «después de gastos del fondo», esos gastos **ya están restados**.\n\nSi los vuelves a restar, el resultado parece peor de lo que es. Resta solo lo que falta, como una comisión externa.","takeaway":"Un gasto ya descontado no se resta otra vez."},
@@ -84,7 +84,7 @@ export default {track:'etfs',world:96,lessons:[
   {"type":"learn","title":"Recuperar cuesta más","body":"Tras una caída, la subida se calcula sobre **menos dinero**.\n\nSi 100 € caen un 20 %, quedan 80 €. Una subida del 20 % sobre 80 € da 96 €, no 100 €.","takeaway":"Perder y ganar el mismo porcentaje no te devuelve al inicio."},
   {"type":"choice","title":"¿Verdadero o falso?","body":"Una inversión cae un 25 %.","explanation":"Tras caer un 25 %, la base es menor. Para volver al inicio hace falta subir más de un 25 %.","hint":"La subida se calcula sobre lo que queda.","activity":{"kind":"truth","rows":[{"label":"Con subir un 25 % vuelve al inicio.","options":["Verdadero","Falso"],"answer":1},{"label":"Necesita subir más de un 25 %.","options":["Verdadero","Falso"],"answer":0}],"instruction":"Verdadero o falso."}},
   {"type":"learn","title":"El tiempo ayuda, no asegura","body":"Un plazo largo da **tiempo para esperar** a que pase una caída.\n\nPero no garantiza recuperar una inversión concreta. Y si necesitas el dinero pronto, quizá tengas que vender en mal momento.","takeaway":"Más tiempo no garantiza recuperar."},
-  {"type":"choice","title":"¿Qué le pasa a Iván?","body":"Iván necesita el dinero el mes que viene, y su inversión acaba de caer.","options":[{"text":"Tiene poco margen para esperar"},{"text":"La inversión se recuperará antes"},{"text":"La caída no le afecta"}],"answer":0,"explanation":"Con poco plazo, quizá tenga que vender con pérdidas. Su necesidad no acelera la recuperación.","hint":"El mercado no sabe cuándo necesita Iván el dinero."},
+  {"type":"choice","title":"¿Qué margen tienes para esperar?","body":"Necesitas el dinero el mes que viene y tu inversión acaba de caer.","options":[{"text":"Tienes poco margen para esperar"},{"text":"La inversión se recuperará antes"},{"text":"La caída no te afecta"}],"answer":0,"explanation":"Con poco plazo, quizá tengas que vender con pérdidas. El mercado puede tardar en recuperarse.","hint":"La fecha de tu pago no determina cuándo se recuperará el mercado."},
   {"type":"learn","title":"Dos preguntas antes de invertir","body":"Antes de invertir, pregúntate **cuándo necesitarás el dinero** y **qué caída podrías soportar** sin tener que vender.\n\nLas respuestas te dicen cuánto riesgo puedes asumir.","takeaway":"Plazo y pérdida soportable guían el riesgo."},
   {"type":"multi","title":"¿Qué te preguntas antes?","body":"Vas a invertir en un ETF de acciones. Marca dos.","options":[{"text":"Cuándo necesitaré el dinero"},{"text":"Qué caída podría soportar"},{"text":"Cuánto subió ayer"}],"answers":[0,1],"explanation":"El plazo y la pérdida que puedes aguantar deciden el riesgo. La subida de ayer no.","hint":"Las preguntas son sobre ti, no sobre el precio."},
   {"type":"learn","title":"La subida que necesitas","body":"Divide la pérdida entre **100 menos la pérdida** y multiplica por 100.\n\nCon una caída del 20 %: 20 ÷ 80 × 100 = **25 %**. Esa es la subida que necesitas para volver al inicio.","takeaway":"Pérdida ÷ (100 − pérdida) × 100.","figure":{"kind":"flow","items":["Tienes 100 €","Caen un 20 %: quedan 80 €","Para volver a 100 €: +20 sobre 80","Subida necesaria: 25 %"]}},
@@ -100,4 +100,37 @@ export default {track:'etfs',world:96,lessons:[
   {"type":"learn","title":"Impuestos y fechas","body":"Aun con el mismo total, el resultado neto puede ser distinto.\n\nLos **impuestos** sobre los repartos, las fechas de pago y si reinviertes o no lo cobrado pueden cambiar lo que te queda.","takeaway":"Los impuestos pueden cambiar la comparación neta."},
   {"type":"choice","title":"¿Verdadero o falso?","body":"A y B suman 105 € cada uno. B pagó impuestos por su reparto.","explanation":"Antes de impuestos empatan. Los impuestos del reparto reducen lo que le queda a B.","hint":"Los impuestos restan del total.","activity":{"kind":"truth","rows":[{"label":"Después de impuestos, B puede quedar peor.","options":["Verdadero","Falso"],"answer":0},{"label":"Los impuestos no cambian nada.","options":["Verdadero","Falso"],"answer":1}],"instruction":"Verdadero o falso."}}
  ]}
-]};
+],
+ examCopy:{
+  2: {
+    "body": "Quieres que los ingresos sigan invertidos sin pasar por tu cuenta.\n\n¿Qué conclusión descartarías?"
+  },
+  4: {
+    "body": "Tu saldo subió después de que ingresaras más dinero.\n\n¿Qué error evitas al revisar los importes y las fechas de tus aportaciones?",
+    "options": [
+      {
+        "text": "Todo aumento del saldo procede de una rentabilidad positiva."
+      },
+      {
+        "text": "Debes separar tu aportación del resultado de la inversión."
+      }
+    ],
+    "explanation": "Tu saldo también sube cuando ingresas dinero. Antes de calcular la rentabilidad, separa tus aportaciones del resultado de la inversión."
+  },
+  5: {
+    "body": "Reinviertes un cobro y el mercado cae después.\n\n¿Qué conclusión descartarías?"
+  },
+  8: {
+    "body": "Necesitas disponer pronto del dinero de una inversión que ha caído.\n\n¿Qué conclusión descartarías?",
+    "options": [
+      {
+        "text": "El plazo disponible condiciona cuánto puedes esperar."
+      },
+      {
+        "text": "La necesidad de cobrar pronto hace que la inversión se recupere antes."
+      }
+    ],
+    "explanation": "Tu plazo condiciona cuánto puedes esperar. Aunque dispongas de más tiempo, no tienes garantizado recuperar el valor inicial."
+  }
+ }
+};

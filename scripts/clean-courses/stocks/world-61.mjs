@@ -100,4 +100,10 @@ export default {track:'stocks',world:61,lessons:[
   {"type":"learn","title":"Dos conclusiones separadas","body":"Escribe dos conclusiones: **cómo usa el capital** la empresa y si su precio es atractivo.\n\nAsí ningún indicador aislado se convierte en una orden automática de compra.","takeaway":"Separa la calidad del negocio y el precio."},
   {"type":"choice","title":"¿Qué datos revisas?","body":"Dos empresas tienen igual ROE; una usa mucha deuda y la otra, pocos activos.","options":[{"text":"Solo el ROE"},{"text":"ROIC, deuda y precio de cada una"},{"text":"Solo el beneficio total"}],"answer":1,"explanation":"El ROIC muestra la calidad del negocio, la deuda el riesgo y el precio si la compra es atractiva.","hint":"Busca la opción que cubre negocio, riesgo y precio."}
  ]}
-]};
+],
+ examCopy:{
+  4: {
+    "body": "Divides el beneficio neto después de intereses entre el capital financiado con deuda y patrimonio. Comparas ese porcentaje con el ROIC operativo después de impuestos.\n\n¿Qué revisarías antes de compararlos?"
+  }
+ }
+};

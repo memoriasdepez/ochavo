@@ -1,8 +1,6 @@
 // Mundo 18 · Cómo evaluar el valor y los riesgos de una criptomoneda
-// Hilo conductor: Lucía ya investigó Faro, un intercambio descentralizado inventado, en el
-// mundo 17. Ahora evalúa su token FARO: de dónde podría venir su demanda, cómo compara su
-// precio con la actividad, qué riesgos tiene y cuánto podría perder. Marcos quiere poner
-// mucho dinero. Faro, FARO, Brisa, BRIS y todas sus cifras son inventados para el curso.
+// Evalúas el valor y los riesgos de FARO tras investigar el proyecto en el mundo 17.
+// Faro, FARO, Brisa, BRIS y todas sus cifras son inventados para el curso.
 export default {
  world:{title:'Cómo evaluar el valor y los riesgos de una criptomoneda',short:'Evaluar valor y riesgos',sub:'Investigación y decisiones'},
  lessons:[
@@ -10,11 +8,11 @@ export default {
    title:'De dónde podría venir la demanda',
    summary:'Que una aplicación vaya bien no hace valioso a su token. Hay que ver qué recibe quien tiene el token y separar hechos, promesas y estimaciones.',
    takeaway:'Un proyecto útil no hace valioso a su token si este no recibe nada de ese uso.',
-   hook:'Faro cobra 600.000 € al mes en comisiones. Lucía se pregunta por qué alguien querría tener el token FARO.',
+   hook:'Faro cobra 600.000 € al mes en comisiones. ¿Qué ventajas tendrías por poseer el token FARO?',
    steps:[
     {type:'learn',title:'La aplicación no es el token',body:'Faro, la aplicación, cobra comisiones. FARO, el token, es otra cosa.\n\nLa pregunta clave: **¿qué recibe quien tiene el token cuando el proyecto crece?** Hoy, los titulares de FARO solo pueden votar. No reciben comisiones.',takeaway:'Pregunta siempre qué recibe el token del éxito del proyecto.',
      figure:{kind:'compare',caption:'Ejemplo inventado',columns:[{title:'Faro, la aplicación',tone:'good',items:['Cobra 600.000 € al mes','Usuarios que pagan']},{title:'FARO, el token',tone:'neutral',items:['Permite votar','Hoy no recibe comisiones']}]}},
-    {type:'choice',title:'¿Verdadero o falso?',body:'Marcos cree que, si a Faro le va bien, FARO subirá.',
+    {type:'choice',title:'¿Verdadero o falso?',body:'Si a Faro le va bien, ¿puedes dar por hecho que FARO subirá?',
      activity:{kind:'truth',instruction:'Marca cada frase.',rows:[{label:'Si Faro gana usuarios, FARO sube seguro.',options:['Verdadero','Falso'],answer:1},{label:'Un token puede no recibir nada de su protocolo.',options:['Verdadero','Falso'],answer:0}]},
      hint:'Separa lo que gana la aplicación de lo que recibe el token.',explanation:'Las comisiones de Faro no llegan a FARO. Por eso el éxito de la aplicación no garantiza que suba el token.'},
     {type:'learn',title:'De dónde sale la demanda',body:'La demanda de un token puede venir del **uso** (pagar comisiones), del staking, de servir de garantía, del voto, de recibir ingresos o de la pura especulación.\n\nCuanto más depende de la especulación, más frágil es.',takeaway:'La demanda que depende solo de la especulación es frágil.',
@@ -24,8 +22,8 @@ export default {
     {type:'learn',title:'Hecho, promesa o estimación',body:'Un **hecho**: FARO permite votar. Una promesa: «en 2027 repartiremos comisiones». Una estimación: «eso daría 1,2 millones al año».\n\nUna estimación construida sobre una promesa es doblemente incierta.',takeaway:'Separa lo que es hoy de lo que se promete y de lo que se calcula.',
      figure:{kind:'compare',caption:'Ejemplo inventado',columns:[{title:'Hecho',tone:'good',items:['Permite votar']},{title:'Promesa',tone:'neutral',items:['Reparto en 2027']},{title:'Estimación',tone:'bad',items:['1,2 M€ al año']}]}},
     {type:'choice',title:'¿Hecho, promesa o estimación?',body:'Frases sobre FARO.',
-     activity:{kind:'classify',instruction:'Elige el grupo de cada frase.',rows:[{label:'FARO permite votar propuestas',options:['Hecho','Promesa','Estimación'],answer:0},{label:'En 2027 repartirán comisiones, según el equipo',options:['Hecho','Promesa','Estimación'],answer:1},{label:'Eso daría 1,2 M€ al año, calcula un analista',options:['Hecho','Promesa','Estimación'],answer:2}]},
-     hint:'Lo que existe hoy es un hecho; lo que dicen que harán, una promesa.',explanation:'Votar es un hecho de hoy. El reparto es una promesa del equipo y la cifra del analista, una estimación sobre esa promesa.'},
+     activity:{kind:'classify',instruction:'Elige el grupo de cada frase.',rows:[{label:'FARO permite votar propuestas',options:['Hecho','Promesa','Estimación'],answer:0},{label:'En 2027 repartirán comisiones, según el equipo',options:['Hecho','Promesa','Estimación'],answer:1},{label:'Estimas que eso daría 1,2 M€ al año',options:['Hecho','Promesa','Estimación'],answer:2}]},
+     hint:'Lo que existe hoy es un hecho; lo que dicen que harán, una promesa.',explanation:'Votar es un hecho de hoy. El reparto es una promesa del equipo y tu cálculo, una estimación sobre esa promesa.'},
     {type:'learn',title:'Sigue el dinero',body:'De los 600.000 € que pagan los usuarios cada mes, 500.000 € van a los proveedores de liquidez y 100.000 € a la tesorería.\n\nLos titulares de FARO solo votan qué hacer con la tesorería. El vínculo con el token es **débil e indirecto**.',takeaway:'Hoy el uso de Faro llega a FARO de forma débil e indirecta.',
      figure:{kind:'flow',caption:'Ejemplo inventado',items:['Usuarios pagan 600.000 €','500.000 € a proveedores','100.000 € a la tesorería','Titulares de FARO votan su uso']}},
     {type:'choice',title:'¿Qué paso falta?',body:'El camino de las comisiones de Faro.',
@@ -37,7 +35,7 @@ export default {
    title:'Comparar capitalización con actividad',
    summary:'El precio de una unidad no dice si un token es caro. Se compara la capitalización con la actividad, con varias medidas y mirando la tendencia.',
    takeaway:'Compara la capitalización con la actividad, nunca el precio de una unidad.',
-   hook:'Marcos dice que FARO, a 0,60 €, está «barato» y BRIS, a 4 €, «caro». Lucía sospecha que así no se compara.',
+   hook:'Ves FARO a 0,60 € y BRIS a 4 €. ¿Puedes concluir que uno está barato y el otro caro?',
    steps:[
     {type:'learn',title:'El precio unitario engaña',body:'Lo que vale el conjunto es la **capitalización**: precio por unidades en circulación.\n\nFARO cuesta 0,60 € y circulan 200 millones: 120 millones de euros. BRIS cuesta 4 €, pero solo circulan 6 millones.',takeaway:'Un precio unitario bajo no significa que el token sea barato.',
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Token','Precio × unidades','Capitalización'],rows:[['FARO','0,60 € × 200 M','120 M€'],['BRIS','4 € × 6 M','?']]}},
@@ -55,7 +53,7 @@ export default {
      hint:'Divide 50 millones entre 25.000.',explanation:'50.000.000 ÷ 25.000 = 2.000 € por dirección activa: menos que FARO y BRIS.'},
     {type:'learn',title:'Un cociente no es un veredicto',body:'Un cociente bajo puede indicar que algo está barato o que el proyecto **se está apagando**.\n\nBRIS tiene el cociente más bajo, pero sus ingresos llevan seis meses cayendo. Mira la tendencia y no concluyas por una sola cifra.',takeaway:'Mira la tendencia, no una sola cifra.',
      figure:{kind:'line',caption:'Ejemplo inventado',values:[80,70,60,55,45,40],labels:['Jul','Ago','Sep','Oct','Nov','Dic'],unit:' mil €',marks:[{at:5,label:'La mitad que en julio'}]}},
-    {type:'choice',title:'¿Qué conclusión es errónea?',body:'Conclusiones de Lucía sobre FARO y BRIS.',
+    {type:'choice',title:'¿Qué conclusión es errónea?',body:'Evalúa tus conclusiones sobre FARO y BRIS.',
      activity:{kind:'intruder',instruction:'Toca la conclusión errónea.',options:['Hay que mirar si Brisa sigue cayendo','Las dos medidas cuentan cosas distintas','BRIS subirá seguro por su cociente'],answer:2},
      hint:'Una cifra sola no garantiza nada.',explanation:'Un cociente bajo no asegura subidas: los ingresos de Brisa caen. Las otras dos conclusiones son prudentes.'}
    ]
@@ -83,7 +81,7 @@ export default {
      hint:'Divide la capitalización entre los tokens en circulación.',explanation:'120 millones ÷ 300 millones = 0,40 €. Un tercio menos que hoy, sin que haya cambiado nada más.'},
     {type:'learn',title:'Quién recibe los tokens',body:'Importa **quién recibe los tokens y a qué precio** los consiguió.\n\nLos inversores de FARO entraron a 0,05 €: a 0,60 € multiplican por doce su dinero. El equipo los recibió gratis. Tienen motivos para vender parte.',takeaway:'Quien entró muy barato tiene motivos para vender.',
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Grupo','Pendientes','Precio de entrada'],rows:[['Inversores','125 M','0,05 €'],['Equipo','100 M','0 €'],['Tesorería','75 M','—']]}},
-    {type:'choice',title:'Corrige a Marcos',body:'Dos ideas de Marcos sobre la dilución.',
+    {type:'choice',title:'Corrige los errores',body:'Revisa dos ideas sobre la dilución.',
      activity:{kind:'repair',instruction:'Elige la expresión correcta.',rows:[{label:'La valoración diluida usa solo los tokens en circulación.',wrongWord:'solo los tokens en circulación',options:['todos los tokens que existirán','el precio máximo'],answer:0},{label:'Si entran más tokens y la demanda no cambia, el precio sube.',wrongWord:'sube',options:['se duplica','baja'],answer:1}]},
      hint:'Más unidades con la misma demanda se reparten el mismo valor.',explanation:'La valoración diluida cuenta todos los tokens. Y con más unidades y la misma demanda, el precio tiende a bajar.'}
    ]
@@ -92,7 +90,7 @@ export default {
    title:'Riesgo técnico',
    summary:'Un fallo en un contrato, en un oráculo o en un puente puede hundir un token. Quién puede cambiar el código y de qué piezas depende el proyecto importa tanto como el propio código.',
    takeaway:'Ninguna auditoría ni señal elimina el riesgo técnico; solo lo reduce.',
-   hook:'Marcos dice que Faro es seguro porque «nadie puede tocar el código». Pero Faro tiene una multifirma que puede cambiarlo.',
+   hook:'Lees que «nadie puede tocar el código» de Faro. ¿Qué implica que una multifirma permita cambiarlo?',
    steps:[
     {type:'learn',title:'Qué es el riesgo técnico',body:'El **riesgo técnico** es perder valor por un fallo tecnológico: un error en un contrato, un oráculo con precios falsos o un puente atacado.\n\nSi roban los depósitos de Faro, la confianza se hunde y FARO cae con ella.',takeaway:'Un fallo técnico puede hundir también el precio del token.',
      figure:{kind:'flow',items:['Error en un contrato de Faro','Un atacante saca fondos','Los usuarios retiran lo que queda','FARO se desploma']}},
@@ -110,7 +108,7 @@ export default {
      activity:{kind:'diagram',instruction:'Elige la pieza de cada función.',rows:[{label:'Da precios de mercado',options:['Oráculo','Puente','Red base'],answer:0},{label:'Trae tokens de otra red',options:['Oráculo','Puente','Red base'],answer:1},{label:'Registra las transacciones',options:['Oráculo','Puente','Red base'],answer:2}]},
      hint:'El oráculo informa, el puente conecta y la red registra.',explanation:'El oráculo da precios, el puente trae tokens de otra red y la red base registra todas las transacciones.'},
     {type:'learn',title:'Reducir no es eliminar',body:'Algunas señales **reducen** el riesgo técnico: auditorías recientes de todos los contratos, años sin incidentes graves, recompensas por fallos y espera para los cambios.\n\nNinguna lo elimina del todo.',takeaway:'Las buenas señales reducen el riesgo técnico, pero no lo eliminan.',
-     figure:{kind:'meter',caption:'Valoración de Lucía',label:'Riesgo técnico de Faro',min:0,max:100,value:60,zones:[{from:0,to:33,label:'Bajo',tone:'good'},{from:33,to:66,label:'Medio',tone:'warn'},{from:66,to:100,label:'Alto',tone:'bad'}]}},
+     figure:{kind:'meter',caption:'Tu valoración',label:'Riesgo técnico de Faro',min:0,max:100,value:60,zones:[{from:0,to:33,label:'Bajo',tone:'good'},{from:33,to:66,label:'Medio',tone:'warn'},{from:66,to:100,label:'Alto',tone:'bad'}]}},
     {type:'choice',title:'¿Qué reduce el riesgo técnico?',body:'Señales de un protocolo.',
      activity:{kind:'grid',instruction:'Marca todas las que ayudan.',options:['Auditoría reciente de todo','Tres años con mucho depositado','Una web de diseño profesional','Recompensas por encontrar fallos'],answers:[0,1,3]},
      hint:'El diseño de la web no dice nada del código.',explanation:'Auditorías completas, años sin incidentes y recompensas por fallos reducen el riesgo. Una web bonita no.'}
@@ -129,7 +127,7 @@ export default {
      hint:'Busca la noticia que hizo más difícil comprar o vender.',explanation:'La retirada por normativa movió el precio un 30 %. Las demás noticias apenas lo movieron.'},
     {type:'learn',title:'En Europa: MiCA',body:'En la UE, el **Reglamento MiCA** se aplica desde el 30 de diciembre de 2024. En España, desde el 1 de julio de 2026 solo pueden operar proveedores autorizados.\n\nSe comprueba en los registros de la CNMV y de ESMA. MiCA no garantiza ningún precio.',takeaway:'MiCA exige autorización, pero no garantiza el precio de nada.',
      figure:{kind:'table',headers:['MiCA sí…','MiCA no…'],rows:[['Exige autorización','Garantiza precios'],['Pide un libro blanco','Aprueba su contenido']]}},
-    {type:'choice',title:'¿Qué dice MiCA?',body:'Lo que ha entendido Lucía.',
+    {type:'choice',title:'¿Qué dice MiCA?',body:'Comprueba lo que has entendido.',
      activity:{kind:'truth',instruction:'Marca cada frase.',rows:[{label:'Sin autorización no se puede operar en España.',options:['Verdadero','Falso'],answer:0},{label:'Si la plataforma está autorizada, sus tokens no bajan.',options:['Verdadero','Falso'],answer:1}]},
      hint:'MiCA regula a quien presta servicios, no los precios.',explanation:'Desde el 1 de julio de 2026 hace falta autorización para operar en España. Pero estar autorizada no protege del precio.'},
     {type:'learn',title:'Qué llama la atención',body:'Atraen más a los supervisores las **promesas de beneficios** a los titulares, las monedas estables sin autorización y los servicios para ocultar operaciones.\n\nFARO promete repartir comisiones en 2027. Si lo hace, podría cambiar cómo lo tratan las normas.',takeaway:'Prometer beneficios a los titulares atrae a los supervisores.'},
@@ -138,15 +136,15 @@ export default {
      hint:'Busca el rasgo que da transparencia en vez de quitarla.',explanation:'El código abierto aporta transparencia. Prometer beneficios u ocultar operaciones atrae la atención de los supervisores.'},
     {type:'learn',title:'Los impuestos también cuentan',body:'En España, vender cripto por euros o **cambiarla por otra cripto** puede generar una ganancia que se declara en el IRPF. Pasarla entre dos monederos tuyos, no.\n\nLa ganancia es lo que obtienes menos lo que te costó, con comisiones.',takeaway:'Vender o cambiar cripto puede generar una ganancia que declarar.',
      figure:{kind:'table',headers:['Operación','¿Ganancia o pérdida?'],rows:[['Vender FARO por euros','Sí'],['Cambiar FARO por ETH','Sí'],['Pasarlo entre monederos tuyos','No']]}},
-    {type:'numeric',title:'¿Cuánto gana Lucía?',body:'Lucía compra 1.000 FARO a 0,60 € y paga 5 € de comisión. Después los vende a 0,90 € y paga otros 5 €. ¿Cuál es su ganancia, en euros?',answer:290,unit:'€',tolerance:0.5,calculator:true,
-     hint:'Resta lo que le costó, con comisión, a lo que obtiene al vender.',explanation:'Compra: 600 + 5 = 605 €. Venta: 900 − 5 = 895 €. Ganancia: 895 − 605 = 290 €.'}
+    {type:'numeric',title:'¿Cuánto ganas?',body:'Compras 1.000 FARO a 0,60 € y pagas 5 € de comisión. Después los vendes a 0,90 € y pagas otros 5 €. ¿Cuál es tu ganancia, en euros?',answer:290,unit:'€',tolerance:0.5,calculator:true,
+     hint:'Resta lo que te costó, con comisión, a lo que obtienes al vender.',explanation:'Compra: 600 + 5 = 605 €. Venta: 900 − 5 = 895 €. Ganancia: 895 − 605 = 290 €.'}
    ]
   },
   {
    title:'Riesgo de custodia',
    summary:'La custodia es quién controla las claves de tus tokens: una plataforma, tú o un contrato. Cada opción tiene su riesgo, y conviene no tenerlo todo en un solo sitio.',
    takeaway:'Saber quién controla tus claves es saber qué puede salir mal.',
-   hook:'Marcos guarda todos sus tokens en una sola plataforma «porque es más cómodo». Lucía no lo ve claro.',
+   hook:'Guardar todos tus tokens en una sola plataforma resulta cómodo. ¿Qué riesgos asumes?',
    steps:[
     {type:'learn',title:'Quién tiene las llaves',body:'La **custodia** responde a una pregunta: ¿quién controla las claves de tus tokens?\n\nEn una plataforma, ella: dependes de que sea solvente. En autocustodia, tú: nadie te congela, pero si pierdes la frase, nadie te ayuda.',takeaway:'Quien controla las claves decide qué puede salir mal.',
      figure:{kind:'compare',columns:[{title:'Plataforma',tone:'neutral',items:['Ella controla las claves','Riesgo: quiebra o bloqueo']},{title:'Autocustodia',tone:'neutral',items:['Tú controlas las claves','Riesgo: perder la frase']}]}},
@@ -155,30 +153,30 @@ export default {
      hint:'Pregúntate quién tenía las claves cuando pasó.',explanation:'La quiebra es riesgo de la plataforma. Perder la frase o firmar algo malicioso es riesgo de la autocustodia.'},
     {type:'learn',title:'Si la plataforma quiebra',body:'Si una plataforma quiebra, las retiradas se congelan y puedes tardar años en recuperar algo, quizá no todo.\n\nMiCA exige proteger los activos de los clientes, pero **no hay fondo de garantía** como el de los depósitos bancarios.',takeaway:'La cripto en una plataforma no tiene fondo de garantía.',
      figure:{kind:'flow',items:['Se congelan las retiradas','Un administrador revisa cuentas','Los clientes esperan años','Recuperan lo que haya']}},
-    {type:'choice',title:'Corrige a Marcos',body:'Dos ideas equivocadas sobre custodia.',
+    {type:'choice',title:'Corrige los errores',body:'Dos ideas equivocadas sobre custodia.',
      activity:{kind:'repair',instruction:'Elige la expresión correcta.',rows:[{label:'El fondo de garantía de depósitos cubre mis criptomonedas.',wrongWord:'cubre',options:['no cubre','duplica'],answer:0},{label:'Si pierdo mi frase, el soporte me la recupera.',wrongWord:'el soporte me la recupera',options:['la red me la envía','nadie puede recuperarla'],answer:1}]},
      hint:'En autocustodia no hay soporte; en cripto, no hay fondo de garantía.',explanation:'El fondo de garantía no cubre la cripto. Y en autocustodia nadie puede recuperar una frase perdida.'},
-    {type:'learn',title:'Reparte la custodia',body:'Igual que con los tokens, conviene no tenerlo todo en **un solo lugar**.\n\nLucía guarda un 30 % en una plataforma autorizada, otro 30 % en otra y el resto en su propio monedero. Si una falla, no lo pierde todo.',takeaway:'Repartir la custodia evita perderlo todo de golpe.',
-     figure:{kind:'compare',caption:'Ejemplo inventado',columns:[{title:'Marcos',tone:'bad',items:['100 % en una plataforma','Si quiebra, lo pierde todo']},{title:'Lucía',tone:'good',items:['30 % en la plataforma A','30 % en la plataforma B','40 % en su monedero']}]}},
-    {type:'choice',title:'Reparte como Lucía',body:'Lucía reparte 1.000 €: 30 %, 30 % y el resto en su monedero.',
+    {type:'learn',title:'Reparte la custodia',body:'Igual que con los tokens, conviene no tenerlo todo en **un solo lugar**.\n\nGuardas un 30 % en una plataforma autorizada, otro 30 % en otra y el resto en tu propio monedero. Si una falla, no lo pierdes todo.',takeaway:'Repartir la custodia evita perderlo todo de golpe.',
+     figure:{kind:'compare',caption:'Ejemplo inventado',columns:[{title:'Concentras',tone:'bad',items:['100 % en una plataforma','Si quiebra, lo pierdes todo']},{title:'Repartes',tone:'good',items:['30 % en la plataforma A','30 % en la plataforma B','40 % en tu monedero']}]}},
+    {type:'choice',title:'Reparte tus 1.000 €',body:'Reparte 1.000 €: 30 %, 30 % y el resto en tu monedero.',
      activity:{kind:'allocate',instruction:'Reparte las fichas.',labels:['Plataforma A','Plataforma B','Monedero propio'],budget:10,tokenUnit:'100 €',answer:[3,3,4]},
-     hint:'Cada ficha son 100 €: el 30 % de 1.000 € son 3 fichas.',explanation:'300 € en cada plataforma y 400 € en su monedero. Si falla un sitio, conserva el resto.'},
+     hint:'Cada ficha son 100 €: el 30 % de 1.000 € son 3 fichas.',explanation:'300 € en cada plataforma y 400 € en tu monedero. Si falla un sitio, conservas el resto.'},
     {type:'learn',title:'Custodia dentro de DeFi',body:'Si depositas tokens en un protocolo, como el fondo de liquidez de Faro, **los controla el contrato**.\n\nDependes de que el código funcione y de quien pueda cambiarlo. Con un token traído por un puente, dependes también del puente.',takeaway:'En DeFi, tus tokens dependen del contrato y de quien lo controla.'},
-    {type:'choice',title:'¿Quién lo controla?',body:'Lucía tiene FARO en tres sitios.',
-     activity:{kind:'table',instruction:'Elige quién lo controla.',columnLabels:['Dónde está','Quién lo controla'],rows:[{label:'En su cuenta de una plataforma',options:['La plataforma','Lucía','Un contrato'],answer:0},{label:'En su monedero propio',options:['La plataforma','Lucía','Un contrato'],answer:1},{label:'En el fondo de liquidez de Faro',options:['La plataforma','Lucía','Un contrato'],answer:2}]},
-     hint:'Quien firma los movimientos es quien los controla.',explanation:'En la cuenta manda la plataforma, en su monedero manda Lucía y en el fondo de liquidez manda el contrato.'}
+    {type:'choice',title:'¿Quién lo controla?',body:'Tienes FARO en tres sitios.',
+     activity:{kind:'table',instruction:'Elige quién lo controla.',columnLabels:['Dónde está','Quién lo controla'],rows:[{label:'En tu cuenta de una plataforma',options:['La plataforma','Tú','Un contrato'],answer:0},{label:'En tu monedero propio',options:['La plataforma','Tú','Un contrato'],answer:1},{label:'En el fondo de liquidez de Faro',options:['La plataforma','Tú','Un contrato'],answer:2}]},
+     hint:'Quien firma los movimientos es quien los controla.',explanation:'En la cuenta manda la plataforma, en tu monedero mandas tú y en el fondo de liquidez manda el contrato.'}
    ]
   },
   {
    title:'Riesgo de liquidez y de concentración',
    summary:'Vender mucho de golpe sale a peor precio, sobre todo en un pánico. Si además pocos tienen mucho, o todo depende de lo mismo, los riesgos se suman.',
    takeaway:'Antes de entrar, pregúntate a qué precio podrías salir y quién más podría vender.',
-   hook:'Marcos quiere vender 22.000 FARO de golpe. La pantalla dice 0,60 €, así que cuenta con 13.200 €.',
+   hook:'Quieres vender 22.000 FARO de golpe. Si ves un precio de 0,60 €, ¿puedes contar con recibir 13.200 €?',
    steps:[
     {type:'learn',title:'Vender al precio que ves',body:'El precio de pantalla es el de la última operación. Para vender necesitas **compradores**, y cada uno compra una cantidad a un precio.\n\nSi vendes más de lo que pide el mejor, el resto sale a precios peores.',takeaway:'Una venta grande se hace a varios precios, cada vez peores.',
      figure:{kind:'orderbook',caption:'Ejemplo inventado',unit:'€',asks:[[0.61,8000],[0.62,10000],[0.64,20000]],bids:[[0.6,10000],[0.58,12000],[0.55,25000]]}},
-    {type:'numeric',title:'¿Cuánto cobra Marcos?',body:'Marcos vende 22.000 FARO. Hay compradores de 10.000 FARO a 0,60 € y de 12.000 FARO a 0,58 €. Sin comisiones, ¿cuántos euros cobra?',answer:12960,unit:'€',tolerance:0.5,calculator:true,
-     hint:'Calcula cada tramo por separado y súmalos.',explanation:'10.000 × 0,60 = 6.000 €. 12.000 × 0,58 = 6.960 €. Total: 12.960 €, 240 € menos de lo que esperaba.'},
+    {type:'numeric',title:'¿Cuánto cobras?',body:'Vendes 22.000 FARO. Hay compradores de 10.000 FARO a 0,60 € y de 12.000 FARO a 0,58 €. Sin comisiones, ¿cuántos euros cobras?',answer:12960,unit:'€',tolerance:0.5,calculator:true,
+     hint:'Calcula cada tramo por separado y súmalos.',explanation:'10.000 × 0,60 = 6.000 €. 12.000 × 0,58 = 6.960 €. Total: 12.960 €, 240 € menos de lo que esperabas.'},
     {type:'learn',title:'En un pánico, no hay compradores',body:'En un pánico, los compradores **retiran sus órdenes** y esperan precios más bajos. La liquidez desaparece justo cuando todos quieren vender.\n\nMira cuánto se negocia al día y cómo se comportó el token en caídas anteriores.',takeaway:'La liquidez desaparece cuando más falta hace.',
      figure:{kind:'line',caption:'Ejemplo inventado',values:[200,190,180,60,40,90],labels:['9 h','11 h','13 h','15 h','17 h','19 h'],unit:' mil €',marks:[{at:4,label:'Mínimo'}]}},
     {type:'choice',title:'¿Fácil o difícil salir?',body:'Situaciones al vender.',
@@ -189,7 +187,7 @@ export default {
     {type:'choice',title:'¿Qué hace más difícil salir?',body:'Señales de que vender puede salir caro.',
      activity:{kind:'all',instruction:'Marca todas las señales.',options:['Volumen diario muy bajo','Mucha oferta por desbloquear','Cotiza en muchas plataformas','Pocas manos con muchos tokens'],answers:[0,1,3]},
      hint:'Busca lo que quita compradores o añade vendedores.',explanation:'Poco volumen quita compradores; desbloqueos y grandes titulares añaden vendedores. Cotizar en muchas plataformas ayuda.'},
-    {type:'learn',title:'Riesgos que llegan juntos',body:'Lucía piensa en tener FARO, BRIS y ETH para repartir el riesgo. Pero los tres dependen del mercado cripto y suelen **caer a la vez**.\n\nEs la exposición conjunta: inversiones distintas que sufren por la misma causa.',takeaway:'Tener más tokens no reparte el riesgo si todos dependen de lo mismo.',
+    {type:'learn',title:'Riesgos que llegan juntos',body:'Piensas en tener FARO, BRIS y ETH para repartir el riesgo. Pero los tres dependen del mercado cripto y suelen **caer a la vez**.\n\nEs la exposición conjunta: inversiones distintas que sufren por la misma causa.',takeaway:'Tener más tokens no reparte el riesgo si todos dependen de lo mismo.',
      terms:[{word:'Exposición conjunta',meaning:'Situación en la que varias inversiones distintas pierden valor por la misma causa.'}],
      figure:{kind:'bars',caption:'Ejemplo inventado',labels:['ETH','FARO','BRIS'],values:[30,45,50],unit:' % de caída'}},
     {type:'choice',title:'Forma la frase',body:'¿Reparten el riesgo varios tokens?',
@@ -201,23 +199,23 @@ export default {
    title:'Escenarios en lugar de predicciones',
    summary:'Nadie conoce el precio futuro. Se construyen varios escenarios con sus supuestos, se traducen a euros y se eligen señales para saber hacia cuál se va.',
    takeaway:'Piensa en varios futuros posibles con sus supuestos, no en un único precio.',
-   hook:'Marcos asegura que FARO «valdrá 3 € el año que viene». Lucía prefiere pensar en varios futuros posibles.',
+   hook:'Lees que FARO «valdrá 3 € el año que viene». ¿Cómo puedes evaluar varios futuros posibles?',
    steps:[
     {type:'learn',title:'Escenarios, no predicciones',body:'Una predicción da un número: «valdrá 3 €». Nadie puede saberlo.\n\nUn **escenario** describe un futuro posible y qué tendría que pasar: «si el uso se triplica, podría valer tanto». Varios escenarios te preparan para resultados distintos.',takeaway:'Un escenario explica qué tendría que pasar; una predicción solo da un número.',
      figure:{kind:'compare',columns:[{title:'Predicción',tone:'bad',items:['«FARO valdrá 3 €»','Un solo número']},{title:'Escenarios',tone:'good',items:['Varios futuros posibles','Cada uno con sus supuestos']}]}},
-    {type:'choice',title:'¿Qué le preguntó Lucía?',body:'Una analista prudente le responde así:',
-     activity:{kind:'reverse',instruction:'Elige la pregunta.',response:'«No te daré un número. Te daré tres futuros posibles y qué tendría que pasar en cada uno.»',options:['¿Cuánto valdrá FARO?','¿Cuántos FARO existirán?'],answer:0},
-     hint:'La analista evita dar un precio concreto.',explanation:'Lucía preguntó por el precio futuro. La analista responde con escenarios en vez de con una predicción.'},
+    {type:'choice',title:'¿Qué pregunta has hecho?',body:'Lee esta respuesta sobre FARO.',
+     activity:{kind:'reverse',instruction:'Elige la pregunta.',response:'«No puedes saber la cifra exacta. Plantea tres futuros posibles y qué tendría que pasar en cada uno.»',options:['¿Cuánto valdrá FARO?','¿Cuántos FARO existirán?'],answer:0},
+     hint:'Fíjate en que la respuesta evita dar un precio concreto.',explanation:'Preguntaste por el precio futuro. La respuesta propone varios escenarios en vez de darte una predicción.'},
     {type:'learn',title:'Tres escenarios para FARO',body:'Dentro de dos años circularán 400 millones de FARO. Desfavorable: capitalización de 40 millones. Intermedio: 120 millones. Favorable: 480 millones.\n\nEn cada uno, **precio = capitalización ÷ tokens en circulación**.',takeaway:'Cada escenario da un precio: capitalización ÷ tokens.',
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Escenario','Supuesto','Capitalización'],rows:[['Desfavorable','El uso cae a la mitad','40 M€'],['Intermedio','El uso se mantiene','120 M€'],['Favorable','El uso se triplica','480 M€']]}},
     {type:'choice',title:'¿Qué precio da cada escenario?',body:'Divide entre 400 millones de FARO.',
      activity:{kind:'table',instruction:'Completa la tabla.',columnLabels:['Escenario','Precio'],rows:[{label:'Desfavorable: 40 M€',options:['0,10 €','1 €'],answer:0},{label:'Favorable: 480 M€',options:['12 €','1,20 €'],answer:1}]},
      hint:'Divide la capitalización entre 400 millones.',explanation:'40 ÷ 400 = 0,10 € y 480 ÷ 400 = 1,20 €. El intermedio da 0,30 €.'},
-    {type:'learn',title:'Pásalo a euros',body:'Con 300 € a 0,60 €, Lucía tendría 500 FARO.\n\nDesfavorable (0,10 €): 50 €. Intermedio (0,30 €): 150 €. Favorable (1,20 €): 600 €. **Incluso el intermedio pierde dinero**, por la dilución.',takeaway:'Traducir escenarios a euros muestra cuánto podrías perder.',
+    {type:'learn',title:'Pásalo a euros',body:'Con 300 € a 0,60 €, tendrías 500 FARO.\n\nDesfavorable (0,10 €): 50 €. Intermedio (0,30 €): 150 €. Favorable (1,20 €): 600 €. **Incluso el intermedio pierde dinero**, por la dilución.',takeaway:'Traducir escenarios a euros muestra cuánto podrías perder.',
      figure:{kind:'bars',caption:'Ejemplo inventado',labels:['Desfavorable','Intermedio','Favorable'],values:[50,150,600],unit:' €'}},
-    {type:'numeric',title:'¿Cuánto valdrían los de Marcos?',body:'Marcos pondría 1.200 € en FARO a 0,60 €. ¿Cuántos euros valdrían sus FARO en el escenario desfavorable, con FARO a 0,10 €?',answer:200,unit:'€',tolerance:0.5,calculator:true,
-     hint:'Calcula primero cuántos FARO compraría.',explanation:'1.200 ÷ 0,60 = 2.000 FARO. A 0,10 € valdrían 200 €: perdería 1.000 €.'},
-    {type:'learn',title:'Señales para saber dónde estás',body:'Lucía elige **señales que puede comprobar** para saber hacia qué escenario va.\n\nHacia el desfavorable: comisiones que caen varios meses o el equipo enviando tokens a plataformas. Hacia el favorable: usuarios que se quedan sin premios.',takeaway:'Elige señales comprobables para saber en qué escenario estás.',
+    {type:'numeric',title:'¿Cuánto valdrían tus FARO?',body:'Invertirías 1.200 € en FARO a 0,60 €. ¿Cuántos euros valdrían tus FARO en el escenario desfavorable, con FARO a 0,10 €?',answer:200,unit:'€',tolerance:0.5,calculator:true,
+     hint:'Calcula primero cuántos FARO comprarías.',explanation:'1.200 ÷ 0,60 = 2.000 FARO. A 0,10 € valdrían 200 €: perderías 1.000 €.'},
+    {type:'learn',title:'Señales para saber dónde estás',body:'Elige **señales que puedes comprobar** para saber hacia qué escenario va.\n\nHacia el desfavorable: comisiones que caen varios meses o el equipo enviando tokens a plataformas. Hacia el favorable: usuarios que se quedan sin premios.',takeaway:'Elige señales comprobables para saber en qué escenario estás.',
      figure:{kind:'line',caption:'Ejemplo inventado',values:[600,610,580,520,470,430],labels:['Jul','Ago','Sep','Oct','Nov','Dic'],unit:' mil €',marks:[{at:3,label:'Empiezan a caer'}]}},
     {type:'choice',title:'¿Hacia qué escenario apunta?',body:'Noticias sobre Faro.',
      activity:{kind:'classify',instruction:'Elige el escenario de cada noticia.',rows:[{label:'Las comisiones caen tres meses seguidos',options:['Desfavorable','Favorable'],answer:0},{label:'Se aprueba el reparto de comisiones',options:['Desfavorable','Favorable'],answer:1},{label:'El equipo envía tokens a plataformas',options:['Desfavorable','Favorable'],answer:0}]},
@@ -228,17 +226,17 @@ export default {
    title:'Tamaño de la posición, diversificación y plan de salida',
    summary:'Cuánto poner sale de cuánto aceptas perder y de qué parte de tus ahorros es. Diversificar es repartir entre causas de riesgo distintas. El plan de salida se escribe antes de comprar.',
    takeaway:'Decide cuánto puedes perder y cuándo saldrías antes de entrar.',
-   hook:'Marcos quiere poner 5.000 € en FARO. Lucía le propone antes calcular cuánto podría perder.',
+   hook:'Antes de poner 5.000 € en FARO, ¿cómo calcularías cuánto podrías perder?',
    steps:[
     {type:'learn',title:'Empieza por lo que aceptas perder',body:'El tamaño de una inversión sale de **cuánto aceptas perder**, no de cuánto podrías ganar.\n\nRegla: cantidad máxima = pérdida que aceptas ÷ caída en tu peor escenario. Si aceptas perder 100 € y temes una caída del 50 %, pon como mucho 200 €.',takeaway:'Cantidad máxima = pérdida que aceptas ÷ caída del peor escenario.',
      figure:{kind:'flow',items:['Pérdida que aceptas: 100 €','Peor caída: 50 %','Máximo: 100 ÷ 0,5 = 200 €']}},
-    {type:'numeric',title:'¿Cuánto puede poner Ana?',body:'Ana acepta perder como mucho 150 € en un token. En su peor escenario, el token cae un 75 %. ¿Cuántos euros puede poner como máximo, según la regla?',answer:200,unit:'€',tolerance:0.5,calculator:true,
-     hint:'Divide la pérdida que acepta entre 0,75.',explanation:'150 ÷ 0,75 = 200 €. Si cae un 75 %, de 200 € pierde 150 €: justo su límite.'},
-    {type:'learn',title:'Qué parte de tus ahorros',body:'Mira también **qué parte de tus ahorros** pones en juego. Un token pequeño puede caer un 90 % o desaparecer.\n\nMarcos tiene 10.000 € ahorrados. Con 5.000 € en FARO, la mitad dependería de un solo token pequeño.',takeaway:'Un solo token pequeño no debería pesar mucho en tus ahorros.',
+    {type:'numeric',title:'¿Cuánto puedes poner?',body:'Aceptas perder como mucho 150 € en un token. En tu peor escenario, el token cae un 75 %. ¿Cuántos euros puedes poner como máximo, según la regla?',answer:200,unit:'€',tolerance:0.5,calculator:true,
+     hint:'Divide la pérdida que aceptas entre 0,75.',explanation:'150 ÷ 0,75 = 200 €. Si cae un 75 %, de 200 € pierdes 150 €: justo tu límite.'},
+    {type:'learn',title:'Qué parte de tus ahorros',body:'Mira también **qué parte de tus ahorros** pones en juego. Un token pequeño puede caer un 90 % o desaparecer.\n\nTienes 10.000 € ahorrados. Con 5.000 € en FARO, la mitad dependería de un solo token pequeño.',takeaway:'Un solo token pequeño no debería pesar mucho en tus ahorros.',
      figure:{kind:'donut',caption:'Ejemplo inventado',labels:['FARO','Resto de ahorros'],values:[5000,5000],unit:' €',center:'10.000 €'}},
-    {type:'choice',title:'¿Cuál es su límite?',body:'Marcos acepta que un token pequeño no supere el 5 % de sus 10.000 € de ahorros. ¿Cuánto puede poner como máximo en FARO?',
+    {type:'choice',title:'¿Cuál es tu límite?',body:'Aceptas que un token pequeño no supere el 5 % de tus 10.000 € de ahorros. ¿Cuánto puedes poner como máximo en FARO?',
      activity:{kind:'slider',instruction:'Mueve el control.',min:0,max:2000,step:100,initial:1000,answer:500,unit:'€'},
-     hint:'Calcula el 5 % de 10.000 €.',explanation:'El 5 % de 10.000 € son 500 €, diez veces menos de lo que quería poner.'},
+     hint:'Calcula el 5 % de 10.000 €.',explanation:'El 5 % de 10.000 € son 500 €, la décima parte de los 5.000 € del ejemplo.'},
     {type:'learn',title:'Diversificar de verdad',body:'**Diversificar** es repartir entre cosas que no dependan de la misma causa.\n\nCinco tokens DeFi en la misma red caen juntos. Combinar ahorro en euros, activos fuera de cripto y una parte pequeña en cripto sí reparte el riesgo.',takeaway:'Cuentan las causas de riesgo distintas, no los nombres.',
      figure:{kind:'compare',columns:[{title:'Aparente',tone:'bad',items:['Cinco tokens DeFi','Todos en la misma red']},{title:'Real',tone:'good',items:['Ahorro en euros','Activos fuera de cripto','Poco en cripto']}]}},
     {type:'choice',title:'¿Qué carteras no diversifican?',body:'Cuatro carteras inventadas.',
@@ -246,34 +244,34 @@ export default {
      hint:'Busca carteras donde todo caería por el mismo motivo.',explanation:'Tres tokens DeFi de la misma red o cuatro monedas de broma caen juntos. Las otras dos mezclan causas distintas.'},
     {type:'learn',title:'El plan de salida',body:'Un **plan de salida** se escribe antes de comprar, sin nervios. Dice qué harás si tu idea deja de sostenerse, si el precio sube mucho y qué caídas son normales.\n\nIncluye cada cuánto revisarás tus señales.',takeaway:'Escribe tu plan de salida antes de comprar.',
      terms:[{word:'Plan de salida',meaning:'Lo que decides antes de comprar sobre qué harás en cada situación: vender, mantener o revisar.'}]},
-    {type:'match',title:'Completa el plan de Lucía',body:'Une cada situación con lo que hará.',pairs:[{left:'Un fallo hace perder fondos',right:'Salir si se confirma'},{left:'El precio se duplica',right:'Vender la mitad'},{left:'Cae un 20 % sin noticias',right:'Nada: es normal'}],
+    {type:'match',title:'Completa tu plan',body:'Une cada situación con lo que hará.',pairs:[{left:'Un fallo hace perder fondos',right:'Salir si se confirma'},{left:'El precio se duplica',right:'Vender la mitad'},{left:'Cae un 20 % sin noticias',right:'Nada: es normal'}],
      hint:'Una caída sin noticias puede entrar dentro de lo normal.',explanation:'Un fallo grave rompe la idea, una subida fuerte es momento de recoger parte y una caída sin noticias es algo esperable.'}
    ]
   },
   {
    title:'Caso práctico: la ficha final de evaluación de FARO',
-   summary:'Lucía resume en una ficha la demanda, la valoración, los riesgos, los escenarios, el tamaño y el plan de salida de FARO. La ficha no dice «compra»: dice qué sabe y cuánto podría perder.',
+   summary:'Resume en una ficha la demanda, la valoración, los riesgos, los escenarios, el tamaño y el plan de salida de FARO. Anota qué sabes y cuánto podrías perder.',
    takeaway:'Una ficha de evaluación es un mapa de riesgos y preguntas, no una orden de compra.',
-   hook:'Lucía ha investigado Faro y sabe evaluar un token. Ahora lo resume todo en una ficha final sobre FARO.',
+   hook:'Has investigado Faro y sabes evaluar un token. Resume todo lo que has aprendido en una ficha sobre FARO.',
    steps:[
-    {type:'learn',title:'La ficha final',body:'La ficha de Lucía tiene seis apartados: demanda, valoración, **riesgos**, escenarios, tamaño de la posición y plan de salida.\n\nCada apartado se apoya en datos con fuente, como aprendió en el mundo anterior.',takeaway:'La ficha reúne demanda, valoración, riesgos, escenarios, tamaño y salida.'},
-    {type:'choice',title:'¿Qué hallazgo va con cada riesgo?',body:'Lucía repasa dos riesgos de FARO.',
+    {type:'learn',title:'La ficha final',body:'Tu ficha tiene seis apartados: demanda, valoración, **riesgos**, escenarios, tamaño de la posición y plan de salida.\n\nCada apartado se apoya en datos con fuente, como aprendiste en el mundo anterior.',takeaway:'La ficha reúne demanda, valoración, riesgos, escenarios, tamaño y salida.'},
+    {type:'choice',title:'¿Qué hallazgo va con cada riesgo?',body:'Repasa dos riesgos de FARO.',
      activity:{kind:'table',instruction:'Elige el hallazgo de cada riesgo.',columnLabels:['Riesgo','Hallazgo'],rows:[{label:'Técnico',options:['Préstamos sin auditar','El 60 % aún no circula'],answer:0},{label:'Dilución',options:['Préstamos sin auditar','El 60 % aún no circula'],answer:1}]},
      hint:'La dilución tiene que ver con tokens que aún no circulan.',explanation:'Un contrato sin auditar es riesgo técnico. Que falte por circular el 60 % de la oferta es riesgo de dilución.'},
-    {type:'learn',title:'La idea y los datos',body:'Lucía escribe su idea en una frase: «FARO podría ganar valor si Faro **mantiene usuarios sin premios** y reparte comisiones».\n\nA favor: comisiones reales. En contra: el token no recibe nada hoy y queda mucha oferta por llegar.',takeaway:'Escribe tu idea en una frase y enfréntala a los datos.',
+    {type:'learn',title:'La idea y los datos',body:'Escribe tu idea en una frase: «FARO podría ganar valor si Faro **mantiene usuarios sin premios** y reparte comisiones».\n\nA favor: comisiones reales. En contra: el token no recibe nada hoy y queda mucha oferta por llegar.',takeaway:'Escribe tu idea en una frase y enfréntala a los datos.',
      figure:{kind:'compare',caption:'Ejemplo inventado',columns:[{title:'A favor',tone:'good',items:['600.000 € al mes en comisiones','14 personas en el código']},{title:'En contra',tone:'bad',items:['El token no recibe nada hoy','60 % de oferta por llegar','Préstamos sin auditar']}]}},
-    {type:'choice',title:'¿A favor o en contra?',body:'Datos sobre la idea de Lucía.',
+    {type:'choice',title:'¿A favor o en contra?',body:'Contrasta tu idea con estos datos.',
      activity:{kind:'classify',instruction:'Elige el grupo de cada dato.',rows:[{label:'Hoy FARO no recibe comisiones',options:['A favor','En contra'],answer:1},{label:'Los usuarios pagan 600.000 € al mes',options:['A favor','En contra'],answer:0},{label:'El 60 % de la oferta está por desbloquear',options:['A favor','En contra'],answer:1}]},
      hint:'Pregúntate si el dato ayuda o no a que FARO gane valor.',explanation:'Las comisiones reales apoyan la idea. Que el token no reciba nada y la oferta pendiente van en contra.'},
-    {type:'learn',title:'Qué te haría cambiar de idea',body:'La ficha termina con **condiciones de cambio**: hechos que harían a Lucía revisar su conclusión.\n\nPor ejemplo: «Si los usuarios caen a la mitad sin premios, mi idea ya no se sostiene». También apunta su límite: perder 100 € como mucho.',takeaway:'Fija de antemano qué te haría cambiar de idea.',
-     figure:{kind:'flow',items:['Revisa sus señales cada mes','Las compara con sus condiciones','Si se cumple una, aplica su plan','Anota la fecha en la ficha']}},
-    {type:'choice',title:'¿Qué decide Lucía?',body:'Lucía tiene la ficha delante.',
-     activity:{kind:'clues',instruction:'Elige. Puedes abrir pistas.',clues:['Hay varios riesgos sin resolver.','Acepta perder como mucho 100 €.','Su peor escenario deja FARO casi a cero.'],options:['Poner 2.000 € por el escenario favorable','Poner lo que diga Marcos','No invertir o poner como mucho 100 €'],answer:2},
-     hint:'Si puede llegar a cero, no pongas más de lo que aceptas perder.',explanation:'Con riesgos abiertos y un peor escenario cercano a cero, lo coherente es no invertir o no pasar de los 100 € que acepta perder.'},
+    {type:'learn',title:'Qué te haría cambiar de idea',body:'La ficha termina con **condiciones de cambio**: hechos que te harían revisar tu conclusión.\n\nPor ejemplo: «Si los usuarios caen a la mitad sin premios, mi idea ya no se sostiene». También apunta tu límite: perder 100 € como mucho.',takeaway:'Fija de antemano qué te haría cambiar de idea.',
+     figure:{kind:'flow',items:['Revisa tus señales cada mes','Compáralas con tus condiciones','Si se cumple una, aplica tu plan','Anota la fecha en la ficha']}},
+    {type:'choice',title:'¿Qué decides?',body:'Tienes tu ficha delante.',
+     activity:{kind:'clues',instruction:'Elige. Puedes abrir pistas.',clues:['Hay varios riesgos sin resolver.','Aceptas perder como mucho 100 €.','Tu peor escenario deja FARO casi a cero.'],options:['Poner 2.000 € por el escenario favorable','Poner lo que diga un anuncio','No invertir o poner como mucho 100 €'],answer:2},
+     hint:'Si puede llegar a cero, no pongas más de lo que aceptas perder.',explanation:'Con riesgos abiertos y un peor escenario cercano a cero, lo coherente es no invertir o no pasar de los 100 € que aceptas perder.'},
     {type:'learn',title:'Lo que has aprendido',body:'Has aprendido a preguntar qué recibe un token, a comparar capitalización con actividad, a calcular la dilución, a revisar riesgos y a decidir tamaño y salida.\n\nEn el siguiente mundo aplicarás todo esto a una moneda real: **Bitcoin**.',takeaway:'Evaluar un token es mirar demanda, valoración, riesgos y cuánto puedes perder.',
      figure:{kind:'timeline',events:[{when:'Lecciones 1–3',label:'Demanda, cocientes y dilución'},{when:'Lecciones 4–7',label:'Cinco tipos de riesgo'},{when:'Lecciones 8–9',label:'Escenarios, tamaño y salida'},{when:'Lección 10',label:'La ficha de FARO'}]}},
-    {type:'choice',title:'¿Es FARO una buena compra?',body:'Marcos lee la ficha y te lo pregunta.',options:['Sí, porque tiene comisiones reales','La ficha muestra riesgos, no un sí o no','No, ningún token puede tener valor'],answer:1,
-     hint:'Una ficha describe; la decisión depende de cada persona.',explanation:'La ficha no da un sí o un no: muestra qué sabemos, qué riesgos hay y cuánto podríamos perder.'}
+    {type:'choice',title:'¿Es FARO una buena compra?',body:'Revisa qué puedes concluir de tu ficha.',options:['Sí, porque tiene comisiones reales','La ficha muestra riesgos, no un sí o no','No, ningún token puede tener valor'],answer:1,
+     hint:'La ficha describe los riesgos. Tú decides.',explanation:'La ficha no da un sí o un no: muestra qué sabes, qué riesgos hay y cuánto podrías perder.'}
    ]
   }
  ],
@@ -284,9 +282,9 @@ export default {
   {type:'choice',title:'Control de los cambios',body:'¿Qué forma de controlar los cambios en un contrato deja más tiempo a los usuarios para reaccionar?',options:['Una sola llave de administrador','Una multifirma sin espera','Una multifirma con espera obligatoria de 7 días'],answer:2,explanation:'La espera obligatoria anuncia los cambios días antes de aplicarlos, así que los usuarios pueden salir si no están de acuerdo.',review:3},
   {type:'multi',title:'Qué hace MiCA',body:'Marca lo que es cierto sobre el Reglamento MiCA en España.',options:['Desde el 1 de julio de 2026 solo pueden operar proveedores autorizados','Garantiza que los tokens de plataformas autorizadas no bajarán','Se puede comprobar la autorización en los registros de la CNMV y de ESMA'],answers:[0,2],explanation:'MiCA exige autorización a los proveedores y hay registros públicos para comprobarlo. Pero no protege el precio de ningún token.',review:4},
   {type:'match',title:'Custodia y riesgo',body:'Relaciona cada forma de guardar tokens con su riesgo principal.',pairs:[{left:'Cuenta en una plataforma',right:'Quiebra o bloqueo de la empresa'},{left:'Monedero propio',right:'Perder la frase de recuperación'},{left:'Depósito en un protocolo DeFi',right:'Fallo del contrato o cambio de reglas'}],explanation:'En una plataforma dependes de la empresa; en tu monedero, de ti; y en DeFi, del contrato y de quien pueda cambiarlo.',review:5},
-  {type:'numeric',title:'Vender en un mercado poco profundo',body:'Paula vende 5.000 tokens inventados. Hay compradores de 3.000 tokens a 2 € y de 4.000 tokens a 1,90 €. Sin comisiones, ¿cuántos euros cobra?',answer:9800,unit:'€',tolerance:0.5,explanation:'3.000 × 2 = 6.000 €. Los 2.000 restantes × 1,90 = 3.800 €. Total: 9.800 €, menos de los 10.000 € que esperaría con el precio de 2 €.',review:6},
+  {type:'numeric',title:'Vender en un mercado poco profundo',body:'Vendes 5.000 tokens inventados. Hay compradores de 3.000 tokens a 2 € y de 4.000 tokens a 1,90 €. Sin comisiones, ¿cuántos euros cobras?',answer:9800,unit:'€',tolerance:0.5,explanation:'3.000 × 2 = 6.000 €. Los 2.000 restantes × 1,90 = 3.800 €. Total: 9.800 €, menos de los 10.000 € que esperarías con el precio de 2 €.',review:6},
   {type:'choice',title:'Predicción o escenario',body:'¿Cuál de estas frases es un escenario y no una predicción?',options:['«Este token valdrá 5 € en junio»','«Si el uso se mantiene y se desbloquea la mitad de la oferta, el precio podría bajar un tercio»','«Este token se va a disparar»'],answer:1,explanation:'Un escenario explica qué tendría que pasar para llegar a un resultado. Las otras dos frases dan un resultado sin supuestos.',review:7},
-  {type:'numeric',title:'Tamaño de la posición',body:'Jorge acepta perder como mucho 120 € en un token. En su peor escenario razonable, el token cae un 60 %. ¿Cuántos euros puede poner como máximo, según la regla del mundo?',answer:200,unit:'€',tolerance:0.5,explanation:'120 ÷ 0,60 = 200 €. Si cae un 60 %, de 200 € quedan 80 €: pierde exactamente los 120 € que aceptaba.',review:8},
+  {type:'numeric',title:'Tamaño de la posición',body:'Aceptas perder como mucho 120 € en un token. En tu peor escenario razonable, el token cae un 60 %. ¿Cuántos euros puedes poner como máximo, según la regla del mundo?',answer:200,unit:'€',tolerance:0.5,explanation:'120 ÷ 0,60 = 200 €. Si cae un 60 %, de 200 € quedan 80 €: pierdes exactamente los 120 € que aceptabas perder.',review:8},
   {type:'order',title:'Construir la evaluación',body:'Ordena los pasos para cerrar una ficha de evaluación.',items:['Fijar el tamaño máximo y el plan de salida','Escribir la idea de inversión en una frase','Construir escenarios y traducirlos a euros'],answer:[1,2,0],explanation:'Primero se escribe la idea, después se construyen los escenarios con sus resultados en euros y, al final, se decide el tamaño y el plan de salida.',review:9}
  ],
  sources:[

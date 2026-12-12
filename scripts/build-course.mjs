@@ -15,7 +15,7 @@ const base=parts[0],byName=Object.fromEntries(COURSE_PARTS.map((name,i)=>[name,p
 const lessons=parts.flatMap(p=>p.lessons),exams=parts.flatMap(p=>p.exams),groups=parts.flatMap(p=>p.groups);
 applyExerciseVariety(lessons,[...await read('exercise-variety'),...await read('stocks-variety-v2'),...await read('etfs-variety-v2'),...await read('crypto-variety-v2')]);
 // Formato limpio (diciembre de 2026): última etapa de Acciones, ETFs y Análisis técnico.
-applyCleanCourses(lessons,await loadCleanWorlds());
+applyCleanCourses(lessons,await loadCleanWorlds(),exams);
 const caseParts=await Promise.all(CASE_PARTS.map(read));
 const cases=caseParts.flatMap(part=>part.cases);
 // Only the catalogue is public. Full explanations and answer keys live in protected Firestore documents.

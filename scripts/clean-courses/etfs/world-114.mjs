@@ -100,4 +100,13 @@ export default {track:'etfs',world:114,lessons:[
   {"type":"learn","title":"Seguir aprendiendo","body":"Terminar estas lecciones no sustituye actualizar los datos ni adaptar las decisiones a tu situación. Aprender a investigar continúa: cada revisión es una ocasión para entender mejor tu cartera.","takeaway":"Cada revisión es una ocasión de aprender."},
   {"type":"choice","title":"¿Qué haces tras la revisión?","body":"Un fondo cambió de política y te falta información para valorarlo.","options":[{"text":"Venderlo todo ya"},{"text":"Ignorarlo"},{"text":"Anotar qué consultar y dónde"}],"answer":2,"explanation":"Sin información suficiente, lo prudente es investigar antes de decidir. Ni vender por impulso ni ignorarlo.","hint":"Te falta información: ¿qué harías?"}
  ]}
-]};
+],
+ examCopy:{
+  1: {
+    "body": "Situación A: El fondo cambia de referencia manteniendo parte de su nombre.\n\nSituación B: La nueva política incluye activos que habías decidido excluir.\n\n¿Qué idea sirve para analizar ambas sin caer en la confusión que hemos estudiado?"
+  },
+  8: {
+    "body": "Anotas las condiciones que te harían revisar tu decisión.\n\n¿Qué conclusión descartarías?"
+  }
+ }
+};

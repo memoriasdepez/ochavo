@@ -60,20 +60,20 @@
           "body": "En estas situaciones imaginadas, ¿qué relación crea cada operación?",
           "pairs": [
             {
-              "left": "Lucía compra una camiseta",
-              "right": "Clienta"
+              "left": "Compras una camiseta",
+              "right": "Cliente"
             },
             {
-              "left": "Raúl compra acciones",
+              "left": "Compras acciones",
               "right": "Accionista"
             },
             {
-              "left": "Nora firma un contrato de trabajo",
-              "right": "Empleada"
+              "left": "Firmas un contrato de trabajo",
+              "right": "Personal de la tienda"
             }
           ],
           "explanation": "El objeto de la compra o del contrato determina la relación, no cuánto te guste la marca.",
-          "hint": "Piensa qué recibe cada persona."
+          "hint": "Piensa en qué recibes en cada operación."
         },
         {
           "type": "learn",
@@ -386,7 +386,7 @@
         {
           "type": "learn",
           "title": "Comprar y vender no ofrecen el mismo precio",
-          "body": "En un mercado puede haber alguien dispuesto a comprar a un precio y otra persona dispuesta a vender a uno algo mayor. La diferencia entre ambas ofertas se llama diferencial. Comprar inmediatamente suele implicar aceptar la mejor oferta de venta disponible; vender inmediatamente, la de compra. Aquí suponemos que las ofertas tienen cantidad suficiente, no cambian y no hay comisiones para aislar el efecto de esa diferencia.",
+          "body": "En un mercado puedes ver una oferta de compra a un precio y otra de venta a uno algo mayor. La diferencia entre ambas ofertas se llama diferencial. Comprar inmediatamente suele implicar aceptar la mejor oferta de venta disponible; vender inmediatamente, la de compra. Aquí suponemos que las ofertas tienen cantidad suficiente, no cambian y no hay comisiones para aislar el efecto de esa diferencia.",
           "visual": "none",
           "figure": {
             "kind": "table",
@@ -719,8 +719,8 @@
         },
         {
           "type": "learn",
-          "title": "Dos personas no pueden esperar lo mismo",
-          "body": "La disposición al riesgo es cuánto malestar toleras. La capacidad es cuánto daño económico puedes absorber sin incumplir tus necesidades. Una persona tranquila puede necesitar el dinero muy pronto y tener poca capacidad de esperar. Otra puede disponer de ahorro para emergencias, aunque no soporte ver oscilaciones. Ninguna situación convierte una acción en segura; ayuda a decidir si ese riesgo encaja con el uso previsto del dinero.",
+          "title": "¿Cuánto puedes esperar?",
+          "body": "La disposición al riesgo es cuánto malestar toleras. La capacidad es cuánto daño económico puedes absorber sin incumplir tus necesidades. Quizá toleres bien las caídas, pero necesites el dinero pronto y no puedas esperar. También puedes tener ahorros para emergencias y sentir malestar al ver las oscilaciones. Ten en cuenta las dos cosas para decidir si ese riesgo encaja con el uso que vas a dar al dinero.",
           "visual": "none",
           "explore": {
             "prompt": "Una bajada del 20 % en dos situaciones",
@@ -742,19 +742,19 @@
         {
           "type": "multi",
           "title": "Selecciona las dos válidas",
-          "body": "Una persona necesita pagar una matrícula dentro de dos meses. ¿Qué dos datos importan antes de invertir ese dinero en acciones?",
+          "body": "Necesitas pagar una matrícula dentro de dos meses. ¿Qué dos datos importan antes de invertir ese dinero en acciones?",
           "options": [
             {
-              "text": "Qué ocurriría si necesitara vender con pérdidas"
+              "text": "Qué ocurriría si necesitaras vender con pérdidas"
             },
             {
-              "text": "Si le gusta mucho la marca"
+              "text": "Si te gusta mucho la marca"
             },
             {
-              "text": "Si un conocido asegura que pronto recuperará"
+              "text": "Si te parece que pronto se recuperará"
             },
             {
-              "text": "Si tiene otra reserva para pagar la matrícula"
+              "text": "Si tienes otra reserva para pagar la matrícula"
             }
           ],
           "answers": [

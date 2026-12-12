@@ -1,6 +1,4 @@
 // Mundo 22 · BNB: usos del token y relación con su ecosistema
-// Hilo conductor: Lucía ve BNB entre las monedas más grandes de su app. Marcos dice que «es la
-// moneda de Binance y punto». Lucía investiga qué hay detrás: la red, el token, la empresa y los riesgos.
 // Datos reales verificados en diciembre de 2026 (ver sources). Las cifras de precios, rendimientos y
 // cantidades de los ejercicios son ejemplos inventados salvo que se indique lo contrario.
 // Formato limpio (diciembre de 2026): pantallas cortas y ejercicios sencillos.
@@ -11,7 +9,7 @@ export default {
    title:'Qué es BNB y cómo ha evolucionado',
    summary:'BNB nació en 2017 como un token de la plataforma Binance para pagar comisiones con descuento. Hoy es la moneda propia de una red, BNB Smart Chain.',
    takeaway:'BNB empezó como ficha de descuento de una plataforma y hoy es la moneda de su propia red.',
-   hook:'Lucía ve BNB entre las monedas más grandes de su app. Marcos dice: «Es la moneda de Binance, nada más».',
+   hook:'Ves BNB entre las monedas más grandes de tu aplicación. ¿Para qué puedes usarla además de operar en Binance?',
    steps:[
     {type:'learn',title:'Nació como cupón de descuento',body:'En 2017, la plataforma **Binance** creó BNB con 200 millones de unidades. Era un token sobre Ethereum.\n\nServía para pagar más barato las comisiones de Binance, como un cupón de una tienda.',takeaway:'BNB nació en 2017 como token de Binance para pagar comisiones con descuento.',
      terms:[{word:'Plataforma de intercambio',meaning:'Empresa que permite comprar y vender criptomonedas, como Binance. También se llama exchange.'}],
@@ -29,9 +27,9 @@ export default {
      figure:{kind:'flow',items:['Paga las comisiones de BSC','Sirve para el staking','Da descuentos en Binance']}},
     {type:'choice',title:'¿Qué es BNB hoy?',body:'Elige la mejor descripción.',options:['Una acción de Binance','Un token sobre Bitcoin','La moneda propia de BNB Smart Chain'],answer:2,
      hint:'Piensa en qué red se pagan las comisiones con BNB.',explanation:'BNB es la moneda propia de BNB Smart Chain. No es una acción de Binance ni vive sobre Bitcoin.'},
-    {type:'learn',title:'Marcos se queda corto',body:'Marcos tiene parte de razón: BNB **está muy ligado a Binance**. Pero se queda corto.\n\nHoy BNB también es la moneda de una red que usan aplicaciones sin nada que ver con la empresa.',takeaway:'El origen empresarial de BNB explica gran parte de sus ventajas y de sus riesgos.',
+    {type:'learn',title:'Más allá de Binance',body:'BNB **está muy ligado a Binance**. Si solo te fijas en la plataforma, te pierdes una parte importante.\n\nHoy BNB también es la moneda de una red que usan aplicaciones sin nada que ver con la empresa.',takeaway:'El origen empresarial de BNB explica gran parte de sus ventajas y de sus riesgos.',
      figure:{kind:'compare',columns:[{title:'Acierta',tone:'good',items:['Lo creó Binance']},{title:'Se queda corto',tone:'bad',items:['Paga comisiones de su red','Lo usan otras aplicaciones']}]}},
-    {type:'choice',title:'Corrige a Marcos',body:'Su resumen tiene dos errores.',
+    {type:'choice',title:'Corrige el resumen',body:'Busca dos errores en este resumen.',
      activity:{kind:'repair',instruction:'Elige la palabra correcta.',rows:[{label:'BNB solo sirve en Binance.',wrongWord:'solo',options:['también','nunca'],answer:0},{label:'Nació con 21 millones de unidades.',wrongWord:'21 millones',options:['2.000','200 millones'],answer:1}]},
      hint:'Recuerda la cifra redonda con la que empezó BNB.',explanation:'BNB también sirve fuera de Binance, en su red. Y empezó con 200 millones; 21 millones es el límite de Bitcoin.'}
    ]
@@ -40,11 +38,11 @@ export default {
    title:'BNB, BNB Chain y Binance: tres cosas distintas',
    summary:'Binance es una empresa con una plataforma de intercambio. BNB Chain es el conjunto de redes, con BNB Smart Chain como red principal. BNB es la moneda de esas redes.',
    takeaway:'Binance es la empresa, BNB Chain las redes y BNB la moneda.',
-   hook:'Lucía lee «problemas en Binance» y se pregunta si la red BNB Chain ha dejado de funcionar.',
+   hook:'Lees que hay problemas en Binance. ¿Significa eso que BNB Chain ha dejado de funcionar?',
    steps:[
     {type:'learn',title:'Tres nombres que se mezclan',body:'Binance es una empresa donde se compran y venden criptomonedas. BNB Chain es el conjunto de redes. BNB es la moneda de esas redes.\n\nComparten nombre e historia, pero son **piezas distintas**.',takeaway:'Empresa, red y moneda son tres piezas distintas aunque se llamen parecido.',
      figure:{kind:'table',headers:['Nombre','Qué es'],rows:[['Binance','Empresa'],['BNB Chain','Conjunto de redes'],['BNB','Moneda']]}},
-    {type:'choice',title:'¿Qué es cada nombre?',body:'Lucía dibuja un mapa para no liarse.',
+    {type:'choice',title:'¿Qué es cada nombre?',body:'Completa el mapa para distinguir los tres conceptos.',
      activity:{kind:'diagram',instruction:'Elige qué es cada uno.',rows:[{label:'Binance',options:['Empresa','Red','Moneda'],answer:0},{label:'BNB Smart Chain',options:['Empresa','Red','Moneda'],answer:1},{label:'BNB',options:['Empresa','Red','Moneda'],answer:2}]},
      hint:'¿Tiene empleados, lleva un registro o sirve para pagar?',explanation:'Binance es la empresa, BNB Smart Chain la red que lleva el registro y BNB la moneda que paga sus comisiones.'},
     {type:'learn',title:'Las redes de BNB Chain',body:'La red principal es **BNB Smart Chain**, compatible con las aplicaciones de Ethereum.\n\nA su lado hay redes de apoyo: opBNB, para operaciones más baratas, y BNB Greenfield, para guardar datos.',takeaway:'BNB Smart Chain es la red principal; opBNB y Greenfield la complementan.',
@@ -53,13 +51,13 @@ export default {
     {type:'match',title:'Une cada red con su función',body:'Las tres redes de BNB Chain.',pairs:[{left:'BNB Smart Chain',right:'Red principal'},{left:'opBNB',right:'Operaciones más baratas'},{left:'BNB Greenfield',right:'Guardar datos'}],
      hint:'Una es la principal, otra abarata y la tercera guarda datos.',explanation:'BSC es la red principal, opBNB se apoya en ella para abaratar y Greenfield guarda datos.'},
     {type:'learn',title:'Dónde está tu BNB',body:'Si dejas tu BNB en Binance, tu saldo es **un apunte de la empresa**.\n\nSi lo pasas a tu propio monedero, el saldo está apuntado en la red y lo controlas con tu clave. Son riesgos distintos.',takeaway:'BNB en Binance es un apunte de la empresa; BNB en tu monedero es un apunte en la red.',
-     figure:{kind:'transfer',caption:'Ejemplo inventado',from:'Binance',to:'Monedero de Lucía',amount:0.5,decimals:2,unit:'BNB',fee:0.0005,feeDecimals:4,feeUnit:'BNB',network:'BNB Smart Chain'}},
+     figure:{kind:'transfer',caption:'Ejemplo inventado',from:'Binance',to:'Tu monedero',amount:0.5,decimals:2,unit:'BNB',fee:0.0005,feeDecimals:4,feeUnit:'BNB',network:'BNB Smart Chain'}},
     {type:'choice',title:'¿A qué BNB afecta?',body:'Dos problemas distintos.',
      activity:{kind:'classify',instruction:'Elige el grupo de cada problema.',rows:[{label:'Binance congela las retiradas',options:['BNB en Binance','BNB en tu monedero'],answer:0},{label:'Pierdes tu frase de recuperación',options:['BNB en Binance','BNB en tu monedero'],answer:1}]},
      hint:'¿Quién guarda el apunte: la empresa o tú con tu clave?',explanation:'Lo que haga Binance afecta al BNB que guarda la empresa. Perder tu frase afecta al BNB de tu monedero.'},
     {type:'learn',title:'Conectados, no idénticos',body:'Una mala noticia sobre Binance **no para la red**: los bloques los producen los validadores, no la empresa.\n\nPero la conexión es real: lo que pasa en Binance suele mover el precio de BNB.',takeaway:'La red sigue funcionando sin la empresa, pero el precio de BNB suele reaccionar a lo que pasa en Binance.',
      figure:{kind:'compare',columns:[{title:'No cambia',tone:'good',items:['Se siguen creando bloques']},{title:'Puede cambiar',tone:'bad',items:['El precio de BNB','Las retiradas de Binance']}]}},
-    {type:'choice',title:'¿Qué le preguntaron?',body:'Un invitado responde así en un pódcast.',
+    {type:'choice',title:'¿A qué pregunta responde?',body:'Escuchas esta respuesta en un pódcast.',
      activity:{kind:'reverse',instruction:'Elige la pregunta.',response:'«La red seguiría produciendo bloques. Lo que sí notarías es un movimiento fuerte del precio.»',options:['¿Qué le pasaría a BSC si Binance cayera?','¿Cuántos BNB había en 2017?'],answer:0},
      hint:'La respuesta habla de bloques que siguen y de un precio que se mueve.',explanation:'La respuesta separa la red, que sigue, del precio, que se mueve. Contesta qué pasaría si Binance cayera.'}
    ]
@@ -68,17 +66,17 @@ export default {
    title:'Para qué se utiliza BNB en las redes',
    summary:'En BNB Smart Chain, cada operación se paga en BNB, también cuando mueves otros tokens. Además, BNB se usa para el staking que da seguridad a la red.',
    takeaway:'Sin BNB no puedes hacer operaciones en BNB Smart Chain, ni siquiera mover otros tokens.',
-   hook:'Lucía tiene 50 USDT en BNB Smart Chain e intenta enviarlos a Marcos. La app no la deja.',
+   hook:'Tienes 50 USDT en BNB Smart Chain. Intentas enviarlos, pero la aplicación no te deja. ¿Qué te falta?',
    steps:[
-    {type:'learn',title:'El gas se paga en BNB',body:'En BNB Smart Chain, **el gas se paga siempre en BNB**, aunque envíes otro token.\n\nPor eso Lucía no puede enviar sus USDT: no tiene nada de BNB para pagar la comisión.',takeaway:'En BSC toda operación paga su comisión en BNB.',
-     figure:{kind:'transfer',caption:'Ejemplo inventado',from:'Lucía',to:'Marcos',amount:50,unit:'USDT',fee:0.0002,feeDecimals:4,feeUnit:'BNB',network:'BNB Smart Chain'}},
-    {type:'choice',title:'¿Qué necesita Lucía?',body:'Tiene 50 USDT y 0 BNB en BNB Smart Chain.',
-     activity:{kind:'sequence',instruction:'Elige el paso que falta.',sequence:['Cada operación paga gas','El gas se paga en BNB','?'],options:['Puede pagar con sus USDT','Necesita un poco de BNB','Debe esperar a que sea gratis'],answer:1},
-     hint:'Si la comisión se cobra en BNB, ¿qué pasa con saldo cero?',explanation:'El gas de BSC se paga en BNB. Con 0 BNB, Lucía necesita conseguir un poco antes de enviar.'},
+    {type:'learn',title:'El gas se paga en BNB',body:'En BNB Smart Chain, **el gas se paga siempre en BNB**, aunque envíes otro token.\n\nPor eso no puedes enviar tus USDT: no tienes nada de BNB para pagar la comisión.',takeaway:'En BSC toda operación paga su comisión en BNB.',
+     figure:{kind:'transfer',caption:'Ejemplo inventado',from:'Tu monedero',to:'Destino',amount:50,unit:'USDT',fee:0.0002,feeDecimals:4,feeUnit:'BNB',network:'BNB Smart Chain'}},
+    {type:'choice',title:'¿Qué necesitas para el envío?',body:'Tienes 50 USDT y 0 BNB en BNB Smart Chain.',
+     activity:{kind:'sequence',instruction:'Elige el paso que falta.',sequence:['Cada operación paga gas','El gas se paga en BNB','?'],options:['Puedes pagar con tus USDT','Necesitas un poco de BNB','Debes esperar a que sea gratis'],answer:1},
+     hint:'Si la comisión se cobra en BNB, ¿qué pasa con saldo cero?',explanation:'El gas de BSC se paga en BNB. Con 0 BNB, necesitas conseguir un poco antes de enviar.'},
     {type:'learn',title:'Cuánto cuesta una operación',body:'La comisión depende del **trabajo que pide tu operación** (unidades de gas) y del precio de cada unidad.\n\nUn envío simple pide poco trabajo; un intercambio, más. En BSC suele costar céntimos.',takeaway:'Comisión = trabajo de la operación × precio de cada unidad de gas.',
      terms:[{word:'Unidad de gas',meaning:'Medida del trabajo que una operación pide a la red. Un envío simple usa pocas; un contrato complejo, muchas.'}],
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Operación','Comisión'],rows:[['Enviar BNB','0,000021 BNB'],['Enviar un token','0,00005 BNB'],['Intercambio','0,00015 BNB']]}},
-    {type:'numeric',title:'¿Cuántos euros paga de comisión?',body:'Un intercambio cuesta 0,0002 BNB de comisión. En el ejemplo, 1 BNB vale 500 €.',answer:0.1,unit:'€',tolerance:0.005,calculator:true,
+    {type:'numeric',title:'¿Cuántos euros pagas de comisión?',body:'Un intercambio cuesta 0,0002 BNB de comisión. En el ejemplo, 1 BNB vale 500 €.',answer:0.1,unit:'€',tolerance:0.005,calculator:true,
      hint:'Multiplica la comisión en BNB por el precio de 1 BNB.',explanation:'0,0002 × 500 = 0,10 €. Su coste en euros sube o baja con el precio de BNB.'},
     {type:'learn',title:'BNB protege la red',body:'Los validadores de BSC necesitan **BNB bloqueado** como garantía para producir bloques.\n\nQuien no tiene un validador puede delegar su BNB en uno y recibir parte de las recompensas, que salen de las comisiones.',takeaway:'BNB también sirve como garantía de los validadores y para delegar en ellos.',
      figure:{kind:'flow',items:['Los usuarios pagan comisiones','El validador las cobra','Comparte una parte con quien delegó']}},
@@ -87,7 +85,7 @@ export default {
      hint:'Descarta lo que no tiene que ver con el funcionamiento de la red.',explanation:'En la red, BNB paga el gas y sirve de garantía para validar. No da dividendos de Binance.'},
     {type:'learn',title:'Otros tokens en BSC',body:'Por BSC circulan tokens de otros: monedas estables, tokens de aplicaciones o copias de otras criptos.\n\nUn «BTC» en BSC **no es bitcoin original**: depende de quien lo emite. Y todos pagan el gas en BNB.',takeaway:'Por BSC circulan muchos tokens ajenos, y todos pagan sus comisiones en BNB.',
      figure:{kind:'compare',columns:[{title:'Moneda propia',tone:'good',items:['BNB']},{title:'Tokens de otros',tone:'neutral',items:['Monedas estables','Copias de otras criptos']}]}},
-    {type:'choice',title:'¿Moneda propia o token?',body:'Lo que hay en el monedero de Lucía en BSC.',
+    {type:'choice',title:'¿Moneda propia o token?',body:'Lo que tienes en tu monedero en BSC.',
      activity:{kind:'classify',instruction:'Elige el grupo de cada uno.',rows:[{label:'BNB',options:['Moneda propia','Token'],answer:0},{label:'Una moneda estable en dólares',options:['Moneda propia','Token'],answer:1},{label:'Un «BTC» traído por un puente',options:['Moneda propia','Token'],answer:1}]},
      hint:'Solo una de las tres paga el gas de la red.',explanation:'BNB es la moneda propia de BSC. La moneda estable y el «BTC» son tokens que dependen de sus emisores.'}
    ]
@@ -96,11 +94,11 @@ export default {
    title:'Otros usos dentro de su ecosistema',
    summary:'Fuera de la red, el uso más conocido de BNB es pagar comisiones en Binance con descuento. Ese descuento lo decide la empresa y puede cambiar. En las aplicaciones de BSC, BNB también sirve de garantía.',
    takeaway:'Los descuentos en Binance dependen de una decisión de la empresa, no de reglas de la red.',
-   hook:'Marcos opera a menudo en Binance. Ha oído que pagar las comisiones con BNB sale más barato.',
+   hook:'Si operas en Binance, ¿cuánto puedes ahorrar al pagar las comisiones con BNB?',
    steps:[
     {type:'learn',title:'Un 25 % de descuento',body:'Binance permite pagar sus comisiones con BNB. En compras y ventas al contado, el descuento es del **25 %**.\n\nSi la comisión normal de una compra es 1 €, pagando con BNB serían 0,75 €.',takeaway:'Pagar comisiones de Binance con BNB da un 25 % de descuento en operaciones al contado.',
      figure:{kind:'table',caption:'Comisión de ejemplo: 0,1 %',headers:['Compra','Normal','Con BNB'],rows:[['1.000 €','1,00 €','0,75 €'],['4.000 €','4,00 €','3,00 €']]}},
-    {type:'numeric',title:'¿Cuánto ahorra Marcos al mes?',body:'Compra por 8.000 € al mes con una comisión normal del 0,1 %. Pagando con BNB tiene un 25 % de descuento.',answer:2,unit:'€',tolerance:0.05,calculator:true,
+    {type:'numeric',title:'¿Cuánto ahorras al mes?',body:'Compras por 8.000 € al mes con una comisión normal del 0,1 %. Pagando con BNB tienes un 25 % de descuento.',answer:2,unit:'€',tolerance:0.05,calculator:true,
      hint:'Calcula el 0,1 % de 8.000 y después el 25 % de eso.',explanation:'El 0,1 % de 8.000 € son 8 €. El 25 % de 8 € son 2 € de ahorro al mes.'},
     {type:'learn',title:'Lo decide la empresa',body:'Ese descuento **no es una regla de la red**: lo fija Binance y podría cambiarlo.\n\nAdemás, hay que tener BNB en la cuenta. Si su precio cae un 10 %, se pierde mucho más de lo que se ahorra.',takeaway:'El descuento depende de Binance y obliga a mantener un activo volátil.',
      figure:{kind:'compare',columns:[{title:'Reglas de la red',tone:'neutral',items:['Gas en BNB','Staking en BNB']},{title:'Decide Binance',tone:'neutral',items:['El 25 % de descuento']}]}},
@@ -109,7 +107,7 @@ export default {
      hint:'Si lo cambia un comunicado de la empresa, no es una regla de la red.',explanation:'El gas en BNB es una regla de la red. El descuento es una decisión comercial de Binance.'},
     {type:'learn',title:'BNB como garantía',body:'En las aplicaciones de BSC, BNB se puede intercambiar o dejar **como garantía de un préstamo**.\n\nSi su precio cae mucho, la aplicación vende tu garantía para cobrarse: es la liquidación.',takeaway:'En DeFi, BNB se intercambia, se aporta a reservas o sirve de garantía, con los riesgos habituales.',
      figure:{kind:'meter',caption:'Ejemplo inventado',label:'Préstamo sobre la garantía',min:0,max:100,value:60,unit:' %',zones:[{from:0,to:50,label:'Holgado',tone:'good'},{from:50,to:75,label:'Vigilar',tone:'warn'},{from:75,to:100,label:'Liquidación',tone:'bad'}]}},
-    {type:'choice',title:'¿Hasta dónde puede bajar?',body:'Lucía deja 1.000 € en BNB de garantía y pide 600 €. Si el préstamo supera el 75 % de la garantía, la liquidan. ¿Con qué garantía llega justo al 75 %?',
+    {type:'choice',title:'¿Hasta dónde puede bajar?',body:'Dejas 1.000 € en BNB de garantía y pides 600 €. Si el préstamo supera el 75 % de la garantía, te liquidan. ¿Con qué garantía llegas justo al 75 %?',
      activity:{kind:'slider',instruction:'Mueve el control.',min:600,max:1000,step:10,initial:1000,answer:800,unit:'€'},
      hint:'Busca qué garantía hace que 600 € sean justo el 75 %.',explanation:'600 ÷ 0,75 = 800 €. Si la garantía cae de 1.000 € a 800 €, una bajada del 20 %, llega a la liquidación.'},
     {type:'learn',title:'Demanda real o promocionada',body:'Pregunta clave: **¿quién necesita BNB y por qué?**\n\nPagar el gas crea demanda por sí mismo. Los descuentos de Binance dependen de promociones que pueden terminar.',takeaway:'Separa la demanda que exige la red de la que crean promociones temporales.',
@@ -123,7 +121,7 @@ export default {
    title:'Validadores y funcionamiento de la red',
    summary:'BNB Smart Chain usa la prueba de participación con autoridad (PoSA). Cada día se eligen 45 validadores activos según el BNB en staking, y en cada turno 21 producen bloques. Eso da rapidez, pero concentra el poder.',
    takeaway:'Pocos validadores, elegidos por el BNB en staking: rapidez a cambio de concentración.',
-   hook:'Lucía quiere delegar algo de BNB. Antes quiere saber quién produce los bloques y cuántos son.',
+   hook:'Quieres delegar BNB. Antes, averigua cuántos validadores producen los bloques y cómo se eligen.',
    steps:[
     {type:'learn',title:'Pocos validadores elegidos',body:'BNB Smart Chain usa la **prueba de participación con autoridad** (PoSA): los candidatos con más BNB en staking son elegidos y se turnan para producir bloques.\n\nAl ser pocos, la red es muy rápida.',takeaway:'En PoSA, un grupo pequeño elegido por su staking se turna para producir bloques.',
      terms:[{word:'PoSA',meaning:'Prueba de participación con autoridad: los validadores se eligen por el BNB en staking y se turnan para producir bloques.'}],
@@ -136,9 +134,9 @@ export default {
     {type:'choice',title:'Completa los números de BSC',body:'Datos de la documentación oficial.',
      activity:{kind:'table',instruction:'Elige la cifra.',columnLabels:['Dato','Cifra'],rows:[{label:'Validadores activos cada día',options:['21','45','2.000'],answer:1},{label:'Producen bloques en cada turno',options:['21','45','2.000'],answer:0},{label:'BNB propios mínimos',options:['21','45','2.000'],answer:2}]},
      hint:'Una cifra es de BNB; de las otras dos, la mayor es la lista completa.',explanation:'Se eligen 45 validadores activos, 21 producen bloques en cada turno y hacen falta 2.000 BNB propios.'},
-    {type:'learn',title:'Delegar con poco BNB',body:'Lucía no necesita 2.000 BNB: puede **delegar** cualquier cantidad en un validador.\n\nEl validador se queda una comisión de las recompensas y reparte el resto. Si falla, Lucía deja de cobrar.',takeaway:'Delegar permite participar con poco BNB; el validador cobra una comisión.',
-     figure:{kind:'table',caption:'Ejemplo inventado',headers:['Concepto','BNB'],rows:[['Recompensa de su parte','0,020'],['Comisión del 10 %','−0,002'],['Recibe Lucía','0,018']]}},
-    {type:'numeric',title:'¿Cuántos BNB recibe Lucía?',body:'Su parte genera 0,05 BNB de recompensa en un trimestre. Su validador cobra una comisión del 20 %.',answer:0.04,unit:'BNB',tolerance:0.0005,calculator:true,
+    {type:'learn',title:'Delegar con poco BNB',body:'No necesitas 2.000 BNB: puedes **delegar** cualquier cantidad en un validador.\n\nEl validador se queda una comisión de las recompensas y reparte el resto. Si falla, dejas de cobrar.',takeaway:'Delegar permite participar con poco BNB; el validador cobra una comisión.',
+     figure:{kind:'table',caption:'Ejemplo inventado',headers:['Concepto','BNB'],rows:[['Recompensa de tu parte','0,020'],['Comisión del 10 %','−0,002'],['Recibes','0,018']]}},
+    {type:'numeric',title:'¿Cuántos BNB recibes?',body:'Tu parte genera 0,05 BNB de recompensa en un trimestre. Tu validador cobra una comisión del 20 %.',answer:0.04,unit:'BNB',tolerance:0.0005,calculator:true,
      hint:'Calcula el 20 % de 0,05 y réstalo.',explanation:'El 20 % de 0,05 son 0,01 BNB. 0,05 − 0,01 = 0,04 BNB.'},
     {type:'learn',title:'Rápida, pero concentrada',body:'Con 21 productores por turno, la red es **rápida y barata**. Pero el poder queda en pocas manos: es más fácil presionarla o censurarla.\n\nEthereum, en cambio, tiene muchos miles de validadores.',takeaway:'Pocos validadores dan rapidez, pero facilitan la concentración y la presión externa.',
      figure:{kind:'compare',columns:[{title:'Gana',tone:'good',items:['Bloques rápidos','Comisiones bajas']},{title:'Arriesga',tone:'bad',items:['Poder en pocas manos']}]}},
@@ -151,7 +149,7 @@ export default {
    title:'Oferta y mecanismos de quema',
    summary:'BNB empezó con 200 millones de unidades y quiere bajar de 100 millones. Hay una quema trimestral (Auto-Burn), que depende del precio y de los bloques, y otra en cada bloque (BEP-95). Quemar no garantiza que suba el precio.',
    takeaway:'Las quemas reducen la oferta de BNB, pero el precio depende de la demanda.',
-   hook:'Marcos lee: «BNB quema mil millones de dólares en tokens». «¡Ahora seguro que sube!», dice.',
+   hook:'Lees que se han quemado mil millones de dólares en BNB. ¿Puedes dar por hecho que subirá el precio?',
    steps:[
     {type:'learn',title:'De 200 a menos de 100 millones',body:'Quemar es enviar unidades a una dirección de la que nadie puede sacarlas.\n\nBNB empezó con 200 millones de unidades. El plan es **quemar hasta bajar de 100 millones**. Aún no ha llegado.',takeaway:'El objetivo de las quemas es bajar la oferta de BNB de 200 a menos de 100 millones.',
      figure:{kind:'line',caption:'Forma orientativa',values:[200,190,175,165,155,145,135],labels:['2017','','','','','','2026'],unit:' M',marks:[{at:0,label:'200 M'}]}},
@@ -179,7 +177,7 @@ export default {
    title:'Aplicaciones y actividad económica',
    summary:'En BNB Smart Chain hay intercambios, préstamos, juegos y muchos tokens nuevos. Para medir su actividad real hay que separar el uso genuino del provocado por campañas o modas.',
    takeaway:'Mucha actividad no siempre significa mucho uso real: mira qué la provoca.',
-   hook:'Lucía lee que BNB Smart Chain hace millones de operaciones al día. Marcos dice que todo el mundo la usa.',
+   hook:'Ves millones de operaciones diarias en BNB Smart Chain. ¿Cómo puedes saber cuánto uso real hay detrás?',
    steps:[
     {type:'learn',title:'Qué se hace en BSC',body:'En BSC hay **intercambios, préstamos y juegos**, como en Ethereum, y se crean muchos tokens.\n\nSus comisiones bajas atraen a gente con poco dinero, pero también a miles de tokens especulativos de vida corta.',takeaway:'Las comisiones bajas atraen aplicaciones y usuarios, y también muchos tokens especulativos.',
      figure:{kind:'donut',caption:'Ejemplo inventado',labels:['Intercambios','Envíos','Préstamos','Otros'],values:[45,30,10,15],unit:' %'}},
@@ -197,7 +195,7 @@ export default {
      hint:'Lo más fácil de inflar es lo menos fiable.',explanation:'Un día de campaña es lo más fácil de inflar. Las direcciones también. Meses de comisiones pagadas son la mejor señal.'},
     {type:'learn',title:'Qué gana BNB con el uso',body:'Más uso de BSC significa **más gas pagado en BNB** y más BNB quemado.\n\nPero eso no garantiza que suba el precio: mucha gente compra BNB justo para pagar y lo gasta enseguida.',takeaway:'El uso de BSC crea demanda de BNB para gas y quemas, pero puede ser pequeña.',
      figure:{kind:'flow',items:['Más operaciones','Más gas pagado en BNB','Más BNB quemado','¿Efecto en el precio? No seguro']}},
-    {type:'choice',title:'¿Tiene razón Marcos?',body:'Dice que si BSC duplica sus operaciones, BNB valdrá el doble.',
+    {type:'choice',title:'¿Cómo afecta el uso al precio?',body:'Evalúa esta afirmación: «Si BSC duplica sus operaciones, BNB valdrá el doble».',
      activity:{kind:'clues',instruction:'Elige. Puedes abrir pistas.',clues:['Cada comisión en BSC es muy pequeña.','Mucha gente compra BNB solo para pagar y lo gasta.'],options:['Sí: el precio sigue al uso','No necesariamente','Al revés: siempre baja'],answer:1},
      hint:'¿Cuánto BNB hace falta de verdad para pagar comisiones tan pequeñas?',explanation:'Más uso crea algo de demanda y quema, pero poca. El precio depende de mucho más, como Binance y el mercado.'}
    ]
@@ -206,11 +204,11 @@ export default {
    title:'Qué depende del token y qué depende de una empresa',
    summary:'Algunas cosas de BNB las fijan las reglas de la red: el gas, el staking o la quema en cada bloque. Otras dependen de Binance: los descuentos, la liquidez y la visibilidad.',
    takeaway:'Separa lo que exige la red de lo que ofrece Binance: es la base para medir el riesgo.',
-   hook:'Lucía hace una lista: ¿qué partes de BNB seguirían igual si mañana desapareciera Binance?',
+   hook:'Haz una lista de los usos de BNB que seguirían funcionando si Binance desapareciera mañana.',
    steps:[
-    {type:'learn',title:'Dos columnas',body:'Lucía divide su lista en dos. **Depende de la red**: el gas, el staking y la quema de cada bloque.\n\nDepende de Binance: los descuentos, gran parte de la liquidez y la promoción.',takeaway:'Gas, staking y BEP-95 dependen de la red; descuentos, liquidez y visibilidad, de Binance.',
+    {type:'learn',title:'Dos columnas',body:'Divide tu lista en dos. **Depende de la red**: el gas, el staking y la quema de cada bloque.\n\nDepende de Binance: los descuentos, gran parte de la liquidez y la promoción.',takeaway:'Gas, staking y BEP-95 dependen de la red; descuentos, liquidez y visibilidad, de Binance.',
      figure:{kind:'compare',columns:[{title:'Depende de la red',tone:'neutral',items:['Gas','Staking','Quema en cada bloque']},{title:'Depende de Binance',tone:'neutral',items:['Descuentos','Liquidez','Promoción']}]}},
-    {type:'choice',title:'¿En qué columna va?',body:'Ayuda a Lucía con su lista.',
+    {type:'choice',title:'¿En qué columna va?',body:'Completa tu lista.',
      activity:{kind:'classify',instruction:'Elige la columna.',rows:[{label:'Pagar gas desde tu monedero',options:['La red','Binance'],answer:0},{label:'Comprar BNB al instante en Binance',options:['La red','Binance'],answer:1},{label:'Delegar BNB en un validador',options:['La red','Binance'],answer:0}]},
      hint:'Si funciona sin cuenta en Binance, depende de la red.',explanation:'Gas y delegación son reglas de la red. Comprar al instante en la plataforma depende de Binance.'},
     {type:'learn',title:'La quema trimestral, en medio',body:'La fórmula de Auto-Burn es pública, pero no la aplica la red sola: **cada trimestre la ejecuta la BNB Foundation**, una organización del ecosistema.\n\nPor eso cabe preguntarse: ¿y si dejara de hacerlo?',takeaway:'Auto-Burn usa una fórmula pública, pero la ejecuta cada trimestre una organización, la BNB Foundation.',
@@ -234,7 +232,7 @@ export default {
    title:'Concentración, gobernanza y riesgos externos',
    summary:'BNB tiene riesgos propios: pocos validadores, mucha influencia de una empresa y un historial regulatorio serio. En 2023 Binance se declaró culpable en EE. UU. y aceptó pagar 4.300 millones de dólares.',
    takeaway:'Concentración y riesgo regulatorio de Binance son los grandes riesgos de BNB.',
-   hook:'Lucía encuentra noticias de 2023 sobre Binance y la justicia de EE. UU. Quiere entender qué pasó.',
+   hook:'Encuentras noticias de 2023 sobre Binance y la justicia estadounidense. ¿Qué ocurrió y cómo te afecta?',
    steps:[
     {type:'learn',title:'El acuerdo de 2023',body:'En noviembre de 2023, Binance se declaró **culpable** en EE. UU. de incumplir la ley contra el blanqueo y de violar sanciones. Aceptó pagar 4.300 millones de dólares.\n\nSu fundador también se declaró culpable y dejó el cargo.',takeaway:'En 2023 Binance se declaró culpable en EE. UU. y aceptó pagar 4.300 millones de dólares.',
      figure:{kind:'timeline',events:[{when:'Jun. 2023',label:'La SEC demanda a Binance'},{when:'Nov. 2023',label:'Culpable: 4.300 M$',highlight:true},{when:'May. 2025',label:'La SEC retira la demanda'},{when:'Oct. 2025',label:'Indulto al fundador'}]}},
@@ -260,26 +258,26 @@ export default {
   },
   {
    title:'Caso práctico: elaborar una ficha de BNB',
-   summary:'Lucía reúne lo aprendido en una ficha de BNB: qué es, para qué sirve, cómo cambia su oferta, de qué depende y qué riesgos tiene. Separa hechos verificados, cifras que cambian y preguntas pendientes.',
+   summary:'Reúne lo aprendido en una ficha de BNB: qué es, para qué sirve, cómo cambia su oferta, de qué depende y qué riesgos tiene. Separa hechos verificados, cifras que cambian y preguntas pendientes.',
    takeaway:'Una buena ficha separa hechos, cifras cambiantes y preguntas abiertas.',
-   hook:'Lucía escribe su ficha de BNB antes de decidir nada. Marcos se ofrece a revisarla.',
+   hook:'Prepara una ficha de BNB para evaluar los datos antes de tomar una decisión.',
    steps:[
-    {type:'learn',title:'La ficha de Lucía',body:'Lucía resume BNB en una ficha. En cada dato marca si es un **hecho verificado**, una cifra que cambia, como el precio, o una pregunta pendiente.',takeaway:'Seis apartados y tres etiquetas: hecho, cifra cambiante o pregunta.',
+    {type:'learn',title:'Tu ficha de BNB',body:'Resume BNB en una ficha. En cada dato marca si es un **hecho verificado**, una cifra que cambia, como el precio, o una pregunta pendiente.',takeaway:'Seis apartados y tres etiquetas: hecho, cifra cambiante o pregunta.',
      figure:{kind:'table',headers:['Dato','Tipo'],rows:[['Nació en 2017','Hecho'],['45 validadores activos','Hecho, puede cambiar'],['Precio de hoy','Cifra que cambia'],['¿Futuro legal?','Pregunta']]}},
-    {type:'choice',title:'¿Hecho o cifra que cambia?',body:'Tres datos de la ficha de Lucía.',
+    {type:'choice',title:'¿Hecho o cifra que cambia?',body:'Tres datos de tu ficha.',
      activity:{kind:'classify',instruction:'Elige la etiqueta.',rows:[{label:'Nació con 200 millones de unidades',options:['Hecho','Cifra que cambia'],answer:0},{label:'El precio de BNB hoy',options:['Hecho','Cifra que cambia'],answer:1},{label:'La oferta exacta este trimestre',options:['Hecho','Cifra que cambia'],answer:1}]},
      hint:'Lo que ya ocurrió no cambia; lo que mueven el mercado o las quemas, sí.',explanation:'El origen es un hecho. El precio y la oferta exacta cambian con el mercado y con cada quema.'},
-    {type:'learn',title:'Tres preguntas clave',body:'Marcos propone tres preguntas: **¿quién necesita BNB?**, ¿qué reduce su oferta? y ¿qué podría hundirlo?\n\nSi Lucía sabe responderlas, entiende ya lo esencial de esta moneda.',takeaway:'Quién lo necesita, qué reduce su oferta y qué podría hundirlo.',
+    {type:'learn',title:'Tres preguntas clave',body:'Plantéate estas tres preguntas: **¿quién necesita BNB?**, ¿qué reduce su oferta? y ¿qué podría hundirlo?\n\nSi sabes responderlas, ya entiendes lo esencial de esta moneda.',takeaway:'Quién lo necesita, qué reduce su oferta y qué podría hundirlo.',
      figure:{kind:'flow',items:['¿Quién necesita BNB?','¿Qué reduce su oferta?','¿Qué podría hundirlo?']}},
-    {type:'match',title:'Une cada pregunta con su respuesta',body:'Las tres preguntas de Marcos.',pairs:[{left:'¿Quién lo necesita?',right:'Usuarios de BSC y clientes de Binance'},{left:'¿Qué reduce su oferta?',right:'Las dos quemas'},{left:'¿Qué podría hundirlo?',right:'Un golpe grave a Binance'}],
+    {type:'match',title:'Une cada pregunta con su respuesta',body:'Repasa las tres preguntas clave sobre BNB.',pairs:[{left:'¿Quién lo necesita?',right:'Usuarios de BSC y clientes de Binance'},{left:'¿Qué reduce su oferta?',right:'Las dos quemas'},{left:'¿Qué podría hundirlo?',right:'Un golpe grave a Binance'}],
      hint:'Cada respuesta encaja con un verbo: necesitar, reducir o hundir.',explanation:'La demanda viene del gas y los descuentos, la oferta baja con las quemas y el mayor riesgo es un golpe a Binance.'},
-    {type:'learn',title:'El ahorro frente al precio',body:'Lucía compra 1 BNB a 600 $ para tener descuentos y ahorra **24 $ en un año**.\n\nPero si BNB cae un 20 %, pierde 120 $ de valor. El ahorro no compensa la caída.',takeaway:'Compara siempre el ahorro con lo que podrías perder por el precio.',
+    {type:'learn',title:'El ahorro frente al precio',body:'Compras 1 BNB a 600 $ para tener descuentos y ahorras **24 $ en un año**.\n\nPero si BNB cae un 20 %, pierdes 120 $ de valor. El ahorro no compensa la caída.',takeaway:'Compara siempre el ahorro con lo que podrías perder por el precio.',
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Concepto','Importe'],rows:[['Ahorro en comisiones','+24 $'],['Caída del 20 %','−120 $'],['Resultado','−96 $']]}},
-    {type:'numeric',title:'¿Cuál es el resultado de Marcos?',body:'Guarda 2 BNB comprados a 500 $ cada uno. En un año ahorra 30 $ en comisiones y BNB baja a 450 $. Si pierde, escribe un número negativo.',answer:-70,unit:'$',tolerance:0.5,calculator:true,
-     hint:'Calcula la pérdida de los 2 BNB y súmale el ahorro.',explanation:'Cada BNB baja 50 $: pierde 100 $. Con el ahorro, −100 + 30 = −70 $. El descuento no compensó.'},
+    {type:'numeric',title:'¿Cuál es tu resultado?',body:'Guardas 2 BNB comprados a 500 $ cada uno. En un año ahorras 30 $ en comisiones y BNB baja a 450 $. Si pierdes, escribe un número negativo.',answer:-70,unit:'$',tolerance:0.5,calculator:true,
+     hint:'Calcula la pérdida de los 2 BNB y súmale el ahorro.',explanation:'Cada BNB baja 50 $: pierdes 100 $. Con el ahorro, −100 + 30 = −70 $. El descuento no compensó.'},
     {type:'learn',title:'Lo que has aprendido',body:'BNB nació como token de Binance y hoy es la moneda de BNB Smart Chain. Tiene pocos validadores, dos quemas y **depende mucho de una empresa**.\n\nEn el siguiente mundo verás XRP.',takeaway:'BNB es moneda de red, pero su destino sigue muy ligado a Binance.',
      figure:{kind:'timeline',events:[{when:'Lecciones 1–2',label:'Qué es BNB'},{when:'Lecciones 3–7',label:'Usos, validadores y quemas'},{when:'Lecciones 8–9',label:'Binance y riesgos'},{when:'Lección 10',label:'La ficha de BNB',highlight:true}]}},
-    {type:'choice',title:'Forma la conclusión',body:'La idea central de la ficha de Lucía.',
+    {type:'choice',title:'Forma la conclusión',body:'La idea central de tu ficha.',
      activity:{kind:'build',instruction:'Toca los bloques en orden.',items:['pero su precio sigue ligado','BNB es la moneda de una red propia,','a lo que le pase a Binance.'],answer:[1,0,2]},
      hint:'Empieza por qué es BNB, sigue con el «pero» y acaba con la empresa.',explanation:'BNB es la moneda de una red propia, pero su precio sigue ligado a lo que le pase a Binance.'}
    ]
@@ -288,14 +286,14 @@ export default {
  exam:[
   {type:'choice',title:'El origen de BNB',body:'¿Cómo empezó BNB en 2017?',options:['Como moneda propia de BNB Smart Chain','Como token sobre Ethereum creado por Binance para descuentos','Como recompensa para mineros'],answer:1,explanation:'BNB nació en 2017 como token sobre Ethereum, creado por Binance para pagar comisiones con descuento. La red propia llegó después.',review:0},
   {type:'match',title:'Tres nombres',body:'Relaciona cada nombre con lo que es.',pairs:[{left:'Binance',right:'Empresa con plataforma de intercambio'},{left:'BNB Smart Chain',right:'Red que lleva el registro'},{left:'BNB',right:'Moneda con la que se paga el gas'}],explanation:'Binance es la empresa, BNB Smart Chain la red y BNB la moneda que paga sus comisiones.',review:1},
-  {type:'choice',title:'Un envío sin BNB',body:'Pablo tiene 200 USDC en BNB Smart Chain y 0 BNB. ¿Puede enviar los USDC?',options:['Sí, la comisión se paga en USDC','No, necesita algo de BNB para pagar el gas','Sí, los envíos de tokens son gratis'],answer:1,explanation:'En BSC el gas de cualquier operación se paga en BNB. Sin BNB, Pablo no puede pagar la comisión.',review:2},
-  {type:'numeric',title:'Descuento en comisiones',body:'Ana compra por 6.000 € en Binance con una comisión normal del 0,1 %. Pagando con BNB tiene un 25 % de descuento. ¿Cuántos euros paga de comisión?',answer:4.5,unit:'€',tolerance:0.05,explanation:'El 0,1 % de 6.000 € son 6 €. Con un 25 % de descuento paga el 75 %: 6 × 0,75 = 4,50 €.',review:3},
+  {type:'choice',title:'Un envío sin BNB',body:'Tienes 200 USDC en BNB Smart Chain y 0 BNB. ¿Puedes enviar los USDC?',options:['Sí, la comisión se paga en USDC','No, necesitas algo de BNB para pagar el gas','Sí, los envíos de tokens son gratis'],answer:1,explanation:'En BSC el gas de cualquier operación se paga en BNB. Sin BNB, no puedes pagar la comisión.',review:2},
+  {type:'numeric',title:'Descuento en comisiones',body:'Compras por 6.000 € en Binance con una comisión normal del 0,1 %. Pagando con BNB tienes un 25 % de descuento. ¿Cuántos euros pagas de comisión?',answer:4.5,unit:'€',tolerance:0.05,explanation:'El 0,1 % de 6.000 € son 6 €. Con un 25 % de descuento pagas el 75 %: 6 × 0,75 = 4,50 €.',review:3},
   {type:'multi',title:'Validadores de BSC',body:'Marca las frases correctas según la documentación oficial de BNB Smart Chain.',options:['Cada día se eligen 45 validadores activos','En cada turno producen bloques 21 validadores','Cualquier persona produce bloques sin tener BNB en staking'],answers:[0,1],explanation:'Se eligen 45 validadores activos y 21 producen bloques en cada turno. Hace falta BNB en staking para ser validador.',review:4},
   {type:'choice',title:'Auto-Burn y precio',body:'Con los mismos bloques producidos, el precio medio de BNB se duplica en un trimestre. ¿Qué pasa con la quema trimestral?',options:['Se queman más unidades','Se queman aproximadamente la mitad de unidades','Se queman las mismas unidades'],answer:1,explanation:'En la fórmula de Auto-Burn el precio divide. Si se duplica, la cantidad de unidades quemadas se reduce aproximadamente a la mitad.',review:5},
   {type:'choice',title:'Un récord de operaciones',body:'Una aplicación de BSC anuncia un récord de operaciones la misma semana en que regala tokens por operar. ¿Qué conclusión es más prudente?',options:['Tiene muchos usuarios nuevos y fieles','Parte de la actividad puede venir de la campaña y no durar','Su token subirá seguro'],answer:1,explanation:'Las campañas de incentivos inflan la actividad. Hay que ver si el uso se mantiene cuando terminan.',review:6},
   {type:'match',title:'Quién está detrás de cada pieza',body:'Relaciona cada elemento de BNB con quién lo decide o lo ejecuta.',pairs:[{left:'Descuento en comisiones',right:'Lo decide la empresa Binance'},{left:'Quema trimestral Auto-Burn',right:'La ejecuta la BNB Foundation con una fórmula pública'},{left:'Gas pagado en BNB',right:'Regla automática de la red'}],explanation:'El descuento es una decisión comercial de Binance; Auto-Burn la ejecuta cada trimestre la BNB Foundation; y el gas en BNB es una regla de la propia red.',review:7},
   {type:'choice',title:'El acuerdo de 2023',body:'¿Qué ocurrió en noviembre de 2023 entre Binance y el Departamento de Justicia de EE. UU.?',options:['Binance fue absuelta de todos los cargos','Binance se declaró culpable y aceptó pagar 4.300 millones de dólares','EE. UU. cerró la red BNB Smart Chain'],answer:1,explanation:'Binance se declaró culpable de incumplir normas contra el blanqueo y aceptó pagar 4.300 millones de dólares. La red no se cerró.',review:8},
-  {type:'numeric',title:'Ahorro frente a caída',body:'Sara guarda 1 BNB comprado a 400 $ para tener descuentos. En un año ahorra 20 $ y BNB sube a 440 $. ¿Cuál es su resultado total en dólares?',answer:60,unit:'$',tolerance:0.5,explanation:'Gana 40 $ por la subida y 20 $ por el ahorro: 40 + 20 = 60 $. Si BNB hubiera bajado, el resultado podría haber sido negativo.',review:9}
+  {type:'numeric',title:'Ahorro frente a caída',body:'Guardas 1 BNB comprado a 400 $ para tener descuentos. En un año ahorras 20 $ y BNB sube a 440 $. ¿Cuál es tu resultado total en dólares?',answer:60,unit:'$',tolerance:0.5,explanation:'Ganas 40 $ por la subida y 20 $ por el ahorro: 40 + 20 = 60 $. Si BNB hubiera bajado, el resultado podría haber sido negativo.',review:9}
  ],
  sources:[
   {title:'BNB Chain · BSC Is Now BNB Chain (historia de BNB)',url:'https://www.bnbchain.org/en/blog/bsc-is-now-bnb-chain-the-infrastructure-for-the-metafi-universe'},

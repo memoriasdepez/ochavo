@@ -1,6 +1,6 @@
 // Mundo 8 · Oferta, capitalización y desbloqueos de tokens
-// Hilo conductor: Lucía ve en su app el token inventado FARO a 0,002 € y Marcos cree que es
-// «baratísimo». Lucía aprende a mirar cuántas unidades hay, cuánto vale el conjunto y cuántas
+// Hilo conductor: ves el token inventado FARO a 0,002 € en tu app.
+// Aprende a mirar cuántas unidades hay, cuánto vale el conjunto y cuántas
 // faltan por llegar. FARO, ROBLE, PALMA y NOVA son tokens inventados; todas sus cifras son ejemplos.
 //
 // Datos fijos de FARO usados en todo el mundo (inventados):
@@ -17,11 +17,11 @@ export default {
    title:'Un precio bajo no significa barato',
    summary:'El precio de una unidad no dice si un token es grande o pequeño, caro o barato. Depende de cuántas unidades existen. Para comparar hay que mirar cuánto vale el conjunto.',
    takeaway:'El precio por unidad, solo, no dice si algo es caro o barato.',
-   hook:'FARO cuesta 0,002 €. Marcos: «Con 100 € compras 50.000. Si llega a 1 €, tendrás 50.000 €».',
+   hook:'FARO cuesta 0,002 €. Con 100 € compras 50.000 unidades. ¿Y si alcanzara 1 € y tuvieras 50.000 €?',
    steps:[
     {type:'learn',title:'La misma pizza, más trozos',body:'Una pizza de 12 € cortada en 4 trozos da 3 € por trozo. Cortada en 12, da 1 € por trozo.\n\nLa pizza vale lo mismo. Con un token pasa igual: **el precio de una unidad depende de cuántas hay**.',takeaway:'El precio de una unidad depende de en cuántas partes se divide el conjunto.',
      figure:{kind:'table',headers:['Trozos','Precio por trozo','Pizza'],rows:[['4','3 €','12 €'],['12','1 €','12 €']]}},
-    {type:'numeric',title:'¿Cuántos FARO compra con 100 €?',body:'FARO cuesta 0,002 € por unidad. Marcos quiere poner 100 €. Sin comisiones, ¿cuántas unidades recibiría?',answer:50000,unit:'FARO',tolerance:0.5,calculator:true,
+    {type:'numeric',title:'¿Cuántos FARO compras con 100 €?',body:'FARO cuesta 0,002 € por unidad. Si pones 100 €, ¿cuántas unidades recibes sin comisiones?',answer:50000,unit:'FARO',tolerance:0.5,calculator:true,
      hint:'Divide el dinero entre el precio de una unidad: 100 ÷ 0,002.',explanation:'100 ÷ 0,002 = 50.000 FARO. Tener muchas unidades parece mucho, pero importa cuánto vale el conjunto.'},
     {type:'learn',title:'Mira el valor del conjunto',body:'Para saber el tamaño de un token, multiplica su precio por las unidades que circulan.\n\nFARO: 0,002 € × 500.000 millones = **1.000 millones €**. ROBLE: 40 € × 20 millones = 800 millones €. El más barato es el más grande.',takeaway:'Precio por unidades: así se compara el tamaño de dos tokens.',
      figure:{kind:'bars',caption:'Ejemplo inventado',labels:['FARO · 0,002 €','ROBLE · 40 €'],values:[1000,800],unit:'millones €'}},
@@ -30,12 +30,12 @@ export default {
      hint:'Mira el valor del conjunto, no el precio de una unidad.',explanation:'FARO es más grande aunque su precio sea menor. Para comparar tamaños hay que multiplicar precio por unidades en circulación.'},
     {type:'learn',title:'El sueño de llegar a 1 €',body:'Para que FARO pase de 0,002 € a 1 €, su precio tendría que multiplicarse por 500. El conjunto pasaría a valer **500.000 millones €**.\n\nEso exige que entre muchísimo dinero nuevo. Un precio bajo no lo hace más fácil.',takeaway:'Multiplicar el precio exige multiplicar el valor de todo el conjunto.',
      figure:{kind:'bars',caption:'Ejemplo inventado',labels:['Hoy','Si costara 1 €'],values:[1000,500000],unit:'millones €'}},
-    {type:'choice',title:'¿Por cuánto se multiplica el conjunto?',body:'Marcos se conforma con que FARO pase de 0,002 € a 0,01 €. Las unidades no cambian. ¿Por cuánto tendría que multiplicarse el valor del conjunto?',
+    {type:'choice',title:'¿Por cuánto se multiplica el conjunto?',body:'Imagina que FARO pasa de 0,002 € a 0,01 € sin variar el número de unidades. ¿Por cuánto tendría que multiplicarse el valor del conjunto?',
      activity:{kind:'slider',instruction:'Mueve el control.',min:1,max:20,step:1,initial:10,answer:5,unit:'veces'},
      hint:'Divide el precio deseado entre el actual: 0,01 ÷ 0,002.',explanation:'0,01 ÷ 0,002 = 5. El conjunto pasaría de 1.000 a 5.000 millones €: harían falta miles de millones nuevos.'},
     {type:'learn',title:'Muchas unidades a propósito',body:'Algunos proyectos crean muchísimas unidades para que el precio **parezca bajo** y atraer a quien piensa «puede multiplicarse».\n\nPero lo que importa es cuánto vale el conjunto y cuántas unidades faltan por llegar.',takeaway:'Un precio muy bajo puede ser solo efecto de crear muchas unidades.',
-     figure:{kind:'compare',columns:[{title:'Marcos mira',tone:'bad',items:['El precio de una unidad','Unidades por 100 €']},{title:'Lucía mira',tone:'good',items:['Unidades que existen','Valor del conjunto']}]}},
-    {type:'choice',title:'¿Qué pregunta no ayuda?',body:'Lucía apunta preguntas para estudiar FARO.',
+     figure:{kind:'compare',columns:[{title:'Si miras solo el precio',tone:'bad',items:['El precio de una unidad','Unidades por 100 €']},{title:'Si miras el conjunto',tone:'good',items:['Unidades que existen','Valor del conjunto']}]}},
+    {type:'choice',title:'¿Qué pregunta no ayuda?',body:'Elige las preguntas que te ayudan a estudiar FARO.',
      activity:{kind:'intruder',instruction:'Toca la pregunta inútil.',options:['¿Cuántas unidades existen?','¿Cuántas saldrán en el futuro?','¿Cuántas me llevo con 100 €?'],answer:2},
      hint:'Una pregunta solo depende del precio por unidad.',explanation:'Cuántas te llevas con 100 € solo depende del precio por unidad. Las otras dos ayudan a saber cuánto vale el conjunto.'}
    ]
@@ -44,13 +44,13 @@ export default {
    title:'Oferta en circulación',
    summary:'La oferta circulante son las unidades que el público puede comprar y vender hoy. No incluye las bloqueadas ni las que aún no existen. Cambia con el tiempo y cada web puede contarla distinto.',
    takeaway:'La oferta circulante son las unidades que se pueden negociar hoy.',
-   hook:'La ficha de FARO muestra tres cifras de oferta. Lucía empieza por la primera: «en circulación».',
+   hook:'Ves tres cifras de oferta en la ficha de FARO. ¿Qué significa «en circulación»?',
    steps:[
     {type:'learn',title:'Las unidades que se mueven hoy',body:'La **oferta circulante** son las unidades que el público puede comprar y vender ahora mismo.\n\nNo cuenta las bloqueadas ni las que aún no se han creado. En FARO circulan 500.000 millones.',takeaway:'Circulante: lo que el público puede comprar y vender ahora.',
      terms:[{word:'Oferta circulante',meaning:'Unidades de un token en manos del público que se pueden negociar hoy.'}],
      figure:{kind:'donut',caption:'Ejemplo inventado',labels:['Circulan','Bloqueadas','Por crear'],values:[50,30,20],unit:' %',center:'FARO'}},
     {type:'choice',title:'¿Circula o no?',body:'Tres grupos de unidades de FARO.',
-     activity:{kind:'classify',instruction:'Elige el grupo de cada uno.',rows:[{label:'Los FARO que Lucía puede comprar hoy',options:['Circulante','No circulante'],answer:0},{label:'FARO del equipo bloqueados hasta 2028',options:['Circulante','No circulante'],answer:1},{label:'Reserva de la fundación que no se puede vender',options:['Circulante','No circulante'],answer:1}]},
+     activity:{kind:'classify',instruction:'Elige el grupo de cada uno.',rows:[{label:'Los FARO que puedes comprar hoy',options:['Circulante','No circulante'],answer:0},{label:'FARO del equipo bloqueados hasta 2028',options:['Circulante','No circulante'],answer:1},{label:'Reserva de la fundación que no se puede vender',options:['Circulante','No circulante'],answer:1}]},
      hint:'¿Podría alguien venderlo hoy mismo?',explanation:'Lo que el público puede vender hoy circula. Lo bloqueado para el equipo o la fundación no circula hasta que se libere.'},
     {type:'learn',title:'Qué parte circula ya',body:'Divide lo que circula entre la oferta máxima. En FARO: 500.000 millones de 1 millón de millones, **el 50 %**.\n\nLa otra mitad todavía tiene que llegar. Cuanto más bajo es ese porcentaje, más unidades nuevas vendrán.',takeaway:'Un porcentaje circulante bajo avisa de que llegarán muchas unidades.',
      figure:{kind:'meter',caption:'Ejemplo inventado',label:'Parte de FARO que circula',min:0,max:100,value:50,unit:' %',zones:[{from:0,to:30,label:'Poca',tone:'bad'},{from:30,to:70,label:'Media',tone:'warn'},{from:70,to:100,label:'Casi toda',tone:'good'}]}},
@@ -63,7 +63,7 @@ export default {
      hint:'¿Cada hecho añade unidades al mercado o las retira?',explanation:'Liberar tokens y crear unidades nuevas suben la oferta circulante. Quemar tokens que circulaban la baja.'},
     {type:'learn',title:'Cada web cuenta a su manera',body:'Las webs de datos y la documentación del proyecto muestran la oferta circulante. Pero **cada web decide qué cuenta**, así que las cifras pueden no coincidir.\n\nSi difieren, mira en la documentación qué está bloqueado.',takeaway:'Si dos webs no coinciden, comprueba qué cuenta cada una.',
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Fuente','Circulante'],rows:[['Web A','500.000 millones'],['Web B','480.000 millones'],['Documentación','500.000 millones']]}},
-    {type:'choice',title:'¿Qué debería hacer Lucía?',body:'Dos webs dan cifras distintas de oferta circulante para FARO.',
+    {type:'choice',title:'¿Qué deberías hacer?',body:'Dos webs dan cifras distintas de oferta circulante para FARO.',
      activity:{kind:'clues',instruction:'Elige. Puedes abrir pistas.',clues:['Cada web decide qué cuenta como circulante.','La documentación explica qué está bloqueado.'],options:['Quedarse con la cifra más baja','Mirar en la documentación qué cuenta cada web','Fijarse solo en el precio'],answer:1},
      hint:'La diferencia viene de cómo se cuenta. ¿Dónde se explica?',explanation:'Las diferencias vienen de qué cuenta cada web como bloqueado, y la documentación lo aclara. Elegir la cifra que más gusta no ayuda.'}
    ]
@@ -99,7 +99,7 @@ export default {
    title:'Cómo se calcula la capitalización',
    summary:'La capitalización de mercado es el precio de una unidad por la oferta circulante. Sirve para comparar el tamaño de tokens, pero no es dinero que haya entrado ni lo que se cobraría vendiéndolo todo.',
    takeaway:'Capitalización = precio × oferta circulante. Es una foto, no dinero guardado.',
-   hook:'Marcos insiste en que ROBLE es «más grande» que FARO porque cuesta 40 €. Lucía lo calcula.',
+   hook:'ROBLE cuesta 40 € por unidad. ¿Cómo averiguas si es «más grande» que FARO?',
    steps:[
     {type:'learn',title:'Precio por unidades que circulan',body:'La **capitalización de mercado** es el precio de una unidad por la oferta circulante.\n\nFARO: 0,002 € × 500.000 millones = 1.000 millones €. ROBLE: 40 € × 20 millones = 800 millones €.',takeaway:'Capitalización = precio × oferta circulante.',
      terms:[{word:'Capitalización de mercado',meaning:'Precio de una unidad por la oferta circulante. Mide el tamaño de un token al precio actual.'}],
@@ -113,7 +113,7 @@ export default {
      hint:'Calcula cada producto: el más barato puede ser el mayor.',explanation:'C vale 800 millones €, A 500 millones € y B 200 millones €. El de 100 € por unidad es el más pequeño.'},
     {type:'learn',title:'No es dinero guardado',body:'La capitalización **no es** el dinero invertido ni lo que se cobraría vendiéndolo todo. Es el último precio por todas las unidades.\n\nSi alguien compra unos pocos ROBLE a 42 €, la capitalización sube 40 millones €. Y si todos vendieran, el precio se hundiría.',takeaway:'La capitalización es una foto del último precio, no una caja con dinero.',
      figure:{kind:'flow',caption:'Ejemplo inventado',items:['Alguien compra unos ROBLE a 42 €','El último precio pasa a 42 €','La capitalización sube a 840 millones €']}},
-    {type:'choice',title:'Corrige a Marcos',body:'Cada frase tiene una expresión equivocada.',
+    {type:'choice',title:'Corrige las frases',body:'Cada frase tiene una expresión equivocada.',
      activity:{kind:'repair',instruction:'Elige la expresión correcta.',rows:[{label:'La capitalización es el dinero invertido.',wrongWord:'el dinero invertido',options:['precio × circulante','el dinero del proyecto'],answer:0},{label:'Si todos vendieran, cobrarían toda la capitalización.',wrongWord:'toda',options:['más que','mucho menos que'],answer:1}]},
      hint:'Piensa qué le pasa al precio si todos venden a la vez.',explanation:'La capitalización es el último precio por las unidades que circulan. Si todos vendieran, el precio caería y cobrarían mucho menos.'},
     {type:'learn',title:'Mira también el volumen',body:'Con **poco volumen**, unas pocas compras pueden inflar la capitalización.\n\nPor eso, junto a ella, mira cuánto se negocia cada día. Una capitalización alta con poco volumen es una foto poco fiable.',takeaway:'Con poco volumen, la capitalización puede inflarse con muy poco dinero.',
@@ -127,7 +127,7 @@ export default {
    title:'La valoración totalmente diluida',
    summary:'La valoración totalmente diluida multiplica el precio por la oferta máxima: lo que valdría el token con todas sus unidades al precio de hoy. Su distancia con la capitalización avisa de cuántas unidades faltan por llegar.',
    takeaway:'Si la valoración diluida es muy superior a la capitalización, faltan muchas unidades por llegar.',
-   hook:'Junto a la capitalización de FARO, Lucía ve otra cifra el doble de grande: «FDV: 2.000 millones €».',
+   hook:'Junto a la capitalización de FARO ves una cifra el doble de grande. ¿Qué significa «FDV: 2.000 millones €»?',
    steps:[
     {type:'learn',title:'Si existieran todas las unidades',body:'La **valoración totalmente diluida** (FDV) es el precio por la oferta máxima.\n\nFARO: 0,002 € × 1 millón de millones = 2.000 millones €. Es lo que valdría el conjunto si ya existieran todas las unidades, al precio de hoy.',takeaway:'Valoración totalmente diluida = precio × oferta máxima.',
      terms:[{word:'Valoración totalmente diluida',meaning:'Precio de una unidad por la oferta máxima. En inglés, fully diluted valuation (FDV).'}],
@@ -145,7 +145,7 @@ export default {
      activity:{kind:'short',instruction:'Escribe el precio en euros.',answer:0.2,unit:'€',tolerance:0.005},
      hint:'El triple de unidades para el mismo valor: cada una vale un tercio.',explanation:'0,60 ÷ 3 = 0,20 €. La misma capitalización repartida entre el triple de unidades.'},
     {type:'learn',title:'Míralas siempre juntas',body:'La capitalización mide el tamaño de hoy; la valoración diluida, el tamaño con todas las unidades.\n\nSi la diluida es varias veces la capitalización, pregunta **cuándo llegarán esas unidades y quién las recibirá**.',takeaway:'Mira siempre capitalización y valoración diluida juntas.'},
-    {type:'choice',title:'¿Qué cifra necesita Lucía?',body:'Tres preguntas sobre FARO.',
+    {type:'choice',title:'¿Qué cifra necesitas?',body:'Tres preguntas sobre FARO.',
      activity:{kind:'table',instruction:'Completa la tabla.',columnLabels:['Pregunta','Cifra'],rows:[{label:'¿Cuánto vale hoy lo que se negocia?',options:['Capitalización','Valoración diluida','Oferta circulante'],answer:0},{label:'¿Cuánto valdría con todas las unidades?',options:['Capitalización','Valoración diluida','Oferta circulante'],answer:1},{label:'¿Cuántas unidades se compran hoy?',options:['Capitalización','Valoración diluida','Oferta circulante'],answer:2}]},
      hint:'Dos preguntas piden euros y una pide unidades.',explanation:'Lo que se negocia hoy, en euros, es la capitalización; con todas las unidades, la valoración diluida; las unidades de hoy, la oferta circulante.'}
    ]
@@ -154,19 +154,19 @@ export default {
    title:'Emisión de nuevas unidades',
    summary:'Muchas redes crean unidades nuevas cada año para pagar recompensas. Esa emisión hace crecer la oferta y reduce tu parte del total. Si la demanda no crece igual, el precio por unidad tiende a bajar.',
    takeaway:'La emisión reparte el mismo valor entre más unidades si la demanda no crece.',
-   hook:'Marcos guarda sus ROBLE sin tocarlos. La red crea unidades nuevas cada año. ¿Le afecta?',
+   hook:'Guardas tus ROBLE sin tocarlos. La red crea unidades nuevas cada año. ¿Te afecta?',
    steps:[
     {type:'learn',title:'Unidades nuevas cada año',body:'Muchas redes crean unidades nuevas para pagar a quienes las mantienen, como mineros o validadores. Se llama **emisión** y se mide en % anual.\n\nCon un 5 % anual, 100 millones de unidades pasan a 105 millones en un año.',takeaway:'La emisión es la creación de unidades nuevas, normalmente en % anual.',
      terms:[{word:'Emisión',meaning:'Creación de unidades nuevas de un token según sus reglas. En % anual se llama también inflación del token.'}],
      figure:{kind:'line',caption:'Millones, ejemplo inventado',values:[100,105,110.25,115.76,121.55],labels:['Hoy','Año 1','Año 2','Año 3','Año 4'],decimals:1,marks:[{at:4,label:'121,6'}]}},
     {type:'numeric',title:'¿Cuántas unidades habrá en un año?',body:'Un token inventado tiene 200 millones de unidades y una emisión del 4 % anual. ¿Cuántos millones habrá dentro de un año?',answer:208,unit:'millones',tolerance:0.01,calculator:true,
      hint:'Calcula el 4 % de 200 y súmalo.',explanation:'El 4 % de 200 millones son 8 millones. 200 + 8 = 208 millones de unidades.'},
-    {type:'learn',title:'Tu parte se hace más pequeña',body:'Si se crean unidades nuevas y tú no recibes ninguna, **tu parte del total baja**. Se llama dilución.\n\nMarcos tiene 10.000 de 1.000.000 de unidades: el 1 %. Si pasa a haber 1.250.000, su parte baja al 0,8 %.',takeaway:'Si no recibes las unidades nuevas, tu porcentaje del total baja.',
+    {type:'learn',title:'Tu parte se hace más pequeña',body:'Si se crean unidades nuevas y tú no recibes ninguna, **tu parte del total baja**. Se llama dilución.\n\nTienes 10.000 de 1.000.000 de unidades: el 1 %. Si pasa a haber 1.250.000, tu parte baja al 0,8 %.',takeaway:'Si no recibes las unidades nuevas, tu porcentaje del total baja.',
      terms:[{word:'Dilución',meaning:'Reducción de tu parte del total porque se crean unidades nuevas que no recibes.'}],
-     figure:{kind:'table',caption:'Ejemplo inventado',headers:['Momento','Total','Parte de Marcos'],rows:[['Antes','1.000.000','1 %'],['Después','1.250.000','0,8 %']]}},
-    {type:'choice',title:'¿Qué parte tiene ahora Lucía?',body:'Un token inventado tiene 500.000 unidades y Lucía tiene 10.000, el 2 %. La oferta llega a 625.000 y Lucía no recibe ninguna. ¿Qué porcentaje tiene ahora?',
+     figure:{kind:'table',caption:'Ejemplo inventado',headers:['Momento','Total','Tu parte'],rows:[['Antes','1.000.000','1 %'],['Después','1.250.000','0,8 %']]}},
+    {type:'choice',title:'¿Qué parte tienes ahora?',body:'Tienes 10.000 de las 500.000 unidades de un token inventado, el 2 %. La oferta llega a 625.000 sin que recibas más. ¿Qué porcentaje tienes ahora?',
      activity:{kind:'short',instruction:'Escribe el porcentaje.',answer:1.6,unit:'%',tolerance:0.01},
-     hint:'Divide sus unidades entre la nueva oferta y multiplica por 100.',explanation:'10.000 ÷ 625.000 = 0,016: un 1,6 %. Tiene las mismas unidades, pero una parte menor.'},
+     hint:'Divide tus unidades entre la nueva oferta y multiplica por 100.',explanation:'10.000 ÷ 625.000 = 0,016: un 1,6 %. Tiene las mismas unidades, pero una parte menor.'},
     {type:'learn',title:'Emisión y precio',body:'Si se crean unidades y no entra más dinero, el valor se reparte entre más trozos y **cada unidad vale menos**.\n\nPara que el precio se mantenga, la demanda tiene que crecer al ritmo de la emisión.',takeaway:'Para que el precio no baje, la demanda debe crecer tanto como la emisión.',
      figure:{kind:'flow',caption:'Ejemplo inventado',items:['100 millones € ÷ 100 millones = 1 €','Se crean 25 millones de unidades','100 millones € ÷ 125 millones = 0,80 €']}},
     {type:'choice',title:'¿Cuánto vale ahora cada unidad?',body:'Un token inventado tenía 50 millones de unidades a 2 €: 100 millones € de capitalización. Ahora hay 80 millones de unidades y la capitalización sigue igual.',
@@ -183,7 +183,7 @@ export default {
    title:'Calendarios de desbloqueo',
    summary:'El equipo y los inversores suelen recibir tokens bloqueados que se liberan poco a poco. Cuando se libera mucho frente a lo que se negocia, puede aumentar la presión de venta.',
    takeaway:'Antes de comprar, mira cuándo se liberan tokens, cuántos y quién los recibe.',
-   hook:'El mes que viene se liberan muchos FARO del equipo. Marcos: «¿Y eso qué más da?».',
+   hook:'El mes que viene se liberan muchos FARO del equipo. ¿Cómo te puede afectar?',
    steps:[
     {type:'learn',title:'Tokens con candado',body:'El equipo y los primeros inversores suelen recibir tokens **bloqueados**. El calendario de desbloqueo decide cuándo pueden venderlos.\n\nEs habitual un periodo de espera sin liberar nada y, después, liberaciones cada mes.',takeaway:'Un calendario de desbloqueo libera poco a poco los tokens bloqueados.',
      terms:[{word:'Calendario de desbloqueo',meaning:'Plan que fija cuándo pasan a poder venderse los tokens bloqueados. En inglés, vesting.'},{word:'Periodo de espera',meaning:'Tiempo inicial en el que no se libera nada. En inglés, cliff.'}],
@@ -210,7 +210,7 @@ export default {
    title:'Reparto entre equipo, inversores y comunidad',
    summary:'Al nacer un token, sus unidades se reparten entre equipo, inversores, tesorería y comunidad. Cuánto recibe cada grupo, a qué precio y con qué bloqueos dice quién puede vender y quién manda.',
    takeaway:'El reparto inicial dice quién tiene los tokens, a qué precio y cuándo puede venderlos.',
-   hook:'En la documentación de FARO, Lucía encuentra un gráfico con el reparto inicial. Tiene cinco trozos.',
+   hook:'Encuentras un gráfico del reparto inicial de FARO con cinco partes. ¿Qué debes mirar?',
    steps:[
     {type:'learn',title:'El reparto inicial',body:'El reparto inicial dice qué parte va a cada grupo. En FARO: equipo 20 %, inversores 15 %, tesorería 25 %, comunidad 30 % y venta pública 10 %.\n\n**Equipo e inversores suman el 35 %**: entraron antes que nadie.',takeaway:'El reparto inicial dice qué parte recibe cada grupo.',
      terms:[{word:'Tesorería',meaning:'Reserva de tokens o dinero que guarda el proyecto para pagar su desarrollo.'}],
@@ -218,10 +218,10 @@ export default {
     {type:'choice',title:'¿Cuántas fichas tiene cada grupo?',body:'Cada ficha es un 5 % de FARO.',
      activity:{kind:'allocate',instruction:'Reparte las 20 fichas.',labels:['Equipo e inversores','Tesorería','Comunidad y venta'],budget:20,tokenUnit:'5 % de los tokens',answer:[7,5,8]},
      hint:'Suma los porcentajes de cada grupo y divide entre 5.',explanation:'Equipo e inversores: 35 %, 7 fichas. Tesorería: 25 %, 5 fichas. Comunidad y venta pública: 40 %, 8 fichas.'},
-    {type:'learn',title:'Quién pagó cuánto',body:'Los primeros inversores suelen pagar mucho menos que el público. En FARO pagaron **0,0002 €**; hoy vale 0,002 €.\n\nSu inversión se ha multiplicado por diez. Aunque el precio cayera a la mitad, ganarían al vender.',takeaway:'Quien compró muy barato puede vender con ganancias aunque el precio caiga.',
-     figure:{kind:'table',caption:'Ejemplo inventado',headers:['Grupo','Pagó','Multiplicador'],rows:[['Primera ronda','0,0002 €','×10'],['Segunda ronda','0,0008 €','×2,5'],['Venta pública','0,0016 €','×1,25']]}},
-    {type:'numeric',title:'¿Por cuánto se ha multiplicado?',body:'Un inversor compró un token inventado a 0,05 € en una ronda privada. Hoy cotiza a 1,50 €. ¿Por cuánto se ha multiplicado su inversión?',answer:30,unit:'veces',tolerance:0.01,calculator:true,
-     hint:'Divide el precio de hoy entre lo que pagó.',explanation:'1,50 ÷ 0,05 = 30. Aunque el precio cayera un 80 %, seguiría ganando seis veces lo que puso.'},
+    {type:'learn',title:'Tu precio de entrada',body:'En la primera ronda de FARO podías comprar a **0,0002 €** por token, mucho menos que en la venta pública. Hoy vale 0,002 €.\n\nSi compraste en esa ronda, tu inversión se ha multiplicado por diez. Incluso a mitad del precio actual valdría cinco veces lo invertido.',takeaway:'Si compraste muy barato, puedes vender con ganancias aunque el precio caiga.',
+     figure:{kind:'table',caption:'Ejemplo inventado',headers:['Ronda','Precio','Multiplicador'],rows:[['Primera ronda','0,0002 €','×10'],['Segunda ronda','0,0008 €','×2,5'],['Venta pública','0,0016 €','×1,25']]}},
+    {type:'numeric',title:'¿Por cuánto se ha multiplicado?',body:'Compraste un token inventado a 0,05 € en una ronda privada. Hoy cotiza a 1,50 €. ¿Por cuánto se ha multiplicado tu inversión?',answer:30,unit:'veces',tolerance:0.01,calculator:true,
+     hint:'Divide el precio de hoy entre lo que pagaste.',explanation:'1,50 ÷ 0,05 = 30. Aunque el precio cayera un 80 %, tus tokens aún valdrían seis veces lo que pagaste.'},
     {type:'learn',title:'Equilibrado o concentrado',body:'Da más confianza un reparto con poco para los de dentro, bloqueos de varios años y una parte grande para la comunidad.\n\nSi equipo e inversores tienen la mayoría con bloqueos cortos, **pocas personas pueden vender mucho**.',takeaway:'Mucho para los de dentro y bloqueos cortos: más riesgo para el resto.',
      figure:{kind:'compare',caption:'Ejemplo inventado',columns:[{title:'Más equilibrado',tone:'good',items:['Equipo e inversores: 30 %','Bloqueo de 4 años']},{title:'Más concentrado',tone:'bad',items:['Equipo e inversores: 65 %','Bloqueo de 6 meses']}]}},
     {type:'choice',title:'¿En qué se diferencian?',body:'Reparto de dos tokens inventados.',
@@ -237,7 +237,7 @@ export default {
    title:'Quema de tokens y sus límites',
    summary:'Quemar tokens es enviarlos a una dirección de la que nadie puede sacarlos. Una quema reduce la oferta, pero su efecto depende de su tamaño, de si esos tokens circulaban y de cuántos se crean a la vez.',
    takeaway:'Una quema solo pesa si es grande frente a la oferta y a la emisión.',
-   hook:'Un anuncio: «¡FARO quemará 10.000 millones de tokens! ¡El precio se disparará!». Marcos se emociona.',
+   hook:'Lees un anuncio que promete una subida tras quemar 10.000 millones de FARO. ¿Qué datos necesitas para valorar esa promesa?',
    steps:[
     {type:'learn',title:'Qué es quemar tokens',body:'**Quemar** un token es enviarlo a una dirección de la que nadie tiene la clave. Ya nadie puede moverlo.\n\nSi esos tokens circulaban, la oferta circulante baja. Cualquiera puede comprobarlo en la red.',takeaway:'Quemar es enviar tokens a una dirección sin clave: dejan de existir en la práctica.',
      terms:[{word:'Quema',meaning:'Envío de tokens a una dirección de la que nadie puede sacarlos.'}],
@@ -256,16 +256,16 @@ export default {
      hint:'Los tokens bloqueados no formaban parte de la circulante.',explanation:'Quemar tokens del público baja la circulante. Quemar tokens bloqueados no la cambia, porque no estaban en ella.'},
     {type:'learn',title:'Quemas que dependen del uso',body:'Algunas redes queman parte de cada comisión. Ejemplo real: desde 2021, Ethereum destruye una parte de las comisiones.\n\nAhí **la quema depende del uso**: con mucha actividad se quema más; con poca, casi nada.',takeaway:'Una quema ligada al uso cambia con la actividad de la red.',
      figure:{kind:'line',caption:'Ejemplo inventado',values:[120,180,260,90,60,150],labels:['Ene','Feb','Mar','Abr','May','Jun'],marks:[{at:2,label:'Mucho uso'},{at:4,label:'Poco uso'}]}},
-    {type:'choice',title:'¿Qué le preguntaron?',body:'Una analista responde así:',
+    {type:'choice',title:'¿Qué pregunta encaja?',body:'Lee la respuesta sobre la quema de tokens.',
      activity:{kind:'reverse',instruction:'Elige la pregunta.',response:'«Solo si es grande frente a la oferta y a la emisión, y si los tokens circulaban.»',options:['¿Qué es una dirección de quema?','¿Una quema sube siempre el precio?'],answer:1},
      hint:'La respuesta pone condiciones a un efecto.',explanation:'La respuesta dice que el efecto de una quema depende de su tamaño y de si los tokens circulaban: no siempre sube el precio.'}
    ]
   },
   {
    title:'Caso práctico: FARO frente a ROBLE',
-   summary:'Lucía compara FARO y ROBLE con todo lo aprendido: capitalización, valoración diluida, parte que circula, desbloqueos y emisión. El precio por unidad era el dato menos útil.',
+   summary:'Compara FARO y ROBLE con todo lo aprendido: capitalización, valoración diluida, parte que circula, desbloqueos y emisión. El precio por unidad era el dato menos útil.',
    takeaway:'Para comparar tokens, mira tamaño, unidades por llegar y quién las recibe; el precio por unidad no basta.',
-   hook:'Lucía tiene 100 € para aprender. Duda entre FARO (0,002 €) y ROBLE (40 €). Marcos insiste: FARO es «más barato».',
+   hook:'Con 100 € para aprender, comparas FARO a 0,002 € y ROBLE a 40 €. ¿Qué puedes deducir de esos precios?',
    steps:[
     {type:'learn',title:'La ficha de los dos tokens',body:'FARO tiene más capitalización, pero solo circula **la mitad** de sus unidades. ROBLE es algo más pequeño, pero ya circula el 80 %.\n\nA FARO le falta mucho más valor por llegar al mercado.',takeaway:'La ficha muestra tamaño actual, tamaño diluido y parte que circula.',
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Dato','FARO','ROBLE'],rows:[['Capitalización','1.000 millones €','800 millones €'],['Valoración diluida','2.000 millones €','1.000 millones €'],['Parte que circula','50 %','80 %']]}},
@@ -276,11 +276,11 @@ export default {
      figure:{kind:'timeline',caption:'Ejemplo inventado',events:[{when:'Enero',label:'FARO: inversores, +1 %'},{when:'Marzo',label:'FARO: equipo, +10 %',highlight:true},{when:'Todo el año',label:'ROBLE: poco a poco'}]}},
     {type:'numeric',title:'¿Cuánto vale el desbloqueo de marzo?',body:'En marzo se libera un 10 % de los 500.000 millones de FARO que circulan. FARO cuesta 0,002 €. ¿Cuántos millones de euros vale ese desbloqueo?',answer:100,unit:'millones €',tolerance:0.5,calculator:true,
      hint:'Calcula el 10 % de 500.000 millones y multiplícalo por el precio.',explanation:'El 10 % son 50.000 millones de FARO. × 0,002 € = 100 millones €. Harían falta muchos compradores nuevos.'},
-    {type:'learn',title:'La trampa del precio bajo',body:'Con 100 €, Lucía compraría 50.000 FARO o 2,5 ROBLE. Si la capitalización de cualquiera se duplica, sus 100 € pasan a 200 €.\n\n**El número de unidades no cambia el resultado.** Importa cuánto cambia el valor del conjunto.',takeaway:'Tener más unidades no da más ganancia.',
+    {type:'learn',title:'La trampa del precio bajo',body:'Con 100 €, comprarías 50.000 FARO o 2,5 ROBLE. Si la capitalización de cualquiera se duplica, tus 100 € pasan a 200 €.\n\n**El número de unidades no cambia el resultado.** Importa cuánto cambia el valor del conjunto.',takeaway:'Tener más unidades no da más ganancia.',
      figure:{kind:'compare',caption:'Si la capitalización se duplica',columns:[{title:'FARO',tone:'neutral',items:['50.000 unidades','100 € pasan a 200 €']},{title:'ROBLE',tone:'neutral',items:['2,5 unidades','100 € pasan a 200 €']}]}},
-    {type:'choice',title:'Forma la conclusión de Lucía',body:'¿Qué importa al comparar dos tokens?',
+    {type:'choice',title:'Forma tu conclusión',body:'¿Qué importa al comparar dos tokens?',
      activity:{kind:'build',instruction:'Toca los bloques en orden.',items:['y cuántas unidades faltan por llegar.','No importa el precio por unidad,','sino el valor del conjunto'],answer:[1,2,0]},
-     hint:'Empieza descartando el dato que confundía a Marcos.',explanation:'«No importa el precio por unidad, sino el valor del conjunto y cuántas unidades faltan por llegar.» Resume todo el mundo.'},
+     hint:'Empieza por descartar el precio por unidad.',explanation:'«No importa el precio por unidad, sino el valor del conjunto y cuántas unidades faltan por llegar.» Resume todo el mundo.'},
     {type:'learn',title:'Lo que has aprendido',body:'El precio por unidad no dice si algo es barato. La capitalización usa la oferta circulante; la valoración diluida, la máxima. Emisión y desbloqueos añaden unidades.\n\nEn el siguiente mundo medirás **rentabilidad, volatilidad y liquidez**.',takeaway:'Ya sabes medir el tamaño de un token; ahora toca medir resultados y riesgos.',
      figure:{kind:'timeline',events:[{when:'1–3',label:'Precio y las tres ofertas'},{when:'4–5',label:'Capitalización y valoración diluida'},{when:'6–9',label:'Emisión, desbloqueos, reparto, quemas'},{when:'10',label:'FARO frente a ROBLE',highlight:true}]}},
     {type:'match',title:'Une cada concepto con su significado',body:'Repaso del mundo.',pairs:[{left:'Capitalización',right:'Precio × oferta circulante'},{left:'Valoración diluida',right:'Precio × oferta máxima'},{left:'Quema',right:'Tokens enviados a una dirección sin clave'}],

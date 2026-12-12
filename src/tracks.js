@@ -8,7 +8,7 @@ const track=(details,segments)=>{
 export const TRACKS=[
   track({id:'stocks',name:'Acciones',icon:'chart-no-axes-combined',tag:'Entiende el negocio detrás de una acción',description:'De ser accionista a entender las cuentas, valorar negocios y analizar cada sector.',story:'Acciones, paso a paso',revision:'stocks-2026-10',freeIntroWorld:true},[[450,500]]),
   track({id:'etfs',name:'ETFs',icon:'layers',tag:'Entiende qué compras con un ETF',description:'Aprende en qué invierte un ETF, cómo se compra y cómo compararlo con otros fondos.',story:'ETFs paso a paso, con ejemplos',revision:'etfs-2026-10'},[[950,200]]),
-  track({id:'crypto',name:'Cripto',icon:'blocks',tag:'Entiende cripto desde cero, con ejemplos y retos',description:'De qué es una criptomoneda a analizar Bitcoin, Ethereum y otras redes, con ejercicios interactivos y gráficos.',story:'Cripto paso a paso, con Lucía y Marcos',revision:'crypto-2026-12'},[[1750,300]]),
+  track({id:'crypto',name:'Cripto',icon:'blocks',tag:'Entiende cripto desde cero, con ejemplos y retos',description:'De qué es una criptomoneda a analizar Bitcoin, Ethereum y otras redes, con ejercicios interactivos y gráficos.',story:'Cripto paso a paso',revision:'crypto-2026-12'},[[1750,300]]),
   track({id:'technical',name:'Análisis técnico',icon:'chart-candlestick',tag:'Aprende a interpretar los gráficos',description:'290 puntos para leer velas, comparar escenarios y evaluar decisiones con datos simulados.',story:'Análisis técnico · práctica con gráficos',revision:'technical-2026-10'},[[1450,20],[1480,270]])
 ];
 // Previous lessons retain their identities and reward receipts as history.

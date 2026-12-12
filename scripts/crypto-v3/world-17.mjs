@@ -1,6 +1,5 @@
 // Mundo 17 · Cómo investigar un proyecto con datos
-// Hilo conductor: Marcos le pasa a Lucía un vídeo que promete maravillas de Faro, un
-// intercambio descentralizado con su token FARO. Lucía decide comprobarlo con datos.
+// Compruebas con datos los mensajes publicitarios de Faro.
 // Faro, FARO, Brisa y todas sus cifras son inventados para el curso.
 export default {
  world:{title:'Cómo investigar un proyecto con datos',short:'Investigar con datos',sub:'Investigación y decisiones'},
@@ -9,7 +8,7 @@ export default {
    title:'Hechos, opiniones y fuentes primarias',
    summary:'Antes de creer una cifra, distingue hechos, opiniones y predicciones, y busca su origen. La fuente primaria muestra el dato donde nace.',
    takeaway:'Rastrea cada cifra hasta su origen antes de creerla.',
-   hook:'Marcos le manda a Lucía un vídeo: «Faro tiene 2 millones de usuarios y FARO se multiplicará por diez».',
+   hook:'Ves un vídeo que promete: «Faro tiene 2 millones de usuarios y FARO se multiplicará por diez». ¿Cómo lo compruebas?',
    steps:[
     {type:'learn',title:'Hecho, opinión o predicción',body:'Un **hecho** se puede comprobar: «Faro cobra un 0,3 % por intercambio». Una opinión es una valoración: «es el mejor proyecto». Una predicción habla del futuro: «FARO valdrá 10 €».\n\nSolo los hechos se comprueban con datos.',takeaway:'Separa hechos, opiniones y predicciones antes de investigar.',
      figure:{kind:'compare',columns:[{title:'Hecho',tone:'good',items:['«Cobra un 0,3 %»','Se puede verificar']},{title:'Opinión',tone:'neutral',items:['«Es el mejor»']},{title:'Predicción',tone:'bad',items:['«Valdrá 10 €»']}]}},
@@ -19,25 +18,25 @@ export default {
     {type:'learn',title:'La fuente primaria',body:'Una **fuente primaria** es el lugar donde nace el dato: el registro de la red, el código o la documentación oficial.\n\nUn vídeo o un artículo te lo cuentan de segunda mano. Los agregadores reúnen datos de muchas redes.',takeaway:'La fuente primaria muestra el dato donde nace.',
      terms:[{word:'Fuente primaria',meaning:'Lugar donde nace un dato: el registro de la red, el código publicado o la documentación oficial.'},{word:'Agregador',meaning:'Web que recopila y resume datos de muchas redes y proyectos.'}],
      figure:{kind:'flow',items:['El dato nace en el registro','Un agregador lo resume','Un vídeo lo cuenta a su manera','Un mensaje lo exagera']}},
-    {type:'match',title:'Une cada fuente con su tipo',body:'Fuentes que usa Lucía.',pairs:[{left:'El explorador de bloques',right:'Fuente primaria'},{left:'Un vídeo de un influencer',right:'Fuente secundaria'},{left:'Web con datos de muchos proyectos',right:'Agregador'}],
+    {type:'match',title:'Une cada fuente con su tipo',body:'Evalúa las fuentes que tienes a mano.',pairs:[{left:'El explorador de bloques',right:'Fuente primaria'},{left:'Un vídeo de un influencer',right:'Fuente secundaria'},{left:'Web con datos de muchos proyectos',right:'Agregador'}],
      hint:'La primaria muestra el registro tal cual.',explanation:'El explorador muestra el registro, el vídeo lo cuenta de segunda mano y la web que reúne datos es un agregador.'},
     {type:'learn',title:'Quién gana si le crees',body:'Ante una cifra, pregúntate **qué gana quien te la da** si le crees.\n\nUn influencer con FARO gana si otros compran. El equipo quiere cifras bonitas. No significa que mientan, pero sus datos piden una comprobación extra.',takeaway:'Las cifras de quien gana con ellas necesitan más comprobación.',
      figure:{kind:'table',headers:['Quién habla','Qué gana'],rows:[['Influencer con FARO','Que suba su precio'],['Equipo de Faro','Usuarios e inversores'],['Plataforma','Comisiones']]}},
-    {type:'choice',title:'¿Verdadero o falso?',body:'Marcos defiende el vídeo.',
+    {type:'choice',title:'¿Verdadero o falso?',body:'Revisa los argumentos a favor del vídeo.',
      activity:{kind:'truth',instruction:'Marca cada frase.',rows:[{label:'Un influencer con FARO gana si otros compran.',options:['Verdadero','Falso'],answer:0},{label:'Si veinte webs repiten un dato, está comprobado.',options:['Verdadero','Falso'],answer:1}]},
      hint:'Repetir un dato muchas veces no lo convierte en primario.',explanation:'El influencer gana si sube lo que tiene. Que muchas webs repitan un dato no prueba nada si nadie lo ha mirado en su origen.'},
-    {type:'learn',title:'Rastrea la cifra',body:'Lucía sigue la pista de «2 millones de usuarios» hasta un panel de datos. Son **2 millones de direcciones** que usaron Faro alguna vez desde 2024.\n\nEl último mes, solo 40.000 estuvieron activas.',takeaway:'Una cifra cierta puede contar algo muy distinto de lo que parece.',
+    {type:'learn',title:'Rastrea la cifra',body:'Sigues la pista de «2 millones de usuarios» hasta un panel de datos. Son **2 millones de direcciones** que usaron Faro alguna vez desde 2024.\n\nEl último mes, solo 40.000 estuvieron activas.',takeaway:'Una cifra cierta puede contar algo muy distinto de lo que parece.',
      figure:{kind:'timeline',caption:'Ejemplo inventado',events:[{when:'Vídeo',label:'«2 millones de usuarios»'},{when:'Artículo',label:'«Según un panel de datos»'},{when:'Panel',label:'2 millones de direcciones desde 2024',highlight:true}]}},
-    {type:'choice',title:'¿Qué preguntó Lucía?',body:'El autor del panel le responde así:',
+    {type:'choice',title:'¿Qué pregunta has hecho?',body:'Lee la explicación que encuentras en el panel.',
      activity:{kind:'reverse',instruction:'Elige la pregunta.',response:'«Son direcciones que usaron Faro alguna vez desde 2024. No son personas ni usuarios de hoy.»',options:['¿Qué cuenta la cifra de 2 millones?','¿Cuánto cobra Faro por intercambio?'],answer:0},
-     hint:'La respuesta explica qué cuenta una cifra.',explanation:'Lucía preguntó qué contaba la cifra. Eran direcciones de cualquier momento, no personas activas hoy.'}
+     hint:'La respuesta explica qué cuenta una cifra.',explanation:'Preguntaste qué contaba la cifra. Eran direcciones de cualquier momento, no personas activas hoy.'}
    ]
   },
   {
    title:'La documentación oficial',
    summary:'Primero hay que encontrar la web oficial. Después, la documentación debe explicar qué hace el token, cómo se reparte, quién manda y qué riesgos hay, separando lo que funciona de lo prometido.',
    takeaway:'Lee la documentación oficial y separa lo que funciona de lo que solo se promete.',
-   hook:'Lucía busca «Faro» en internet y le salen tres webs con el mismo logotipo. ¿Cuál es la oficial?',
+   hook:'Buscas «Faro» en internet y te salen tres webs con el mismo logotipo. ¿Cuál es la oficial?',
    steps:[
     {type:'learn',title:'Encuentra la web de verdad',body:'Los estafadores copian webs para robar fondos. Antes de leer, asegúrate de estar en la **web oficial**.\n\nCompara el enlace en la cuenta oficial, el repositorio de código y un agregador conocido. Nunca entres desde un anuncio o un mensaje privado.',takeaway:'Comprueba el enlace oficial en varias fuentes antes de entrar.',
      figure:{kind:'compare',columns:[{title:'Web oficial',tone:'good',items:['Coincide en varias fuentes','La enlaza su repositorio']},{title:'Copia',tone:'bad',items:['Llega por un anuncio','Te escriben por privado']}]}},
@@ -47,7 +46,7 @@ export default {
     {type:'learn',title:'Qué debe explicar',body:'Una buena documentación dice qué problema resuelve, **qué hace el token**, cómo se reparten los tokens y qué riesgos hay.\n\nEn la UE, MiCA obliga a muchos emisores a publicar un libro blanco. Notificarlo no significa que el supervisor lo apruebe.',takeaway:'La documentación debe explicar el token, su reparto y sus riesgos.',
      terms:[{word:'Libro blanco',meaning:'Documento con la información mínima de un criptoactivo que el Reglamento MiCA exige publicar a muchos emisores en la UE.'}],
      figure:{kind:'table',headers:['Pregunta','Apartado'],rows:[['¿Para qué sirve FARO?','Utilidad del token'],['¿Quién recibe tokens?','Reparto de tokens'],['¿Qué puede salir mal?','Riesgos']]}},
-    {type:'choice',title:'¿Dónde lo busca?',body:'Lucía tiene dos preguntas sobre Faro.',
+    {type:'choice',title:'¿Dónde lo buscas?',body:'Tienes dos preguntas sobre Faro.',
      activity:{kind:'table',instruction:'Elige el apartado de cada pregunta.',columnLabels:['Pregunta','Apartado'],rows:[{label:'¿Cuántos tokens recibe el equipo?',options:['Utilidad del token','Reparto de tokens'],answer:1},{label:'¿Qué pasa si falla un contrato?',options:['Riesgos','Utilidad del token'],answer:0}]},
      hint:'Quién recibe tokens es una cuestión de reparto.',explanation:'Los tokens del equipo están en el reparto. Lo que pasa si algo falla se explica en los riesgos.'},
     {type:'learn',title:'Hecho o promesa',body:'La documentación mezcla lo que **ya funciona** con lo que se promete. La hoja de ruta es una lista de planes, no de logros.\n\nEn Faro, hoy se intercambian tokens. Los préstamos «llegarán en 2027». Cuenta solo lo que puedes usar hoy.',takeaway:'Cuenta lo que funciona hoy, no lo que se promete.',
@@ -67,12 +66,12 @@ export default {
    title:'El explorador de bloques',
    summary:'Un explorador de bloques muestra el registro de una red en tablas. Sirve para leer transacciones y comprobar qué token es el auténtico por la dirección de su contrato.',
    takeaway:'El explorador te deja comprobar en el propio registro lo que te cuentan.',
-   hook:'Lucía quiere ver con sus propios ojos cuántos FARO existen y quién los tiene.',
+   hook:'¿Dónde puedes ver cuántos FARO existen y qué direcciones los tienen?',
    steps:[
     {type:'learn',title:'Una ventana al registro',body:'Un **explorador de bloques** es una web que muestra el registro de una red en tablas legibles. Etherscan es uno muy usado en Ethereum.\n\nNo crea los datos: los lee del registro. Puedes buscar una transacción, una dirección o un token.',takeaway:'El explorador lee el registro y lo muestra en tablas.',
      terms:[{word:'Explorador de bloques',meaning:'Web que muestra el registro de una red en tablas: transacciones, direcciones y tokens.'}],
      figure:{kind:'transfer',caption:'Ejemplo inventado',from:'0x7a3…91c',to:'Contrato de Faro',amount:1000,unit:'USDC',fee:0.0008,feeDecimals:4,feeUnit:'ETH',network:'Ethereum',confirmations:6,required:6}},
-    {type:'choice',title:'¿Qué puedes ver en él?',body:'Marcos cree que el explorador lo enseña todo.',
+    {type:'choice',title:'¿Qué puedes ver en él?',body:'¿Puedes verlo todo en el explorador?',
      activity:{kind:'all',instruction:'Marca todo lo que se ve.',options:['El saldo de una dirección','Las transacciones de un contrato','El nombre del dueño','La comisión pagada'],answers:[0,1,3]},
      hint:'El registro guarda direcciones y cantidades, no nombres.',explanation:'Se ven saldos, transacciones y comisiones. El nombre de quien controla una dirección no está en el registro.'},
     {type:'learn',title:'Lee una transacción',body:'Cada transacción muestra los mismos campos: estado, **quién envía y quién recibe**, cantidad, comisión y bloque.\n\nCon ellos confirmas si un pago se hizo, cuándo y cuánto costó.',takeaway:'Los campos de una transacción confirman qué pasó y cuándo.',
@@ -87,8 +86,8 @@ export default {
      hint:'La documentación oficial es la referencia.',explanation:'El auténtico es el que publica la documentación oficial. Uno creado ayer y con 12 titulares es probablemente una copia.'},
     {type:'learn',title:'Datos públicos, lectura tuya',body:'La página del token muestra la oferta total, los titulares y cada transferencia.\n\nLos datos son fiables; **la interpretación es tuya**. Un pico de transferencias puede ser uso real o un solo programa repitiendo envíos.',takeaway:'El explorador da datos fiables; interpretarlos es tarea tuya.',
      figure:{kind:'line',caption:'Ejemplo inventado',values:[4200,4100,4500,19800,4300,4000,4400],labels:['L','M','X','J','V','S','D'],marks:[{at:3,label:'¿Uso o un programa?'}]}},
-    {type:'choice',title:'¿Qué paso falta?',body:'Lucía comprueba si el FARO de una app es el auténtico.',
-     activity:{kind:'sequence',instruction:'Elige el paso que falta.',sequence:['Copia el contrato de la documentación','Lo busca en el explorador','?'],options:['Compra desde el primer enlace','Comprueba fecha y titulares','Se lo pasa a Marcos'],answer:1},
+    {type:'choice',title:'¿Qué paso falta?',body:'Comprueba si el FARO de una app es el auténtico.',
+     activity:{kind:'sequence',instruction:'Elige el paso que falta.',sequence:['Copias el contrato de la documentación','Lo buscas en el explorador','?'],options:['Compras desde el primer enlace','Compruebas fecha y titulares','Compartes el enlace sin revisarlo'],answer:1},
      hint:'Después de buscarlo, toca comparar lo que ves.',explanation:'Tras encontrar el contrato, comprueba que la fecha, la oferta y los titulares encajan con lo que dice el proyecto.'}
    ]
   },
@@ -96,7 +95,7 @@ export default {
    title:'Direcciones activas frente a usuarios reales',
    summary:'Una dirección activa no es una persona: bots y personas con varias direcciones inflan la cifra. Los premios atraen actividad pasajera, y la retención muestra si la gente se queda.',
    takeaway:'Direcciones activas no son personas: mira si la actividad se queda.',
-   hook:'El panel dice que Faro tuvo 40.000 direcciones activas el último mes. Marcos lo traduce como «40.000 personas».',
+   hook:'El panel muestra 40.000 direcciones activas en Faro el último mes. ¿Puedes dar por hecho que son 40.000 personas?',
    steps:[
     {type:'learn',title:'Qué es una dirección activa',body:'Una **dirección activa** es la que ha hecho al menos una operación en un periodo: un día, una semana o un mes.\n\nSi opera el día 1 y el día 20, en el mes cuenta una sola vez.',takeaway:'Una dirección activa es la que ha operado en un periodo.',
      terms:[{word:'Dirección activa',meaning:'Dirección que ha hecho al menos una operación en un periodo determinado.'}],
@@ -108,7 +107,7 @@ export default {
      terms:[{word:'Bot',meaning:'Programa automático que hace operaciones sin intervención humana.'}],
      figure:{kind:'compare',columns:[{title:'Inflan la cifra',tone:'bad',items:['Varias direcciones por persona','Bots con miles de direcciones']},{title:'Reducen la cifra',tone:'neutral',items:['Una plataforma por miles']}]}},
     {type:'choice',title:'¿Infla o reduce?',body:'Efecto en el recuento de direcciones.',
-     activity:{kind:'classify',instruction:'Elige el efecto de cada caso.',rows:[{label:'Marcos usa tres direcciones',options:['Infla','Reduce'],answer:0},{label:'Un bot crea 500 direcciones',options:['Infla','Reduce'],answer:0},{label:'Una plataforma opera por 2.000 clientes',options:['Infla','Reduce'],answer:1}]},
+     activity:{kind:'classify',instruction:'Elige el efecto de cada caso.',rows:[{label:'Usas tres direcciones',options:['Infla','Reduce'],answer:0},{label:'Un bot crea 500 direcciones',options:['Infla','Reduce'],answer:0},{label:'Una plataforma opera por 2.000 clientes',options:['Infla','Reduce'],answer:1}]},
      hint:'Más direcciones que personas infla; menos, reduce.',explanation:'Varias direcciones por persona o bot inflan la cifra. Una plataforma que opera por miles de clientes la reduce.'},
     {type:'learn',title:'Actividad comprada con premios',body:'Algunos proyectos regalan tokens a quien use su aplicación: es un **reparto gratuito** (airdrop).\n\nAtrae a bots y cazapremios que se van al acabar la campaña. Mira la actividad antes, durante y después.',takeaway:'Los premios atraen actividad que se va cuando terminan.',
      terms:[{word:'Reparto gratuito',meaning:'Entrega gratuita de tokens a quien cumple ciertas condiciones, como usar una aplicación. En inglés, airdrop.'}],
@@ -127,14 +126,14 @@ export default {
    title:'Transacciones y comisiones pagadas',
    summary:'Las transacciones se inflan fácilmente con bots. Las comisiones pagadas dicen más. Si un proyecto reparte en premios más de lo que ingresa, parte de su uso está comprado.',
    takeaway:'Lo que los usuarios pagan dice más que lo que hacen gratis.',
-   hook:'Faro presume de 5 millones de transacciones al mes. Lucía se pregunta si la gente lo usa de verdad.',
+   hook:'Faro presume de 5 millones de transacciones al mes. ¿Cómo puedes distinguir la actividad real?',
    steps:[
-    {type:'learn',title:'Contar transacciones no basta',body:'Donde operar cuesta céntimos, un programa hace millones de transacciones casi gratis.\n\nLucía mira el explorador: de 5 millones al mes, **4 millones salen de 20 direcciones** automáticas. El uso real es mucho menor.',takeaway:'Muchas transacciones pueden venir de muy pocos programas.',
+    {type:'learn',title:'Contar transacciones no basta',body:'Donde operar cuesta céntimos, un programa hace millones de transacciones casi gratis.\n\nMira el explorador: de 5 millones al mes, **4 millones salen de 20 direcciones** automáticas. El uso real es mucho menor.',takeaway:'Muchas transacciones pueden venir de muy pocos programas.',
      figure:{kind:'donut',caption:'Ejemplo inventado',labels:['20 bots','Resto'],values:[4,1],unit:' millones',center:'5 millones'}},
     {type:'numeric',title:'¿Cuánto opera cada bot?',body:'De las transacciones mensuales de Faro, 4 millones salen de 20 direcciones automáticas. ¿Cuántas hizo de media cada una en el mes?',answer:200000,unit:'transacciones',tolerance:0.5,calculator:true,
      hint:'Divide los 4 millones entre las 20 direcciones.',explanation:'4.000.000 ÷ 20 = 200.000 transacciones cada una. Ninguna persona opera así: son programas.'},
     {type:'learn',title:'Las comisiones: lo que se paga',body:'Pagar cuesta dinero, así que las comisiones son **más difíciles de falsear**. Si la gente paga, el servicio le sirve.\n\nLa comisión de red va a los validadores. La comisión del protocolo la cobra la aplicación: en Faro, el 0,3 %.',takeaway:'Las comisiones pagadas son una señal más fiable que las transacciones.',
-     figure:{kind:'flow',caption:'Ejemplo inventado',items:['Lucía intercambia 1.000 €','Paga 3 € a Faro (0,3 %)','Paga céntimos a la red']}},
+     figure:{kind:'flow',caption:'Ejemplo inventado',items:['Intercambias 1.000 €','Pagas 3 € a Faro (0,3 %)','Pagas céntimos a la red']}},
     {type:'match',title:'Une cada concepto',body:'Tres palabras que se confunden.',pairs:[{left:'Comisión de red',right:'Se paga a los validadores'},{left:'Comisión del protocolo',right:'La cobra la aplicación'},{left:'Volumen',right:'Valor intercambiado en un periodo'}],
      hint:'Red, aplicación y cantidad movida son tres cosas distintas.',explanation:'La red cobra por registrar, la aplicación cobra por su servicio y el volumen es lo que se intercambia en total.'},
     {type:'learn',title:'El ingreso del protocolo',body:'Del 0,3 % de Faro, el 0,25 % va a los proveedores de liquidez y el 0,05 % a la tesorería: es el **ingreso del protocolo**.\n\nCon 200 millones de euros de volumen al mes, la tesorería ingresa 100.000 €.',takeaway:'El ingreso del protocolo es la parte de las comisiones que se queda el proyecto.',
@@ -154,12 +153,12 @@ export default {
    title:'El valor total bloqueado y sus trampas',
    summary:'El TVL es el valor de lo depositado en un protocolo. Sube con los precios, puede contar dos veces lo mismo y puede depender de muy pocas carteras.',
    takeaway:'El TVL es una foto de depósitos, no una medida de uso ni de éxito.',
-   hook:'Una web anuncia que el valor bloqueado de Faro se ha duplicado en un mes. Marcos lo ve como un triunfo.',
+   hook:'Lees que el valor bloqueado de Faro se ha duplicado en un mes. ¿Es una buena señal?',
    steps:[
     {type:'learn',title:'Qué mide el TVL',body:'El **valor total bloqueado** (TVL) es el valor de todo lo depositado en los contratos de un protocolo. Agregadores como DefiLlama lo publican.\n\nEs una foto de cuánto dinero hay dentro, no de cuánto se usa.',takeaway:'El TVL mide lo depositado, no el uso.',
      terms:[{word:'Valor total bloqueado (TVL)',meaning:'Valor de todo lo depositado en los contratos de un protocolo, a precios del momento.'}],
      figure:{kind:'donut',caption:'Ejemplo inventado',labels:['ETH','Moneda estable','FARO'],values:[40,35,25],unit:' M€',center:'100 M€'}},
-    {type:'choice',title:'¿Qué le preguntaron?',body:'Una analista responde así:',
+    {type:'choice',title:'¿Qué pregunta encaja?',body:'Lee esta respuesta sobre el panel de Faro.',
      activity:{kind:'reverse',instruction:'Elige la pregunta.',response:'«Es el valor de lo depositado ahora en sus contratos. No dice cuánta gente lo usa.»',options:['¿Qué mide el TVL de Faro?','¿Cuánto cobra Faro?'],answer:0},
      hint:'La respuesta habla de lo depositado en los contratos.',explanation:'Describe el TVL: el valor de lo depositado ahora, que no mide cuánta gente usa el protocolo.'},
     {type:'learn',title:'Sube aunque nadie deposite',body:'El TVL usa los precios del momento. Si lo depositado sube de precio, **el TVL sube sin depósitos nuevos**.\n\nEjemplo inventado: 1.000 ETH a 2.000 € son 2 millones. Si ETH pasa a 3.000 €, el TVL llega a 3 millones.',takeaway:'El TVL puede subir solo porque suben los precios.',
@@ -169,12 +168,12 @@ export default {
     {type:'learn',title:'Lo mismo, contado dos veces',body:'Depositas 100 ETH en el protocolo A y recibes un recibo. Depositas ese recibo en el protocolo B.\n\nLos paneles pueden sumar 200 ETH, aunque solo existen 100. Es el **doble conteo**.',takeaway:'Los recibos depositados pueden contar dos veces el mismo valor.',
      terms:[{word:'Doble conteo',meaning:'Sumar dos veces el mismo valor, por ejemplo un depósito y el recibo de ese depósito.'}],
      figure:{kind:'flow',items:['Depositas 100 ETH en A','A te da un recibo de 100 ETH','Depositas el recibo en B','Los paneles suman 200 ETH']}},
-    {type:'choice',title:'Corrige a Marcos',body:'Marcos se equivoca sobre el TVL.',
+    {type:'choice',title:'Corrige los errores',body:'Comprueba estas afirmaciones sobre el TVL.',
      activity:{kind:'repair',instruction:'Elige la expresión correcta.',rows:[{label:'Si el TVL se duplica, se duplicaron los depósitos.',wrongWord:'se duplicaron los depósitos',options:['pudieron subir los precios','hay el doble de usuarios'],answer:0},{label:'Depositar un recibo en otro protocolo crea valor nuevo.',wrongWord:'crea valor nuevo',options:['elimina el riesgo','cuenta dos veces lo mismo'],answer:1}]},
      hint:'Piensa en los precios y en los recibos.',explanation:'El TVL puede duplicarse solo por precios. Y depositar un recibo no crea valor: cuenta dos veces el mismo depósito.'},
     {type:'learn',title:'Dinero que va y viene',body:'Mucho TVL es capital de paso: se va al protocolo que más premia.\n\nMira **quién lo aporta**. En Faro, tres carteras suman el 60 %. Si una se va, el TVL se desploma en un día.',takeaway:'Un TVL en pocas manos puede irse en un día.',
      figure:{kind:'bars',caption:'Ejemplo inventado',labels:['Cartera 1','Cartera 2','Cartera 3','Resto'],values:[25,20,15,40],unit:' %'}},
-    {type:'choice',title:'¿Qué idea es imprudente?',body:'Ideas de Lucía para leer el TVL.',
+    {type:'choice',title:'¿Qué idea es imprudente?',body:'Evalúa distintas formas de interpretar el TVL.',
      activity:{kind:'intruder',instruction:'Toca la idea imprudente.',options:['Ver si subió por precios o depósitos','Ver cuántas carteras lo aportan','Creer que TVL alto significa seguro'],answer:2},
      hint:'El TVL es una foto de depósitos, no un sello de calidad.',explanation:'Un TVL alto no dice nada de la seguridad. Mirar por qué subió y quién lo aporta sí es prudente.'}
    ]
@@ -183,7 +182,7 @@ export default {
    title:'Concentración de tenencias',
    summary:'Si pocas direcciones tienen muchos tokens, pueden vender de golpe o decidir las votaciones. Pero antes hay que identificar cada dirección: no todas pueden vender.',
    takeaway:'Identifica las grandes direcciones antes de sacar conclusiones.',
-   hook:'En el explorador, Lucía ve que las diez mayores direcciones tienen el 70 % de los FARO.',
+   hook:'En el explorador, ves que las diez mayores direcciones tienen el 70 % de los FARO.',
    steps:[
     {type:'learn',title:'Muchos tokens en pocas manos',body:'El explorador ordena las direcciones por saldo. La **concentración** dice qué parte del total está en pocas direcciones.\n\nSi es alta, un gran titular puede vender de golpe o decidir solo las votaciones. En Faro, 10 direcciones tienen el 70 %.',takeaway:'Mucha concentración da mucho poder a pocos titulares.',
      terms:[{word:'Concentración',meaning:'Parte del total de un token que está en pocas direcciones.'}],
@@ -201,7 +200,7 @@ export default {
      activity:{kind:'slider',instruction:'Mueve el control.',min:0,max:60,step:5,initial:30,answer:15,unit:'%'},
      hint:'Resta la plataforma y el contrato al 60 %.',explanation:'60 − 25 − 20 = 15 %. Ese 15 % es lo que está en pocas manos que pueden vender por su cuenta.'},
     {type:'learn',title:'Vigila los movimientos',body:'El explorador muestra los movimientos en tiempo real.\n\nUna señal a vigilar: **tokens del equipo que van a una plataforma de compraventa**. Suele indicar intención de vender. Apunta también los desbloqueos previstos del equipo.',takeaway:'Tokens del equipo camino de una plataforma anuncian una posible venta.'},
-    {type:'choice',title:'¿Qué señal vigila?',body:'Lucía quiere anticipar una venta grande de FARO.',
+    {type:'choice',title:'¿Qué señal vigila?',body:'Quieres detectar a tiempo una posible venta grande de FARO.',
      activity:{kind:'clues',instruction:'Elige. Puedes abrir pistas.',clues:['El equipo desbloquea tokens el mes que viene.','Para vender, los tokens suelen pasar por una plataforma.'],options:['Cuántos vídeos hablan de Faro','Envíos del equipo a una plataforma','Seguidores de Faro en redes'],answer:1},
      hint:'Sigue el camino que hacen los tokens antes de venderse.',explanation:'Antes de vender, los tokens suelen ir a una plataforma de compraventa. Ese envío se ve en el explorador.'}
    ]
@@ -241,7 +240,7 @@ export default {
    title:'Comparar con métricas por usuario y evitar sesgos',
    summary:'Para comparar proyectos hay que dividir las cifras y comparar solo lo comparable. Además, hay que vigilar los sesgos propios, sobre todo el de confirmación.',
    takeaway:'Compara cifras proporcionales y busca activamente lo que te lleve la contraria.',
-   hook:'Marcos compara: «Faro tiene cinco veces más TVL que Brisa, así que es mejor». Lucía propone dividir.',
+   hook:'Faro tiene cinco veces más TVL que Brisa. ¿Te basta con esa cifra para compararlos?',
    steps:[
     {type:'learn',title:'Divide para comparar',body:'Las cifras totales premian el tamaño. Para comparar, **divide**: por ejemplo, comisiones por dirección activa.\n\nFaro cobra 600.000 € al mes a 40.000 direcciones activas: 15 € por dirección. Con Brisa, el resultado puede sorprenderte.',takeaway:'Divide las cifras para comparar proyectos de distinto tamaño.',
      terms:[{word:'Métrica por usuario',meaning:'Cifra dividida entre el número de usuarios o direcciones, para comparar proyectos de distinto tamaño.'}],
@@ -250,30 +249,30 @@ export default {
      hint:'Divide las comisiones entre las direcciones activas.',explanation:'240.000 ÷ 8.000 = 30 € por dirección: el doble que en Faro, aunque Brisa sea más pequeño.'},
     {type:'learn',title:'Compara lo comparable',body:'Compara solo **proyectos del mismo tipo**: un intercambio con otro intercambio, no con una red de pagos.\n\nUsa también el mismo periodo y la misma fuente. Datos de 2026 frente a datos de 2023 no valen.',takeaway:'Compara proyectos del mismo tipo, periodo y fuente.',
      figure:{kind:'compare',columns:[{title:'Justa',tone:'good',items:['Dos intercambios','El mismo mes','La misma web']},{title:'Tramposa',tone:'bad',items:['Intercambio y red de pagos','Años distintos','Webs distintas']}]}},
-    {type:'choice',title:'¿Justa o tramposa?',body:'Comparaciones que propone Marcos.',
+    {type:'choice',title:'¿Justa o tramposa?',body:'Decide qué comparaciones te sirven.',
      activity:{kind:'truth',instruction:'Evalúa cada comparación.',rows:[{label:'Faro y Brisa, mismo mes y misma web',options:['Justa','Tramposa'],answer:0},{label:'Faro en 2026 frente a Brisa en 2023',options:['Justa','Tramposa'],answer:1}]},
      hint:'Mismo tipo, mismo periodo y misma fuente.',explanation:'Dos intercambios en el mismo mes y con la misma fuente se pueden comparar. Años distintos, no.'},
-    {type:'learn',title:'El sesgo de confirmación',body:'El **sesgo de confirmación** es buscar y recordar solo los datos que nos dan la razón.\n\nMarcos tiene FARO y solo lee noticias buenas. El remedio: escribe antes qué dato te haría cambiar de opinión y busca la mejor crítica.',takeaway:'Busca a propósito los datos que te lleven la contraria.',
+    {type:'learn',title:'El sesgo de confirmación',body:'El **sesgo de confirmación** es buscar y recordar solo los datos que nos dan la razón.\n\nImagina que tienes FARO y solo lees noticias buenas. El remedio: escribe antes qué dato te haría cambiar de opinión y busca la mejor crítica.',takeaway:'Busca a propósito los datos que te lleven la contraria.',
      terms:[{word:'Sesgo de confirmación',meaning:'Tendencia a buscar y recordar solo la información que confirma lo que ya pensamos.'}],
-     figure:{kind:'flow',items:['Marcos tiene FARO','Busca «Faro va a subir»','Encuentra diez vídeos a favor','No busca críticas']}},
+     figure:{kind:'flow',items:['Tienes FARO','Buscas «Faro va a subir»','Encuentras diez vídeos a favor','No buscas críticas']}},
     {type:'choice',title:'¿Qué ayuda contra el sesgo?',body:'Conductas al investigar.',
      activity:{kind:'all',instruction:'Marca todas las que ayudan.',options:['Escribir qué dato te haría cambiar','Seguir solo a quien opina como tú','Buscar la mejor crítica','Parar cuando un dato te da la razón'],answers:[0,2]},
      hint:'Ayuda lo que te pone delante datos en contra.',explanation:'Fijar antes qué te haría cambiar y buscar críticas te obliga a mirar lo que no quieres ver.'},
     {type:'learn',title:'Otros sesgos',body:'Hay más atajos que engañan: **autoridad** (creerlo porque lo dice alguien famoso), anclaje (juzgar por un precio anterior), miedo a quedarse fuera y coste hundido (no abandonar por lo ya invertido).',takeaway:'Ponerle nombre a un sesgo ayuda a evitarlo.',
-     figure:{kind:'table',headers:['Sesgo','Frase típica'],rows:[['Autoridad','«Si lo dice ella…»'],['Anclaje','«Antes valía 10 €»'],['Miedo a quedarse fuera','«Todos compran»'],['Coste hundido','«Con lo que llevo…»']]}},
-    {type:'match',title:'Pon nombre al sesgo',body:'Frases de Marcos.',pairs:[{left:'«Un inversor famoso tiene FARO»',right:'Autoridad'},{left:'«Estuvo a 2 €; a 0,60 € es una ganga»',right:'Anclaje'},{left:'«Mis amigos ya han comprado»',right:'Miedo a quedarse fuera'}],
-     hint:'Fíjate en qué usa Marcos para convencerse.',explanation:'Fiarse de un famoso es autoridad, juzgar por el precio anterior es anclaje y comprar porque otros compran es miedo a quedarse fuera.'}
+     figure:{kind:'table',headers:['Sesgo','Frase típica'],rows:[['Autoridad','«Me fío por el prestigio»'],['Anclaje','«Antes valía 10 €»'],['Miedo a quedarse fuera','«Todos compran»'],['Coste hundido','«Con lo que llevo…»']]}},
+    {type:'match',title:'Pon nombre al sesgo',body:'Identifica el sesgo en cada frase.',pairs:[{left:'«Me fío por el prestigio de la fuente»',right:'Autoridad'},{left:'«Estuvo a 2 €; a 0,60 € es una ganga»',right:'Anclaje'},{left:'«¡Me voy a quedar fuera si no compro ya!»',right:'Miedo a quedarse fuera'}],
+     hint:'Fíjate en qué te impulsa a creer cada frase.',explanation:'Fiarse de un famoso es autoridad, juzgar por el precio anterior es anclaje y comprar porque otros compran es miedo a quedarse fuera.'}
    ]
   },
   {
    title:'Caso práctico: la ficha de investigación de Faro',
-   summary:'Lucía junta todo en una ficha con dato, fuente y fecha. Separa señales a favor y en contra y apunta lo que aún no sabe.',
+   summary:'Reúne en una ficha cada dato con su fuente y su fecha. Separa las señales a favor y en contra y apunta lo que aún no sabes.',
    takeaway:'Una buena ficha separa lo comprobado, lo dudoso y lo que falta por saber.',
-   hook:'Lucía tiene notas por todas partes. Decide juntarlo todo sobre Faro en una ficha, con la fuente de cada dato.',
+   hook:'Tienes notas por todas partes. Reúne los datos de Faro y sus fuentes en una ficha.',
    steps:[
-    {type:'learn',title:'Una ficha con fuentes',body:'Cada línea de la ficha tiene tres partes: **el dato, la fuente y la fecha**. Así Lucía sabrá de dónde salió cada cifra.\n\nSi un dato solo viene de un vídeo o un foro, lo marca «sin comprobar».',takeaway:'Cada dato de la ficha lleva su fuente y su fecha.',
+    {type:'learn',title:'Una ficha con fuentes',body:'Cada línea de la ficha tiene tres partes: **el dato, la fuente y la fecha**. Así sabrás de dónde salió cada cifra.\n\nSi un dato solo viene de un vídeo o un foro, márcalo como «sin comprobar».',takeaway:'Cada dato de la ficha lleva su fuente y su fecha.',
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Dato','Valor','Fuente'],rows:[['Activas (30 días)','40.000','Panel de datos'],['Comisiones al mes','600.000 €','Explorador'],['TVL','100 M€','Agregador']]}},
-    {type:'choice',title:'¿Cuál es la mejor fuente?',body:'Lucía quiere confirmar dos datos.',
+    {type:'choice',title:'¿Cuál es la mejor fuente?',body:'Quieres confirmar dos datos.',
      activity:{kind:'table',instruction:'Elige la fuente de cada dato.',columnLabels:['Dato','Mejor fuente'],rows:[{label:'Número total de FARO',options:['Explorador de bloques','Vídeo de un influencer'],answer:0},{label:'Qué revisó la auditoría',options:['Comentario en redes','Informe de la auditora'],answer:1}]},
      hint:'Busca el lugar donde nace cada dato.',explanation:'El total de tokens está en el registro, que muestra el explorador. Lo revisado lo dice el informe de la propia auditora.'},
     {type:'learn',title:'A favor y en contra',body:'A favor: los usuarios **pagan comisiones reales**, 14 personas mantienen el código y el fallo de 2025 se compensó.\n\nEn contra: actividad inflada con premios, reparte 4 veces lo que ingresa y los préstamos no están auditados.',takeaway:'Una ficha honesta muestra señales a favor y en contra.',
@@ -281,22 +280,22 @@ export default {
     {type:'choice',title:'¿A favor o en contra?',body:'Datos de la ficha de Faro.',
      activity:{kind:'classify',instruction:'Elige el grupo de cada dato.',rows:[{label:'Pagan 600.000 € al mes en comisiones',options:['A favor','En contra'],answer:0},{label:'Préstamos sin auditar',options:['A favor','En contra'],answer:1},{label:'Reparte en premios 4 veces lo que ingresa',options:['A favor','En contra'],answer:1}]},
      hint:'Lo que muestra uso pagado suma; lo que depende de premios resta.',explanation:'Las comisiones pagadas muestran uso real. Un contrato sin auditar y depender de premios son señales en contra.'},
-    {type:'learn',title:'Lo que todavía no sabes',body:'Una ficha honesta incluye **las preguntas abiertas**. A Lucía le falta saber quién firma en la multifirma y cuántos usuarios quedarán sin premios.\n\nApuntarlas te dice qué investigar después y cuánto confiar en tu conclusión.',takeaway:'Apunta lo que no sabes: es parte de la investigación.',
+    {type:'learn',title:'Lo que todavía no sabes',body:'Una ficha honesta incluye **las preguntas abiertas**. Te falta saber quién firma en la multifirma y cuántos usuarios quedarán sin premios.\n\nApuntarlas te dice qué investigar después y cuánto confiar en tu conclusión.',takeaway:'Apunta lo que no sabes: es parte de la investigación.',
      figure:{kind:'meter',caption:'Datos con fuente primaria',label:'Datos comprobados',min:0,max:100,value:70,unit:' %',zones:[{from:0,to:40,label:'Poco',tone:'bad'},{from:40,to:80,label:'Parcial',tone:'warn'},{from:80,to:100,label:'Casi todo',tone:'good'}]}},
-    {type:'choice',title:'Ordena el método de Lucía',body:'Pasos de su investigación.',
+    {type:'choice',title:'Ordena tus pasos de investigación',body:'Pasos de tu investigación.',
      activity:{kind:'sort',instruction:'Ordena del primero al último.',items:['Contrastar cada cifra con su fuente','Apuntar la afirmación a comprobar','Escribir lo que falta por saber'],answer:[1,0,2]},
      hint:'Primero decide qué quieres comprobar.',explanation:'Primero se apunta qué se quiere comprobar, luego se busca cada dato en su origen y al final se anota lo que falta.'},
     {type:'learn',title:'Lo que has aprendido',body:'Has aprendido a ir a la fuente primaria, a usar el explorador y a desconfiar de cifras fáciles de inflar, como direcciones, transacciones y TVL.\n\nEn el siguiente mundo usarás estos datos para **evaluar el valor y los riesgos** de una criptomoneda.',takeaway:'Investigar es ir al origen de cada dato y leerlo con cuidado.',
      figure:{kind:'timeline',events:[{when:'Lecciones 1–3',label:'Fuentes y explorador'},{when:'Lecciones 4–6',label:'Direcciones, comisiones y TVL'},{when:'Lecciones 7–9',label:'Concentración, código y sesgos'},{when:'Lección 10',label:'La ficha de Faro'}]}},
-    {type:'choice',title:'¿Qué le respondes a Marcos?',body:'«Faro cobra comisiones reales, así que FARO es buena inversión.»',options:['Tiene razón: las comisiones lo prueban','Falta estudiar su precio y sus riesgos','Ninguna ficha sirve para nada'],answer:1,
+    {type:'choice',title:'¿Qué conclusión puedes sacar?',body:'«Faro cobra comisiones reales, así que FARO es buena inversión.»',options:['Es cierto: las comisiones lo prueban','Falta estudiar su precio y sus riesgos','Ninguna ficha sirve para nada'],answer:1,
      hint:'Usar Faro y que FARO sea buena compra son cosas distintas.',explanation:'La ficha describe cómo se usa Faro. Para valorar FARO falta estudiar su precio, sus riesgos y qué recibe el token.'}
    ]
   }
  ],
  exam:[
   {type:'choice',title:'¿Hecho, opinión o predicción?',body:'Un artículo dice: «El token NUBE tiene 1.000 millones de unidades». ¿Qué tipo de afirmación es?',options:['Una opinión','Un hecho comprobable en el registro','Una predicción'],answer:1,explanation:'El número de unidades de un token se puede verificar en el explorador de bloques: es un hecho comprobable, aunque conviene comprobarlo.',review:0},
-  {type:'multi',title:'Antes de leer la documentación',body:'Sara busca la web oficial de un proyecto. Marca las prácticas prudentes.',options:['Comparar el enlace en la cuenta oficial y en el repositorio de código','Entrar desde un mensaje privado que le ofrece ayuda','Comprobar el enlace en un agregador conocido'],answers:[0,2],explanation:'Contrastar el enlace en fuentes independientes reduce el riesgo de caer en una copia. Los mensajes privados son una vía típica de estafa.',review:1},
-  {type:'choice',title:'Dos tokens con el mismo nombre',body:'Pablo encuentra dos tokens llamados NUBE. ¿Qué le dice cuál es el auténtico?',options:['El que tiene el logotipo más reciente','La dirección del contrato que aparece en la documentación oficial','El que tiene el precio más bajo'],answer:1,explanation:'El nombre y el logotipo se copian. La dirección del contrato es única: si coincide con la publicada en la documentación oficial, es el auténtico.',review:2},
+  {type:'multi',title:'Antes de leer la documentación',body:'Buscas la web oficial de un proyecto. Marca las prácticas prudentes.',options:['Comparar el enlace en la cuenta oficial y en el repositorio de código','Entrar desde un mensaje privado que te ofrece ayuda','Comprobar el enlace en un agregador conocido'],answers:[0,2],explanation:'Contrastar el enlace en fuentes independientes reduce el riesgo de caer en una copia. Los mensajes privados son una vía típica de estafa.',review:1},
+  {type:'choice',title:'Dos tokens con el mismo nombre',body:'Encuentras dos tokens llamados NUBE. ¿Qué te indica cuál es el auténtico?',options:['El que tiene el logotipo más reciente','La dirección del contrato que aparece en la documentación oficial','El que tiene el precio más bajo'],answer:1,explanation:'El nombre y el logotipo se copian. La dirección del contrato es única: si coincide con la publicada en la documentación oficial, es el auténtico.',review:2},
   {type:'numeric',title:'Retención de un proyecto',body:'Un proyecto inventado recibió 12.000 direcciones nuevas en marzo. En junio siguen activas 1.800. ¿Qué porcentaje se ha quedado?',answer:15,unit:'%',tolerance:0.5,explanation:'1.800 ÷ 12.000 = 0,15, es decir, un 15 %. El resto dejó de operar en tres meses.',review:3},
   {type:'numeric',title:'Ingreso del protocolo',body:'Un intercambio inventado mueve 50 millones de euros al mes y se queda con un 0,05 % para su tesorería. ¿Cuántos euros ingresa al mes?',answer:25000,unit:'€',tolerance:0.5,explanation:'0,05 % de 50.000.000 € = 50.000.000 × 0,0005 = 25.000 € de ingreso del protocolo cada mes.',review:4},
   {type:'choice',title:'Un TVL que se dispara',body:'El TVL de un protocolo inventado sube un 40 % en una semana. Nadie ha depositado nada nuevo. ¿Cuál es la explicación más probable?',options:['Ha subido el precio de los activos depositados','Han llegado muchos usuarios nuevos','El protocolo ha duplicado sus ingresos'],answer:0,explanation:'Si no hay depósitos nuevos, el TVL solo puede subir porque valen más los activos que ya estaban dentro.',review:5},

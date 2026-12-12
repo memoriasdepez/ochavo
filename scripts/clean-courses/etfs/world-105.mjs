@@ -44,7 +44,7 @@ export default {track:'etfs',world:105,lessons:[
   {"type":"learn","title":"Pagos que siguen a los precios","body":"Un bono ligado a la inflación ajusta su principal o sus pagos según un índice de precios, como el IPC. Si los precios suben, lo que cobras también sube, según las reglas del contrato.","takeaway":"Sus pagos se ajustan con un índice de precios."},
   {"type":"choice","title":"¿Qué pasa si sube el IPC?","body":"Tienes un bono ligado a la inflación de la zona euro.","options":[{"text":"No cambia nada"},{"text":"Sus pagos bajan"},{"text":"Sus pagos se ajustan al alza"}],"answer":2,"explanation":"El contrato liga los pagos al índice de precios. Si el índice sube, los pagos se ajustan al alza.","hint":"El bono está diseñado para seguir al índice de precios."},
   {"type":"learn","title":"Tu inflación puede ser otra","body":"El bono sigue un índice general de precios. Tus gastos pueden subir de otra forma: si gastas mucho en alquiler o energía, tu inflación personal puede ser mayor que la del índice.","takeaway":"El bono sigue el índice, no tus gastos."},
-  {"type":"choice","title":"¿Verdadero o falso?","body":"Los gastos de una familia suben más que el IPC.","explanation":"El bono se ajusta al índice general. Si los gastos de la familia suben más, la protección se queda corta.","hint":"Compara lo que sigue el bono con lo que gasta la familia.","activity":{"kind":"truth","rows":[{"label":"El bono cubre exactamente sus gastos.","options":["Verdadero","Falso"],"answer":1},{"label":"El bono sigue el índice, no sus gastos.","options":["Verdadero","Falso"],"answer":0}],"instruction":"Verdadero o falso."}},
+  {"type":"choice","title":"¿Verdadero o falso?","body":"Tus gastos suben más que el IPC.","explanation":"El bono se ajusta al índice general. Si tus gastos suben más, la protección se queda corta.","hint":"Compara el índice del bono con tus gastos.","activity":{"kind":"truth","rows":[{"label":"El bono cubre exactamente tus gastos.","options":["Verdadero","Falso"],"answer":1},{"label":"El bono sigue el índice general.","options":["Verdadero","Falso"],"answer":0}],"instruction":"Verdadero o falso."}},
   {"type":"learn","title":"El precio también puede caer","body":"El ajuste a la inflación no fija el precio del bono. Si suben los tipos de interés reales, es decir, descontada la inflación, su precio puede bajar. Un ETF de estos bonos **puede perder dinero**.","takeaway":"Un ETF ligado a la inflación puede perder valor."},
   {"type":"multi","title":"¿Qué es cierto de este ETF?","body":"Un ETF invierte en bonos ligados a la inflación. Elige dos.","options":[{"text":"Su precio puede bajar"},{"text":"Nunca pierde dinero"},{"text":"Sigue un índice de precios"}],"answers":[0,2],"explanation":"Sus pagos siguen un índice de precios, pero su precio cambia con los tipos reales y puede bajar.","hint":"Separa el ajuste de los pagos del precio de mercado."},
   {"type":"learn","title":"Qué leer antes de invertir","body":"Revisa qué índice de precios usa el fondo, cada cuánto se ajustan los pagos y cuánto le afectan los cambios de tipos. Así sabrás qué protección te da y cuál no.","takeaway":"Lee el índice, el ajuste y la sensibilidad a tipos."},
@@ -100,4 +100,13 @@ export default {track:'etfs',world:105,lessons:[
   {"type":"learn","title":"Elige según tu objetivo","body":"Primero define para qué es el dinero y cuándo lo necesitas. Después elige el fondo cuyos riesgos encajan con ese objetivo, no simplemente el que más paga hoy.","takeaway":"El objetivo decide qué riesgos aceptas."},
   {"type":"choice","title":"¿Qué fondo encaja?","body":"Necesitas el dinero en dos años y no quieres grandes sustos.","explanation":"Un fondo corto de alta calidad tiene poca sensibilidad a tipos y poco riesgo de impago, justo lo que buscas.","hint":"Busca poco plazo y poco riesgo de impago a la vez.","activity":{"kind":"clues","options":["Fondo largo de alto rendimiento","Fondo corto de alta calidad"],"answer":1,"clues":["Plazo corto: menos sensibilidad a tipos.","Alta calidad: menos riesgo de impago."],"instruction":"Elige una respuesta."}}
  ]}
-]};
+],
+ examCopy:{
+  4: {
+    "body": "Compara dos situaciones. En A, tu bono ajusta los pagos según un índice de inflación específico. En B, sigue un índice general y tus gastos suben a un ritmo distinto.\n\n¿Qué idea te sirve en ambos casos?"
+  },
+  8: {
+    "body": "Quieres disponer de tu dinero en varias fechas sucesivas.\n\n¿Qué conclusión descartarías?"
+  }
+ }
+};
