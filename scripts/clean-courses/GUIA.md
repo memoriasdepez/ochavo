@@ -1,0 +1,61 @@
+# Formato limpio de Acciones, ETFs y Análisis técnico (diciembre de 2026)
+
+La persona responsable de Ochavo se quejó: «hay demasiado texto, todo es muy pequeño, títulos y subtítulos redundantes; no se lee ni se hacen bien los ejercicios». El curso de Cripto ya se rehízo así y le gustó. Ahora toca Acciones (mundos 45–94), ETFs (95–114) y Análisis técnico (145, 146, 148–174).
+
+La app ya muestra estas lecciones en el **formato limpio**: letra grande, sin ruta, sin etiqueta del tipo de ejercicio, sin «La idea clave» (`takeaway` no se ve en la lección), sin la frase de la historia, sin «Volver a la explicación» y **sin la instrucción de la actividad** (`activity.instruction` no se ve). En pantalla solo quedan **título**, **cuerpo**, gráfico y opciones/actividad.
+
+## Archivos
+
+Cada mundo está en `scripts/clean-courses/<curso>/world-<id>.mjs`: una lección por bloque, un paso por línea (JSON). Al construir el curso, `apply.mjs` sustituye los pasos de cada lección por los de este archivo. **Modifica solo los archivos de los mundos que te hayan asignado.** No toques `src/content/*.json`, los exámenes ni el código.
+
+Modelos que debes leer antes de empezar:
+- `scripts/clean-courses/stocks/world-45.mjs`, **lección 450** (ya en formato limpio; las demás de ese archivo aún no).
+- `scripts/crypto-v3/world-01.mjs`, lecciones 1 y 2 (formato del curso de Cripto, aprobado por la persona responsable; allí los campos tienen otra forma, fíjate solo en el estilo).
+
+## Regla especial: Acciones, lecciones 450–509 (mundos 45–50)
+
+La persona responsable ya revisó **los textos explicativos** de estas 60 lecciones. En sus pasos `learn`:
+- **El `body` no se toca: debe quedar exactamente igual**, carácter por carácter (lo comprueba `check.mjs`).
+- Sí puedes acortar o mejorar el **título** del paso, simplificar o quitar `figure`, y acortar `takeaway`.
+- Los **ejercicios** de esas lecciones se pueden cambiar con total libertad, como en el resto.
+
+## Qué hay que hacer en el resto
+
+Reescribir cada lección para que se lea de un vistazo en el móvil. Se puede (y se debe) cambiar textos, preguntas, respuestas, opciones y gráficos para simplificar. Mantén lo que aprende la persona, el orden de las ideas y la veracidad de los datos.
+
+**Estructura que no cambia:** mismas lecciones y mismo número de pasos (8; 10 en 453, 462 y 471), alternando `learn` (pasos impares) y ejercicio. Cada lección necesita **al menos 3 tipos de ejercicio distintos** (cuenta `activity.kind` o, si no hay actividad, `type`). Todo `learn` necesita `title`, `body` y `takeaway` (corto).
+
+**Pantallas `learn`:**
+- Título corto (≤40 caracteres) que diga la idea. Que no repita el título de la lección.
+- Cuerpo de **25–45 palabras** (máx. 50), 1 o 2 párrafos cortos, frases simples. Puedes marcar **una** idea con `**negrita**`.
+- Una idea por pantalla. Fuera ejemplos secundarios, matices, repeticiones y frases de relleno como «El siguiente reto utiliza otro caso…», «Este caso mantiene el periodo indicado…», «Antes de calcular, identifica…».
+- Sin `explore` (pestañas).
+
+**Ejercicios:**
+- **El título es la pregunta o la orden**, completa por sí sola: «¿Quién es propietario?», «¿Verdadero o falso?», «Ordena los pasos», «¿Cuánto cobra?». Como la instrucción no se ve, el título (y si hace falta el cuerpo) dice qué hacer.
+- Cuerpo: **una línea** de contexto (≤20 palabras; en `numeric`, `short` y `slider` hasta 35, con todos los datos del cálculo). No repitas el título.
+- `activity.instruction` sigue siendo obligatoria pero corta (≤8 palabras).
+- **Pocas piezas:** máx. 3 opciones (salvo `all`/`grid`/`hotspot`), máx. 3 filas, máx. 3 parejas, máx. 4 elementos para ordenar. Mejor 2 filas claras que 3 dudosas.
+- Textos de opción **cortos** (≤60 caracteres, idealmente ≤35).
+- Las opciones incorrectas deben ser claramente incorrectas para quien entendió la pantalla anterior; nada de trampas por matices.
+- `hint`: una frase concreta (20–90 caracteres), que no sea «Recuerda: …» copiando el takeaway. `explanation`: 1–2 frases (40–170 caracteres) que digan por qué.
+- Si un tipo de ejercicio queda confuso en pequeño (`differences`, `diagram`, `table` con muchas filas, `clues` con muchas pistas), simplifícalo mucho o cámbialo por otro tipo, respetando el mínimo de 3 tipos por lección.
+- Si cambias un ejercicio, revisa que la respuesta correcta (`answer`, `answers`, filas) sea correcta. En `numeric`/`short`/`slider`, recalcula. Reparte la respuesta correcta en posiciones distintas, no siempre la primera.
+- Campos editoriales que la app no muestra (`calculation`, `workedAnswer`, `editorialCheck`, `realExample`, `sourceKeys`, `sources`): si cambias el ejercicio y dejan de ser ciertos, actualízalos o quítalos.
+- Campos que la app sí usa y **no debes romper**: `growthLab`, `laboratoryLink`, `calculator`, `visual`, `matchStyle`, `hideFigure`, `sourceLabel`, `unit`, `tolerance`. Puedes acortar sus textos (`prompt`, etiquetas), no su mecánica.
+
+**Gráficos (`figure`):**
+- `table` máx. 4 filas y 3 columnas; `flow` máx. 4 pasos de ≤40 caracteres; `compare` máx. 3 puntos de ≤32 caracteres por columna; `timeline` máx. 4 eventos. Sin `note`. `caption` solo si hace falta y ≤32 caracteres (p. ej. «Ejemplo inventado» cuando las cifras son inventadas; esa advertencia es obligatoria en ese caso).
+- **Velas (`candles`, Análisis técnico):** no cambies los datos de las velas ni los indicadores (`candles`, `overlays`, `panel`…), porque los ejercicios dependen de ellos. Sí puedes quitar o acortar `caption` y etiquetas de texto. Si una pregunta depende de un gráfico, comprueba la respuesta con los datos.
+- El gráfico tiene que entenderse sin leer nada más.
+
+**Análisis técnico en particular:** sus lecciones repiten mucho texto (el mismo párrafo en varias pantallas, la explicación que copia la opción correcta, frases de procedimiento). Quita todas las repeticiones: cada `learn` dice una sola cosa nueva, y cada `explanation` explica por qué en una o dos frases.
+
+## Cómo comprobar
+
+```
+node scripts/clean-courses/check.mjs 45 46
+```
+Comprueba lo que exige la app y las reglas del formato limpio. Repite hasta que cada mundo salga con `✓`. Pasar la comprobación no basta: relee cada pantalla como alguien que no sabe nada y lee en el móvil. Si sobra una frase, quítala.
+
+Escribe en español de España, claro y correcto (tildes, signos de apertura ¿¡, comillas «»).

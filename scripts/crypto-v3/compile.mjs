@@ -10,7 +10,7 @@ const BANNED=[/busca qué dato/i,/justifica tu respuesta/i,/lorem/i,/\bTODO\b/,/
 const words=s=>String(s).trim().split(/\s+/u).filter(Boolean).length;
 const text=v=>typeof v==='string'&&v.trim().length>0;
 
-function figureCheck(f,where,fail){
+export function figureCheck(f,where,fail){
  if(!f)return 0;
  try{
   if(isCryptoFigure(f))validateCryptoFigure(f,where);
@@ -22,7 +22,7 @@ function figureCheck(f,where,fail){
 }
 
 /** Fills the fallback fields every exercise needs so the engine can always grade it. */
-function compileExercise(raw,where,fail){
+export function compileExercise(raw,where,fail){
  const s={...raw};
  if(!s.activity){
   if(!PLAIN.includes(s.type))fail(where+' type must be one of '+PLAIN.join(', ')+' or carry an activity');
@@ -45,7 +45,7 @@ function compileExercise(raw,where,fail){
 }
 
 const asOptions=o=>Array.isArray(o)?o.map(v=>typeof v==='string'?{text:v}:v):o;
-function plainCheck(s,where,fail,exam){
+export function plainCheck(s,where,fail,exam){
  if(Array.isArray(s.options))s.options=asOptions(s.options);
  if(!text(s.title)||!text(s.body))fail(where+' title/body');
  if(!text(s.explanation)||s.explanation.length<40)fail(where+' explanation (≥40 characters, say why)');

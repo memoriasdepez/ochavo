@@ -6,6 +6,7 @@ import {validateCourse} from '../src/content-validation.js';
 import {validateCases} from '../src/cases-validation.js';
 import {applyExerciseVariety} from '../src/exercise-variety.js';
 import {buildDictionary} from './dictionary-authoring.mjs';
+import {applyCleanCourses,loadCleanWorlds} from './clean-courses/apply.mjs';
 
 const root=new URL('../',import.meta.url);
 const read=async name=>JSON.parse(await readFile(new URL('src/content/'+name+'.json',root),'utf8'));
@@ -13,6 +14,8 @@ const parts=await Promise.all(COURSE_PARTS.map(read));
 const base=parts[0],byName=Object.fromEntries(COURSE_PARTS.map((name,i)=>[name,parts[i]]));
 const lessons=parts.flatMap(p=>p.lessons),exams=parts.flatMap(p=>p.exams),groups=parts.flatMap(p=>p.groups);
 applyExerciseVariety(lessons,[...await read('exercise-variety'),...await read('stocks-variety-v2'),...await read('etfs-variety-v2'),...await read('crypto-variety-v2')]);
+// Formato limpio (diciembre de 2026): última etapa de Acciones, ETFs y Análisis técnico.
+applyCleanCourses(lessons,await loadCleanWorlds());
 const caseParts=await Promise.all(CASE_PARTS.map(read));
 const cases=caseParts.flatMap(part=>part.cases);
 // Only the catalogue is public. Full explanations and answer keys live in protected Firestore documents.

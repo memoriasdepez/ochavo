@@ -59,7 +59,7 @@ test('technical worlds formerly repeating chart calculations now include 120 dis
 
 test('revision metadata is available before fetching a world, so stale answers never reach new questions',()=>{
  const html=read('index.html');
- for(const [slot,full]of [['br-invest-lessons',lessons],['br-exams',exams]]){
+ for(const [slot,full]of [['br-invest-lessons',JSON.parse(fullCourseTestData()['br-invest-lessons'])],['br-exams',exams]]){
   const meta=JSON.parse(html.match(new RegExp('<script[^>]*id="'+slot+'"[^>]*>([\\s\\S]*?)</script>'))[1]);
   for(const t of TRACKS)for(const id of slot==='br-exams'?t.groupIds:t.lessonIds){
    assert.equal(meta[id].editorialRevision,full[id].editorialRevision,`${slot}/${id}`);

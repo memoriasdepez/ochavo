@@ -1,8 +1,20 @@
 import {readFileSync} from 'node:fs';
 import {TRACKS,LEGACY_TRACKS} from '../src/tracks.js';
+import {COURSE_PARTS} from '../src/content-files.js';
+import {applyExerciseVariety} from '../src/exercise-variety.js';
 const app=new URL('../',import.meta.url);
 /** Existing engine tests use real complete content; the production HTML stays metadata-only. */
-export function fullCourseTestData({previousRevision=false}={}){
+// Lessons as they were before the clean format (December 2026) of Acciones, ETFs and Análisis
+// técnico: the historical editorial tests keep checking that content and its draft migrations.
+let preClean=null;
+export function lessonsBeforeClean(){
+ if(preClean)return preClean;
+ const read=name=>JSON.parse(readFileSync(new URL('src/content/'+name+'.json',app),'utf8'));
+ const lessons=COURSE_PARTS.flatMap(name=>read(name).lessons);
+ applyExerciseVariety(lessons,['exercise-variety','stocks-variety-v2','etfs-variety-v2','crypto-variety-v2'].flatMap(read));
+ return preClean=lessons;
+}
+export function fullCourseTestData({previousRevision=false,beforeClean=false}={}){
  const html=readFileSync(new URL('index.html',app),'utf8'),data={};
  for(const id of ['br-invest-lessons','br-reading-support','br-course','br-exams','br-cases']){
    const match=html.match(new RegExp('<script[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)</script>'));
@@ -12,6 +24,10 @@ export function fullCourseTestData({previousRevision=false}={}){
    const payload=JSON.parse(readFileSync(new URL('public'+file.url,app),'utf8'));
    for(const lesson of payload.lessons)data['br-invest-lessons'][lesson.id]=lesson;
    data['br-exams'][payload.exam.id]=payload.exam;
+ }
+ if(beforeClean){
+   const before=lessonsBeforeClean(),all=data['br-invest-lessons'];
+   for(const [i,lesson] of all.entries())if(lesson?.clean&&lesson.id<1750)all[i]=before[lesson.id];
  }
  // Explicit compatibility fixture for clients with the previous immutable course cached.
  // New-course tests use the default, complete production fixture.

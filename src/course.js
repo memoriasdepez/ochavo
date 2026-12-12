@@ -427,7 +427,7 @@ function exampleSourceMarkup(step){
  return `<details class="br-terms"><summary class="cursor-interaction">${esc(step.sourceLabel||'Ver fuentes del ejemplo real')}</summary><div class="br-source-list">${step.sources.map(source=>`<a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)} ↗</a><p class="br-note">${esc(source.period||'')}</p>`).join('')}</div></details>`;
 }
 function practiceContextMarkup(lesson,step){
- if(step.type==='learn'||!lesson.practiceContext)return '';
+ if(step.type==='learn'||!lesson.practiceContext||lesson.clean)return '';
  return `<p class="br-note">${lesson.practiceContext==='real-identification'?'Identificadores y clases reales · Sin precios actuales':'Práctica con un caso ficticio, distinto de la empresa del ejemplo real'}</p>`;
 }
 function renderLesson(){const l=activeContent(),s=currentStep(),d=draft(),count=l.steps.length;const labels={learn:'Entiende la idea',choice:'Tu decisión',multi:'Qué puedes concluir',match:'Conecta estas ideas',order:'Ordena los pasos',numeric:'Pon números a la decisión'};

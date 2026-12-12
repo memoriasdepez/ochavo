@@ -10,9 +10,15 @@ import * as technicalCharts from '../src/technical-charts.js';
 import {renderCalculator} from '../src/exercise-calculator.js';
 import {renderGrowthLab} from '../src/growth-lab.js';
 const source=readFileSync(new URL('../src/course.js',import.meta.url),'utf8');
-const data=fullCourseTestData();
+// The historical tests built on this harness check the content before the clean format; a test
+// of the clean courses calls useCleanCourses() first.
+let data=fullCourseTestData({beforeClean:true});
 export const lessons=JSON.parse(data['br-invest-lessons']);
 export const exams=JSON.parse(data['br-exams']);
+export function useCleanCourses(){
+  data=fullCourseTestData();
+  lessons.splice(0,lessons.length,...JSON.parse(data['br-invest-lessons']));
+}
 const copy=value=>JSON.parse(JSON.stringify(value));
 export function mount(snapshot=emptySnapshot(),skippedWorldIds=null,laboratory=null){
   const handlers={},nodes=new Map();

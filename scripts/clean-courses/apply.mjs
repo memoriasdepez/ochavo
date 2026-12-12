@@ -1,0 +1,57 @@
+// Formato limpio (diciembre de 2026) para Acciones, ETFs y Análisis técnico.
+// build-course.mjs aplica estas fuentes como última etapa: los JSON de src/content conservan el
+// contenido anterior (y sus pruebas de integridad), y la app recibe la versión limpia.
+import {readdir} from 'node:fs/promises';
+import {compileExercise,plainCheck,figureCheck} from '../crypto-v3/compile.mjs';
+export const CLEAN_REVISION='limpio-2026-12';
+export const CLEAN_TRACKS=['stocks','etfs','technical'];
+const root=new URL('../../',import.meta.url);
+
+export async function loadCleanWorlds(tracks=CLEAN_TRACKS){
+  const out=[];
+  for(const track of tracks){
+    const dir=new URL(`scripts/clean-courses/${track}/`,root);
+    const files=(await readdir(dir).catch(()=>[])).filter(f=>/^world-\d+\.mjs$/.test(f));
+    for(const f of files)out.push((await import(new URL(f,dir).href)).default);
+  }
+  return out;
+}
+
+/** Compiles one world source into full steps per lesson id; returns {steps:Map, problems}. */
+export function compileCleanWorld(src,{strict=false}={}){
+  // Al construir solo se exige lo que el motor necesita; check.mjs aplica además las reglas de redacción.
+  const problems=[],fail=m=>{if(strict||!/ (explanation|hint) \(/.test(m))problems.push(m);},steps=new Map();
+  for(const l of src.lessons){
+    const where=`${src.track} · lección ${l.id}`;
+    const compiled=l.steps.map((raw,k)=>{
+      const sw=where+' · paso '+(k+1);
+      figureCheck(raw.figure,sw,fail);
+      if(raw.type==='learn'){
+        if(!raw.title?.trim()||!raw.body?.trim())fail(sw+' learn needs title and body');
+        return {...raw};
+      }
+      const s=compileExercise(raw,sw,fail);plainCheck(s,sw,fail,false);
+      return s;
+    });
+    steps.set(l.id,compiled);
+  }
+  return {steps,problems};
+}
+
+/** Replaces the steps of every lesson that has a clean source, and marks it for the clean layout. */
+export function applyCleanCourses(lessons,worlds){
+  const problems=[];
+  for(const src of worlds){
+    const {steps,problems:p}=compileCleanWorld(src);problems.push(...p);
+    for(const [id,list] of steps){
+      const lesson=lessons[id];
+      if(!lesson){problems.push(`${src.track}: la lección ${id} no existe`);continue;}
+      if(list.length!==lesson.steps.length||list.some((s,i)=>(s.type==='learn')!==(lesson.steps[i].type==='learn')))problems.push(`${src.track} · lección ${id}: los pasos deben conservar su número y su orden (explicación/ejercicio)`);
+      lesson.steps=list;lesson.clean=true;
+      // En la lección solo quedan título, texto, gráfico y opciones: la frase de la historia sigue en la ficha del punto.
+      if(lesson.story)lesson.story={...lesson.story,hideDuringPractice:true};
+      lesson.editorialRevision=(lesson.editorialRevision?lesson.editorialRevision+'+':'')+CLEAN_REVISION;
+    }
+  }
+  if(problems.length)throw Error('Formato limpio: hay problemas:\n - '+problems.join('\n - '));
+}

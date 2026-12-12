@@ -20,12 +20,19 @@ test('the rebuilt curriculum and all 175 world payloads reproduce the published 
   // December 2026: the Cripto course moved to lessons 1750–2049 and worlds 175–204. Everything
   // published before is still compared exactly; additions are only allowed after it.
   assert.deepEqual(slot(actual,'br-reading-support'),expectedSlot(expected,'br-reading-support'),'Published metadata: br-reading-support');
-  assert.deepEqual(slot(actual,'br-invest-lessons').slice(0,1750),expectedSlot(expected,'br-invest-lessons'),'Published metadata: br-invest-lessons');
+  // December 2026: Acciones, ETFs and Análisis técnico moved to the clean format. Only their steps
+  // and revision change; ids, titles, order and prerequisites stay as published.
+  const cleanLesson=l=>/\+limpio-2026-12$/.test(l?.editorialRevision||'');
+  const withoutClean=list=>list.map(l=>{if(!cleanLesson(l))return l;const {steps,editorialRevision,...rest}=l,before=editorialRevision.replace(/\+?limpio-2026-12$/,'');return before?{...rest,editorialRevision:before}:rest;});
+  const cleanIds=new Set(slot(actual,'br-invest-lessons').filter(cleanLesson).map(l=>l.id));
+  assert.deepEqual(withoutClean(slot(actual,'br-invest-lessons').slice(0,1750)),expectedSlot(expected,'br-invest-lessons').map(l=>{if(!cleanIds.has(l?.id))return l;const {steps,...rest}=l;return rest;}),'Published metadata: br-invest-lessons');
   assert.deepEqual(slot(actual,'br-exams').slice(0,175),expectedSlot(expected,'br-exams'),'Published metadata: br-exams');
   const oldCourse=expectedSlot(expected,'br-course'),newCourse=slot(actual,'br-course');
   for(const key of ['blockSize','examPassCount','courseComplete','continuation'])assert.deepEqual(newCourse[key],oldCourse[key],'course.'+key);
   assert.deepEqual(newCourse.groups.slice(0,175),oldCourse.groups,'course.groups');
-  assert.deepEqual(newCourse.worldFiles.filter(w=>w.id<175),oldCourse.worldFiles,'course.worldFiles');
+  const cleanWorld=w=>w.lessonIds.some(id=>cleanIds.has(id));
+  assert.deepEqual(newCourse.worldFiles.filter(w=>w.id<175&&!cleanWorld(w)),oldCourse.worldFiles.filter(w=>!cleanWorld(w)),'course.worldFiles');
+  assert.deepEqual(newCourse.worldFiles.filter(w=>w.id<175).map(w=>[w.id,w.lessonIds]),oldCourse.worldFiles.map(w=>[w.id,w.lessonIds]),'course.worldFiles ids');
   assert.deepEqual(newCourse.tracks.filter(t=>t.id!=='crypto'),oldCourse.tracks.filter(t=>t.id!=='crypto'),'course.tracks');
   assert.deepEqual(newCourse.legacyTracks.filter(t=>t.lessonIds[0]!==1150),oldCourse.legacyTracks,'course.legacyTracks');
   assert.deepEqual(newCourse.legacyTracks.find(t=>t.lessonIds[0]===1150).lessonIds,oldCourse.tracks.find(t=>t.id==='crypto').lessonIds,'Cripto 2025 kept as history');

@@ -8,6 +8,7 @@ import {emptySnapshot} from '../src/progress.js';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const data=Object.fromEntries([...html.matchAll(/<script[^>]*id="(br-[^"]+)"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>[m[1],m[2]]));
 const source=readFileSync(new URL('../src/course.js',import.meta.url),'utf8');
+const revisionOf=id=>JSON.parse(data['br-invest-lessons'])[id].editorialRevision;
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 const copy=value=>JSON.parse(JSON.stringify(value));
 function mount(snapshot=emptySnapshot()){
@@ -73,7 +74,7 @@ test('a synchronization rerender preserves visible worlds and disarms loading un
  app.nearEnd();await settle();assert.deepEqual(app.worlds,[45,46,47,48,49,50]);assert.equal(app.requests.length,6);
 });
 test('Aprende and returning from another page start with two worlds without discarding saved learning progress or cached content',async()=>{
- const drafts=Array.from({length:8},()=>({}));drafts[0]={v:{contentRevision:'stocks-clear-2026-10-09'}};drafts[1]={c:1,q:'10000000-0000-4000-8000-000000000002',v:{exerciseKind:'choice'}};
+ const drafts=Array.from({length:8},()=>({}));drafts[0]={v:{contentRevision:revisionOf(456)}};
  const snapshot={...emptySnapshot(),introSkipped:true,mapTarget:'br-point-456',sessions:[[456,1,drafts]],activeId:456,activeByTrack:{stocks:456},completed:{7:{firstTry:3}}};
  const app=mount(snapshot);await settle();app.nearEnd();await settle();app.nearEnd();await settle();
  assert.deepEqual(app.worlds,[45,46,47,48,49,50]);assert.equal(app.requests.length,6);

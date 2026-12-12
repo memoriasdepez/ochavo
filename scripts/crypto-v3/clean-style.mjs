@@ -2,17 +2,19 @@
 // Las comprueba check.mjs además de las reglas de compile.mjs.
 const words=s=>String(s||'').trim().split(/\s+/u).filter(Boolean).length;
 const len=s=>String(s||'').length;
-export function cleanStyleProblems(src){
+// opts.label(lesson,i) names a lesson; opts.protectedBody(lesson,k) exempts an approved explanation from the length rules.
+export function cleanStyleProblems(src,opts={}){
  const out=[],fail=(w,m)=>out.push(w+': '+m);
  (src?.lessons||[]).forEach((l,i)=>{
-  const W=`lección ${i+1}`;
+  const W=opts.label?opts.label(l,i):`lección ${i+1}`;
   if(words(l.hook)>22)fail(W,`hook de ${words(l.hook)} palabras (máx. 22)`);
   (l.steps||[]).forEach((s,k)=>{
    const w=`${W} · paso ${k+1}`;
    if(s.type==='learn'){
-    if(words(s.body)>50)fail(w,`explicación de ${words(s.body)} palabras (máx. 50)`);
+    const kept=opts.protectedBody?.(l,k);
+    if(!kept&&words(s.body)>50)fail(w,`explicación de ${words(s.body)} palabras (máx. 50)`);
     if(len(s.title)>40)fail(w,'título de más de 40 caracteres');
-    if((s.body.match(/\n\n/g)||[]).length>1)fail(w,'más de 2 párrafos');
+    if(!kept&&(s.body.match(/\n\n/g)||[]).length>1)fail(w,'más de 2 párrafos');
     if(s.explore)fail(w,'sin pestañas «explore» en el formato limpio');
    }else{
     const a=s.activity||{};
