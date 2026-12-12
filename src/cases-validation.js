@@ -50,7 +50,13 @@ export function validateCases(input, { lessons = [] } = {}) {
   check(Array.isArray(cases) && cases.length === CASE_COUNT, `Expected ${CASE_COUNT} study cases`);
   check(new Set(cases.map(item => item.id)).size === CASE_COUNT && new Set(cases.map(item => item.world)).size === CASE_COUNT, 'Duplicate case or world');
   const bodies = new Set();
-  for (const item of cases) {
+  for (const item of cases) validateCase(item, { lessons, bodies });
+  return true;
+}
+
+/** Checks one case; bodies collects current explanations to reject repeats across cases. */
+export function validateCase(item, { lessons = [], bodies = new Set() } = {}) {
+  {
     const where = 'Case ' + item.id;
     const track = trackForExam(item.world)?.id;
     const local = worldNumber(item.world);
@@ -82,7 +88,9 @@ export function validateCases(input, { lessons = [] } = {}) {
       check((step.type === 'learn') === (index % 2 === 0), place + ' alternating explanation/exercise');
       if (step.figure) { figure(step.figure, place); figures++; }
       if (step.type === 'learn') {
-        check(text(step.takeaway) && step.body.split(/\s+/u).length >= 60, place + ' substantial explanation');
+        // Formato limpio (diciembre de 2026): explicaciones cortas, de 25 a 75 palabras.
+        const length = step.body.split(/\s+/u).length;
+        check(text(step.takeaway) && (item.clean ? length >= 25 && length <= 75 : length >= 60), place + ' substantial explanation');
         // Archived copies keep their original wording; only current cases must be distinct.
         if (active) { check(!bodies.has(step.body), place + ' repeated explanation'); bodies.add(step.body); }
         check(step.terms === undefined || Array.isArray(step.terms) && step.terms.every(term => text(term.word) && text(term.meaning)), place + ' terms');
@@ -104,7 +112,8 @@ export function validateCases(input, { lessons = [] } = {}) {
         for (const term of declaredTerms) if (hasTerm(question, term.word)) check(hasTerm(explained, term.word), place + ' term used before explanation: ' + term.word);
       }
     });
-    check(figures >= 2 && explores >= 1, where + ' visual/comparison coverage');
+    // Las pestañas de comparación se retiraron en el formato limpio: basta un gráfico.
+    check(item.clean ? figures >= 1 && explores === 0 : figures >= 2 && explores >= 1, where + ' visual/comparison coverage');
     check(types.size >= 2, where + ' exercise variety');
   }
   return true;
