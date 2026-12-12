@@ -66,7 +66,7 @@ export default {
    takeaway:'Un informe dice qué había un día concreto; mira quién lo firma y qué activos incluye.',
    hook:'Marcos insiste: «Dicen que tienen los dólares, pero ¿cómo lo sabes tú?». Lucía busca en la web del emisor.',
    steps:[
-    {type:'learn',title:'Tokens frente a reserva',body:'Los emisores serios publican **informes de reservas**. Comparan dos cifras: tokens en circulación y valor de la reserva.\n\nSi la reserva iguala o supera a los tokens, la cobertura es del 100 % o más. Si no, no hay para pagar a todos.',takeaway:'Cobertura = reserva ÷ tokens en circulación.',
+    {type:'learn',title:'Tokens frente a reserva',body:'Los emisores serios publican **informes de reservas**. Comparan dos cifras: tokens en circulación y valor de la reserva.\n\nLa cobertura es reserva ÷ tokens × 100. Con 1.000 millones de tokens y 990 millones de $ de reserva, es del 99 %. Si llega al 100 % o más, hay para pagar a todos. Si no, no.',takeaway:'Cobertura = reserva ÷ tokens en circulación.',
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Dato','Cifra'],rows:[['Tokens en circulación','1.000 millones'],['Valor de la reserva','1.012 millones de $'],['Cobertura','101,2 %']]}},
     {type:'numeric',title:'¿Qué cobertura tiene?',body:'Una moneda estable inventada tiene 2.000 millones de tokens y una reserva de 1.960 millones de $. ¿Qué porcentaje de cobertura tiene?',answer:98,unit:'%',tolerance:0.1,calculator:true,
      hint:'Divide la reserva entre los tokens y multiplica por 100.',explanation:'1.960 ÷ 2.000 = 0,98: un 98 %. Si todos pidieran su dinero a la vez, faltarían 40 millones.'},
@@ -150,7 +150,7 @@ export default {
    takeaway:'Sin una reserva fuera del sistema, la paridad depende de la confianza.',
    hook:'Marcos encuentra una moneda estable que paga un 20 % al año y «no necesita reservas». Lucía desconfía.',
    steps:[
-    {type:'learn',title:'Estabilidad sin reserva',body:'Una moneda **algorítmica** intenta valer 1 $ sin guardar dólares. Usa un segundo token.\n\nSi cae a 0,98 $, puedes cambiar 1 moneda por 1 $ en el segundo token, que el sistema crea nuevo. Funciona mientras ese token tenga valor.',takeaway:'La moneda algorítmica se apoya en un segundo token que se crea según reglas.',
+    {type:'learn',title:'Estabilidad sin reserva',body:'Una moneda **algorítmica** intenta valer 1 $ sin guardar dólares. Usa un segundo token.\n\nSi cae a 0,98 $, puedes cambiar 1 moneda por 1 $ en el segundo token, que el sistema crea nuevo. Quien compra a 0,98 $ y cambia gana 0,02 $, y sus compras empujan el precio hacia 1 $: es arbitraje. Funciona mientras ese token tenga valor.',takeaway:'La moneda algorítmica se apoya en un segundo token que se crea según reglas.',
      terms:[{word:'Moneda estable algorítmica',meaning:'Moneda estable que intenta mantener la paridad con reglas e incentivos, sin una reserva completa.'}],
      figure:{kind:'flow',items:['La moneda cotiza a 0,98 $','La cambias por 1 $ en otro token','El sistema crea ese token','Hay menos monedas y su precio sube']}},
     {type:'choice',title:'Forma la frase',body:'¿De qué depende una moneda algorítmica?',

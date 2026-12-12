@@ -129,7 +129,7 @@ export default {
     {type:'choice',title:'Ordena una ranura',body:'Lo que pasa en 12 segundos.',
      activity:{kind:'sort',instruction:'Ordena los pasos.',items:['Otros validadores lo votan','El protocolo elige al proponente','El proponente arma el bloque'],answer:[1,2,0]},
      hint:'Primero hay que saber a quién le toca.',explanation:'El protocolo elige al proponente, este arma el bloque y luego otros validadores lo votan.'},
-    {type:'learn',title:'Cuándo es definitivo',body:'32 ranuras forman una época. Cuando validadores con dos tercios del ETH depositado votan dos puntos de control seguidos, el bloque queda **finalizado**.\n\nCambiarlo costaría muchísimo ETH.',takeaway:'Un bloque finalizado es casi imposible de cambiar.',
+    {type:'learn',title:'Cuándo es definitivo',body:'32 ranuras forman una época, y el primer bloque de cada época es un punto de control. Cuando validadores con dos tercios del ETH depositado votan dos puntos de control seguidos, el bloque queda **finalizado**.\n\nCambiarlo costaría muchísimo ETH.',takeaway:'Un bloque finalizado es casi imposible de cambiar.',
      terms:[{word:'Época',meaning:'Grupo de 32 ranuras en Ethereum.'},{word:'Finalidad',meaning:'Momento en el que un bloque ya no se puede cambiar sin un coste enorme.'}],
      figure:{kind:'table',headers:['Unidad','Dura'],rows:[['Ranura','12 segundos'],['Época','32 ranuras']]}},
     {type:'numeric',title:'¿Cuántos minutos dura una época?',body:'Una época tiene 32 ranuras de 12 segundos. ¿Cuántos minutos dura?',answer:6.4,unit:'min',tolerance:0.05,calculator:true,

@@ -85,7 +85,7 @@ export default {
     {type:'choice',title:'¿Por cuánto han multiplicado su dinero?',body:'Los primeros inversores pagaron 0,02 € por NUBE. Hoy vale 0,50 €.',
      activity:{kind:'slider',instruction:'Mueve el control.',min:1,max:40,step:1,initial:10,answer:25,unit:'veces'},
      hint:'Divide el precio de hoy entre el de la primera ronda.',explanation:'0,50 ÷ 0,02 = 25. Aunque el precio cayera un 80 %, seguirían ganando cinco veces lo invertido.'},
-    {type:'learn',title:'La tesorería',body:'La tesorería tiene 220 millones de NUBE: 110 millones € hoy. Paga sus gastos **vendiendo tokens**, lo que añade presión de venta.\n\nPregunta quién la controla: ¿una sola persona o una multifirma que publica sus gastos?',takeaway:'La tesorería financia el proyecto vendiendo tokens: mira quién decide.',
+    {type:'learn',title:'La tesorería',body:'La tesorería tiene 220 millones de NUBE: 110 millones € hoy. Paga sus gastos **vendiendo tokens**, lo que añade presión de venta. Si gasta 10 millones € al año, le llega para 11 años; si el precio baja, para menos.\n\nPregunta quién la controla: ¿una sola persona o una multifirma que publica sus gastos?',takeaway:'La tesorería financia el proyecto vendiendo tokens: mira quién decide.',
      terms:[{word:'Multifirma',meaning:'Cartera que necesita la firma de varias personas para mover fondos.'}],
      figure:{kind:'compare',columns:[{title:'Transparente',tone:'good',items:['Multifirma','Gastos publicados']},{title:'Opaca',tone:'bad',items:['Cartera del fundador','Gastos sin publicar']}]}},
     {type:'choice',title:'¿Para cuántos años le llega?',body:'La tesorería tiene 220 millones de NUBE y gasta 10 millones € al año. Si NUBE cae de 0,50 € a 0,25 €, ¿para cuántos años le llega?',

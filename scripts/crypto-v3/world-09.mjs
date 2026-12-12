@@ -97,7 +97,7 @@ export default {
    takeaway:'Mide tus resultados en la moneda con la que pagas tus gastos.',
    hook:'La app de Marcos da los precios en dólares. Su token sube un 10 %, pero en euros sale otra cosa.',
    steps:[
-    {type:'learn',title:'El cambio también cuenta',body:'Muchas webs dan los precios en dólares. Si gastas en euros, cuenta también el **tipo de cambio**.\n\nEl token pasa de 100 $ a 110 $: +10 %. Pero 1 € pasa de valer 1,00 $ a 1,10 $. En euros, sigue valiendo 100 €.',takeaway:'Una subida en dólares puede ser menor, o nula, en euros.',
+    {type:'learn',title:'El cambio también cuenta',body:'Muchas webs dan los precios en dólares. Si gastas en euros, cuenta también el **tipo de cambio**.\n\nEl token pasa de 100 $ a 110 $: +10 %. Pero 1 € pasa de valer 1,00 $ a 1,10 $. En euros, sigue valiendo 100 €: 110 $ ÷ 1,10 = 100 €.',takeaway:'Una subida en dólares puede ser menor, o nula, en euros.',
      terms:[{word:'Tipo de cambio',meaning:'Cuánto vale una moneda en otra; por ejemplo, cuántos dólares vale 1 €.'}],
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Momento','En dólares','En euros'],rows:[['Compra','100 $','100 €'],['Hoy','110 $','100 €'],['Resultado','+10 %','0 %']]}},
     {type:'numeric',title:'¿Cuántos euros vale ahora?',body:'Un token pasa de 200 $ a 240 $. Al principio 1 € valía 1,00 $; ahora 1 € vale 1,25 $. ¿Cuántos euros vale ahora el token?',answer:192,unit:'€',tolerance:0.5,calculator:true,
@@ -162,7 +162,7 @@ export default {
     {type:'choice',title:'¿Cuál es el tramo de la caída máxima?',body:'Precios del gráfico anterior.',
      activity:{kind:'interval',instruction:'Marca el inicio y el final.',options:['Mes 2 (140 €)','Mes 3 (70 €)','Mes 6 (160 €)'],answer:[0,1]},
      hint:'Busca la bajada más grande en porcentaje.',explanation:'De 140 € a 70 € hay una caída del 50 %, la peor del periodo. De 70 € a 160 € el precio sube.'},
-    {type:'learn',title:'Recuperar cuesta más',body:'Para recuperar una caída hace falta una **subida mayor**, porque se sube desde menos dinero.\n\nTras caer un 60 %, Marcos necesita que su token suba un 150 % para volver a 150 €.',takeaway:'Cuanto mayor es la caída, más se dispara la subida necesaria.',
+    {type:'learn',title:'Recuperar cuesta más',body:'Para recuperar una caída hace falta una **subida mayor**, porque se sube desde menos dinero.\n\nTras caer un 60 %, Marcos necesita que su token suba un 150 % para volver a 150 €. La cuenta: 150 ÷ 60 = 2,5 veces lo que tiene, es decir, +150 %.',takeaway:'Cuanto mayor es la caída, más se dispara la subida necesaria.',
      figure:{kind:'table',headers:['Caída','Subida necesaria'],rows:[['−20 %','+25 %'],['−40 %','+66,7 %'],['−60 %','+150 %'],['−90 %','+900 %']]}},
     {type:'choice',title:'¿Cuánto tiene que subir?',body:'Un token ha caído un 40 % desde que Ana lo compró. ¿Qué porcentaje tiene que subir para volver al precio de compra? Usa un decimal.',
      activity:{kind:'short',instruction:'Escribe el porcentaje.',answer:66.7,unit:'%',tolerance:0.1},

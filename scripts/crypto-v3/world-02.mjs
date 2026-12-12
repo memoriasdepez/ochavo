@@ -141,7 +141,7 @@ export default {
      figure:{kind:'bars',caption:'Tiempo entre bloques',labels:['Bitcoin','Ethereum'],values:[600,12],unit:' s'}},
     {type:'numeric',title:'¿Cuántos bloques salen en un día?',body:'Bitcoin crea de media un bloque cada 10 minutos. ¿Cuántos bloques crea en un día?',answer:144,unit:'bloques',tolerance:0.5,calculator:true,
      hint:'En una hora salen 6. Multiplica por las horas del día.',explanation:'6 bloques por hora × 24 horas = 144 bloques al día de media.'},
-    {type:'learn',title:'Pendiente no es confirmado',body:'Mientras espera, la transacción **no está en el registro**: Marcos aún no debería contar con ese dinero.\n\nAl entrar en un bloque tiene 1 confirmación. Cada bloque nuevo encima suma otra y la hace más difícil de deshacer.',takeaway:'Cada bloque añadido encima suma una confirmación.',
+    {type:'learn',title:'Pendiente no es confirmado',body:'Mientras espera, la transacción **no está en el registro**: Marcos aún no debería contar con ese dinero.\n\nAl entrar en un bloque tiene 1 confirmación. Cada bloque nuevo encima suma otra y la hace más difícil de deshacer. Si entró en el bloque 100 y el último es el 102, lleva 3.',takeaway:'Cada bloque añadido encima suma una confirmación.',
      terms:[{word:'Confirmación',meaning:'Cada bloque añadido desde el bloque que contiene tu transacción, incluido ese mismo bloque.'}],
      figure:{kind:'transfer',from:'Lucía',to:'Marcos',amount:0.001,decimals:3,unit:'BTC',network:'Bitcoin',confirmations:1,required:3}},
     {type:'choice',title:'¿Cuántas confirmaciones tiene?',body:'La transacción de Lucía entró en el bloque 121. El último bloque del registro es ahora el 125.',
