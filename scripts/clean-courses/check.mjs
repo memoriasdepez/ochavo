@@ -1,6 +1,6 @@
 // Uso: node scripts/clean-courses/check.mjs 45 46     → comprueba los mundos 45 y 46 (de cualquier curso).
 // Comprueba las reglas que exige la app (validateCourse), las del formato limpio y que las
-// explicaciones aprobadas de Acciones (lecciones 450–509) siguen con el mismo texto.
+// explicaciones revisadas de Acciones (lecciones 450–509) cumplen su margen propio.
 import {readFile,readdir} from 'node:fs/promises';
 import {COURSE_PARTS} from '../../src/content-files.js';
 import {TRACKS,LEGACY_TRACKS} from '../../src/tracks.js';
@@ -38,7 +38,14 @@ for(const n of numbers){
     if(l.steps.length!==before.steps.length)problems.push(`lección ${l.id}: debe tener ${before.steps.length} pasos`);
     l.steps.forEach((s,k)=>{
       if((s.type==='learn')!==(k%2===0))problems.push(`lección ${l.id} · paso ${k+1}: los pasos alternan explicación (learn) y ejercicio`);
-      if(protectedBody(l,k)&&before.steps[k]&&s.body!==before.steps[k].body)problems.push(`lección ${l.id} · paso ${k+1}: explicación aprobada, su texto (body) debe quedar exactamente igual`);
+      if(protectedBody(l,k)){
+        // Explicaciones revisadas por la persona responsable (diciembre de 2026): se pueden aclarar y
+        // resumir sin perder ningún concepto; algo más de margen que el resto y como mucho una negrita.
+        const words=s.body.trim().split(/\s+/).length,bold=(s.body.match(/\*\*/g)||[]).length/2;
+        if(words>70)problems.push(`lección ${l.id} · paso ${k+1}: explicación de ${words} palabras (máx. 70 en las lecciones 450–509)`);
+        if((s.body.match(/\n\n/g)||[]).length>1)problems.push(`lección ${l.id} · paso ${k+1}: más de 2 párrafos`);
+        if(bold>1)problems.push(`lección ${l.id} · paso ${k+1}: ${bold} negritas (máx. 1, como en el resto del curso)`);
+      }
     });
     const kinds=new Set(l.steps.filter(s=>s.type!=='learn').map(s=>s.activity?.kind||s.type));
     if(kinds.size<3)problems.push(`lección ${l.id}: necesita al menos 3 tipos de ejercicio distintos (tiene ${[...kinds].join(', ')})`);

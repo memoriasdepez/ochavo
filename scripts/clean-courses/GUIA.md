@@ -14,10 +14,12 @@ Modelos que debes leer antes de empezar:
 
 ## Regla especial: Acciones, lecciones 450–509 (mundos 45–50)
 
-La persona responsable ya revisó **los textos explicativos** de estas 60 lecciones. En sus pasos `learn`:
-- **El `body` no se toca: debe quedar exactamente igual**, carácter por carácter (lo comprueba `check.mjs`).
-- Sí puedes acortar o mejorar el **título** del paso, simplificar o quitar `figure`, y acortar `takeaway`.
-- Los **ejercicios** de esas lecciones se pueden cambiar con total libertad, como en el resto.
+La persona responsable revisó a mano el contenido de estas 60 lecciones. Ahora pide (diciembre de 2026) que sus explicaciones (`body` de los `learn`) sean **más digestivas y comprensibles**, que se **resuman donde quede mejor, sin perder ningún concepto**, y que el estilo se unifique con el resto del curso:
+- **Ningún concepto se pierde.** Antes de reescribir, lista los conceptos, definiciones, matices, advertencias y cifras del texto original; todos deben seguir en el nuevo (pueden ir en menos palabras o en otra pantalla `learn` de la misma lección, nunca desaparecer). Los términos definidos se siguen definiendo.
+- Frases cortas, una idea por frase, palabras corrientes, sin subordinadas encadenadas ni rodeos («Por eso, es importante…», «Sin embargo, …» de relleno). Si un párrafo es lioso, reescríbelo desde cero.
+- Máximo **70 palabras** y 2 párrafos por pantalla (lo exige `check.mjs`); más corto si se puede sin perder nada. Los ejemplos con cifras se conservan si los usa algún ejercicio o explican un concepto.
+- **Como mucho una negrita** por pantalla, solo para la idea clave (como el resto del curso). Quita las demás.
+- Revisa después los ejercicios de la lección: deben seguir correspondiendo a lo que dicen las explicaciones (cifras, términos).
 
 ## Qué hay que hacer en el resto
 
