@@ -365,3 +365,32 @@ html.br-native #brote-preview#brote-preview .br-header{padding-top:calc(10px + v
 #brote-preview#brote-preview .br-story>p:not(.br-eyebrow){padding:12px 14px;border:2px solid var(--oc-line);border-radius:16px;background:var(--bubble);font-weight:500;line-height:1.45;color:var(--br-ink)}
 #brote-preview#brote-preview .br-story>p:not(.br-eyebrow)::before{content:'';position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:var(--bubble);border-left:2px solid var(--oc-line);border-bottom:2px solid var(--oc-line);transform:rotate(45deg)}
 #brote-preview#brote-preview .br-story .br-eyebrow{margin:0 0 6px;background:transparent;padding:0;color:var(--br-muted);text-transform:none;letter-spacing:0;font:700 12px/1.3 var(--oc-font)}
+
+#brote-preview:has(> .br-loading:not([hidden])) {
+  display: grid;
+  place-items: center;
+  padding: max(24px, var(--br-safe-top)) 24px max(24px, var(--br-safe-bottom));
+}
+#brote-preview .br-loading {
+  text-align: center;
+}
+#brote-preview .br-loading img {
+  display: block;
+  margin: 0 auto 12px;
+}
+#brote-preview#brote-preview .br-loading .br-brand {
+  justify-content: center;
+  font-size: 36px;
+}
+#brote-preview .br-loading p {
+  margin: 8px 0 0;
+  color: var(--br-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #brote-preview .br-loading img {
+    animation: ochavo-loading-float 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes ochavo-loading-float {
+    to { transform: translateY(-6px); }
+  }
+}

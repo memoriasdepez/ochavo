@@ -129,7 +129,9 @@ window.virutaAccess={canLearn:()=>accessState().canLearn};
 function renderAccess(access){
   document.querySelector('.br-phone').hidden=!access.canLearn;
   document.querySelector('.br-phone').inert=!access.canLearn||Boolean(window.BroteCourse?.isBusy());
-  document.querySelector('#br-auth-gate').hidden=access.canLearn;
+  const loading=access.mode==='loading';
+  document.querySelector('#br-loading').hidden=!loading;
+  document.querySelector('#br-auth-gate').hidden=access.canLearn||loading;
   const signup=document.querySelector('#br-auth-signup'),login=document.querySelector('#br-auth-login'),verify=document.querySelector('#br-auth-verify'),retry=document.querySelector('#br-auth-retry');
   signup.hidden=login.hidden=['unverified','blocked','unavailable'].includes(access.mode);
   signup.disabled=login.disabled=access.mode!=='signed-out'||!ui;
