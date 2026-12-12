@@ -1,1 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 108 108"><title>Ochavo</title><desc>Marca actual de Ochavo: o minúscula de Nunito 900, inclinada siete grados, sobre fondo lima.</desc><rect width="108" height="108" fill="#c5ed76"/><g transform="rotate(-7 54 54)"><path fill="#2c492a" d="M54 76.734Q46.779 76.734 41.382 73.995Q35.984 71.257 32.992 66.122Q30 60.987 30 53.984Q30 48.716 31.687 44.524Q33.374 40.332 36.542 37.345Q39.711 34.358 44.141 32.812Q48.57 31.266 54 31.266Q61.277 31.266 66.647 34.005Q72.016 36.743 75.008 41.834Q78 46.925 78 53.984Q78 59.252 76.313 63.46Q74.626 67.668 71.458 70.655Q68.289 73.642 63.859 75.188Q59.43 76.734 54 76.734ZM54 65.127Q56.422 65.127 58.247 63.96Q60.071 62.794 61.13 60.335Q62.189 57.876 62.189 53.984Q62.189 48.102 59.891 45.487Q57.593 42.873 54 42.873Q51.634 42.873 49.781 44.024Q47.929 45.175 46.87 47.605Q45.811 50.036 45.811 53.984Q45.811 59.834 48.109 62.481Q50.407 65.127 54 65.127Z"/></g></svg>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Ochavo · Chavo</title>
+  <defs>
+    <linearGradient id="green" x2=".28" y2="1">
+      <stop stop-color="#6ce659"/><stop offset=".58" stop-color="#2bb84a"/><stop offset="1" stop-color="#119346"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="1" y2=".04">
+      <stop stop-color="#8f4316"/><stop offset=".25" stop-color="#cb601d"/><stop offset=".48" stop-color="#a44a18"/>
+      <stop offset=".8" stop-color="#893412"/><stop offset="1" stop-color="#65270e"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".2" y1="0" x2=".75" y2="1">
+      <stop stop-color="#ffe38b"/><stop offset=".22" stop-color="#ffbe63"/><stop offset=".54" stop-color="#ff9139"/>
+      <stop offset=".83" stop-color="#ec681d"/><stop offset="1" stop-color="#fd9436"/>
+    </linearGradient>
+    <linearGradient id="rimLight" x2="0" y2="1">
+      <stop stop-color="#fff5c3"/><stop offset=".53" stop-color="#ffbc5f"/><stop offset="1" stop-color="#f78128"/>
+    </linearGradient>
+    <linearGradient id="groove" x2=".23" y2="1">
+      <stop stop-color="#ba5118"/><stop offset=".69" stop-color="#d9742c"/><stop offset="1" stop-color="#ffd073"/>
+    </linearGradient>
+    <radialGradient id="face" cx=".43" cy=".32" r=".72">
+      <stop stop-color="#ffbf64"/><stop offset=".67" stop-color="#f99b42"/><stop offset="1" stop-color="#f07e2c"/>
+    </radialGradient>
+    <path id="spark" d="M0-77 C11-21 17-14 66 0 C17 12 11 19 0 77 C-11 19-17 12-66 0 C-17-14-11-21 0-77Z"/>
+  </defs>
+  <rect id="background" width="1024" height="1024" fill="url(#green)"/>
+  <g id="chavo" transform="rotate(-9 512 512)">
+    <circle cx="512" cy="564" r="418" fill="#075a2f" opacity=".34"/>
+    <circle cx="512" cy="541" r="420" fill="#702b10"/>
+    <circle cx="512" cy="541" r="408" fill="url(#edge)"/>
+    <g fill="none" stroke="#74300e" stroke-width="16" stroke-linecap="round" opacity=".62">
+      <path d="M151 688v34 M193 749v40 M246 800v43 M310 837v48 M385 861v51 M469 874v55 M555 874v55 M639 861v51 M714 837v48 M778 800v43 M831 749v40 M873 688v34"/>
+    </g>
+    <circle cx="512" cy="480" r="420" fill="#923c11"/>
+    <circle cx="512" cy="476" r="405" fill="url(#rim)" stroke="url(#rimLight)" stroke-width="12"/>
+    <circle cx="512" cy="480" r="354" fill="url(#groove)"/>
+    <circle cx="512" cy="485" r="332" fill="url(#face)"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M188 277 A380 380 0 0 1 420 107" stroke="#fff4ba" stroke-width="23"/>
+      <path d="M473 99l19-1" stroke="#fff4ba" stroke-width="22"/>
+      <path d="M320 260 A299 299 0 0 1 476 187" stroke="#ffd889" stroke-width="26"/>
+    </g>
+    <g fill="#331b11">
+      <path d="M512 429C468 368 418 340 361 340C298 340 252 386 252 448C252 508 298 554 361 554C425 554 468 504 512 449C555 504 599 554 663 554C726 554 772 508 772 448C772 386 726 340 663 340C606 340 556 368 512 429Z" fill="none" stroke="#331b11" stroke-linejoin="round" stroke-width="42"/>
+      <rect x="339" y="394" width="55" height="105" rx="27.5"/>
+      <rect x="630" y="394" width="55" height="105" rx="27.5"/>
+      <path d="M404 618C470 669 557 669 620 605" fill="none" stroke="#331b11" stroke-width="42" stroke-linecap="round"/>
+    </g>
+    <use xlink:href="#spark" transform="translate(825 255)" fill="#fffde2"/>
+    <use xlink:href="#spark" transform="translate(186 714) scale(.60)" fill="#fffad7"/>
+  </g>
+</svg>
