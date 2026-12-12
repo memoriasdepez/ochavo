@@ -105,7 +105,12 @@ public class OchavoSensoryPlugin extends Plugin {
             if (playingStream != 0 && Boolean.TRUE.equals(call.getBoolean("haptics", true)) && "allowed".equals(quietReason())) {
                 View view = getBridge().getWebView();
                 // No ignore flags: respects global/view haptic settings; no VIBRATE permission.
-                int effect = Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.KEYBOARD_TAP;
+                int effect = HapticFeedbackConstants.KEYBOARD_TAP;
+                if ("chest".equals(kind)) {
+                    effect = HapticFeedbackConstants.LONG_PRESS;
+                } else if ("badge".equals(kind) && Build.VERSION.SDK_INT >= 30) {
+                    effect = HapticFeedbackConstants.CONFIRM;
+                }
                 haptic = view != null && view.performHapticFeedback(effect);
             }
             resolve(call, playingStream != 0, haptic, playingStream != 0 ? "played" : "audio_unavailable");

@@ -53,3 +53,18 @@ test('sound samples are brief nonempty PCM clips and identical across all platfo
     const length=bytes.readUInt32LE(40);assert.equal(length,bytes.length-44);assert.ok(length/88200<=max);assert.ok(bytes.subarray(44).some(x=>x!==0));
   }
 });
+
+test('web vibration requires opt-in and stops immediately on mute',()=>{
+  const pulses=[];
+  const f=fixture({device:{vibrate:pattern=>pulses.push(pattern)}});
+  f.controller.setMuted(false);
+  f.controller.play('correct');
+  assert.deepEqual(pulses,[]);
+  f.controller.setHaptics(true);
+  f.controller.play('badge');
+  assert.ok(Array.isArray(pulses[0]));
+  f.controller.setMuted(true);
+  f.controller.play('chest');
+  assert.equal(pulses.length,2);
+  assert.equal(pulses.at(-1),0);
+});
