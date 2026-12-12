@@ -135,13 +135,13 @@
         {
           "type": "choice",
           "title": "Elige la conclusión",
-          "body": "Una accionista del ejemplo posee el 4 % y pide que le entreguen el 4 % de la caja ese mismo día. ¿Qué responderías?",
+          "body": "Tienes el 4 % de las acciones. ¿Puedes exigir que te entreguen hoy el 4 % del dinero de la caja?",
           "options": [
             {
-              "text": "Su participación no le permite retirar libremente ese dinero."
+              "text": "Tu participación no te permite retirar libremente ese dinero."
             },
             {
-              "text": "La empresa debe entregárselo por ser copropietaria."
+              "text": "La empresa debe entregártelo por tener acciones."
             }
           ],
           "answer": 0,

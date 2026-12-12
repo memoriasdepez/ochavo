@@ -225,7 +225,7 @@ export default {
     {type:'learn',title:'Señales de tensión',body:'Vigila cuatro señales: **precio por debajo de 0,99 $** durante horas, USDT en circulación que baja rápido, más diferencia entre compra y venta y un colchón que se reduce.',takeaway:'Precio bajo sostenido, oferta que cae y colchón menguante son señales de tensión.',
      figure:{kind:'line',caption:'Ejemplo inventado',values:[184,183.2,181.5,179.8,178.9,178.5,178.4],labels:['L','M','X','J','V','S','D'],unit:'mil millones',decimals:1,marks:[{at:3,label:'Reembolsos masivos'}]}},
     {type:'choice',title:'¿Qué noticias indican tensión?',body:'Noticias sobre USDT en una misma semana.',
-     activity:{kind:'grid',instruction:'Selecciona todas. Hay dos.',options:['Cotiza a 0,985 $ todo un día','Tether añade una red nueva','5.000 millones reembolsados en 3 días','Un famoso posa con el logo'],answers:[0,2]},
+     activity:{kind:'grid',instruction:'Selecciona todas. Hay dos.',options:['Cotiza a 0,985 $ todo un día','Tether añade una red nueva','5.000 millones reembolsados en 3 días','Ves el logo en un anuncio'],answers:[0,2]},
      hint:'Quédate con los datos de precio y de reembolsos.',explanation:'Un precio bajo todo un día y reembolsos masivos indican tensión. Una red nueva o una foto no dicen nada de las reservas.'}
    ]
   },

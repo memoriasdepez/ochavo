@@ -44,7 +44,7 @@ export default {
      figure:{kind:'flow',items:['Un collator propone un bloque','Un validador lo comprueba','Queda registrado en la red central']}},
     {type:'choice',title:'¿Quién hace cada tarea?',body:'En una parachain inventada de pagos.',
      activity:{kind:'table',instruction:'Completa la tabla.',columnLabels:['Tarea','Quién'],rows:[{label:'Proponer un bloque',options:['Collator','Validador','Usuario'],answer:0},{label:'Comprobar el bloque',options:['Collator','Validador','Usuario'],answer:1},{label:'Firmar un pago de 20 DOT',options:['Collator','Validador','Usuario'],answer:2}]},
-     hint:'Separa a quien propone, a quien comprueba y a quien usa la red.',explanation:'El collator propone bloques, el validador de la relay chain los comprueba y el usuario firma sus propios pagos.'},
+     hint:'Separa a quien propone, a quien comprueba y a quien usa la red.',explanation:'El collator propone bloques, el validador de la relay chain los comprueba y tú firmas tus propios pagos.'},
     {type:'learn',title:'Los saldos pasan a Asset Hub',body:'Desde el 4 de noviembre de 2025, los saldos de DOT, el staking y las votaciones viven en una red llamada **Asset Hub**.\n\nLa relay chain se quedó con lo esencial: el consenso y la seguridad.',takeaway:'Desde noviembre de 2025, la relay chain se centra en el consenso y la seguridad.',
      figure:{kind:'compare',caption:'Desde noviembre de 2025',columns:[{title:'Relay chain',tone:'neutral',items:['Consenso','Seguridad']},{title:'Asset Hub',tone:'neutral',items:['Saldos de DOT','Staking','Gobierno']}]}},
     {type:'choice',title:'¿Dónde ocurre hoy?',body:'Clasifica cada actividad.',
@@ -57,9 +57,9 @@ export default {
      hint:'Las redes del sistema dan servicios comunes a todo Polkadot.',explanation:'Asset Hub y Coretime son redes del sistema. Una red de juegos de una empresa es una red de proyecto.'},
     {type:'learn',title:'Mira el saldo en Asset Hub',body:'No tuviste que hacer nada: tus DOT se movieron solos. Pero ahora tu monedero muestra el saldo en **Asset Hub**, y la relay chain puede mostrar cero.\n\nAntes de enviar DOT, comprueba en qué red los espera el destino.',takeaway:'Tras la migración, el saldo de DOT se consulta en Asset Hub.',
      figure:{kind:'transfer',caption:'Ejemplo inventado',from:'Tu monedero',to:'Destino',amount:20,unit:'DOT',fee:0.01,feeDecimals:2,feeUnit:'DOT',network:'Polkadot Asset Hub'}},
-    {type:'choice',title:'Ordena el recorrido de un pago',body:'Un pago dentro de una parachain de proyecto.',
-     activity:{kind:'sort',instruction:'Del primero al último.',items:['El validador comprueba el bloque','El usuario firma su pago','Un collator lo mete en un bloque'],answer:[1,2,0]},
-     hint:'Empieza por quien usa la red y termina por quien comprueba.',explanation:'El usuario firma, el collator mete el pago en un bloque y un validador de la relay chain lo comprueba.'}
+    {type:'choice',title:'Ordena el recorrido de un pago',body:'Envías un pago dentro de una parachain de proyecto.',
+     activity:{kind:'sort',instruction:'Del primero al último.',items:['El validador comprueba el bloque','Firmas tu pago','Un collator lo mete en un bloque'],answer:[1,2,0]},
+     hint:'Empieza por tu firma y termina con la comprobación del bloque.',explanation:'Firmas el pago, el collator lo mete en un bloque y un validador de la relay chain lo comprueba.'}
    ]
   },
   {
@@ -187,7 +187,7 @@ export default {
     {type:'choice',title:'¿Verdadero o falso?',body:'Revisa qué necesitas para nominar.',
      activity:{kind:'truth',instruction:'Marca cada frase.',rows:[{label:'Puedo elegir hasta 16 validadores.',options:['Verdadero','Falso'],answer:0},{label:'Necesito un ordenador encendido siempre.',options:['Verdadero','Falso'],answer:1}]},
      hint:'Distingue a quien mantiene un nodo de quien solo elige en quién confía.',explanation:'Un nominador elige hasta 16 validadores sin mantener ningún nodo. Eso lo hacen los validadores.'},
-    {type:'learn',title:'Grupos desde 1 DOT',body:'Nominar directamente exige un mínimo de DOT que cambia. Con poco, puedes entrar en un **grupo de nominación** desde 1 DOT.\n\nVarias personas juntan su DOT y un operador elige los validadores.',takeaway:'Con poco DOT, los grupos de nominación permiten participar desde 1 DOT.',
+    {type:'learn',title:'Grupos desde 1 DOT',body:'Nominar directamente exige un mínimo de DOT que cambia. Con poco, puedes entrar en un **grupo de nominación** desde 1 DOT.\n\nJuntas tu DOT con el del resto del grupo y un operador elige los validadores.',takeaway:'Con poco DOT, los grupos de nominación permiten participar desde 1 DOT.',
      figure:{kind:'donut',caption:'Ejemplo inventado',labels:['Otra aportación','Tu aportación','40 aportaciones más'],values:[200,5,795],unit:' DOT',center:'1.000 DOT'}},
     {type:'numeric',title:'¿Cuánto te toca?',body:'El grupo tiene 1.000 DOT y reparte 0,8 DOT de recompensa según lo que aporta cada uno. Tú aportas 5 DOT.',answer:0.004,unit:'DOT',tolerance:0.0001,calculator:true,
      hint:'Calcula qué fracción del grupo te corresponde y aplícala.',explanation:'5 ÷ 1.000 = 0,5 % del grupo. El 0,5 % de 0,8 DOT es 0,004 DOT.'},
@@ -196,7 +196,7 @@ export default {
     {type:'choice',title:'¿Cuántos días esperarás?',body:'En diciembre de 2026, pides retirar tus 200 DOT del staking.',
      activity:{kind:'slider',instruction:'Elige los días de espera.',min:0,max:30,step:1,initial:15,answer:2,unit:' días'},
      hint:'En julio de 2026 cambió la espera de los nominadores.',explanation:'Desde julio de 2026, un nominador espera unos 2 días. Los 28 días eran la regla anterior.'},
-    {type:'learn',title:'Elegir bien sigue importando',body:'Un mal validador ya no te quita DOT. Pero si no es elegido o falla, **no cobras recompensas**.\n\nLucía mira si ha estado activo, si tuvo recortes y cuánto DOT propio arriesga.',takeaway:'Un mal validador ya no te quita DOT, pero sí recompensas.',
+    {type:'learn',title:'Elegir bien sigue importando',body:'Un mal validador ya no te quita DOT. Pero si no es elegido o falla, **no cobras recompensas**.\n\nComprueba si ha estado activo, si tuvo recortes y cuánto DOT propio arriesga.',takeaway:'Un mal validador ya no te quita DOT, pero sí recompensas.',
      figure:{kind:'compare',columns:[{title:'Buen validador',tone:'good',items:['Activo en las últimas eras','Sin recortes previos']},{title:'Mal validador',tone:'bad',items:['Falla a menudo','Recortes previos']}]}},
     {type:'choice',title:'¿A quién nominarías?',body:'Mira la tabla de validadores inventados.',options:['Alfa','Beta','Gamma'],answer:2,
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Validador','Activo','Recortes'],rows:[['Alfa','A veces','Sí'],['Beta','No','No'],['Gamma','Sí','No']]},
@@ -273,7 +273,7 @@ export default {
      figure:{kind:'compare',columns:[{title:'Puede apoyar',tone:'good',items:['Más proyectos con coretime','Más DOT en staking']},{title:'Puede limitar',tone:'bad',items:['Usuarios con otras monedas','Poco uso real']}]}},
     {type:'choice',title:'¿Sube la demanda de DOT?',body:'Clasifica cada noticia inventada.',
      activity:{kind:'classify',instruction:'Elige el efecto de cada noticia.',rows:[{label:'Diez proyectos compran coretime',options:['Más demanda','Poco efecto'],answer:0},{label:'Una parachain gana usuarios que pagan con su moneda',options:['Más demanda','Poco efecto'],answer:1},{label:'Mucha gente pone DOT en staking',options:['Más demanda','Poco efecto'],answer:0}]},
-     hint:'¿La noticia hace que alguien compre o bloquee más DOT?',explanation:'Comprar coretime y hacer staking usan o bloquean DOT. Usuarios que pagan con otra moneda apenas cambian la demanda de DOT.'},
+     hint:'¿La noticia implica comprar o bloquear más DOT?',explanation:'Comprar coretime y hacer staking usan o bloquean DOT. Usuarios que pagan con otra moneda apenas cambian la demanda de DOT.'},
     {type:'learn',title:'Riesgos a vigilar',body:'Apunta los riesgos: **un fallo de la relay chain afecta a todas**, el voto está concentrado y las reglas cambian a menudo.\n\nY el precio puede caer, como el de cualquier criptomoneda.',takeaway:'Dependencia común, voto concentrado, reglas cambiantes y precio volátil.',
      figure:{kind:'meter',caption:'Escala orientativa',label:'Cambios en 2024–2026',min:0,max:10,value:8,unit:' de 10',zones:[{from:0,to:3,label:'Estable',tone:'good'},{from:3,to:6,label:'Algunos',tone:'warn'},{from:6,to:10,label:'Muchos',tone:'bad'}]}},
     {type:'choice',title:'¿Qué no es un riesgo de Polkadot?',body:'Repasa tu lista.',

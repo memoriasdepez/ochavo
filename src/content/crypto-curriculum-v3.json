@@ -329,13 +329,13 @@
        "right": "El banco central"
       }
      ],
-     "hint": "Pregúntate si alguien tiene que devolverte el dinero.",
+     "hint": "Pregúntate si tienes derecho a reclamar la devolución del dinero.",
      "explanation": "El banco te debe tu depósito y el banco central emite los billetes. Un saldo en bitcoin no es una deuda de nadie."
     },
     {
      "type": "learn",
      "title": "Lo que compras es control",
-     "body": "Al comprar cripto, consigues **el control** de un saldo: el poder de enviarlo a otra persona.\n\nNo compras una parte de una empresa. Y si pierdes el acceso, nadie te lo devuelve.",
+     "body": "Al comprar cripto, consigues **el control** de un saldo: puedes enviarlo a la dirección que elijas.\n\nNo compras una parte de una empresa. Y si pierdes el acceso, nadie te lo devuelve.",
      "takeaway": "Comprar cripto es comprar el control de un saldo.",
      "figure": {
       "kind": "compare",
@@ -491,7 +491,7 @@
     {
      "type": "learn",
      "title": "El precio cambia todo el rato",
-     "body": "Una criptomoneda no tiene un precio fijo. Vale lo que alguien pague por ella en cada momento.\n\nSi el precio baja un 15 %, tienes **las mismas unidades**, pero valen menos euros.",
+     "body": "Una criptomoneda no tiene un precio fijo. Su valor depende del precio al que se negocie en cada momento.\n\nSi el precio baja un 15 %, tienes **las mismas unidades**, pero valen menos euros.",
      "takeaway": "Las mismas unidades pueden valer menos euros.",
      "figure": {
       "kind": "line",
@@ -604,7 +604,7 @@
     {
      "type": "learn",
      "title": "Entonces, ¿es dinero?",
-     "body": "Puedes pagar con cripto si la otra persona la acepta. Pero casi nadie pone precios en bitcoin y su valor cambia demasiado.\n\nPor eso muchas personas la ven como un **activo arriesgado**, no como dinero del día a día.",
+     "body": "Puedes pagar con cripto si aceptan ese medio de pago. Encontrarás pocos precios en bitcoin y su valor cambia mucho.\n\nPor eso, piensa en ella como un **activo arriesgado** si valoras usarla en tus pagos diarios.",
      "takeaway": "Se puede pagar con cripto, pero es poco práctica como dinero diario.",
      "figure": {
       "kind": "table",
@@ -1055,8 +1055,8 @@
     },
     {
      "type": "numeric",
-     "title": "¿Qué porcentaje perdió?",
-     "body": "Un token pasó de valer 4 € a valer 0,20 €. ¿Qué porcentaje de su valor perdió?",
+     "title": "¿Qué porcentaje perdiste?",
+     "body": "Compraste un token por 4 € y ahora vale 0,20 €. ¿Qué porcentaje de tu inversión has perdido?",
      "answer": 95,
      "unit": "%",
      "tolerance": 0.5,
@@ -1067,7 +1067,7 @@
     {
      "type": "learn",
      "title": "Estar en una app no es un sello",
-     "body": "Que una criptomoneda aparezca en una app conocida **no significa** que alguien haya comprobado que es buena.\n\nLas plataformas eligen qué ofrecer también por motivos comerciales. Entender qué compras sigue siendo cosa tuya.",
+     "body": "Que veas una criptomoneda en una app conocida **no significa** que haya pasado una revisión de calidad.\n\nLas plataformas eligen qué ofrecer también por motivos comerciales. Entender qué compras sigue siendo cosa tuya.",
      "takeaway": "La plataforma ofrece; tú sigues teniendo que entender qué compras.",
      "figure": {
       "kind": "compare",
@@ -1085,7 +1085,7 @@
         "items": [
          "Que sea segura",
          "Que vaya a subir",
-         "Que alguien la revisó"
+         "Que haya pasado una revisión"
         ]
        }
       ]
@@ -1341,7 +1341,7 @@
     {
      "type": "learn",
      "title": "Votar no es mandar",
-     "body": "Algunos tokens permiten votar. Pero el voto suele ir según cuántos tokens tienes: **quien tiene millones decide mucho más** que quien tiene diez.\n\nTener voto no garantiza que tu opinión cuente.",
+     "body": "Algunos tokens te permiten votar. Tu voto suele depender de cuántos tokens tienes. **Con millones de tokens decides mucho más** que con diez.\n\nTener voto no garantiza que tu opinión cuente.",
      "takeaway": "Con poco token, el voto suele pesar muy poco.",
      "figure": {
       "kind": "donut",
@@ -1482,8 +1482,8 @@
     {
      "type": "learn",
      "title": "Invertir o especular",
-     "body": "La mayoría compra cripto esperando que suba. Con un plan y a largo plazo, es invertir; buscando ganar con movimientos rápidos, es especular.\n\nEn los dos casos, **ganar depende de que otro pague más después**.",
-     "takeaway": "Comprar esperando que suba depende de que otro pague más después.",
+     "body": "Si compras cripto porque esperas que suba y tienes un plan a largo plazo, inviertes. Si buscas ganar con movimientos rápidos, especulas.\n\nEn ambos casos, **tu ganancia depende de que puedas vender más caro**.",
+     "takeaway": "Para ganar con una subida, necesitas vender más caro de lo que compraste.",
      "figure": {
       "kind": "donut",
       "caption": "Ejemplo inventado",
@@ -1696,7 +1696,7 @@
         "title": "Banco",
         "tone": "neutral",
         "items": [
-         "Una persona revisa tu caso",
+         "Recibes atención personal",
          "El banco responde"
         ]
        },
@@ -1755,7 +1755,7 @@
       "prompt": "Tres usos de la cripto."
      },
      "hint": "Piensa qué puede salir mal en cada uso concreto.",
-     "explanation": "Quien espera subidas arriesga que baje; quien envía, equivocarse de dirección; y la moneda estable depende de su emisor.",
+     "explanation": "Si inviertes, el precio puede bajar. Si haces un envío, puedes equivocarte de dirección. Con una moneda estable dependes del emisor.",
      "options": [
       {
        "text": "Que baje el precio"
@@ -1792,7 +1792,7 @@
     {
      "type": "learn",
      "title": "Nadie fija el precio",
-     "body": "Nadie decide cuánto vale una criptomoneda. El precio que ves es el de la **última compraventa**: lo que alguien pagó y otro aceptó hace un momento.\n\nPor eso puede variar un poco de una plataforma a otra.",
+     "body": "El precio que ves es el de la **última compraventa**. Es el importe al que se cerró la operación más reciente.\n\nPor eso puedes ver precios algo distintos en cada plataforma.",
      "takeaway": "El precio que ves es el de la última compraventa.",
      "figure": {
       "kind": "orderbook",
@@ -1849,7 +1849,7 @@
       "title": "¿A qué precio puedes comprar?",
       "prompt": "Venden a 101, 102 y 104 €. Compran a 100, 99 y 97 €."
      },
-     "hint": "Para comprar necesitas a alguien que venda.",
+     "hint": "Para comprar necesitas una oferta de venta.",
      "explanation": "Hay que aceptar una oferta de venta, y la más barata es 101 €. Los 100 € son lo que ofrece un comprador.",
      "options": [
       {
@@ -2367,7 +2367,7 @@
     {
      "type": "learn",
      "title": "Riesgos que no son el precio",
-     "body": "Aunque el precio no baje, puedes perder dinero por **estafas, robos, errores o quiebras**: un proyecto falso, alguien que roba tu acceso, un envío a la dirección equivocada o una plataforma que cierra.",
+     "body": "Aunque el precio no baje, puedes perder dinero por **estafas, robos, errores o quiebras**: un proyecto falso, el robo de tus claves, un envío a la dirección equivocada o una plataforma que cierra.",
      "takeaway": "Estafas, robos, errores y quiebras pueden hacerte perderlo todo.",
      "figure": {
       "kind": "compare",
@@ -2465,13 +2465,13 @@
     {
      "type": "choice",
      "title": "¿Se puede recuperar?",
-     "body": "Tres envíos que salieron mal.",
+     "body": "Revisa tres envíos que te han salido mal.",
      "activity": {
       "kind": "truth",
       "instruction": "Elige en cada caso.",
       "rows": [
        {
-        "label": "Transferencia bancaria errónea, avisando ese día",
+        "label": "Avisas al banco el día del error",
         "options": [
          "Es posible",
          "Es definitivo"
@@ -2479,7 +2479,7 @@
         "answer": 0
        },
        {
-        "label": "Bitcoin enviado a una dirección equivocada",
+        "label": "Envías bitcoin a una dirección equivocada",
         "options": [
          "Es posible",
          "Es definitivo"
@@ -2487,7 +2487,7 @@
         "answer": 1
        },
        {
-        "label": "Cripto enviada a un estafador",
+        "label": "Envías cripto en una estafa",
         "options": [
          "Es posible",
          "Es definitivo"
@@ -2496,9 +2496,9 @@
        }
       ],
       "title": "¿Se puede recuperar?",
-      "prompt": "Tres envíos que salieron mal."
+      "prompt": "Revisa tres envíos que te han salido mal."
      },
-     "hint": "¿Existe alguien con poder para anular la operación?",
+     "hint": "¿Puedes pedir que te anulen la operación?",
      "explanation": "El banco puede intentar revertir un error. En una red cripto nadie puede deshacer un envío confirmado.",
      "options": [
       {
@@ -3046,8 +3046,8 @@
      "figure": {
       "kind": "flow",
       "items": [
-       "Un cuaderno de una persona",
-       "Una copia para cada uno",
+       "Tu cuaderno original",
+       "Una copia por participante",
        "Reglas comunes",
        "Apuntes en bloques encadenados"
       ]
@@ -3081,7 +3081,7 @@
    "title": "Un registro que todos comparten",
    "short": "Un registro que todos comparten",
    "subtitle": "Cómo funciona una blockchain",
-   "summary": "En una blockchain, muchos participantes guardan una copia idéntica del registro. Si alguien cambia la suya, se nota. Nadie es el dueño, a cambio de ser más lento que un registro central.",
+   "summary": "En una blockchain, muchos participantes guardan una copia idéntica del registro. Si cambias tu copia, la diferencia se nota. Nadie es el dueño, a cambio de ser más lento que un registro central.",
    "takeaway": "Con muchas copias idénticas, cambiar una a escondidas no sirve de nada.",
    "minutes": 5,
    "prerequisites": [
@@ -3221,7 +3221,7 @@
     {
      "type": "learn",
      "title": "Los avisos corren de boca en boca",
-     "body": "Cuando alguien hace un movimiento, avisa a unos pocos ordenadores. Cada uno **reenvía el aviso** a los que tiene conectados.\n\nComo un rumor, en pocos segundos llega a casi toda la red.",
+     "body": "Cuando haces un movimiento, tu app avisa a unos pocos ordenadores. Cada uno **reenvía el aviso** a los que tiene conectados.\n\nComo un rumor, en pocos segundos llega a casi toda la red.",
      "takeaway": "Cada ordenador reenvía los avisos y en segundos llegan a casi toda la red.",
      "figure": {
       "kind": "flow",
@@ -3381,7 +3381,7 @@
       ],
       "rows": [
        [
-        "Recibe",
+        "Recibes",
         "+0,004 BTC",
         "0,004 BTC"
        ],
@@ -3391,7 +3391,7 @@
         "0,003 BTC"
        ],
        [
-        "Recibe",
+        "Recibes",
         "+0,002 BTC",
         "0,005 BTC"
        ]
@@ -3401,18 +3401,18 @@
     {
      "type": "numeric",
      "title": "¿Cuál es el saldo final?",
-     "body": "Una dirección recibe 1,5 unidades, envía 0,4, recibe 0,3 y envía 0,6. ¿Cuál es su saldo final?",
+     "body": "Recibes 1,5 unidades, envías 0,4, recibes 0,3 y envías 0,6. ¿Cuál es tu saldo final?",
      "answer": 0.8,
      "unit": "unidades",
      "tolerance": 0.001,
      "calculator": true,
      "hint": "Suma lo recibido y resta lo enviado.",
-     "explanation": "Recibe 1,5 + 0,3 = 1,8 y envía 0,4 + 0,6 = 1,0. Saldo: 0,8 unidades."
+     "explanation": "Recibes 1,5 + 0,3 = 1,8 y envías 0,4 + 0,6 = 1,0. Saldo: 0,8 unidades."
     },
     {
      "type": "learn",
      "title": "No puedes gastar lo que no tienes",
-     "body": "Antes de aceptar un envío, cada ordenador comprueba el saldo de quien envía. Si no alcanza, **la red lo rechaza**.\n\nNo hay descubierto: la cantidad y la comisión tienen que caber juntas en el saldo.",
+     "body": "Antes de aceptar tu envío, cada ordenador comprueba tu saldo. Si no alcanza, **la red lo rechaza**.\n\nNo hay descubierto: la cantidad y la comisión tienen que caber juntas en el saldo.",
      "takeaway": "Si el saldo no cubre envío y comisión, la red rechaza la operación.",
      "figure": {
       "kind": "transfer",
@@ -3435,7 +3435,7 @@
       "instruction": "Elige el resultado.",
       "rows": [
        {
-        "label": "Saldo 2; envía 1,5 + 0,01 de comisión",
+        "label": "Saldo 2; envías 1,5 + 0,01 de comisión",
         "options": [
          "Aceptado",
          "Rechazado"
@@ -3443,7 +3443,7 @@
         "answer": 0
        },
        {
-        "label": "Saldo 0,3; envía 0,5",
+        "label": "Saldo 0,3; envías 0,5",
         "options": [
          "Aceptado",
          "Rechazado"
@@ -3451,7 +3451,7 @@
         "answer": 1
        },
        {
-        "label": "Saldo 1; envía 1 + 0,01 de comisión",
+        "label": "Saldo 1; envías 1 + 0,01 de comisión",
         "options": [
          "Aceptado",
          "Rechazado"
@@ -3489,7 +3489,7 @@
       "kind": "flow",
       "items": [
        "Billetes de 0,3 y 0,5",
-       "Entrega los dos: 0,8",
+       "Entregas los dos, que suman 0,8",
        "0,6 van a la tienda",
        "0,2 vuelven como cambio"
       ]
@@ -3508,7 +3508,7 @@
       ],
       "rows": [
        {
-        "label": "Billete de 0,5; paga 0,2",
+        "label": "Billete de 0,5; pagas 0,2",
         "options": [
          "0,3",
          "0,7",
@@ -3517,7 +3517,7 @@
         "answer": 0
        },
        {
-        "label": "Billetes de 0,3 y 0,5; paga 0,6",
+        "label": "Billetes de 0,3 y 0,5; pagas 0,6",
         "options": [
          "0,3",
          "0,2",
@@ -3526,7 +3526,7 @@
         "answer": 1
        },
        {
-        "label": "Billete de 1; paga 0,25",
+        "label": "Billete de 1; pagas 0,25",
         "options": [
          "0,25",
          "1,25",
@@ -3836,7 +3836,7 @@
     {
      "type": "learn",
      "title": "Una orden firmada no se retoca",
-     "body": "La firma se calcula con **todo el contenido** de la orden. Si alguien cambia la cantidad o el destino, la firma deja de encajar y la red rechaza la orden.\n\nSolo quien controla el saldo puede firmar otra.",
+     "body": "La firma se calcula con **todo el contenido** de la orden. Si cambias la cantidad o el destino después de firmar, la firma deja de encajar y la red rechaza la orden.\n\nSolo quien controla el saldo puede firmar otra.",
      "takeaway": "Cambiar una orden firmada invalida la firma.",
      "figure": {
       "kind": "flow",
@@ -3860,7 +3860,7 @@
        "La red comprueba la firma antes de apuntar."
       ],
       "options": [
-       "El dinero llega al ladrón",
+       "El dinero llega al destino modificado",
        "La red rechaza la orden",
        "Llega el doble al destino"
       ],
@@ -3872,7 +3872,7 @@
      "explanation": "Al cambiar el destino, la firma deja de encajar. La red ve que no es válida y la rechaza.",
      "options": [
       {
-       "text": "El dinero llega al ladrón"
+       "text": "El dinero llega al destino modificado"
       },
       {
        "text": "La red rechaza la orden"
@@ -4321,12 +4321,12 @@
     },
     {
      "type": "learn",
-     "title": "Si alguien cambia un bloque",
-     "body": "Si alguien cambia una cifra del bloque 2, su huella cambia. Pero el bloque 3 sigue guardando la huella antigua: **el enlace se rompe** y cualquiera lo ve.\n\nPara disimular, tendría que rehacer todos los bloques siguientes.",
+     "title": "Si cambias un bloque",
+     "body": "Si cambias una cifra del bloque 2, su huella cambia. Pero el bloque 3 conserva la huella anterior, así que **el enlace se rompe**.\n\nPara que todo vuelva a encajar, tendrías que rehacer los bloques siguientes.",
      "takeaway": "Alterar un bloque rompe el enlace con todos los posteriores.",
      "figure": {
       "kind": "chain",
-      "caption": "Alguien altera el bloque 2",
+      "caption": "Cambias el bloque 2",
       "broken": 1,
       "blocks": [
        {
@@ -4359,12 +4359,12 @@
     {
      "type": "choice",
      "title": "¿Cómo se descubre el cambio?",
-     "body": "Alguien altera el bloque 2 de una cadena de 5.",
+     "body": "Imagina que cambias una cifra del bloque 2 en una cadena de 5 bloques. ¿Qué ocurre?",
      "activity": {
       "kind": "sequence",
       "instruction": "Elige el paso que falta.",
       "sequence": [
-       "Cambia una cifra del bloque 2",
+       "Cambias una cifra del bloque 2",
        "La huella del bloque 2 cambia",
        "?",
        "La red detecta el cambio"
@@ -4376,7 +4376,7 @@
       ],
       "answer": 0,
       "title": "¿Cómo se descubre el cambio?",
-      "prompt": "Alguien altera el bloque 2 de una cadena de 5."
+      "prompt": "Imagina que cambias una cifra del bloque 2 en una cadena de 5 bloques. ¿Qué ocurre?"
      },
      "hint": "¿Qué guarda el bloque 3 en su cabecera?",
      "explanation": "El bloque 3 guarda la huella antigua del 2. Como ya no coincide, el enlace se rompe y el cambio se ve.",
@@ -5188,7 +5188,7 @@
       "title": "¿Qué conclusión no vale?",
       "prompt": "Comprueba la dirección del anuncio en el explorador."
      },
-     "hint": "Distingue lo que ocurrió de lo que alguien interpreta.",
+     "hint": "Separa lo que puedes comprobar de lo que solo puedes suponer.",
      "explanation": "Puedes verificar la cantidad y el bloque. La entrada de dinero podría ser una transferencia entre dos direcciones del proyecto.",
      "options": [
       {
@@ -5207,7 +5207,7 @@
      "type": "learn",
      "title": "Transparente también contigo",
      "body": "Todo lo que hagas con una dirección queda **a la vista y para siempre**.\n\nSi publicas tu dirección en una red social, cualquiera podrá relacionarla contigo y ver tu saldo y tus movimientos.",
-     "takeaway": "Si alguien relaciona tu dirección contigo, ve todo tu historial.",
+     "takeaway": "Si tu dirección se vincula contigo, tu historial queda a la vista.",
      "figure": {
       "kind": "timeline",
       "caption": "Ejemplo inventado",
@@ -5658,7 +5658,7 @@
       "prompt": "Lo que pasa en cada turno de la red."
      },
      "hint": "Sin propuesta no hay nada que comprobar.",
-     "explanation": "Primero alguien propone el bloque, después los nodos lo comprueban y, al añadirlo, todas las copias coinciden.",
+     "explanation": "Primero se propone el bloque. Después, los nodos lo comprueban y, al añadirlo, todas las copias coinciden.",
      "items": [
       "Todas las copias coinciden",
       "Los nodos lo comprueban",
@@ -5673,7 +5673,7 @@
     {
      "type": "learn",
      "title": "Votar por ordenador no sirve",
-     "body": "¿Y si cada ordenador votara? Crear ordenadores falsos en internet es facilísimo. Alguien podría inventarse miles y ganar cualquier votación.\n\nPor eso proponer un bloque tiene que **costar algo real**: electricidad o dinero en garantía.",
+     "body": "¿Y si cada ordenador votara? Imagina que ves miles de nodos falsos bajo un mismo control. Con ellos se podría decidir cualquier votación.\n\nPor eso proponer un bloque tiene que **costar algo real**: electricidad o dinero en garantía.",
      "takeaway": "Votar por ordenador no sirve: crear miles de identidades falsas es barato.",
      "terms": [
       {
@@ -5685,7 +5685,7 @@
       "kind": "donut",
       "caption": "Ejemplo inventado",
       "labels": [
-       "Nodos falsos de uno",
+       "Nodos falsos",
        "Nodos reales"
       ],
       "values": [
@@ -5697,14 +5697,14 @@
     },
     {
      "type": "numeric",
-     "title": "¿Qué parte de los votos controla?",
-     "body": "Una red vota por ordenador y tiene 3.000 nodos reales. Una sola persona crea 5.000 nodos falsos. ¿Qué porcentaje de los votos controla?",
+     "title": "¿Qué parte del voto está en riesgo?",
+     "body": "Revisas una red con un voto por ordenador. Detectas 3.000 nodos reales y 5.000 falsos bajo un mismo control. ¿Qué porcentaje de los votos suman los falsos?",
      "answer": 62.5,
      "unit": "%",
      "tolerance": 0.5,
      "calculator": true,
      "hint": "Suma todos los nodos y calcula qué parte son los falsos.",
-     "explanation": "Hay 8.000 votos. 5.000 ÷ 8.000 = 0,625, un 62,5 %. Una sola persona ganaría todas las votaciones."
+     "explanation": "Hay 8.000 votos. 5.000 ÷ 8.000 = 0,625, un 62,5 %. Los nodos falsos bastarían para decidir cualquier votación."
     }
    ]
   },
@@ -5832,7 +5832,7 @@
     {
      "type": "learn",
      "title": "El coste es la clave",
-     "body": "En las dos familias, **proponer bloques cuesta algo valioso**, y hacer trampas te lo hace perder.\n\nUn minero con un bloque inválido pierde la luz gastada. Un validador tramposo pierde parte de su garantía. Ser honrado sale a cuenta.",
+     "body": "En las dos familias, **proponer bloques cuesta algo valioso**.\n\nSi minas un bloque inválido, pierdes el coste de la luz. Si haces trampas al validar, pierdes parte de tu garantía. Te conviene respetar las reglas.",
      "takeaway": "Hacer trampas cuesta electricidad perdida o monedas perdidas.",
      "figure": {
       "kind": "table",
@@ -6281,7 +6281,7 @@
    "title": "Qué hacen los mineros",
    "short": "Qué hacen los mineros",
    "subtitle": "Minería, validadores y seguridad de la red",
-   "summary": "Un minero arma bloques, busca la huella válida y difunde el bloque para cobrar. Hoy en Bitcoin se usan máquinas especializadas y mucha electricidad, y casi todos minan en grupos.",
+   "summary": "Si minas, armas el bloque, buscas una huella válida y difundes el bloque para cobrar. En Bitcoin necesitas máquinas especializadas y mucha electricidad. Puedes minar en grupo.",
    "takeaway": "Minar es un negocio de máquinas y electricidad que solo sale si se cobra más de lo que se gasta.",
    "minutes": 5,
    "prerequisites": [
@@ -6296,9 +6296,9 @@
    "steps": [
     {
      "type": "learn",
-     "title": "El trabajo de un minero",
-     "body": "Un minero recoge transacciones pendientes, normalmente las que pagan más comisión, y arma un bloque. Después **prueba números hasta encontrar la huella** válida y lo difunde.\n\nSi otro llega antes, empieza con el siguiente bloque.",
-     "takeaway": "Recoger, armar, buscar y difundir: así trabaja un minero.",
+     "title": "Cómo minas un bloque",
+     "body": "Si minas, recoges transacciones pendientes y armas un bloque. Normalmente priorizas las que pagan más comisión. Luego **pruebas números hasta encontrar una huella válida** y difundes el bloque.\n\nSi la red ya ha aceptado otro bloque, pasas al siguiente.",
+     "takeaway": "Al minar, recoges transacciones, armas el bloque, buscas una huella válida y difundes el bloque.",
      "terms": [
       {
        "word": "Minero",
@@ -6308,25 +6308,25 @@
      "figure": {
       "kind": "flow",
       "items": [
-       "Recoge transacciones",
-       "Arma un bloque",
-       "Busca la huella",
-       "Difunde el bloque y cobra"
+       "Recoges transacciones",
+       "Armas un bloque",
+       "Buscas la huella",
+       "Difundes el bloque y cobras"
       ]
      }
     },
     {
      "type": "order",
-     "title": "Ordena el trabajo del minero",
-     "body": "Cómo propone un bloque.",
+     "title": "Ordena tus tareas al minar",
+     "body": "Vas a proponer un bloque.",
      "activity": {
       "kind": "sort",
       "instruction": "Del primer paso al último.",
       "items": [
-       "Busca la huella",
-       "Difunde el bloque",
-       "Recoge transacciones",
-       "Arma un bloque"
+       "Buscas la huella",
+       "Difundes el bloque",
+       "Recoges transacciones",
+       "Armas un bloque"
       ],
       "answer": [
        2,
@@ -6334,16 +6334,16 @@
        0,
        1
       ],
-      "title": "Ordena el trabajo del minero",
-      "prompt": "Cómo propone un bloque."
+      "title": "Ordena tus tareas al minar",
+      "prompt": "Vas a proponer un bloque."
      },
      "hint": "Antes de buscar la huella tiene que existir un bloque.",
-     "explanation": "Recoge transacciones, arma el bloque, busca la huella válida y lo difunde para que lo comprueben.",
+     "explanation": "Recoges transacciones, armas el bloque, buscas la huella válida y difundes el bloque para que la red lo compruebe.",
      "items": [
-      "Busca la huella",
-      "Difunde el bloque",
-      "Recoge transacciones",
-      "Arma un bloque"
+      "Buscas la huella",
+      "Difundes el bloque",
+      "Recoges transacciones",
+      "Armas un bloque"
      ],
      "answer": [
       2,
@@ -6421,7 +6421,7 @@
     {
      "type": "learn",
      "title": "La factura de la luz",
-     "body": "Minar gasta **mucha electricidad**. Solo compensa si lo que se cobra supera lo que cuestan la luz y las máquinas.\n\nPor eso los mineros buscan luz barata. Si el precio de la moneda cae mucho, algunos apagan sus máquinas.",
+     "body": "Minar consume **mucha electricidad**. Solo te compensa si lo que cobras supera lo que te cuestan la luz y las máquinas.\n\nPor eso te interesa una tarifa baja. Si cae mucho el precio de la moneda, incluso podría convenirte apagar las máquinas.",
      "takeaway": "Minar solo compensa si los ingresos superan la luz y las máquinas.",
      "figure": {
       "kind": "table",
@@ -6432,7 +6432,7 @@
       ],
       "rows": [
        [
-        "Cobra por bloques",
+        "Cobras por bloques",
         "1.200 €"
        ],
        [
@@ -6453,7 +6453,7 @@
     {
      "type": "numeric",
      "title": "¿Cuánto pagarías de luz al mes?",
-     "body": "Una máquina de minar consume 3 kW, funciona 24 horas al día durante 30 días y la luz cuesta 0,15 € por kWh. ¿Cuánto pagas de electricidad?",
+     "body": "Tu máquina de minar consume 3 kW, funciona 24 horas al día durante 30 días y la luz cuesta 0,15 € por kWh. ¿Cuánto pagas de electricidad?",
      "answer": 324,
      "unit": "€",
      "tolerance": 0.5,
@@ -6464,7 +6464,7 @@
     {
      "type": "learn",
      "title": "Los grupos de minería",
-     "body": "Minando solo, un minero pequeño podría pasar años sin encontrar un bloque. Por eso casi todos se unen a **grupos de minería** (pools).\n\nEl grupo suma la potencia y reparte cada recompensa según lo que aporta cada uno.",
+     "body": "Si minas por tu cuenta con poca potencia, podrías pasar años sin encontrar un bloque. Puedes unirte a un **grupo de minería** (pool).\n\nEl grupo suma la potencia y reparte cada recompensa según la proporción que aportas.",
      "takeaway": "Los grupos suman potencia y reparten la recompensa según lo aportado.",
      "terms": [
       {
@@ -6602,12 +6602,12 @@
       }
      ],
      "hint": "Sigue la historia: quién deja el dinero y qué hace mal.",
-     "explanation": "El validador es como un inquilino con fianza en monedas. Hacer trampas es como romper algo: pierde parte."
+     "explanation": "Si validas bloques, dejas una fianza en monedas. Como en un alquiler, puedes perder parte de la fianza si incumples las reglas."
     },
     {
      "type": "learn",
      "title": "Quién propone cada bloque",
-     "body": "En cada turno, el programa **elige al azar** a un validador para proponer el bloque. Cuantas más monedas tiene bloqueadas, más probable es que le toque.\n\nDato real de Ethereum: un turno cada 12 segundos; un validador propio necesita 32 ETH.",
+     "body": "Si validas, entras en un **sorteo en cada turno** para proponer el bloque. Cuantas más monedas tienes bloqueadas, más probable es que te toque.\n\nDato real de Ethereum: un turno cada 12 segundos; un validador propio necesita 32 ETH.",
      "takeaway": "Cuanta más garantía, más probabilidad de proponer bloques.",
      "figure": {
       "kind": "donut",
@@ -6802,7 +6802,7 @@
    "title": "Qué hacen los validadores",
    "short": "Qué hacen los validadores",
    "subtitle": "Minería, validadores y seguridad de la red",
-   "summary": "Un validador propone bloques cuando le toca y comprueba los de otros. Si se desconecta sufre pequeñas penalizaciones; si hace trampas, pierde parte de su garantía. Muchos delegan en plataformas.",
+   "summary": "Tu validador propone bloques por turnos y comprueba los del resto de la red. Si se desconecta, pierdes una pequeña cantidad. Si hace trampas, pierdes parte de la garantía. También puedes delegar en una plataforma.",
    "takeaway": "Desconectarse cuesta poco; hacer trampas cuesta mucho.",
    "minutes": 5,
    "prerequisites": [
@@ -6818,12 +6818,12 @@
     {
      "type": "learn",
      "title": "Proponer y dar el visto bueno",
-     "body": "Un validador tiene dos tareas. Cuando le toca, **propone** un bloque. El resto del tiempo, comprueba los bloques de otros y firma su visto bueno si son válidos.\n\nUn bloque inválido, simplemente, no recibe ese respaldo.",
-     "takeaway": "Un validador propone cuando le toca y respalda los bloques válidos de otros.",
+     "body": "Tu validador tiene dos tareas. Cuando le toca, **propone** un bloque. El resto del tiempo, comprueba los bloques de otros y firma su visto bueno si son válidos.\n\nUn bloque inválido, simplemente, no recibe ese respaldo.",
+     "takeaway": "Tu validador propone cuando le toca y respalda los bloques válidos de otros.",
      "figure": {
       "kind": "flow",
       "items": [
-       "El programa elige a un validador",
+       "La red elige a tu validador",
        "Propone un bloque",
        "Los demás lo comprueban",
        "Con respaldo, se da por bueno"
@@ -6848,7 +6848,7 @@
         "answer": 0
        },
        {
-        "label": "Otro propone un bloque válido",
+        "label": "Recibes un bloque válido",
         "options": [
          "Propone un bloque",
          "Firma su visto bueno",
@@ -6870,7 +6870,7 @@
       "prompt": "Tres situaciones."
      },
      "hint": "Fíjate en cuándo tu validador propone un bloque y cuándo lo revisa.",
-     "explanation": "Si le toca, propone. Si otro propone un bloque válido, lo respalda. Si es inválido, no lo respalda.",
+     "explanation": "Si le toca, tu validador propone un bloque. Cuando recibe uno, solo lo respalda si es válido.",
      "options": [
       {
        "text": "Propone un bloque"
@@ -6887,7 +6887,7 @@
     {
      "type": "learn",
      "title": "Siempre encendido",
-     "body": "Un validador tiene que estar **conectado y al día**. Si se desconecta, pierde sus turnos.\n\nEn Ethereum, eso supone pequeñas penalizaciones: más o menos lo que habría ganado en ese tiempo. Molesto, pero no grave.",
+     "body": "Tu validador tiene que estar **conectado y al día**. Si se desconecta, pierde sus turnos.\n\nEn Ethereum, eso supone pequeñas penalizaciones: más o menos lo que habría ganado en ese tiempo. Molesto, pero no grave.",
      "takeaway": "Desconectarse solo cuesta pequeñas penalizaciones.",
      "figure": {
       "kind": "line",
@@ -6934,8 +6934,8 @@
     {
      "type": "learn",
      "title": "Hacer trampas sale muy caro",
-     "body": "Si un validador engaña, por ejemplo **firmando dos bloques distintos para el mismo turno**, sufre un recorte (slashing): pierde parte de su garantía y es expulsado.\n\nUn despiste cuesta poco; un engaño, mucho.",
-     "takeaway": "Un validador que hace trampas pierde parte de su garantía y es expulsado.",
+     "body": "Si tu validador firma **dos bloques distintos para el mismo turno**, la red lo expulsa y pierdes parte de tu garantía. Es un recorte (slashing).\n\nUna desconexión te cuesta poco. Una firma contradictoria, mucho.",
+     "takeaway": "Si tu validador hace trampas, queda expulsado y pierdes parte de tu garantía.",
      "terms": [
       {
        "word": "Recorte",
@@ -7025,7 +7025,7 @@
     {
      "type": "learn",
      "title": "Validar tú o a través de otros",
-     "body": "Un validador propio en Ethereum exige 32 ETH, un equipo siempre encendido y conocimientos técnicos.\n\nPor eso muchos dejan sus monedas a una **plataforma que valida por ellos** a cambio de una comisión. Es cómodo, pero dependes de ella.",
+     "body": "Para tener tu propio validador en Ethereum necesitas 32 ETH, un equipo siempre encendido y conocimientos técnicos.\n\nPuedes delegar en una **plataforma que valida por ti** a cambio de una comisión. Es cómodo, pero dependes de ella.",
      "takeaway": "Delegar es cómodo, pero te hace depender de la plataforma.",
      "figure": {
       "kind": "compare",
@@ -7293,7 +7293,7 @@
     {
      "type": "learn",
      "title": "Ser honrado sale más a cuenta",
-     "body": "El sistema está pensado para que **cumplir las reglas sea lo rentable**.\n\nUn minero con un bloque inválido pierde la luz gastada. Un validador tramposo pierde garantía. Y un ataque podría hundir el precio de lo que cobran.",
+     "body": "El sistema está pensado para que **cumplir las reglas sea lo rentable**.\n\nSi minas un bloque inválido, pierdes el coste de la luz. Si haces trampas al validar, pierdes garantía. Y un ataque podría hundir el precio de la moneda que cobras.",
      "takeaway": "Los incentivos hacen que cumplir sea más rentable que engañar.",
      "figure": {
       "kind": "compare",
@@ -7622,8 +7622,8 @@
    "title": "Concentración y ataques del 51 %",
    "short": "Concentración y ataques del 51 %",
    "subtitle": "Minería, validadores y seguridad de la red",
-   "summary": "Quien controla más de la mitad de la potencia o de la garantía puede reescribir bloques recientes y bloquear transacciones. No puede robar monedas ajenas. Las redes pequeñas y concentradas son las más expuestas.",
-   "takeaway": "Quien controla la mayoría puede deshacer pagos recientes, pero no robar monedas ajenas.",
+   "summary": "Si detectas que más de la mitad de la potencia o la garantía está bajo un mismo control, tus pagos recientes podrían revertirse o bloquearse. Tus claves siguen protegidas. Las redes pequeñas y concentradas son las más expuestas.",
+   "takeaway": "En un ataque de mayoría, tus pagos recientes pueden revertirse, pero tus claves siguen protegidas.",
    "minutes": 5,
    "prerequisites": [
     1777
@@ -7638,7 +7638,7 @@
     {
      "type": "learn",
      "title": "Qué es un ataque del 51 %",
-     "body": "Si alguien controla **más de la mitad** de la potencia de minado (o de la garantía), crea bloques más deprisa que todos los demás juntos.\n\nAsí puede preparar una rama en secreto y usarla para sustituir bloques recientes.",
+     "body": "Si ves **más de la mitad** de la potencia de minado o de la garantía bajo un mismo control, esa parte de la red puede crear bloques más deprisa que el resto.\n\nTu riesgo es que una rama preparada en secreto sustituya los bloques recientes.",
      "takeaway": "Con más de la mitad del poder, se pueden sustituir bloques recientes.",
      "terms": [
       {
@@ -7714,25 +7714,25 @@
     },
     {
      "type": "learn",
-     "title": "Qué puede hacer y qué no",
-     "body": "Con la mayoría, un atacante puede deshacer sus pagos recientes y bloquear transacciones de otros.\n\nPero **no puede mover monedas ajenas** sin sus claves ni crear monedas fuera de las reglas: los nodos lo rechazarían.",
-     "takeaway": "Puede deshacer sus pagos y censurar, pero no robar ni saltarse las reglas.",
+     "title": "Qué puede pasar con tus pagos",
+     "body": "Con un ataque de mayoría podrían anularse pagos recientes de la parte atacante o bloquearse tus transacciones.\n\nTus monedas **no se pueden mover sin tus claves**. Tampoco se pueden crear monedas fuera de las reglas, porque los nodos lo rechazarían.",
+     "takeaway": "Una mayoría puede revertir sus pagos y bloquear los tuyos. Tus claves y las reglas siguen protegiéndote.",
      "figure": {
       "kind": "compare",
       "columns": [
        {
-        "title": "Puede",
+        "title": "Es posible",
         "tone": "bad",
         "items": [
-         "Gastar dos veces lo suyo",
-         "Bloquear envíos de otros"
+         "Revertir pagos propios",
+         "Bloquear tus envíos"
         ]
        },
        {
-        "title": "No puede",
+        "title": "Es imposible",
         "tone": "good",
         "items": [
-         "Mover monedas ajenas",
+         "Mover tu saldo sin tus claves",
          "Crear monedas de más"
         ]
        }
@@ -7741,48 +7741,48 @@
     },
     {
      "type": "choice",
-     "title": "¿Puede o no puede?",
-     "body": "Alguien controla la mayoría de una red.",
+     "title": "¿Qué riesgos corres?",
+     "body": "Detectas que más de la mitad de la potencia de tu red está bajo un mismo control. ¿Qué podría ocurrir?",
      "activity": {
       "kind": "classify",
       "instruction": "Elige para cada acción.",
       "rows": [
        {
-        "label": "Gastar dos veces su propio dinero",
+        "label": "Doble gasto con fondos propios",
         "options": [
-         "Puede",
-         "No puede"
+         "Es posible",
+         "Es imposible"
         ],
         "answer": 0
        },
        {
-        "label": "Quitar monedas de tu dirección",
+        "label": "Retirada de tu saldo sin tus claves",
         "options": [
-         "Puede",
-         "No puede"
+         "Es posible",
+         "Es imposible"
         ],
         "answer": 1
        },
        {
-        "label": "Crear un millón de monedas extra",
+        "label": "Creación de un millón de monedas extra",
         "options": [
-         "Puede",
-         "No puede"
+         "Es posible",
+         "Es imposible"
         ],
         "answer": 1
        }
       ],
-      "title": "¿Puede o no puede?",
-      "prompt": "Alguien controla la mayoría de una red."
+      "title": "¿Qué riesgos corres?",
+      "prompt": "Detectas que más de la mitad de la potencia de tu red está bajo un mismo control. ¿Qué podría ocurrir?"
      },
      "hint": "Los nodos siguen comprobando firmas y reglas.",
-     "explanation": "Puede deshacer sus pagos. No puede falsificar firmas ajenas ni crear monedas de más: los nodos lo rechazarían.",
+     "explanation": "En un ataque de mayoría se pueden revertir los pagos propios, pero los nodos rechazan las firmas falsas y las monedas extra.",
      "options": [
       {
-       "text": "Puede"
+       "text": "Es posible"
       },
       {
-       "text": "No puede"
+       "text": "Es imposible"
       }
      ],
      "answer": 0
@@ -7790,14 +7790,14 @@
     {
      "type": "learn",
      "title": "El doble gasto en la práctica",
-     "body": "El atacante envía monedas a una plataforma, cobra y retira el dinero. Mientras, mina en secreto una rama sin ese envío. Al publicarla, **el envío desaparece**.\n\nDato real: Ethereum Classic sufrió ataques así en 2019 y 2020.",
-     "takeaway": "El atacante cobra en una plataforma y luego borra su envío del registro.",
+     "body": "Imagina que revisas un ingreso en una plataforma. Tras la venta y la retirada del dinero, se publica una rama que no incluye el ingreso. **El envío desaparece**.\n\nDato real: Ethereum Classic sufrió ataques así en 2019 y 2020.",
+     "takeaway": "En un doble gasto, ves un ingreso que desaparece del registro después del cobro.",
      "figure": {
       "kind": "flow",
       "items": [
-       "Envía monedas a una plataforma",
-       "Cobra, vende y retira",
-       "Publica su rama secreta",
+       "Ves un ingreso en la plataforma",
+       "Se venden las monedas y se cobra",
+       "Se publica la rama oculta",
        "El envío desaparece"
       ]
      }
@@ -7805,15 +7805,15 @@
     {
      "type": "order",
      "title": "Ordena el ataque",
-     "body": "Un ataque de doble gasto.",
+     "body": "Reconstruye el doble gasto que has detectado.",
      "activity": {
       "kind": "sort",
       "instruction": "Del primer paso al último.",
       "items": [
-       "Publica su rama secreta",
-       "Envía monedas a una plataforma",
+       "Se publica la rama oculta",
+       "Ves un ingreso en la plataforma",
        "El envío desaparece",
-       "Cobra, vende y retira"
+       "Se venden las monedas y se cobra"
       ],
       "answer": [
        1,
@@ -7822,15 +7822,15 @@
        2
       ],
       "title": "Ordena el ataque",
-      "prompt": "Un ataque de doble gasto."
+      "prompt": "Reconstruye el doble gasto que has detectado."
      },
-     "hint": "El atacante necesita cobrar antes de borrar el envío.",
-     "explanation": "Envía, cobra y retira, publica su rama secreta y el envío desaparece. La plataforma pierde las monedas.",
+     "hint": "Fíjate en cuándo se retira el dinero y cuándo desaparece el envío.",
+     "explanation": "Primero ves el ingreso, la venta y la retirada. Al publicarse la rama oculta, el ingreso desaparece y la plataforma pierde las monedas.",
      "items": [
-      "Publica su rama secreta",
-      "Envía monedas a una plataforma",
+      "Se publica la rama oculta",
+      "Ves un ingreso en la plataforma",
       "El envío desaparece",
-      "Cobra, vende y retira"
+      "Se venden las monedas y se cobra"
      ],
      "answer": [
       1,
@@ -8285,7 +8285,7 @@
         "answer": 1
        },
        {
-        "label": "Con las mismas claves, las mueve desde otro monedero.",
+        "label": "Con las mismas claves, las mueves desde otro monedero.",
         "options": [
          "Verdadero",
          "Falso"
@@ -8297,7 +8297,7 @@
       "prompt": "Dos frases sobre el llavero."
      },
      "hint": "¿Desaparecen los buzones si pierdes el llavero?",
-     "explanation": "El saldo sigue en la blockchain aunque pierda el móvil. Con las mismas claves, otro monedero puede moverlo.",
+     "explanation": "Tu saldo sigue en la blockchain aunque pierdas el móvil. Con las mismas claves puedes moverlo desde otro monedero.",
      "options": [
       {
        "text": "Verdadero"
@@ -8437,7 +8437,7 @@
     {
      "type": "learn",
      "title": "La clave privada",
-     "body": "La **clave privada** es un número secreto enorme que el monedero genera al azar. Sirve para firmar envíos desde tu dirección.\n\nAdivinarla es imposible en la práctica. Pero si alguien la ve, puede mover todo tu saldo.",
+     "body": "La **clave privada** es un número secreto enorme que el monedero genera al azar. Sirve para firmar envíos desde tu dirección.\n\nAdivinarla es imposible en la práctica. Pero si la dejas a la vista, te pueden vaciar el monedero.",
      "takeaway": "La clave privada permite mover el saldo y no se comparte nunca.",
      "terms": [
       {
@@ -8645,7 +8645,7 @@
     {
      "type": "learn",
      "title": "Un solo secreto",
-     "body": "Conocer tu dirección o tu clave pública **no ayuda a nadie a sacar tu clave privada**.\n\nToda tu seguridad depende de que la privada siga en secreto. Si alguien te la pide, aunque el mensaje parezca oficial, no se la des.",
+     "body": "Conocer tu dirección o tu clave pública **no ayuda a nadie a sacar tu clave privada**.\n\nToda tu seguridad depende de que la privada siga en secreto. No la compartas aunque recibas un mensaje que parezca oficial.",
      "takeaway": "Tu seguridad depende solo de que la clave privada siga siendo secreta.",
      "figure": {
       "kind": "compare",
@@ -8690,7 +8690,7 @@
       "prompt": "Recibes cuatro peticiones. Dos son seguras."
      },
      "hint": "Solo es seguro compartir lo que sirve para recibir.",
-     "explanation": "Dar la dirección para recibir es seguro. Dar la clave privada, a quien sea, le permite mover todo el saldo.",
+     "explanation": "Puedes compartir tu dirección para recibir pagos. Si compartes la clave privada, pierdes el control exclusivo del saldo.",
      "options": [
       {
        "text": "Tu dirección para cobrar un pago"
@@ -9038,8 +9038,8 @@
     },
     {
      "type": "learn",
-     "title": "Quien tiene la frase, lo tiene todo",
-     "body": "Si alguien ve tu frase, puede recrear tu monedero en su móvil y **vaciarlo desde cualquier lugar**, sin tu teléfono.\n\nNi la app, ni su soporte, ni una plataforma seria te pedirán nunca tu frase. Si alguien lo hace, es un robo.",
+     "title": "Tu frase da acceso a todo",
+     "body": "Si expones tu frase, te pueden copiar el monedero y **vaciarlo desde cualquier lugar**, sin tu teléfono.\n\nNi la app ni su soporte ni una plataforma seria te pedirán nunca tu frase. Si recibes esa petición, es un intento de robo.",
      "takeaway": "Nadie legítimo te pedirá nunca tu frase de recuperación.",
      "figure": {
       "kind": "compare",
@@ -9054,11 +9054,11 @@
         ]
        },
        {
-        "title": "Alguien ve tu frase",
+        "title": "Expones tu frase",
         "tone": "bad",
         "items": [
-         "Recrea tu monedero",
-         "Se envía tu saldo"
+         "Te copian el monedero",
+         "Te pueden vaciar el saldo"
         ]
        }
       ]
@@ -9115,7 +9115,7 @@
     {
      "type": "learn",
      "title": "Por qué no una captura",
-     "body": "Una captura, una foto, una nota en el móvil o un correo son **copias digitales**: si alguien entra en tu móvil o en tu cuenta, la ve.\n\nLo recomendable es escribirla a mano en papel y guardarla en un lugar seguro.",
+     "body": "Una captura, una foto, una nota en el móvil o un correo son **copias digitales**: si te roban el acceso al móvil o a tu cuenta, tu frase queda expuesta.\n\nLo recomendable es escribirla a mano en papel y guardarla en un lugar seguro.",
      "takeaway": "La frase se escribe a mano; nunca en fotos, notas o la nube.",
      "figure": {
       "kind": "compare",
@@ -9432,52 +9432,52 @@
     },
     {
      "type": "choice",
-     "title": "¿A quién afecta más?",
-     "body": "Tres problemas posibles.",
+     "title": "¿Cuándo te afecta más?",
+     "body": "Valora cómo guardas tus claves en cada caso.",
      "activity": {
       "kind": "table",
       "instruction": "Elige a quién afecta más.",
       "columnLabels": [
        "Problema",
-       "Afecta más a"
+       "Te afecta más si…"
       ],
       "rows": [
        {
         "label": "La plataforma quiebra",
         "options": [
-         "Cliente de plataforma",
-         "Quien guarda sus claves"
+         "Usas una plataforma",
+         "Guardas tus claves"
         ],
         "answer": 0
        },
        {
-        "label": "Se pierde la frase",
+        "label": "Pierdes tu frase",
         "options": [
-         "Cliente de plataforma",
-         "Quien guarda sus claves"
+         "Usas una plataforma",
+         "Guardas tus claves"
         ],
         "answer": 1
        },
        {
         "label": "Se congelan las retiradas",
         "options": [
-         "Cliente de plataforma",
-         "Quien guarda sus claves"
+         "Usas una plataforma",
+         "Guardas tus claves"
         ],
         "answer": 0
        }
       ],
-      "title": "¿A quién afecta más?",
-      "prompt": "Tres problemas posibles."
+      "title": "¿Cuándo te afecta más?",
+      "prompt": "Valora cómo guardas tus claves en cada caso."
      },
      "hint": "¿Quién tiene las claves en cada fila?",
-     "explanation": "Quiebras y congelaciones afectan a quien depende de la plataforma. Perder la frase solo afecta a quien guarda sus claves.",
+     "explanation": "Si usas una plataforma, te afectan las quiebras y los bloqueos. Si guardas tus claves, el riesgo es perder tu frase.",
      "options": [
       {
-       "text": "Cliente de plataforma"
+       "text": "Usas una plataforma"
       },
       {
-       "text": "Quien guarda sus claves"
+       "text": "Guardas tus claves"
       }
      ],
      "answer": 0
@@ -9523,7 +9523,7 @@
       "prompt": "Tienes 1.000 €. Dejas 300 € en una plataforma y el resto en tu propio monedero."
      },
      "hint": "300 € son 3 fichas; el resto va al monedero.",
-     "explanation": "3 fichas a la plataforma y 7 al monedero. Tiene a mano lo que mueve y guarda el resto sin depender de nadie.",
+     "explanation": "Dejas 3 fichas en la plataforma y 7 en tu monedero. Tienes a mano lo que usas y guardas el resto sin depender de la plataforma.",
      "options": [
       {
        "text": "Plataforma"
@@ -9557,7 +9557,7 @@
     {
      "type": "learn",
      "title": "Caliente: conectado a internet",
-     "body": "Un **monedero caliente** guarda las claves en un aparato conectado a internet: una app del móvil, una extensión del navegador o un programa.\n\nEs cómodo para el día a día. Pero si alguien entra en ese aparato, puede robar las claves.",
+     "body": "Un **monedero caliente** guarda las claves en un aparato conectado a internet: una app del móvil, una extensión del navegador o un programa.\n\nEs cómodo para el día a día. Pero si te roban el acceso al aparato, tus claves quedan expuestas.",
      "takeaway": "Un monedero caliente es cómodo, pero sus claves están expuestas a internet.",
      "terms": [
       {
@@ -10011,8 +10011,8 @@
       "options": [
        "Segunda mano, en una web de anuncios",
        "Trae 24 palabras ya escritas",
-       "Se compra en la web del fabricante",
-       "El vendedor se ofrece a configurarlo"
+       "Lo compras en la web del fabricante",
+       "Te ofrecen configurarlo en la tienda"
       ],
       "answers": [
        0,
@@ -10022,8 +10022,8 @@
       "title": "¿Qué señales de alarma ves?",
       "prompt": "El anuncio del monedero de segunda mano. Hay tres."
      },
-     "hint": "Desconfía de todo lo que permita a otro conocer la frase.",
-     "explanation": "Un aparato usado, una frase ya escrita o un vendedor que lo configura pueden dejar la frase en manos de otro.",
+     "hint": "Evita cualquier situación que exponga tu frase.",
+     "explanation": "Si compras un aparato usado, aceptas una frase ya escrita o dejas que te configuren el monedero, tu frase puede quedar expuesta.",
      "options": [
       {
        "text": "Segunda mano, en una web de anuncios"
@@ -10032,10 +10032,10 @@
        "text": "Trae 24 palabras ya escritas"
       },
       {
-       "text": "Se compra en la web del fabricante"
+       "text": "Lo compras en la web del fabricante"
       },
       {
-       "text": "El vendedor se ofrece a configurarlo"
+       "text": "Te ofrecen configurarlo en la tienda"
       }
      ],
      "answers": [
@@ -10171,7 +10171,7 @@
       "instruction": "Elige el grupo de cada una.",
       "rows": [
        {
-        "label": "Otra copia en casa de un familiar de confianza",
+        "label": "Guardas otra copia en un segundo lugar seguro",
         "options": [
          "Protege",
          "Arriesga"
@@ -10198,7 +10198,7 @@
       "title": "¿Protege o arriesga?",
       "prompt": "Decisiones sobre las copias de la frase."
      },
-     "hint": "Dos peligros: que se destruya y que alguien la vea.",
+     "hint": "Evita que tu copia se destruya o quede a la vista.",
      "explanation": "Repartir las copias las protege de accidentes. Juntas o a la vista, pueden perderse a la vez o leerse.",
      "options": [
       {
@@ -10381,7 +10381,7 @@
    "title": "Qué ocurre si pierdes el acceso",
    "short": "Qué ocurre si pierdes el acceso",
    "subtitle": "Monederos, claves y custodia",
-   "summary": "Con la frase lo recuperas todo; sin la frase ni el aparato, se pierde para siempre. Nadie puede resetear una clave, y quien promete recuperar fondos a cambio de dinero suele ser un estafador.",
+   "summary": "Con la frase recuperas el acceso. Si pierdes la frase y el aparato, no podrás recuperarlo. Nadie puede restablecer tu clave. Desconfía de las ofertas de recuperación a cambio de dinero.",
    "takeaway": "Con la frase, todo se recupera; sin ella, nadie puede ayudarte.",
    "minutes": 5,
    "prerequisites": [
@@ -10535,8 +10535,8 @@
     {
      "type": "learn",
      "title": "Cuidado con los «recuperadores»",
-     "body": "Quien pierde el acceso es un objetivo fácil. En redes abundan anuncios que prometen **recuperar cripto perdida** a cambio de un pago por adelantado.\n\nCasi siempre son estafas: cobran y desaparecen, o piden tu frase y vacían lo que quede.",
-     "takeaway": "Quien promete recuperar cripto perdida a cambio de dinero suele ser un estafador.",
+     "body": "Si pierdes el acceso, quizá veas anuncios que prometen **recuperar tu cripto** a cambio de un pago por adelantado.\n\nCasi siempre son estafas. Puedes perder ese pago o incluso el resto de tu saldo si compartes tu frase.",
+     "takeaway": "Desconfía de las ofertas de recuperación de cripto a cambio de dinero.",
      "figure": {
       "kind": "flow",
       "items": [
@@ -10593,7 +10593,7 @@
     {
      "type": "learn",
      "title": "Revisa ahora, no cuando sea tarde",
-     "body": "Revisa tu acceso **antes** de necesitarlo con cuatro preguntas: ¿tienes la frase apuntada a mano? ¿En dos lugares? ¿La has probado? ¿Sabe alguien de confianza qué hacer?\n\nSi alguna respuesta es «no», ya sabes qué hacer esta semana.",
+     "body": "Revisa tu acceso **antes** de necesitarlo con cuatro preguntas: ¿tienes la frase apuntada a mano? ¿En dos lugares? ¿La has probado? ¿Has dejado instrucciones de emergencia?\n\nSi alguna respuesta es «no», ya sabes qué hacer esta semana.",
      "takeaway": "Revisa tus copias antes de necesitarlas.",
      "figure": {
       "kind": "table",
@@ -11185,7 +11185,7 @@
    "title": "La dirección de destino",
    "short": "La dirección de destino",
    "subtitle": "Cómo enviar, recibir y comprobar una transacción",
-   "summary": "Una dirección es una cadena larga de letras y números. Se copia o se escanea, nunca se teclea, y hay que compararla siempre: un carácter distinto lleva el dinero a otra persona.",
+   "summary": "Una dirección es una cadena larga de letras y números. Se copia o se escanea, nunca se teclea, y hay que compararla siempre: un carácter distinto puede desviar tu dinero.",
    "takeaway": "Copia de una fuente fiable, pega y compara principio y final antes de firmar.",
    "minutes": 5,
    "prerequisites": [
@@ -11266,7 +11266,7 @@
     {
      "type": "learn",
      "title": "Compara antes de firmar",
-     "body": "Después de pegar, compara la dirección con la original: como mínimo **los primeros y los últimos caracteres**; mejor, entera.\n\nLa red acepta cualquier dirección bien formada. Si te equivocas, el dinero llega a otra persona y no hay a quién reclamar.",
+     "body": "Después de pegar, compara la dirección con la original: como mínimo **los primeros y los últimos caracteres**; mejor, entera.\n\nLa red acepta cualquier dirección bien formada. Si te equivocas, tu dinero puede llegar a otra dirección y no tendrás a quién reclamar.",
      "takeaway": "La red acepta cualquier dirección válida; comprobarla es cosa tuya.",
      "figure": {
       "kind": "flow",
@@ -11341,9 +11341,9 @@
      ],
      "figure": {
       "kind": "transfer",
-      "caption": "Si no compara, gana el ladrón",
+      "caption": "Si no comparas, puedes perder",
       "from": "Origen",
-      "to": "Dirección del ladrón",
+      "to": "Dirección falsa",
       "amount": 50,
       "unit": "USDC",
       "network": "Polygon"
@@ -11410,7 +11410,7 @@
         "0x7a3F 91cB … 41B8 9c2E"
        ],
        [
-        "Desconocido (0 USDC)",
+        "Origen desconocido (0 USDC)",
         "0x7a3F 0d55 … e7a1 9c2E"
        ]
       ]
@@ -11793,7 +11793,7 @@
         "title": "Desde tu monedero",
         "tone": "neutral",
         "items": [
-         "Envía 50 USDC",
+         "Envías 50 USDC",
          "Llegan 50 USDC",
          "Comisión aparte: 0,01 POL"
         ]
@@ -12471,7 +12471,7 @@
    "short": "Leer un explorador de bloques",
    "subtitle": "Cómo enviar, recibir y comprobar una transacción",
    "summary": "Un explorador de bloques es una web que muestra el registro público de una red. Con el hash de una operación ves su estado, origen, destino, importe y comisión.",
-   "takeaway": "El explorador es la prueba pública: lo que dice el registro, no lo que dice alguien.",
+   "takeaway": "Con el explorador compruebas qué consta en el registro sin tener que fiarte de una promesa.",
    "minutes": 5,
    "prerequisites": [
     1795
@@ -12978,7 +12978,7 @@
       "title": "¿Cuánto cuesta cada error?",
       "prompt": "Tres errores al enviar."
      },
-     "hint": "¿Quién controla el destino: un desconocido, la plataforma o nadie?",
+     "hint": "¿Tu envío llega a una dirección desconocida, a una plataforma o a un destino sin acceso?",
      "explanation": "Una dirección mal copiada es de otro: se pierde el importe. Sin etiqueta, depende de la plataforma. Una operación fallida solo cuesta la comisión.",
      "options": [
       {
@@ -12997,7 +12997,7 @@
      "type": "learn",
      "title": "Cuidado con los «recuperadores»",
      "body": "Tras un error aparecen perfiles que prometen **recuperar tus fondos** a cambio de un pago o de tu frase de recuperación. Son estafas: nadie revierte una operación confirmada.\n\nEscribe solo al soporte oficial de la plataforma, con el hash.",
-     "takeaway": "Quien promete revertir una operación confirmada a cambio de dinero te está estafando.",
+     "takeaway": "Si te piden dinero para revertir una operación confirmada, te están estafando.",
      "figure": {
       "kind": "compare",
       "caption": "Después de un error",
@@ -13038,7 +13038,7 @@
       "prompt": "Enviaste USDC a tu plataforma por una red que no admite."
      },
      "hint": "Busca quién pide dinero por adelantado.",
-     "explanation": "Contactar con el soporte oficial y darle el hash es lo razonable. Pagar a un desconocido que promete recuperarlo es una segunda estafa.",
+     "explanation": "Contacta con el soporte oficial y facilita el hash de tu envío. Si te piden un pago por adelantado para recuperarlo, estás ante otra estafa.",
      "options": [
       {
        "text": "Pagar 150 € a un perfil que promete recuperarlo"
@@ -13148,7 +13148,7 @@
         "tone": "bad",
         "items": [
          "Comisiones: 1 USDC",
-         "Si falla, pierde 1.500 USDC"
+         "Si falla, pierdes1.500 USDC"
         ]
        },
        {
@@ -13156,7 +13156,7 @@
         "tone": "good",
         "items": [
          "Comisiones: 2 USDC",
-         "Si falla, pierde 10 USDC"
+         "Si falla, pierdes10 USDC"
         ]
        }
       ]
@@ -13398,7 +13398,7 @@
       "prompt": "Compara lo que quieres hacer con lo que muestra el formulario."
      },
      "hint": "La diferencia está en algo de la primera lección.",
-     "explanation": "El formulario tiene seleccionada Ethereum. Su monedero espera el saldo en Polygon: tiene que cambiar la red antes de seguir.",
+     "explanation": "El formulario tiene seleccionada Ethereum. Tu monedero espera el saldo en Polygon. Tienes que cambiar la red antes de seguir.",
      "options": [
       {
        "text": "Red"
@@ -13848,8 +13848,8 @@
       "title": "¿Qué pregunta encaja?",
       "prompt": "Lee esta respuesta de la plataforma."
      },
-     "hint": "Cambiar la contraseña es lo que se hace si alguien puede tenerla.",
-     "explanation": "La respuesta explica cómo reaccionar cuando tus datos pueden estar en manos de un estafador.",
+     "hint": "Piensa en cuándo te conviene cambiar la contraseña.",
+     "explanation": "Si has expuesto tus datos, necesitas proteger la cuenta cuanto antes.",
      "options": [
       {
        "text": "¿Qué hago si escribí mis datos en una web falsa?"
@@ -13929,7 +13929,7 @@
     {
      "type": "learn",
      "title": "Lo que nunca te pedirán",
-     "body": "Ningún servicio legítimo te pedirá tu **frase de recuperación**, tus claves ni los códigos que te llegan por SMS.\n\nTampoco que envíes cripto a una dirección «de verificación». Si alguien lo pide, es un estafador.",
+     "body": "Ningún servicio legítimo te pedirá tu **frase de recuperación**, tus claves ni los códigos que te llegan por SMS.\n\nTampoco que envíes cripto a una dirección «de verificación». Si recibes una petición así, desconfía.",
      "takeaway": "Frase, claves y códigos no se dan a nadie.",
      "figure": {
       "kind": "keys",
@@ -14004,7 +14004,7 @@
      "type": "learn",
      "title": "Nada de control remoto",
      "body": "Desconfía si recibes un mensaje que te pide instalar una app de **acceso remoto** «para ayudarte».\n\nSi la instalas y das acceso, pueden ver tu pantalla, manejar tu móvil y retirar tu dinero.",
-     "takeaway": "Nunca des a un desconocido acceso remoto a tu dispositivo.",
+     "takeaway": "No concedas acceso remoto a tu dispositivo si recibes un mensaje de supuesto soporte.",
      "terms": [
       {
        "word": "Acceso remoto",
@@ -14717,7 +14717,7 @@
     {
      "type": "learn",
      "title": "Por qué siempre se rompe",
-     "body": "Si cada persona trae a 5, los niveles crecen así: 1, 5, 25, 125, 625… En el nivel 10 harían falta **casi 2 millones** de personas nuevas.\n\nLa gente se agota enseguida y el esquema se hunde.",
+     "body": "Imagina que te piden traer a 5 personas y que esa condición se repite en cada nivel. Pasas de 1 a 5, 25, 125, 625… En el nivel 10 harían falta **casi 2 millones** de personas nuevas.\n\nPronto no queda gente suficiente y el esquema se hunde.",
      "takeaway": "Los niveles crecen tan rápido que la gente nueva se agota.",
      "figure": {
       "kind": "bars",
@@ -14744,7 +14744,7 @@
     {
      "type": "numeric",
      "title": "¿Cuántas personas en el nivel 5?",
-     "body": "En otra pirámide, cada persona trae a 3 nuevas. En el nivel 1 hay 1 persona. ¿Cuántas hacen falta en el nivel 5?",
+     "body": "Analizas una pirámide que triplica el número de participantes en cada nivel. Si empiezas con 1 persona en el nivel 1, ¿cuántas necesitas en el nivel 5?",
      "answer": 81,
      "unit": "personas",
      "tolerance": 0.5,
@@ -14986,7 +14986,7 @@
       "title": "¿Qué haces con ellos?",
       "prompt": "Te llegan 500 «USDC-Bonus». Su nombre dice «Reclama en usdc-bonus.xyz»."
      },
-     "hint": "Todo lo que te lleve a la web del token es lo que busca el estafador.",
+     "hint": "Si te diriges a la web que anuncia el token, caes en el engaño.",
      "explanation": "Ocultarlos e ignorarlos no tiene riesgo. Ir a la web o intentar venderlos es el cebo para que firmes algo peligroso.",
      "options": [
       {
@@ -15385,7 +15385,7 @@
     {
      "type": "learn",
      "title": "Una contraseña para cada sitio",
-     "body": "Cuando una web sufre una filtración, los ladrones prueban esa contraseña en otros sitios. Si la repites, **una filtración abre todas tus puertas**.\n\nUn gestor de contraseñas crea y guarda una distinta para cada web.",
+     "body": "Si se filtra tu contraseña en una web, pueden probarla en otras. Si la repites, **una filtración abre todas tus puertas**.\n\nUn gestor de contraseñas crea y guarda una distinta para cada web.",
      "takeaway": "Una contraseña distinta en cada sitio, guardada en un gestor.",
      "terms": [
       {
@@ -15487,7 +15487,7 @@
     {
      "type": "learn",
      "title": "Mejor app que SMS",
-     "body": "El código por SMS tiene un punto débil: con un **duplicado de SIM**, un estafador recibe tus SMS.\n\nSon más seguras una app de autenticación o una llave física de seguridad.",
+     "body": "Si duplican tu tarjeta, tus códigos por SMS también llegan al **duplicado de SIM**.\n\nSon más seguras una app de autenticación o una llave física de seguridad.",
      "takeaway": "Mejor app de autenticación o llave física que SMS.",
      "terms": [
       {
@@ -15534,7 +15534,7 @@
       "prompt": "Tu móvil se queda sin cobertura y recibes un aviso de cambio de contraseña que no has solicitado. ¿Qué sospechas?"
      },
      "hint": "Relaciona los dos indicios. Si pierdes la línea, ¿dónde pueden llegar tus códigos?",
-     "explanation": "Perder la línea y que alguien cambie la contraseña apunta a un duplicado de SIM. Debe llamar ya a su operadora y a la plataforma.",
+     "explanation": "Si pierdes la línea y te cambian la contraseña sin permiso, sospecha de un duplicado de SIM. Llama enseguida a tu operadora y a la plataforma.",
      "options": [
       {
        "text": "Un fallo de la antena"
@@ -16023,7 +16023,7 @@
       "instruction": "Marca cada frase.",
       "rows": [
        {
-        "label": "Un «hacker» puede deshacer el envío si le pagas.",
+        "label": "Puedes pagar a un «hacker» para deshacer tu envío.",
         "options": [
          "Verdadero",
          "Falso"
@@ -16746,7 +16746,7 @@
     {
      "type": "learn",
      "title": "El libro de órdenes",
-     "body": "El **libro de órdenes** es la lista de ofertas que esperan. Arriba, quien quiere vender y a cuánto. Abajo, quien quiere comprar y a cuánto.\n\nLa venta más barata siempre está por encima de la compra más cara.",
+     "body": "El **libro de órdenes** te muestra las ofertas que esperan. Arriba ves las de venta y sus precios. Abajo, las de compra y sus precios.\n\nLa venta más barata siempre está por encima de la compra más cara.",
      "takeaway": "Arriba, quién vende y a cuánto; abajo, quién compra y a cuánto.",
      "terms": [
       {
@@ -16857,7 +16857,7 @@
       "title": "¿Qué dice el libro?",
       "prompt": "Fíjate en el libro de ETH/EUR."
      },
-     "hint": "Para comprar necesitas a alguien que venda; para vender, a alguien que compre.",
+     "hint": "Si compras, necesitas una oferta de venta. Si vendes, una de compra.",
      "explanation": "Para comprar aceptas la venta más barata: 2.001 €. Para vender aceptas la compra más cara: 1.999 €.",
      "options": [
       {
@@ -17677,7 +17677,7 @@
       "title": "¿Compra o venta limitada?",
       "prompt": "Tres frases sobre órdenes limitadas."
      },
-     "hint": "Quien compra fija un máximo; quien vende, un mínimo.",
+     "hint": "Si compras, fijas un máximo. Si vendes, un mínimo.",
      "explanation": "La compra limitada fija el máximo que pagas. La venta limitada fija el mínimo que aceptas.",
      "options": [
       {
@@ -17752,7 +17752,7 @@
     },
     {
      "type": "learn",
-     "title": "Quien espera paga menos",
+     "title": "Si esperas, puedes pagar menos",
      "body": "Si tu orden espera en el libro, eres **creador** (maker). Si compras contra lo que ya hay, eres tomador (taker).\n\nMuchas plataformas cobran menos al creador. Por eso las órdenes limitadas suelen salir más baratas.",
      "takeaway": "Dejar una orden en el libro suele pagar menos comisión.",
      "terms": [
@@ -18752,8 +18752,8 @@
       "title": "¿Qué datos debes apuntar?",
       "prompt": "Preparas tu hoja para la renta."
      },
-     "hint": "Piensa en lo que necesita para aplicar FIFO y restar comisiones.",
-     "explanation": "Para FIFO necesita la fecha y la cantidad; para la ganancia, el precio y la comisión. El nombre del monedero no influye.",
+     "hint": "Piensa en lo que necesitas para aplicar FIFO y restar comisiones.",
+     "explanation": "Para FIFO necesitas la fecha y la cantidad; para la ganancia, el precio y la comisión. El nombre del monedero no influye.",
      "options": [
       {
        "text": "La fecha"
@@ -19122,7 +19122,7 @@
       "title": "¿Circula o no?",
       "prompt": "Tres grupos de unidades de FARO."
      },
-     "hint": "¿Podría alguien venderlo hoy mismo?",
+     "hint": "¿Se puede vender hoy mismo?",
      "explanation": "Lo que el público puede vender hoy circula. Lo bloqueado para el equipo o la fundación no circula hasta que se libere.",
      "options": [
       {
@@ -19328,7 +19328,7 @@
    "title": "Oferta total y oferta máxima",
    "short": "Oferta total y oferta máxima",
    "subtitle": "Oferta, capitalización y desbloqueos de tokens",
-   "summary": "Además de la circulante, hay oferta total (las unidades que ya existen, bloqueadas o no) y oferta máxima (el límite que fija el programa). Algunas monedas no tienen máximo y en algunos tokens alguien puede crear más.",
+   "summary": "Además de la circulante, hay oferta total (las unidades que ya existen, bloqueadas o no) y oferta máxima (el límite que fija el programa). Algunas monedas no tienen máximo y algunos tokens permiten crear más unidades.",
    "takeaway": "Circulante ≤ total ≤ máxima: tres cifras que responden a tres preguntas.",
    "minutes": 5,
    "prerequisites": [
@@ -19685,13 +19685,13 @@
     {
      "type": "learn",
      "title": "No es dinero guardado",
-     "body": "La capitalización **no es** el dinero invertido ni lo que se cobraría vendiéndolo todo. Es el último precio por todas las unidades.\n\nSi alguien compra unos pocos ROBLE a 42 €, la capitalización sube 40 millones €. Y si todos vendieran, el precio se hundiría.",
+     "body": "La capitalización **no es** el dinero invertido ni lo que cobrarías si vendieras todas las unidades. Multiplica el último precio por las unidades en circulación.\n\nSi compras unos pocos ROBLE a 42 €, la capitalización sube 40 millones €. Una venta masiva hundiría el precio.",
      "takeaway": "La capitalización es una foto del último precio, no una caja con dinero.",
      "figure": {
       "kind": "flow",
       "caption": "Ejemplo inventado",
       "items": [
-       "Alguien compra unos ROBLE a 42 €",
+       "Compras unos ROBLE a 42 €",
        "El último precio pasa a 42 €",
        "La capitalización sube a 840 millones €"
       ]
@@ -19897,7 +19897,7 @@
     {
      "type": "learn",
      "title": "Más unidades, precio más bajo",
-     "body": "Cuando llegan unidades nuevas, alguien tiene que comprarlas. Si no entra dinero nuevo, **cada unidad vale menos**.\n\nNOVA cuesta 0,40 €. Si su oferta circulante se duplica con la misma capitalización, pasa a 0,20 €.",
+     "body": "Si ves más unidades en circulación y la misma capitalización, **cada unidad vale menos**. Haría falta más demanda para sostener el precio.\n\nNOVA cuesta 0,40 €. Si su oferta circulante se duplica con la misma capitalización, pasa a 0,20 €.",
      "takeaway": "Más unidades sin dinero nuevo significa un precio más bajo por unidad.",
      "figure": {
       "kind": "line",
@@ -20378,7 +20378,7 @@
     {
      "type": "learn",
      "title": "Por qué pesa en el precio",
-     "body": "Quien recibe tokens desbloqueados los consiguió barato y puede querer vender. Si sale mucho más de lo que se negocia, **hacen falta muchos compradores**.\n\nNo siempre baja el precio: a veces el mercado ya lo esperaba.",
+     "body": "Si compraste barato, al desbloquearse tus tokens quizá quieras vender. Si se liberan muchas más unidades de las que se negocian, **hace falta mucha demanda**.\n\nNo siempre baja el precio. A veces el mercado ya lo esperaba.",
      "takeaway": "Un desbloqueo grande frente al volumen puede crear presión de venta.",
      "figure": {
       "kind": "bars",
@@ -20682,13 +20682,13 @@
     {
      "type": "choice",
      "title": "¿Verdadero o falso?",
-     "body": "Sobre el reparto de FARO.",
+     "body": "Revisa el reparto de FARO.",
      "activity": {
       "kind": "truth",
       "instruction": "Marca cada frase.",
       "rows": [
        {
-        "label": "Los primeros inversores pagaron menos que el público.",
+        "label": "En la primera ronda pagabas menos que en la venta pública.",
         "options": [
          "Verdadero",
          "Falso"
@@ -20705,10 +20705,10 @@
        }
       ],
       "title": "¿Verdadero o falso?",
-      "prompt": "Sobre el reparto de FARO."
+      "prompt": "Revisa el reparto de FARO."
      },
      "hint": "Repasa la tabla de precios y piensa quién decide sobre la tesorería.",
-     "explanation": "Los primeros inversores pagaron 0,0002 € frente a 0,0016 € del público. Una tesorería puede venderse si quien la controla lo decide.",
+     "explanation": "En la primera ronda pagabas 0,0002 € y en la venta pública, 0,0016 €. Ten en cuenta que los fondos de la tesorería pueden venderse.",
      "options": [
       {
        "text": "Verdadero"
@@ -21888,7 +21888,7 @@
      "type": "learn",
      "title": "El periodo cambia la historia",
      "body": "El mismo token puede parecer un éxito o un desastre según **desde cuándo** se mida.\n\nDesde marzo ha ganado un 100 %; desde junio ha perdido un 50 %; desde enero está igual. Desconfía de quien elige la fecha de inicio.",
-     "takeaway": "Desconfía de quien elige a dedo la fecha de inicio.",
+     "takeaway": "Desconfía de los resultados que dependen de elegir una fecha de inicio concreta.",
      "figure": {
       "kind": "line",
       "caption": "Ejemplo inventado",
@@ -22728,7 +22728,7 @@
     {
      "type": "learn",
      "title": "Volumen inflado",
-     "body": "Hay quien compra y vende consigo mismo para aparentar actividad: son **operaciones ficticias**.\n\nSi el volumen es enorme pero el libro está casi vacío, o todo ocurre en una plataforma poco conocida, desconfía.",
+     "body": "Puedes encontrar **operaciones ficticias** que aparentan actividad. Consisten en comprar y vender entre cuentas bajo un mismo control.\n\nSi ves un volumen enorme con el libro casi vacío o concentrado en una plataforma poco conocida, desconfía.",
      "takeaway": "Un volumen enorme con un libro vacío es una señal de alarma.",
      "terms": [
       {
@@ -23052,7 +23052,7 @@
       "prompt": "Si vendes las 3.000 unidades, recibes 2.860 €. Esperabas 1,00 € por unidad. ¿Qué deslizamiento sufres, en porcentaje con dos decimales?"
      },
      "hint": "Primero el precio medio: 2.860 ÷ 3.000.",
-     "explanation": "2.860 ÷ 3.000 = 0,9533 €. (1 − 0,9533) = 0,0467: un 4,67 %. Pierde 140 € por vender de golpe.",
+     "explanation": "2.860 ÷ 3.000 = 0,9533 €. (1 − 0,9533) = 0,0467: un 4,67 %. Pierdes 140 € por vender de golpe.",
      "answer": 4.67,
      "tolerance": 0.05,
      "unit": "%"
@@ -23390,7 +23390,7 @@
      "tolerance": 0.5,
      "calculator": true,
      "hint": "Calcula lo que pierde en cada token de 200 € y réstalo a 1.000 €.",
-     "explanation": "Pierde 40 + 50 + 30 + 60 + 20 = 200 €. Pasa de 1.000 € a 800 €: tener cinco tokens no la protegió."
+     "explanation": "Pierdes 40 + 50 + 30 + 60 + 20 = 200 €. Tu saldo pasa de 1.000 € a 800 €. Tener cinco tokens no te protegió."
     },
     {
      "type": "learn",
@@ -23699,7 +23699,7 @@
    "title": "Para qué necesita el proyecto su token",
    "short": "Para qué necesita el proyecto su token",
    "subtitle": "Cómo estudiar la economía de un token",
-   "summary": "La primera pregunta al estudiar un token es para qué sirve. Algunos son imprescindibles para el servicio; otros podrían sustituirse por euros. Y tener una función no garantiza que alguien quiera guardarlo.",
+   "summary": "Al estudiar un token, pregúntate para qué sirve. En algunos servicios lo necesitas. En otros podrías pagar en euros. Que puedas usarlo no significa que quieras guardarlo.",
    "takeaway": "Antes del precio, pregunta para qué hace falta el token.",
    "minutes": 5,
    "prerequisites": [
@@ -24582,8 +24582,8 @@
     },
     {
      "type": "learn",
-     "title": "Alguien tiene que comprar",
-     "body": "Los usuarios compran NUBE por 6 millones € al año. Los proveedores venden por 9 millones €.\n\nLos 3 millones € que faltan tienen que venir de **otros compradores**, casi siempre especuladores. Y aún faltan los desbloqueos.",
+     "title": "¿Cuánta demanda falta?",
+     "body": "En NUBE ves compras por uso de 6 millones € al año y ventas de proveedores por 9 millones €.\n\nLos 3 millones € que faltan requieren **demanda adicional**, casi siempre especulativa. Y aún faltan los desbloqueos.",
      "takeaway": "Si la compra por uso no cubre las ventas, el precio depende de los especuladores.",
      "figure": {
       "kind": "bars",
@@ -24761,7 +24761,7 @@
       "title": "¿Ingresos o tokens nuevos?",
       "prompt": "Tres recompensas distintas."
      },
-     "hint": "¿La paga alguien que usa el servicio o se crea de la nada?",
+     "hint": "¿El dinero viene del uso del servicio o de crear tokens?",
      "explanation": "Lo que pagan los usuarios son ingresos. La emisión y un bono acuñado son tokens nuevos que diluyen al resto.",
      "options": [
       {
@@ -24940,8 +24940,8 @@
    "steps": [
     {
      "type": "learn",
-     "title": "Qué recibe quien tiene el token",
-     "body": "Tener NUBE permite **votar** las tarifas y pagar con descuento. No da parte de la empresa ni de sus ingresos.\n\nFIESTA, otro token inventado, solo permite votar en encuestas sin efecto sobre nada importante.",
+     "title": "Qué recibes con el token",
+     "body": "Tener NUBE te permite **votar** las tarifas y pagar con descuento. No da parte de la empresa ni de sus ingresos.\n\nFIESTA, otro token inventado, solo permite votar en encuestas sin efecto sobre nada importante.",
      "takeaway": "Lee qué derechos da el token: a veces son muy pocos.",
      "figure": {
       "kind": "table",
@@ -25173,7 +25173,7 @@
    "short": "Por qué el uso puede no beneficiar al token",
    "subtitle": "Cómo estudiar la economía de un token",
    "summary": "Que un servicio tenga éxito no hace subir su token por sí solo. Si nadie guarda el token, si los ingresos van a una empresa o si la oferta crece más que la demanda, el precio puede bajar aunque el uso crezca.",
-   "takeaway": "Pregunta por qué el éxito del servicio haría que alguien necesite más tokens.",
+   "takeaway": "Pregúntate si al crecer el servicio necesitarías más tokens.",
    "minutes": 5,
    "prerequisites": [
     1845
@@ -25300,7 +25300,7 @@
       "title": "¿Beneficia al token?",
       "prompt": "Tres situaciones de NUBE."
      },
-     "hint": "¿Alguien tiene que comprar o mantener más tokens al crecer?",
+     "hint": "¿Al crecer el servicio hace falta comprar o mantener más tokens?",
      "explanation": "Quemar con ingresos o exigir más fianzas crea demanda al crecer. Si los beneficios van a la empresa, no llega al token.",
      "options": [
       {
@@ -25358,7 +25358,7 @@
     {
      "type": "learn",
      "title": "La pregunta clave",
-     "body": "Pregúntate: si el servicio tiene el doble de usuarios, **¿por qué alguien compraría más tokens?**\n\nSi la respuesta es concreta, como más fianzas o más quema, hay conexión. Si es «será más famoso», no.",
+     "body": "Si el servicio duplica sus usuarios, **¿qué crearía más demanda del token?**\n\nBusca un motivo concreto, como más fianzas o más quema. Con «será más famoso» no tienes suficiente.",
      "takeaway": "Exige un mecanismo concreto que conecte el uso con la demanda del token.",
      "figure": {
       "kind": "table",
@@ -25389,7 +25389,7 @@
      "activity": {
       "kind": "reverse",
       "instruction": "Elige la pregunta.",
-      "response": "«Los usuarios pagan en euros y los proveedores venden enseguida. Nadie necesita guardar el token.»",
+      "response": "«Pagas en euros y los tokens se venden enseguida. No necesitas guardarlos.»",
       "options": [
        "¿Por qué no sube con más usuarios?",
        "¿Cuánto vale la tesorería?",
@@ -26019,7 +26019,7 @@
       "title": "¿Qué hace cada flujo?",
       "prompt": "Tres flujos de NUBE."
      },
-     "hint": "¿Hace que alguien compre o pone tokens nuevos en manos de alguien?",
+     "hint": "¿Ves una nueva razón para comprar o más tokens disponibles para vender?",
      "explanation": "Los pagos de usuarios crean demanda. Las recompensas nuevas y los desbloqueos ponen más tokens en el mercado.",
      "options": [
       {
@@ -26608,7 +26608,7 @@
     },
     {
      "type": "choice",
-     "title": "¿Hay alguien a quien reclamar?",
+     "title": "¿A quién podrías reclamar?",
      "body": "Clasifica cada caso.",
      "activity": {
       "kind": "classify",
@@ -26639,7 +26639,7 @@
         "answer": 0
        }
       ],
-      "title": "¿Hay alguien a quien reclamar?",
+      "title": "¿A quién podrías reclamar?",
       "prompt": "Clasifica cada caso."
      },
      "hint": "¿Existe una entidad con poder para anular la operación?",
@@ -27546,7 +27546,7 @@
    "title": "Quién manda en el contrato",
    "short": "Quién manda en el contrato",
    "subtitle": "Contratos inteligentes y aplicaciones descentralizadas",
-   "summary": "Algunos contratos no se pueden cambiar; otros son actualizables y alguien con una llave de administración puede cambiar sus reglas. Importa quién tiene esa llave.",
+   "summary": "Algunos contratos son fijos. En otros, una llave de administración permite cambiar las reglas. Comprueba quién controla esa llave.",
    "takeaway": "Si un contrato se puede cambiar, pregunta quién tiene la llave y con qué límites.",
    "minutes": 5,
    "prerequisites": [
@@ -27586,7 +27586,7 @@
         "tone": "neutral",
         "items": [
          "Se corrigen errores",
-         "Alguien puede cambiar reglas"
+         "Las reglas pueden cambiar"
         ]
        }
       ]
@@ -27628,8 +27628,8 @@
       "title": "¿Fijo o actualizable?",
       "prompt": "Clasifica cada característica."
      },
-     "hint": "¿Hay alguien capaz de tocar el código?",
-     "explanation": "En un contrato fijo nadie toca las reglas, ni para arreglarlas. En uno actualizable se corrigen errores, pero alguien tiene ese poder.",
+     "hint": "¿Puedes comprobar si el código admite cambios?",
+     "explanation": "En un contrato fijo no puedes corregir los errores. En uno actualizable sí se pueden corregir, pero dependes de quien controle los cambios.",
      "options": [
       {
        "text": "Fijo"
@@ -27779,7 +27779,7 @@
       "instruction": "De más a menos poder.",
       "items": [
        "3 de 5 firmas y 7 días de espera",
-       "Una sola persona, sin espera",
+       "Una sola firma, sin espera",
        "Sin funciones de administración"
       ],
       "answer": [
@@ -27790,11 +27790,11 @@
       "title": "¿Dónde hay más poder concentrado?",
       "prompt": "Tres apps inventadas explican quién puede cambiar su contrato."
      },
-     "hint": "Cuenta cuántas personas hacen falta y cuánto tiempo hay para reaccionar.",
+     "hint": "Cuenta cuántas firmas hacen falta y cuánto tiempo tienes para reaccionar.",
      "explanation": "Una sola llave sin espera concentra todo el poder. Varias firmas con espera lo reparten. Sin administración, nadie lo tiene.",
      "items": [
       "3 de 5 firmas y 7 días de espera",
-      "Una sola persona, sin espera",
+      "Una sola firma, sin espera",
       "Sin funciones de administración"
      ],
      "answer": [
@@ -28792,7 +28792,7 @@
         "answer": 1
        },
        {
-        "label": "En Arroyo, una persona puede cambiar las reglas.",
+        "label": "En Arroyo basta una firma para cambiar las reglas.",
         "options": [
          "Verdadero",
          "Falso"
@@ -31982,7 +31982,7 @@
       "title": "¿De dónde sale cada pago?",
       "prompt": "Pagos en la red inventada Brezo, con su moneda BRZ."
      },
-     "hint": "¿Lo paga una persona o lo crean las reglas de la red?",
+     "hint": "¿Lo pagas tú o lo crean las reglas de la red?",
      "explanation": "Las reglas de la red crean monedas nuevas. Lo que pagas al usar una app o enviar tokens son comisiones.",
      "options": [
       {
@@ -34469,7 +34469,7 @@
     {
      "type": "learn",
      "title": "El libro de órdenes",
-     "body": "En una plataforma centralizada, cada persona deja una orden: «compro a 9,9» o «vendo a 10,1». Esas órdenes forman el **libro de órdenes**.\n\nPara cambiar, alguien tiene que aceptar tu precio. Si no, tu orden espera.",
+     "body": "En una plataforma centralizada, dejas una orden: «compro a 9,9» o «vendo a 10,1». Esas órdenes forman el **libro de órdenes**.\n\nPara cambiar, alguien tiene que aceptar tu precio. Si no, tu orden espera.",
      "takeaway": "En un libro de órdenes, cada cambio necesita a alguien al otro lado.",
      "terms": [
       {
@@ -34527,8 +34527,8 @@
       "title": "¿Qué frase no es de un libro de órdenes?",
       "prompt": "Tres frases sobre cómo se casan los cambios."
      },
-     "hint": "Busca la frase sin ninguna persona al otro lado.",
-     "explanation": "Una reserva que pone el precio sola es un fondo de liquidez. En el libro siempre hay una persona al otro lado.",
+     "hint": "Busca el caso en que no necesitas una oferta contraria.",
+     "explanation": "Una reserva que pone el precio sola es un fondo de liquidez. En el libro necesitas una orden que encaje con la tuya.",
      "options": [
       {
        "text": "Cada orden tiene precio y cantidad"
@@ -34582,7 +34582,7 @@
        "right": "Cambias al instante con una reserva"
       }
      ],
-     "hint": "Uno necesita a otra persona; el otro, no.",
+     "hint": "¿Necesitas que acepten tu oferta?",
      "explanation": "El libro de órdenes necesita a alguien que acepte tu precio. El fondo es una reserva siempre disponible."
     },
     {
@@ -34673,7 +34673,7 @@
         "tone": "neutral",
         "items": [
          "Fijas precio y esperas",
-         "Necesita a otra persona"
+         "Necesitas una oferta contraria"
         ]
        },
        {
@@ -34905,7 +34905,7 @@
       "instruction": "Elige en cada caso.",
       "rows": [
        {
-        "label": "Alguien saca NUBE del fondo",
+        "label": "Sacas NUBE del fondo",
         "options": [
          "Sube",
          "Baja"
@@ -34913,7 +34913,7 @@
         "answer": 0
        },
        {
-        "label": "Alguien vende NUBE al fondo",
+        "label": "Vendes NUBE al fondo",
         "options": [
          "Sube",
          "Baja"
@@ -36244,15 +36244,15 @@
       "events": [
        {
         "when": "Día 1",
-        "label": "Crean un «NUBE» falso"
+        "label": "Aparece un «NUBE» falso"
        },
        {
         "when": "Día 2",
-        "label": "Lo anuncian en redes"
+        "label": "Ves el anuncio en redes"
        },
        {
         "when": "Día 3",
-        "label": "Varias personas compran"
+        "label": "Compras el token falso"
        },
        {
         "when": "Día 4",
@@ -36282,7 +36282,7 @@
       "title": "¿Qué debes hacer?",
       "prompt": "Compraste una copia. Te llega: «Recuperamos tus fondos; conecta tu monedero aquí»."
      },
-     "hint": "¿Alguien puede deshacer el cambio de ayer?",
+     "hint": "¿Puedes deshacer el cambio que firmaste ayer?",
      "explanation": "Nadie puede deshacer el cambio: el enlace es casi seguro otra estafa. Lo prudente es ignorarlo y revocar aprobaciones.",
      "options": [
       {
@@ -40118,7 +40118,7 @@
     {
      "type": "learn",
      "title": "Cuántas anotaciones se ahorran",
-     "body": "Sin rollup, 500 operaciones son 500 anotaciones en la capa 1, cada una con su gas.\n\nCon un rollup son **una sola anotación**, y las 500 personas se reparten su coste.",
+     "body": "Sin rollup, 500 operaciones son 500 anotaciones en la capa 1, cada una con su gas.\n\nCon un rollup son **una sola anotación**, y el coste se reparte entre las 500 operaciones.",
      "takeaway": "Cuanto más grande es el lote, menos paga cada operación.",
      "figure": {
       "kind": "bar",
@@ -40352,7 +40352,7 @@
         "answer": 1
        },
        {
-        "label": "Necesita a alguien que vigile",
+        "label": "Requiere vigilancia",
         "options": [
          "Optimista",
          "Validez"
@@ -40378,7 +40378,7 @@
     {
      "type": "learn",
      "title": "Hacen falta vigilantes",
-     "body": "En un rollup optimista, basta con que **una persona honesta vigile** y presente la prueba a tiempo.\n\nPara eso necesita los datos del lote, publicados en la capa 1. Sin datos, nadie podría demostrar el fraude.",
+     "body": "En un rollup optimista, puedes **vigilar los lotes** y frenar un fraude si presentas la prueba a tiempo.\n\nPara eso necesitas los datos del lote, publicados en la capa 1. Sin datos, nadie podría demostrar el fraude.",
      "takeaway": "Un vigilante honesto con acceso a los datos basta para frenar un fraude.",
      "figure": {
       "kind": "flow",
@@ -40700,7 +40700,7 @@
     },
     {
      "type": "learn",
-     "title": "¿Tu capa 2 depende de alguien?",
+     "title": "¿De quién depende tu capa 2?",
      "body": "Antes de usar una capa 2, pregúntate: ¿hay **un solo secuenciador**? ¿Funcionan ya las pruebas? ¿Hay salida por la capa 1 si el secuenciador falla? ¿Puede el equipo cambiar el contrato al instante?",
      "takeaway": "Comprueba cuánto depende una capa 2 de su equipo."
     },
@@ -42011,7 +42011,7 @@
        "right": "Fuente primaria"
       },
       {
-       "left": "Un vídeo de un influencer",
+       "left": "Un vídeo de opinión",
        "right": "Fuente secundaria"
       },
       {
@@ -42024,9 +42024,9 @@
     },
     {
      "type": "learn",
-     "title": "Quién gana si le crees",
-     "body": "Ante una cifra, pregúntate **qué gana quien te la da** si le crees.\n\nUn influencer con FARO gana si otros compran. El equipo quiere cifras bonitas. No significa que mientan, pero sus datos piden una comprobación extra.",
-     "takeaway": "Las cifras de quien gana con ellas necesitan más comprobación.",
+     "title": "Quién gana si te lo crees",
+     "body": "Ante una cifra, pregúntate **qué intereses hay detrás**.\n\nSi tienes FARO, te interesa que suba el precio. Si promocionas Faro, te conviene mostrar buenos datos. Contrasta las cifras con fuentes independientes.",
+     "takeaway": "Si hay intereses en juego, contrasta los datos con especial cuidado.",
      "figure": {
       "kind": "table",
       "headers": [
@@ -42035,7 +42035,7 @@
       ],
       "rows": [
        [
-        "Influencer con FARO",
+        "Tú, si tienes FARO",
         "Que suba su precio"
        ],
        [
@@ -42058,7 +42058,7 @@
       "instruction": "Marca cada frase.",
       "rows": [
        {
-        "label": "Un influencer con FARO gana si otros compran.",
+        "label": "Si tienes FARO, te beneficia que suba el precio.",
         "options": [
          "Verdadero",
          "Falso"
@@ -42078,7 +42078,7 @@
       "prompt": "Revisa los argumentos a favor del vídeo."
      },
      "hint": "Repetir un dato muchas veces no lo convierte en primario.",
-     "explanation": "El influencer gana si sube lo que tiene. Que muchas webs repitan un dato no prueba nada si nadie lo ha mirado en su origen.",
+     "explanation": "Si tienes FARO, te beneficia que suba. Aunque muchas webs repitan el dato, debes comprobarlo en su fuente original.",
      "options": [
       {
        "text": "Verdadero"
@@ -42815,7 +42815,7 @@
       "prompt": "Faro tuvo 40.000 direcciones activas en 30 días."
      },
      "hint": "Una dirección no es lo mismo que una persona.",
-     "explanation": "Una persona puede tener varias direcciones. Y en el recuento del mes, cada dirección cuenta una sola vez.",
+     "explanation": "Puedes tener varias direcciones. En el recuento del mes, cada dirección cuenta una sola vez.",
      "options": [
       {
        "text": "Verdadero"
@@ -42828,8 +42828,8 @@
     },
     {
      "type": "learn",
-     "title": "Una persona, muchas direcciones",
-     "body": "Crear una dirección es gratis. Una persona puede usar cinco y un **bot** puede crear miles: eso infla la cifra.\n\nAl revés, una plataforma puede operar por miles de clientes desde una sola dirección. Eso la reduce.",
+     "title": "Puedes usar varias direcciones",
+     "body": "Crear una dirección es gratis. Puedes usar cinco y un **bot** puede crear miles. Eso infla la cifra.\n\nAl revés, una plataforma puede operar por miles de clientes desde una sola dirección. Eso la reduce.",
      "takeaway": "El número de direcciones es una pista, no un recuento de personas.",
      "terms": [
       {
@@ -42844,7 +42844,7 @@
         "title": "Inflan la cifra",
         "tone": "bad",
         "items": [
-         "Varias direcciones por persona",
+         "Usas varias direcciones",
          "Bots con miles de direcciones"
         ]
        },
@@ -42894,8 +42894,8 @@
       "title": "¿Infla o reduce?",
       "prompt": "Efecto en el recuento de direcciones."
      },
-     "hint": "Más direcciones que personas infla; menos, reduce.",
-     "explanation": "Varias direcciones por persona o bot inflan la cifra. Una plataforma que opera por miles de clientes la reduce.",
+     "hint": "Compara cuántas direcciones ves con cuántas personas las usan.",
+     "explanation": "Si usas varias direcciones, inflas la cifra. Los bots también la inflan. Una plataforma que opera por miles de clientes la reduce.",
      "options": [
       {
        "text": "Infla"
@@ -43081,7 +43081,7 @@
      "tolerance": 0.5,
      "calculator": true,
      "hint": "Divide los 4 millones entre las 20 direcciones.",
-     "explanation": "4.000.000 ÷ 20 = 200.000 transacciones cada una. Ninguna persona opera así: son programas."
+     "explanation": "4.000.000 ÷ 20 = 200.000 transacciones cada una. A ese ritmo, puedes sospechar que son programas."
     },
     {
      "type": "learn",
@@ -44213,7 +44213,7 @@
     {
      "type": "learn",
      "title": "Otros sesgos",
-     "body": "Hay más atajos que engañan: **autoridad** (creerlo porque lo dice alguien famoso), anclaje (juzgar por un precio anterior), miedo a quedarse fuera y coste hundido (no abandonar por lo ya invertido).",
+     "body": "Hay más atajos que engañan: **autoridad** (fiarte del prestigio de la fuente), anclaje (juzgar por un precio anterior), miedo a quedarse fuera y coste hundido (no abandonar por lo ya invertido).",
      "takeaway": "Ponerle nombre a un sesgo ayuda a evitarlo.",
      "figure": {
       "kind": "table",
@@ -44260,7 +44260,7 @@
       }
      ],
      "hint": "Fíjate en qué te impulsa a creer cada frase.",
-     "explanation": "Fiarse de un famoso es autoridad, juzgar por el precio anterior es anclaje y comprar porque otros compran es miedo a quedarse fuera."
+     "explanation": "Si te fías del prestigio, actúa el sesgo de autoridad. Si te guías por el precio anterior, es anclaje. Si compras para no perder la ocasión, es miedo a quedarte fuera."
     }
    ]
   },
@@ -44330,7 +44330,7 @@
         "label": "Número total de FARO",
         "options": [
          "Explorador de bloques",
-         "Vídeo de un influencer"
+         "Vídeo de opinión"
         ],
         "answer": 0
        },
@@ -44353,7 +44353,7 @@
        "text": "Explorador de bloques"
       },
       {
-       "text": "Vídeo de un influencer"
+       "text": "Vídeo de opinión"
       }
      ],
      "answer": 0
@@ -45401,7 +45401,7 @@
         "title": "Una llave",
         "tone": "bad",
         "items": [
-         "Una persona lo cambia todo"
+         "Una firma basta para todo"
         ]
        },
        {
@@ -45441,7 +45441,7 @@
       "title": "Ordena por riesgo",
       "prompt": "Cómo controlan sus cambios tres protocolos."
      },
-     "hint": "Cuantas más personas y más aviso, menos riesgo.",
+     "hint": "Cuantas más firmas y más tiempo de aviso, menor es tu riesgo.",
      "explanation": "Una sola llave es lo más arriesgado. La multifirma reparte el poder y la espera da tiempo a los usuarios para salir.",
      "items": [
       "Multifirma 3 de 5 con espera de 7 días",
@@ -47824,7 +47824,7 @@
     {
      "type": "learn",
      "title": "Una lotería de cálculos",
-     "body": "El minero junta operaciones en un bloque y **prueba números sin parar** hasta que la huella del bloque cumple un objetivo. No hay atajo.\n\nQuien acierta primero difunde el bloque, y los demás nodos comprueban en un instante que es válido.",
+     "body": "Al minar, juntas operaciones en un bloque y **pruebas números sin parar** hasta que la huella del bloque cumple un objetivo. No hay atajo.\n\nSi aciertas primero, difundes el bloque y los demás nodos comprueban en un instante que es válido.",
      "takeaway": "Crear un bloque cuesta mucho; comprobarlo, muy poco.",
      "terms": [
       {
@@ -47858,33 +47858,33 @@
     {
      "type": "choice",
      "title": "¿Qué paso falta?",
-     "body": "Cómo gana un minero un bloque.",
+     "body": "Imagina que minas un bloque de Bitcoin.",
      "activity": {
       "kind": "sequence",
       "instruction": "Elige el paso que falta.",
       "sequence": [
-       "Reúne operaciones de la mempool",
-       "Prueba miles de millones de números",
+       "Reúnes operaciones de la mempool",
+       "Pruebas miles de millones de números",
        "?",
        "Los nodos lo comprueban"
       ],
       "options": [
-       "Encuentra un resultado y lo difunde",
-       "Pide permiso a una fundación",
+       "Encuentras un resultado y lo difundes",
+       "Pides permiso a una fundación",
        "Los usuarios votan quién gana"
       ],
       "answer": 0,
       "title": "¿Qué paso falta?",
-      "prompt": "Cómo gana un minero un bloque."
+      "prompt": "Imagina que minas un bloque de Bitcoin."
      },
-     "hint": "Antes de que lo comprueben, alguien tiene que acertar.",
-     "explanation": "Cuando encuentra un número válido, el minero difunde el bloque y los nodos comprueban que cumple las reglas.",
+     "hint": "¿Qué debes encontrar antes de que los nodos lo comprueben?",
+     "explanation": "Cuando encuentras un número válido, difundes el bloque y los nodos comprueban que cumple las reglas.",
      "options": [
       {
-       "text": "Encuentra un resultado y lo difunde"
+       "text": "Encuentras un resultado y lo difundes"
       },
       {
-       "text": "Pide permiso a una fundación"
+       "text": "Pides permiso a una fundación"
       },
       {
        "text": "Los usuarios votan quién gana"
@@ -48829,7 +48829,7 @@
     {
      "type": "learn",
      "title": "Tocar los 21 millones",
-     "body": "Cada persona con un nodo decide qué programa usa. Si unos mineros crearan más bitcoins, **los nodos rechazarían esos bloques**.\n\nSubir el límite exigiría que casi toda la red aceptara la regla nueva. Quien no lo hiciera seguiría en la cadena original.",
+     "body": "Si tienes un nodo, decides qué programa usar. Si unos mineros crearan más bitcoins, **los nodos rechazarían esos bloques**.\n\nSubir el límite exigiría que casi toda la red aceptara la regla nueva. Quien no lo hiciera seguiría en la cadena original.",
      "takeaway": "Cambiar el límite exigiría el acuerdo de casi toda la red."
     },
     {
@@ -51325,7 +51325,7 @@
        "Fallo del puente",
        "Se para su único ordenador",
        "Bloques de 12 segundos",
-       "Alguien actualiza sus contratos"
+       "Cambios en los contratos"
       ],
       "answers": [
        0,
@@ -51348,7 +51348,7 @@
        "text": "Bloques de 12 segundos"
       },
       {
-       "text": "Alguien actualiza sus contratos"
+       "text": "Cambios en los contratos"
       }
      ],
      "answers": [
@@ -53764,9 +53764,9 @@
     },
     {
      "type": "learn",
-     "title": "Operaciones no son personas",
+     "title": "¿Qué cuenta la red?",
      "body": "Hasta octubre de 2026, los votos de los validadores contaban como operaciones y eran **gran parte del total**.\n\nCon Alpenglow, los votos salieron de los bloques. Las operaciones cayeron mucho, pero el uso real no bajó.",
-     "takeaway": "Una cifra de operaciones puede incluir cosas que no son uso de personas.",
+     "takeaway": "Antes de calcular cuánta gente usa la red, comprueba qué se cuenta como operación.",
      "figure": {
       "kind": "bars",
       "caption": "Ejemplo inventado",
@@ -61334,14 +61334,14 @@
     {
      "type": "learn",
      "title": "No es igual que Ethereum",
-     "body": "Las aplicaciones de Ethereum **no se pueden copiar tal cual**. Un reto: cada billete solo lo puede gastar una transacción.\n\nSi muchos quieren usar el mismo billete a la vez, solo uno lo consigue.",
+     "body": "Las aplicaciones de Ethereum **no se pueden copiar tal cual**. Un reto: cada billete solo lo puede gastar una transacción.\n\nSi envías dos operaciones que gastan el mismo billete, solo una puede completarse.",
      "takeaway": "El modelo de Cardano obliga a diseñar las aplicaciones de otra forma.",
      "figure": {
       "kind": "flow",
       "items": [
-       "Dos personas usan el mismo billete",
-       "La red acepta la primera",
-       "La otra falla y repite"
+       "Intentas usar un billete dos veces",
+       "La red acepta un envío",
+       "Repites el fallido con otro billete"
       ]
      }
     },
@@ -62309,7 +62309,7 @@
     {
      "type": "learn",
      "title": "Se parece a Ethereum",
-     "body": "La cadena de contratos de la red principal, la **C-Chain**, funciona como Ethereum: mismos contratos y direcciones que empiezan por 0x.\n\nMarcos tiene algo de razón. La diferencia está en la arquitectura y en el consenso.",
+     "body": "La cadena de contratos de la red principal, la **C-Chain**, funciona como Ethereum: mismos contratos y direcciones que empiezan por 0x.\n\nPara distinguir las dos redes, fíjate en la arquitectura y en el consenso.",
      "takeaway": "La C-Chain es compatible con Ethereum; la diferencia está en la arquitectura.",
      "figure": {
       "kind": "table",
@@ -64610,7 +64610,7 @@
       "title": "¿Más uso de AVAX?",
       "prompt": "Noticias inventadas."
      },
-     "hint": "¿Alguien paga más AVAX, en comisiones o en cuotas?",
+     "hint": "¿Ves más pagos en AVAX por comisiones o cuotas?",
      "explanation": "La app de la C-Chain paga comisiones y las L1 nuevas, cuotas. Doblar jugadores en una L1 con moneda propia apenas cambia nada.",
      "options": [
       {
@@ -65264,7 +65264,7 @@
       "prompt": "En una parachain inventada de pagos."
      },
      "hint": "Separa a quien propone, a quien comprueba y a quien usa la red.",
-     "explanation": "El collator propone bloques, el validador de la relay chain los comprueba y el usuario firma sus propios pagos.",
+     "explanation": "El collator propone bloques, el validador de la relay chain los comprueba y tú firmas tus propios pagos.",
      "options": [
       {
        "text": "Collator"
@@ -65434,13 +65434,13 @@
     {
      "type": "order",
      "title": "Ordena el recorrido de un pago",
-     "body": "Un pago dentro de una parachain de proyecto.",
+     "body": "Envías un pago dentro de una parachain de proyecto.",
      "activity": {
       "kind": "sort",
       "instruction": "Del primero al último.",
       "items": [
        "El validador comprueba el bloque",
-       "El usuario firma su pago",
+       "Firmas tu pago",
        "Un collator lo mete en un bloque"
       ],
       "answer": [
@@ -65449,13 +65449,13 @@
        0
       ],
       "title": "Ordena el recorrido de un pago",
-      "prompt": "Un pago dentro de una parachain de proyecto."
+      "prompt": "Envías un pago dentro de una parachain de proyecto."
      },
-     "hint": "Empieza por quien usa la red y termina por quien comprueba.",
-     "explanation": "El usuario firma, el collator mete el pago en un bloque y un validador de la relay chain lo comprueba.",
+     "hint": "Empieza por tu firma y termina con la comprobación del bloque.",
+     "explanation": "Firmas el pago, el collator lo mete en un bloque y un validador de la relay chain lo comprueba.",
      "items": [
       "El validador comprueba el bloque",
-      "El usuario firma su pago",
+      "Firmas tu pago",
       "Un collator lo mete en un bloque"
      ],
      "answer": [
@@ -66608,7 +66608,7 @@
     {
      "type": "learn",
      "title": "Grupos desde 1 DOT",
-     "body": "Nominar directamente exige un mínimo de DOT que cambia. Con poco, puedes entrar en un **grupo de nominación** desde 1 DOT.\n\nVarias personas juntan su DOT y un operador elige los validadores.",
+     "body": "Nominar directamente exige un mínimo de DOT que cambia. Con poco, puedes entrar en un **grupo de nominación** desde 1 DOT.\n\nJuntas tu DOT con el del resto del grupo y un operador elige los validadores.",
      "takeaway": "Con poco DOT, los grupos de nominación permiten participar desde 1 DOT.",
      "figure": {
       "kind": "donut",
@@ -66690,7 +66690,7 @@
     {
      "type": "learn",
      "title": "Elegir bien sigue importando",
-     "body": "Un mal validador ya no te quita DOT. Pero si no es elegido o falla, **no cobras recompensas**.\n\nLucía mira si ha estado activo, si tuvo recortes y cuánto DOT propio arriesga.",
+     "body": "Un mal validador ya no te quita DOT. Pero si no es elegido o falla, **no cobras recompensas**.\n\nComprueba si ha estado activo, si tuvo recortes y cuánto DOT propio arriesga.",
      "takeaway": "Un mal validador ya no te quita DOT, pero sí recompensas.",
      "figure": {
       "kind": "compare",
@@ -67393,7 +67393,7 @@
       "title": "¿Sube la demanda de DOT?",
       "prompt": "Clasifica cada noticia inventada."
      },
-     "hint": "¿La noticia hace que alguien compre o bloquee más DOT?",
+     "hint": "¿La noticia implica comprar o bloquear más DOT?",
      "explanation": "Comprar coretime y hacer staking usan o bloquean DOT. Usuarios que pagan con otra moneda apenas cambian la demanda de DOT.",
      "options": [
       {
@@ -70478,7 +70478,7 @@
     {
      "type": "choice",
      "title": "¿Pago o especulación?",
-     "body": "Lo que hacen tres personas con sus DOGE.",
+     "body": "Distingue para qué usas tus DOGE en cada caso.",
      "activity": {
       "kind": "classify",
       "instruction": "Elige el grupo de cada caso.",
@@ -70509,10 +70509,10 @@
        }
       ],
       "title": "¿Pago o especulación?",
-      "prompt": "Lo que hacen tres personas con sus DOGE."
+      "prompt": "Distingue para qué usas tus DOGE en cada caso."
      },
-     "hint": "¿Usa DOGE para pagar algo o para ganar con el cambio de precio?",
-     "explanation": "Pagar un café o una camiseta es usar DOGE como medio de pago. Comprar por un famoso es especular con el precio.",
+     "hint": "¿Usas DOGE para pagar algo o para ganar con el cambio de precio?",
+     "explanation": "Al pagar un café o una camiseta usas DOGE como medio de pago. Si compras esperando una subida tras una publicación viral, especulas con el precio.",
      "options": [
       {
        "text": "Pago"
@@ -71379,7 +71379,7 @@
        "Un bloque crea 10.000 DOGE",
        "El minero cobra la recompensa",
        "Vende una parte para pagar costes",
-       "Alguien tiene que comprarlos"
+       "Hacen falta compradores"
       ]
      }
     },
@@ -74835,7 +74835,7 @@
        "Cotiza a 0,985 $ todo un día",
        "Tether añade una red nueva",
        "5.000 millones reembolsados en 3 días",
-       "Un famoso posa con el logo"
+       "Ves el logo en un anuncio"
       ],
       "answers": [
        0,
@@ -74857,7 +74857,7 @@
        "text": "5.000 millones reembolsados en 3 días"
       },
       {
-       "text": "Un famoso posa con el logo"
+       "text": "Ves el logo en un anuncio"
       }
      ],
      "answers": [
@@ -75693,8 +75693,8 @@
      "figure": {
       "kind": "flow",
       "items": [
-       "La empresa verifica su cuenta",
-       "Envía dólares a Circle",
+       "Verificas la cuenta de tu empresa",
+       "Envías dólares a Circle",
        "Circle crea los USDC",
        "Al reembolsar, los destruye"
       ]
@@ -75735,9 +75735,9 @@
     },
     {
      "type": "learn",
-     "title": "Los demás, en plataformas",
+     "title": "Si no tienes Circle Mint",
      "body": "No tienes cuenta en Circle Mint. Para salir de tus 500 USDC, lo normal es **venderlos en una plataforma**, al precio de mercado.\n\nEl arbitraje de las empresas mantiene ese precio muy cerca de 1 $.",
-     "takeaway": "El usuario normal sale vendiendo en una plataforma.",
+     "takeaway": "Sin Circle Mint, normalmente vendes tus USDC en una plataforma.",
      "figure": {
       "kind": "compare",
       "columns": [
@@ -78100,7 +78100,7 @@
        "text": "Derecho a dividendos"
       },
       {
-       "text": "La posibilidad de venderlo a otra persona"
+       "text": "La posibilidad de venderlo"
       }
      ],
      "answers": [
@@ -78243,11 +78243,11 @@
     {
      "type": "numeric",
      "title": "Saldo de una dirección",
-     "body": "Una dirección recibe 2 unidades, envía 0,7, recibe 0,5 y envía 1,2. ¿Cuál es su saldo final?",
+     "body": "Recibes 2 unidades, envías 0,7, recibes 0,5 y envías 1,2. ¿Cuál es tu saldo final?",
      "answer": 0.6,
      "unit": "unidades",
      "tolerance": 0.001,
-     "explanation": "Recibe 2 + 0,5 = 2,5 y envía 0,7 + 1,2 = 1,9. El saldo es 2,5 − 1,9 = 0,6 unidades.",
+     "explanation": "Recibes 2 + 0,5 = 2,5 y envías 0,7 + 1,2 = 1,9. El saldo es 2,5 − 1,9 = 0,6 unidades.",
      "reviewLesson": 1762
     },
     {
@@ -78298,7 +78298,7 @@
     {
      "type": "choice",
      "title": "Un bloque alterado",
-     "body": "Alguien cambia una transacción del bloque 10 de una cadena de 20 bloques. ¿Qué ocurre?",
+     "body": "Imagina que cambias una transacción del bloque 10 en una cadena de 20 bloques. ¿Qué ocurre?",
      "options": [
       {
        "text": "La huella del bloque 10 cambia y el bloque 11 deja de apuntar a ella"
@@ -78462,7 +78462,7 @@
     {
      "type": "numeric",
      "title": "La luz de una máquina",
-     "body": "Una máquina de minar consume 2 kW durante 24 horas al día, 30 días. La luz cuesta 0,20 € por kWh. ¿Cuánto cuesta la electricidad del mes?",
+     "body": "Tu máquina de minar consume 2 kW durante 24 horas al día, 30 días. La luz cuesta 0,20 € por kWh. ¿Cuánto pagas de luz ese mes?",
      "answer": 288,
      "unit": "€",
      "tolerance": 0.5,
@@ -78472,7 +78472,7 @@
     {
      "type": "choice",
      "title": "Probabilidad de proponer",
-     "body": "En una red de prueba de participación, el validador A tiene el doble de garantía que el validador B. ¿Qué es lo esperable?",
+     "body": "Comparas dos validadores en una red de prueba de participación. El A tiene el doble de garantía que el B. ¿Qué resultado esperas?",
      "options": [
       {
        "text": "B propondrá más bloques que A"
@@ -78490,8 +78490,8 @@
     },
     {
      "type": "multi",
-     "title": "Consecuencias para un validador",
-     "body": "Marca las situaciones que llevan a un recorte de la garantía.",
+     "title": "Consecuencias para tu validador",
+     "body": "Marca las situaciones que llevan a un recorte de tu garantía.",
      "options": [
       {
        "text": "Firmar dos bloques distintos para el mismo turno"
@@ -78513,11 +78513,11 @@
     {
      "type": "numeric",
      "title": "Ingresos de un bloque",
-     "body": "En un ejemplo, la recompensa de un bloque es de 3,125 BTC y las comisiones suman 0,4 BTC. ¿Cuánto cobra quien crea el bloque?",
+     "body": "Creas un bloque con una recompensa de 3,125 BTC y 0,4 BTC en comisiones. ¿Cuánto cobras?",
      "answer": 3.525,
      "unit": "BTC",
      "tolerance": 0.0005,
-     "explanation": "Quien crea el bloque cobra la recompensa más las comisiones: 3,125 + 0,4 = 3,525 BTC.",
+     "explanation": "Cobras la recompensa más las comisiones. En total, 3,125 + 0,4 = 3,525 BTC.",
      "reviewLesson": 1776
     },
     {
@@ -78542,10 +78542,10 @@
     {
      "type": "multi",
      "title": "Lo que permite un ataque del 51 %",
-     "body": "Marca lo que podría hacer quien controla más de la mitad de la potencia de una red.",
+     "body": "Detectas que más de la mitad de la potencia de tu red está bajo un mismo control. Marca los riesgos reales.",
      "options": [
       {
-       "text": "Deshacer sus propios pagos recientes"
+       "text": "Revertir pagos recientes de la parte atacante"
       },
       {
        "text": "Mover monedas de otras direcciones sin sus claves"
@@ -78689,7 +78689,7 @@
        "right": "Custodia de una plataforma"
       }
      ],
-     "explanation": "Quiebras y bloqueos afectan a quien deja sus claves a una empresa. Perder la frase solo afecta a quien guarda sus propias claves.",
+     "explanation": "Si dejas tus claves en una plataforma, te afectan los bloqueos y las quiebras. Si las guardas tú, debes proteger tu frase.",
      "reviewLesson": 1784
     },
     {
@@ -78718,7 +78718,7 @@
       }
      ],
      "answer": 0,
-     "explanation": "La frase debe generarla el propio aparato la primera vez que lo enciendes. Una frase ya escrita la conoce otra persona, que podría vaciar el monedero.",
+     "explanation": "Tu aparato debe generar la frase al encenderlo por primera vez. Si la recibes ya escrita, podrían vaciarte el monedero.",
      "reviewLesson": 1786
     },
     {
@@ -79044,7 +79044,7 @@
     {
      "type": "numeric",
      "title": "Niveles de una pirámide",
-     "body": "En una pirámide, cada persona debe traer a 4 nuevas. En el nivel 1 hay 1 persona. ¿Cuántas personas hacen falta en el nivel 4?",
+     "body": "Analizas una pirámide con 1 persona en el nivel 1. En cada nivel se cuadruplica el número de participantes. ¿Cuántas personas necesitas en el nivel 4?",
      "answer": 64,
      "unit": "personas",
      "tolerance": 0.5,
@@ -79419,7 +79419,7 @@
       }
      ],
      "answer": 1,
-     "explanation": "Un desbloqueo grande para quien compró muy barato puede traer muchas ventas. No siempre baja el precio, pero es un riesgo que hay que conocer.",
+     "explanation": "Si ves que se desbloquean muchos tokens comprados a un precio muy bajo, ten en cuenta el riesgo de ventas masivas. El precio no siempre baja.",
      "reviewLesson": 1826
     },
     {
@@ -79749,7 +79749,7 @@
      "body": "Los usuarios de un servicio se duplican, pero el precio de su token baja. ¿Cuál puede ser la explicación?",
      "options": [
       {
-       "text": "Los usuarios pagan en euros y nadie necesita guardar el token"
+       "text": "Pagas en euros y no necesitas guardar el token"
       },
       {
        "text": "El precio de un token siempre sube con los usuarios"
@@ -79934,14 +79934,14 @@
       },
       {
        "left": "Actualizable por una sola llave",
-       "right": "Una persona puede cambiar las reglas al momento"
+       "right": "Basta una firma para cambiar las reglas al momento"
       },
       {
        "left": "Multifirma con días de espera",
-       "right": "Los usuarios tienen tiempo para reaccionar"
+       "right": "Tienes tiempo para reaccionar"
       }
      ],
-     "explanation": "Un contrato fijo no se puede arreglar; una sola llave concentra el poder; varias firmas con espera lo reparten y dan tiempo a los usuarios para salir.",
+     "explanation": "Un contrato fijo no se puede arreglar; una sola llave concentra el poder; varias firmas con espera lo reparten y te dan tiempo para salir.",
      "reviewLesson": 1855
     },
     {

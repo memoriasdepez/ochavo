@@ -43,7 +43,7 @@ export default {
      figure:{kind:'donut',caption:'Ejemplo inventado',labels:['Monedas nuevas','Comisiones'],values:[70,30],unit:' %',center:'Recompensas'}},
     {type:'choice',title:'¿De dónde sale cada pago?',body:'Pagos en la red inventada Brezo, con su moneda BRZ.',
      activity:{kind:'classify',instruction:'Elige la fuente de cada pago.',rows:[{label:'La red crea 2 BRZ por bloque',options:['Monedas nuevas','Comisiones'],answer:0},{label:'Pagas gas por usar una app',options:['Monedas nuevas','Comisiones'],answer:1},{label:'Pagas por enviar tokens',options:['Monedas nuevas','Comisiones'],answer:1}]},
-     hint:'¿Lo paga una persona o lo crean las reglas de la red?',explanation:'Las reglas de la red crean monedas nuevas. Lo que pagas al usar una app o enviar tokens son comisiones.'},
+     hint:'¿Lo pagas tú o lo crean las reglas de la red?',explanation:'Las reglas de la red crean monedas nuevas. Lo que pagas al usar una app o enviar tokens son comisiones.'},
     {type:'learn',title:'Se reparten por proporción',body:'Las recompensas se reparten **en proporción a lo que aporta cada uno**. Si un validador tiene el 2 % de todo el staking, recibe cerca del 2 % de las recompensas.\n\nRecibes tu parte de lo que cobra tu validador.',takeaway:'Cada uno recibe recompensas en proporción a lo que tiene en staking.',
      figure:{kind:'donut',caption:'Ejemplo inventado',labels:['Tu validador','Otros validadores'],values:[2,98],unit:' %',center:'Staking total'}},
     {type:'numeric',title:'¿Cuánto recibe el validador?',body:'La red Brezo reparte 1.000 BRZ de recompensas al día. Tu validador tiene el 2 % de todo el staking. ¿Cuántos BRZ recibe al día?',answer:20,unit:'BRZ',tolerance:0.01,calculator:true,

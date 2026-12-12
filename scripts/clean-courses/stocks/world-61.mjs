@@ -102,6 +102,9 @@ export default {track:'stocks',world:61,lessons:[
  ]}
 ],
  examCopy:{
+  1: {
+    "body": "Analizas una empresa que mantiene el beneficio y reduce el patrimonio con operaciones financiadas con deuda. Interpretas el aumento del ROE como una mejora operativa.\n\n¿Qué información revisarías para comprobar el problema?"
+  },
   4: {
     "body": "Divides el beneficio neto después de intereses entre el capital financiado con deuda y patrimonio. Comparas ese porcentaje con el ROIC operativo después de impuestos.\n\n¿Qué revisarías antes de compararlos?"
   }

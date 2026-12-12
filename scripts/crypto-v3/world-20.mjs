@@ -210,7 +210,7 @@ export default {
     {type:'learn',title:'Más barato, con dependencias',body:'Publicar en Ethereum no hace a una capa 2 igual de segura. Muchas tienen **un único ordenador que ordena las operaciones**, contratos actualizables y puentes.\n\nLo prudente es empezar con poco.',takeaway:'Una capa 2 añade sus propios riesgos.',
      figure:{kind:'compare',columns:[{title:'Capa 2',tone:'neutral',items:['Comisiones de céntimos','Depende de sus contratos']},{title:'Red principal',tone:'neutral',items:['Comisiones más altas','Seguridad de Ethereum']}]}},
     {type:'choice',title:'¿Qué riesgos añade una capa 2?',body:'Prepara tu lista de riesgos.',
-     activity:{kind:'grid',instruction:'Marca todos los riesgos.',options:['Fallo del puente','Se para su único ordenador','Bloques de 12 segundos','Alguien actualiza sus contratos'],answers:[0,1,3]},
+     activity:{kind:'grid',instruction:'Marca todos los riesgos.',options:['Fallo del puente','Se para su único ordenador','Bloques de 12 segundos','Cambios en los contratos'],answers:[0,1,3]},
      hint:'Busca piezas que la red principal no tiene.',explanation:'Puentes, un único ordenador y contratos actualizables son riesgos propios. Los bloques de 12 s son de Ethereum.'},
     {type:'learn',title:'Qué significa para ETH',body:'Muchas capas 2 usan ETH para pagar el gas. Pero sus operaciones **queman menos tarifa base** que si se hicieran en la red principal.\n\nSi la actividad se va a las capas 2, la quema puede bajar.',takeaway:'Más capas 2 puede significar menos quema.',
      figure:{kind:'donut',caption:'Ejemplo inventado',labels:['Capas 2','Red principal'],values:[85,15],unit:' %',center:'Operaciones'}},

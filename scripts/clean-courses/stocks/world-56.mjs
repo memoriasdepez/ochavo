@@ -4,11 +4,11 @@ export default {track:'stocks',world:56,lessons:[
   {"type":"learn","title":"Compite lo que el cliente elige","body":"Un competidor real es cualquier opción que el cliente puede elegir en lugar de tu producto. No basta con mirar el sector.\n\nPara ir al trabajo, **el tren compite con el coche**, aunque no los fabrique la misma industria.","takeaway":"La competencia se ve desde la decisión del cliente."},
   {"type":"match","title":"Une cada caso con su tipo","body":"Necesitas desplazarte. Compara tus alternativas.","pairs":[{"left":"Dos marcas venden coches parecidos","right":"Competidores directos"},{"left":"Tren y coche cubren el mismo trayecto","right":"Alternativas para la misma necesidad"},{"left":"Decides no viajar","right":"No consumir también compite"}],"explanation":"La competencia incluye rivales del sector, otras soluciones y la opción de no comprar.","hint":"Pregúntate qué otras opciones tienes."},
   {"type":"learn","title":"Depende del uso concreto","body":"El tren compite con el coche para ir a una oficina junto a una estación. Para llevar carga a un pueblo sin estación, quizá no.\n\n**Fija primero la ocasión concreta** y luego busca alternativas.","takeaway":"Una alternativa compite si resuelve ese uso."},
-  {"type":"choice","title":"¿Compite en este uso?","body":"El cliente va solo cada día a una oficina junto a una estación.","explanation":"Tren y coche sirven para ese trayecto; un camión que el cliente no puede usar no es una alternativa real.","hint":"Pregúntate si el cliente podría usarlo para ese trayecto.","activity":{"kind":"classify","rows":[{"label":"Tren con parada junto a la oficina","options":["Sí compite","No compite"],"answer":0},{"label":"Coche de otra marca","options":["Sí compite","No compite"],"answer":0},{"label":"Camión que no sabe conducir","options":["Sí compite","No compite"],"answer":1}],"instruction":"Toca una tarjeta y luego su grupo."}},
+  {"type":"choice","title":"¿Compite en este uso?","body":"Vas a diario a una oficina junto a una estación.","explanation":"Puedes viajar en tren o en coche. Un camión que no sabes conducir queda fuera de tus alternativas.","hint":"¿Podrías usarlo para ese trayecto?","activity":{"kind":"classify","rows":[{"label":"Tren con parada junto a la oficina","options":["Sí compite","No compite"],"answer":0},{"label":"Coche de otra marca","options":["Sí compite","No compite"],"answer":0},{"label":"Camión que no sabes conducir","options":["Sí compite","No compite"],"answer":1}],"instruction":"Toca una tarjeta y luego su grupo."}},
   {"type":"learn","title":"Busca pruebas, no listas","body":"No te limites a enumerar empresas del sector. Busca pruebas de que los clientes comparan opciones: **cambios de proveedor, precios o motivos de compra**.\n\nAsí sabrás quién puede quitarle ventas.","takeaway":"Mira cómo podrían llevarse ventas."},
   {"type":"choice","title":"¿Verdadero o falso?","body":"Estudias la competencia de una empresa de coches.","explanation":"El cliente usa ambos para el mismo desplazamiento: la categoría de producto no basta.","hint":"Piensa en la necesidad, no en el sector.","activity":{"kind":"truth","rows":[{"label":"Hay que ignorar el tren porque no fabrica coches.","options":["Verdadero","Falso"],"answer":1},{"label":"El tren puede quitarle clientes al coche.","options":["Verdadero","Falso"],"answer":0}],"instruction":"Verdadero o falso."}},
   {"type":"learn","title":"Rivales fuera del sector","body":"Una empresa de videollamadas compite con otras aplicaciones, pero también con **reunirse en persona o viajar**.\n\nAmpliar la mirada descubre rivales que no aparecen en una lista del sector.","takeaway":"Los rivales pueden venir de otro sector."},
-  {"type":"choice","title":"¿Con qué compiten las videollamadas?","body":"Una empresa vende un servicio de videollamadas para reuniones de trabajo.","options":[{"text":"Solo otras aplicaciones iguales"},{"text":"Solo las operadoras de teléfono"},{"text":"Apps, reuniones en persona y viajes"}],"answer":2,"explanation":"El cliente quiere reunirse: puede hacerlo con otra aplicación, en persona o viajando.","hint":"Piensa en todas las formas de reunirse."}
+  {"type":"choice","title":"¿Con qué compiten las videollamadas?","body":"Una empresa vende un servicio de videollamadas para reuniones de trabajo.","options":[{"text":"Solo otras aplicaciones iguales"},{"text":"Solo las operadoras de teléfono"},{"text":"Apps, reuniones en persona y viajes"}],"answer":2,"explanation":"Si quieres reunirte, puedes usar otra aplicación, quedar en persona o viajar.","hint":"Piensa en todas las formas de reunirse."}
  ]},
  {id:561,title:"Qué alternativas tiene el cliente",steps:[
   {"type":"learn","title":"No siempre es otra marca","body":"El cliente tiene más salidas que comprar a un rival: puede **hacerlo por su cuenta**, usar otro tipo de producto o no comprar nada.\n\nTodas esas opciones presionan a la empresa, no solo las marcas conocidas.","takeaway":"El cliente puede resolverlo solo o no comprar."},
@@ -32,7 +32,7 @@ export default {track:'stocks',world:56,lessons:[
  ]},
  {id:563,title:"Marcas y diferenciación del producto",steps:[
   {"type":"learn","title":"Pagar más por una marca","body":"Una marca o una diferencia útil puede hacer que el cliente pague más. Esa diferencia de precio es la **prima de precio**.\n\nPero mantener la marca cuesta: publicidad, diseño o servicio.","takeaway":"La marca vale si la prima supera su coste."},
-  {"type":"choice","title":"¿Qué es cada cosa?","body":"Una marca de zapatillas cobra más que sus rivales.","explanation":"Lo que el cliente paga de más es la prima; publicidad y diseño son lo que cuesta mantener la diferencia.","hint":"Separa lo que ingresa la marca de lo que gasta.","activity":{"kind":"classify","rows":[{"label":"El cliente paga 10 € más por la marca","options":["Prima de precio","Coste de diferenciar"],"answer":0},{"label":"Gasto extra en publicidad","options":["Prima de precio","Coste de diferenciar"],"answer":1},{"label":"Diseño propio de cada modelo","options":["Prima de precio","Coste de diferenciar"],"answer":1}],"instruction":"Toca una tarjeta y luego su grupo."}},
+  {"type":"choice","title":"¿Qué es cada cosa?","body":"Una marca de zapatillas cobra más que sus rivales.","explanation":"Lo que el cliente paga de más es la prima; publicidad y diseño son lo que cuesta mantener la diferencia.","hint":"Separa lo que ingresa la marca de lo que gasta.","activity":{"kind":"classify","rows":[{"label":"Pagas 10 € más por la marca","options":["Prima de precio","Coste de diferenciar"],"answer":0},{"label":"Gasto extra en publicidad","options":["Prima de precio","Coste de diferenciar"],"answer":1},{"label":"Diseño propio de cada modelo","options":["Prima de precio","Coste de diferenciar"],"answer":1}],"instruction":"Toca una tarjeta y luego su grupo."}},
   {"type":"learn","title":"Conocida no es preferida","body":"Que todo el mundo conozca una marca no significa que la prefiera ni que pague más por ella.\n\nSi los clientes **cambian de marca al acabar una oferta**, la fama no se traduce en fidelidad.","takeaway":"La notoriedad no prueba fidelidad."},
   {"type":"choice","title":"¿Qué conclusiones son correctas?","body":"Una marca es famosa, pero sus clientes se van cuando acaba la oferta.","explanation":"Si los clientes se van al acabar la oferta, la marca no les retiene. Hay que medir la repetición de compra.","hint":"Fíjate en lo que hacen los clientes, no en la fama.","activity":{"kind":"all","options":["Una marca conocida siempre puede cobrar más","La fama sola no prueba fidelidad","Hay que mirar repetición de compra y precio aceptado"],"answers":[1,2],"instruction":"Marca todas las correctas."}},
   {"type":"learn","title":"Cuando la prima no compensa","body":"Una marca cobra 3 € más por producto. Para mantener esa diferencia gasta 4 € extra por unidad en publicidad y diseño.\n\n**Pierde 1 € por unidad** respecto a no diferenciarse.","takeaway":"Compara la prima con lo que cuesta."},
@@ -100,4 +100,24 @@ export default {track:'stocks',world:56,lessons:[
   {"type":"learn","title":"Concluye solo lo que sabes","body":"Define antes qué datos esperas ver y compáralos después con la realidad.\n\nPuedes reconocer una ventaja **sin saber cuánto durará**: esa pregunta sigue abierta. Si los datos no encajan, revisa tu idea.","takeaway":"No conviertas en certeza lo que no sabes."},
   {"type":"order","title":"Ordena el análisis","body":"Pon arriba el primer paso.","items":["Comparar los datos con lo esperado","Explicar por qué debería existir la ventaja","Decidir qué datos lo probarían","Revisar la idea si no encaja"],"answer":[1,2,0,3],"explanation":"Primero la explicación, luego qué datos la probarían, después la comparación y, si no encaja, la revisión.","hint":"Empieza por la idea que quieres comprobar."}
  ]}
-]};
+],
+ examCopy:{
+  1: {
+    "body": "Puedes resolver una tarea con una herramienta gratuita dedicándole más tiempo, pagar un programa o posponer la tarea.\n\n¿Qué información revisarías para comprobar el problema?",
+    "options": [
+      {
+        "text": "Solo el precio del programa"
+      },
+      {
+        "text": "Solo el número de interesados"
+      },
+      {
+        "text": "Tus opciones reales y el coste de cada una."
+      }
+    ]
+  },
+  9: {
+    "body": "Lees que la empresa destaca por la fidelidad de su clientela. Aceptas la afirmación como prueba, aunque no hay datos de retención, repetición ni costes.\n\n¿Qué conclusión puedes defender con estos datos?"
+  }
+ }
+};

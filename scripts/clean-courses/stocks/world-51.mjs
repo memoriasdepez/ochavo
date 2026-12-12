@@ -97,16 +97,16 @@ export default {track:'stocks',world:51,lessons:[
   {"type":"choice","title":"¿Verdadero o falso?","body":"Una cartera mezcla bancos, aseguradoras y una empresa de crédito del mismo país.","hint":"Piensa de qué depende que sus clientes paguen.","explanation":"Las tres dependen de la misma economía. Tres etiquetas no hacen tres riesgos distintos.","activity":{"kind":"truth","rows":[{"label":"Puede caer entera si esa economía se debilita.","options":["Verdadero","Falso"],"answer":0},{"label":"Al ser tres sectores, sus riesgos son independientes.","options":["Verdadero","Falso"],"answer":1}],"instruction":"Marca cada frase."}},
   {"type":"learn","title":"Busca conexiones entre grupos","body":"Después de agrupar por sector, busca conexiones entre grupos.\n\nEmpresas de sectores distintos pueden compartir clientes, materias primas o financiación. Esa relación explica por qué podrían caer juntas.","takeaway":"Clientes, materias o financiación comunes las conectan."},
   {"type":"order","title":"Ordena el análisis","body":"Revisas si tu cartera está concentrada.","items":["Busca conexiones entre grupos","Anota el valor actual de cada posición","Agrupa las posiciones por sector"],"answer":[1,2,0],"hint":"Sin valores no puedes agrupar ni comparar.","explanation":"Primero los valores, después los grupos y, al final, las conexiones entre grupos."},
-  {"type":"learn","title":"Explica tu conclusión","body":"Presenta cada concentración como porcentaje de la cartera e indica qué has agrupado y por qué.\n\nAsí otra persona puede comprobar tu razonamiento, en vez de fiarse de una etiqueta como «bien diversificada».","takeaway":"Da el porcentaje y explica cómo agrupaste."},
+  {"type":"learn","title":"Explica tu conclusión","body":"Presenta cada concentración como porcentaje de la cartera e indica qué has agrupado y por qué.\n\nAsí puedes comprobar tu razonamiento, en vez de fiarse de una etiqueta como «bien diversificada».","takeaway":"Da el porcentaje y explica cómo agrupaste."},
   {"type":"choice","title":"¿A qué pregunta respondes?","body":"Has anotado esta respuesta sobre tu cartera.","hint":"La respuesta da un porcentaje y una causa común.","explanation":"Responde cuánto depende del crédito y explica qué posiciones sumó y por qué.","activity":{"kind":"reverse","response":"«Un 60 %: sumé dos bancos y una aseguradora, porque dependen del crédito.»","options":["¿Cuánto de tu cartera depende del crédito?","¿Cuántas empresas tienes en cartera?"],"answer":0,"instruction":"Elige la pregunta."}}
  ]}
 ],
  examCopy:{
+  2: {
+    "body": "Cambias una posición concentrada por acciones de dos empresas que venden al mismo gran cliente. Crees que ya has separado las causas de pérdida.\n\n¿Qué conclusión puedes defender con estos datos?"
+  },
   6: {
     "body": "Repartes tu inversión entre empresas y una posición pequeña pierde todo su valor. ¿Qué parte del daño depende solo de esa empresa y qué podría extenderse a tu cartera?"
-  },
-  8: {
-    "body": "Compras dos fondos que mantienen casi las mismas empresas en proporciones similares.\n\nMarca las dos respuestas que describen tu cartera o te ayudan a analizarla."
   },
   7: {
     "body": "Durante una caída general del crédito y la demanda, retroceden posiciones de numerosos sectores. Esperabas que diversificar evitara cualquier pérdida conjunta.\n\n¿Qué información revisarías para comprobar el problema?",
@@ -121,6 +121,9 @@ export default {track:'stocks',world:51,lessons:[
         "text": "Solo la diversidad de nombres"
       }
     ]
+  },
+  8: {
+    "body": "Compras dos fondos que mantienen casi las mismas empresas en proporciones similares.\n\nMarca las dos respuestas que describen tu cartera o te ayudan a analizarla."
   }
  }
 };

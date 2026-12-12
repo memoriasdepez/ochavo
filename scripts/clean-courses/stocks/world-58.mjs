@@ -43,7 +43,7 @@ export default {track:'stocks',world:58,lessons:[
  {id:584,title:"Inmuebles, equipos y otros activos materiales",steps:[
   {"type":"learn","title":"Edificios y máquinas","body":"Edificios, máquinas y vehículos que se usan varios años son **activos materiales**.\n\nSu valor contable es lo que costaron menos la amortización acumulada. No es lo que pagaría hoy un comprador.","takeaway":"Valor contable = coste − amortización acumulada."},
   {"type":"numeric","title":"¿Qué valor contable tiene?","body":"Un equipo costó 100 € y acumula 30 € de amortización.","answer":70,"unit":"€","tolerance":0.02,"explanation":"100 − 30 = 70 €. Es su valor en libros, no su precio de venta.","hint":"Resta la amortización acumulada al coste.","calculation":{"operation":"sub","operands":[100,30]}},
-  {"type":"learn","title":"Libros frente a mercado","body":"Una máquina costó 120 € y acumula 40 € de amortización: vale **80 € en libros**. Un comprador ofrece 70 €.\n\nSon cifras que responden a preguntas distintas.","takeaway":"El valor contable no es una oferta.","figure":{"kind":"table","headers":["Dato","Importe"],"rows":[["Coste original","120 €"],["Amortización acumulada","40 €"],["Oferta de un comprador","70 €"]],"caption":"Ejemplo inventado"}},
+  {"type":"learn","title":"Libros frente a mercado","body":"Una máquina costó 120 € y acumula 40 € de amortización: vale **80 € en libros**. Recibes una oferta de 70 €.\n\nSon cifras que responden a preguntas distintas.","takeaway":"El valor contable no es una oferta.","figure":{"kind":"table","headers":["Dato","Importe"],"rows":[["Coste original","120 €"],["Amortización acumulada","40 €"],["Oferta de un comprador","70 €"]],"caption":"Ejemplo inventado"}},
   {"type":"match","title":"Une cada cifra con su nombre","body":"Una máquina de una fábrica.","pairs":[{"left":"Coste menos amortización","right":"Valor contable"},{"left":"Lo que ofrece un comprador","right":"Valor de mercado"},{"left":"Precio de una nueva igual","right":"Coste de sustitución"}],"explanation":"El valor contable sale de las cuentas; el de mercado, de un comprador; el de sustitución, de comprar otra.","hint":"Pregúntate de dónde sale cada cifra."},
   {"type":"learn","title":"Viejo pero útil","body":"Una máquina casi amortizada vale poco en libros, pero puede ser **esencial para producir**.\n\nY quizá haya que sustituirla pronto, con un gasto grande que el balance no muestra.","takeaway":"Poco valor en libros no es poca utilidad."},
   {"type":"choice","title":"¿Qué conclusiones son correctas?","body":"Una fábrica tiene equipos antiguos con poco valor contable, pero esenciales.","explanation":"Un equipo casi amortizado puede seguir siendo clave y necesitar pronto una inversión para reponerlo.","hint":"Separa valor contable de utilidad.","activity":{"kind":"all","options":["Ya no necesitan mantenimiento ni reposición","Su valor en libros no mide su utilidad","Hay que mirar su estado y cuándo sustituirlos"],"answers":[1,2],"instruction":"Marca todas las correctas."}},
@@ -100,4 +100,10 @@ export default {track:'stocks',world:58,lessons:[
   {"type":"learn","title":"Cómo cubrir el hueco","body":"Para pagar, la empresa puede usar caja, **cobrar a clientes** o conseguir financiación. Cada vía tiene plazos y riesgos distintos que hay que comprobar antes de confiar en ella.","takeaway":"Caja, cobros o financiación: comprueba cada vía."},
   {"type":"choice","title":"¿Qué datos reúnes?","body":"Una empresa tiene muchos activos, pero poca caja y muchos pagos próximos.","options":[{"text":"Solo el valor total de sus activos"},{"text":"Solo su patrimonio neto"},{"text":"Qué se convierte en dinero y cuándo vencen pagos"}],"answer":2,"explanation":"La clave es cruzar cuándo entra el dinero con cuándo hay que pagar.","hint":"Cruza fechas de cobro y fechas de pago."}
  ]}
-]};
+],
+ examCopy:{
+  4: {
+    "body": "Analizas una fábrica con equipos casi depreciados y caros de sustituir. Estimas sus necesidades futuras solo por el importe neto contable.\n\n¿Qué información revisarías para comprobar el problema?"
+  }
+ }
+};

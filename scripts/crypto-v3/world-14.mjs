@@ -41,17 +41,17 @@ export default {
    takeaway:'En muchos DEX no cambias con otra persona, sino contra un fondo compartido.',
    hook:'Cambias tus USDC a las tres de la madrugada y recibes NUBE al instante. ¿De dónde salen?',
    steps:[
-    {type:'learn',title:'El libro de órdenes',body:'En una plataforma centralizada, cada persona deja una orden: «compro a 9,9» o «vendo a 10,1». Esas órdenes forman el **libro de órdenes**.\n\nPara cambiar, alguien tiene que aceptar tu precio. Si no, tu orden espera.',takeaway:'En un libro de órdenes, cada cambio necesita a alguien al otro lado.',
+    {type:'learn',title:'El libro de órdenes',body:'En una plataforma centralizada, dejas una orden: «compro a 9,9» o «vendo a 10,1». Esas órdenes forman el **libro de órdenes**.\n\nPara cambiar, alguien tiene que aceptar tu precio. Si no, tu orden espera.',takeaway:'En un libro de órdenes, cada cambio necesita a alguien al otro lado.',
      terms:[{word:'Libro de órdenes',meaning:'Lista de ofertas de compra y de venta, con precio y cantidad, que la plataforma va casando.'}],
      figure:{kind:'orderbook',caption:'Ejemplo inventado',unit:'USDC',asks:[[10.1,40],[10.2,25],[10.4,60]],bids:[[9.9,30],[9.8,50],[9.6,20]]}},
     {type:'choice',title:'¿Qué frase no es de un libro de órdenes?',body:'Tres frases sobre cómo se casan los cambios.',
      activity:{kind:'intruder',instruction:'Toca la que no encaja.',options:['Cada orden tiene precio y cantidad','Tu orden espera si nadie acepta','Una reserva pone el precio sola'],answer:2},
-     hint:'Busca la frase sin ninguna persona al otro lado.',explanation:'Una reserva que pone el precio sola es un fondo de liquidez. En el libro siempre hay una persona al otro lado.'},
+     hint:'Busca el caso en que no necesitas una oferta contraria.',explanation:'Una reserva que pone el precio sola es un fondo de liquidez. En el libro necesitas una orden que encaje con la tuya.'},
     {type:'learn',title:'Un fondo compartido',body:'La mayoría de DEX usan un **fondo de liquidez**: un contrato que guarda dos tokens, como NUBE y USDC.\n\nMetes USDC y sacas NUBE. No hace falta nadie al otro lado: el fondo siempre está ahí, también de madrugada.',takeaway:'Un fondo de liquidez guarda dos tokens y siempre está disponible para cambiar.',
      terms:[{word:'Fondo de liquidez',meaning:'Contrato que guarda dos tokens para que cualquiera pueda cambiar uno por otro al instante. En inglés, liquidity pool.'}],
      figure:{kind:'donut',caption:'Ejemplo inventado',labels:['NUBE','USDC'],values:[1000,1000],unit:' $',center:'2.000 $'}},
     {type:'match',title:'Une cada sistema con cómo funciona',body:'Dos formas de casar un cambio.',pairs:[{left:'Libro de órdenes',right:'Esperas a que acepten tu precio'},{left:'Fondo de liquidez',right:'Cambias al instante con una reserva'}],
-     hint:'Uno necesita a otra persona; el otro, no.',explanation:'El libro de órdenes necesita a alguien que acepte tu precio. El fondo es una reserva siempre disponible.'},
+     hint:'¿Necesitas que acepten tu oferta?',explanation:'El libro de órdenes necesita a alguien que acepte tu precio. El fondo es una reserva siempre disponible.'},
     {type:'learn',title:'Quién llena el fondo',body:'Al depositar NUBE y USDC a la vez en el fondo, te conviertes en **proveedor de liquidez**.\n\nA cambio, recibes parte de las comisiones de los intercambios. Si pagas un 0,3 % por cambiar tokens, esa comisión acaba en el fondo.',takeaway:'Los proveedores llenan el fondo y cobran las comisiones de los cambios.',
      terms:[{word:'Proveedor de liquidez',meaning:'Persona que deposita dos tokens en un fondo para que otros puedan cambiar, a cambio de una parte de las comisiones.'}],
      figure:{kind:'flow',items:['Depositas NUBE y USDC','Un cambio genera un 0,3 %','La comisión queda en el fondo','Cobras tu parte al retirar']}},
@@ -59,7 +59,7 @@ export default {
      activity:{kind:'diagram',instruction:'Elige el papel de cada uno.',rows:[{label:'Metes USDC y sacas NUBE',options:['Cambia','Proveedor','Fondo'],answer:0},{label:'Depositas los dos tokens',options:['Cambia','Proveedor','Fondo'],answer:1},{label:'El contrato que los guarda',options:['Cambia','Proveedor','Fondo'],answer:2}]},
      hint:'¿Mete un token, mete los dos o los guarda?',explanation:'Si intercambias, das un token y recibes otro. Si aportas liquidez, depositas los dos. El fondo es el contrato que los guarda.'},
     {type:'learn',title:'Siempre hay precio, no siempre bueno',body:'Un fondo siempre te deja cambiar. Pero **el precio depende de cuánto hay dentro**.\n\nSi el fondo tiene poco dinero, un cambio grande lo desequilibra y pagas mucho más. Lo verás con números.',takeaway:'El fondo siempre da precio, pero con poco dinero dentro el precio empeora rápido.',
-     figure:{kind:'compare',columns:[{title:'Libro de órdenes',tone:'neutral',items:['Fijas precio y esperas','Necesita a otra persona']},{title:'Fondo de liquidez',tone:'neutral',items:['Cambias al instante','Un programa pone el precio']}]}},
+     figure:{kind:'compare',columns:[{title:'Libro de órdenes',tone:'neutral',items:['Fijas precio y esperas','Necesitas una oferta contraria']},{title:'Fondo de liquidez',tone:'neutral',items:['Cambias al instante','Un programa pone el precio']}]}},
     {type:'choice',title:'¿Libro o fondo?',body:'Clasifica cada ventaja.',
      activity:{kind:'classify',instruction:'Elige el sistema de cada una.',rows:[{label:'Cambias sin nadie conectado',options:['Fondo','Libro'],answer:0},{label:'Fijas un precio exacto y esperas',options:['Fondo','Libro'],answer:1},{label:'Un programa calcula el precio',options:['Fondo','Libro'],answer:0}]},
      hint:'¿Cuál necesita a alguien que acepte tu oferta?',explanation:'El fondo deja cambiar sin nadie conectado porque un programa pone el precio. Fijar precio y esperar es del libro.'}
@@ -84,7 +84,7 @@ export default {
     {type:'learn',title:'Cada compra encarece el token',body:'Tras tu compra de 250 USDC, el fondo tiene 80 NUBE y 1.250 USDC. El precio pasa a 1.250 ÷ 80 = 15,625 USDC.\n\nEs la regla del fondo: **comprar un token lo encarece y venderlo lo abarata**.',takeaway:'Comprar en el fondo sube el precio; vender lo baja.',
      figure:{kind:'bar',caption:'Ejemplo inventado',labels:['Antes de comprar','Después de comprar'],values:[10,15.625],unit:'USDC'}},
     {type:'choice',title:'¿Sube o baja el precio de NUBE?',body:'Tras cada operación en el fondo.',
-     activity:{kind:'truth',instruction:'Elige en cada caso.',rows:[{label:'Alguien saca NUBE del fondo',options:['Sube','Baja'],answer:0},{label:'Alguien vende NUBE al fondo',options:['Sube','Baja'],answer:1}]},
+     activity:{kind:'truth',instruction:'Elige en cada caso.',rows:[{label:'Sacas NUBE del fondo',options:['Sube','Baja'],answer:0},{label:'Vendes NUBE al fondo',options:['Sube','Baja'],answer:1}]},
      hint:'¿Queda más o menos NUBE dentro del fondo?',explanation:'Si sale NUBE, queda menos y su precio sube. Si entra NUBE, hay más y su precio baja.'},
     {type:'learn',title:'Vender funciona al revés',body:'Vendes 25 NUBE al fondo inicial. Ahora hay 125 NUBE, así que los USDC bajan a 100.000 ÷ 125 = 800.\n\nAntes había 1.000: **cobras 200 USDC**, solo 8 por NUBE.',takeaway:'Al vender, metes el token, calculas los USDC que deben quedar y cobras la diferencia.',
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Dato','Antes','Después'],rows:[['NUBE','100','125'],['USDC','1.000','800'],['Precio','10 USDC','6,4 USDC']]}},
@@ -230,10 +230,10 @@ export default {
      activity:{kind:'grid',instruction:'Marca las tres.',options:['Su fondo tiene 1.500 $','Su dirección no es la oficial','Usa el logotipo de USDC','Nadie ha logrado venderlo'],answers:[0,1,3]},
      hint:'Un logotipo se copia sin esfuerzo.',explanation:'Fondo diminuto, dirección distinta y ninguna venta son señales de copia. El logotipo no demuestra nada.'},
     {type:'learn',title:'Si ya has comprado la copia',body:'Si compraras la copia, **no podrías recuperar el dinero**: el cambio está firmado.\n\nLo que sí debes hacer: ignorar webs que prometen «recuperarlo», que suelen ser otra estafa, y revocar aprobaciones sospechosas.',takeaway:'Lo perdido no suele volver; evita la segunda estafa y revoca aprobaciones.',
-     figure:{kind:'timeline',caption:'Ejemplo inventado',events:[{when:'Día 1',label:'Crean un «NUBE» falso'},{when:'Día 2',label:'Lo anuncian en redes'},{when:'Día 3',label:'Varias personas compran'},{when:'Día 4',label:'El creador vacía el fondo',highlight:true}]}},
+     figure:{kind:'timeline',caption:'Ejemplo inventado',events:[{when:'Día 1',label:'Aparece un «NUBE» falso'},{when:'Día 2',label:'Ves el anuncio en redes'},{when:'Día 3',label:'Compras el token falso'},{when:'Día 4',label:'El creador vacía el fondo',highlight:true}]}},
     {type:'choice',title:'¿Qué debes hacer?',body:'Compraste una copia. Te llega: «Recuperamos tus fondos; conecta tu monedero aquí».',
      activity:{kind:'clues',instruction:'Elige. Puedes abrir pistas.',clues:['Un cambio firmado no se puede deshacer.','Esos mensajes suelen pedir nuevas aprobaciones.'],options:['Conectar tu monedero ahí','Ignorarlo y revocar aprobaciones','Comprar más copia'],answer:1},
-     hint:'¿Alguien puede deshacer el cambio de ayer?',explanation:'Nadie puede deshacer el cambio: el enlace es casi seguro otra estafa. Lo prudente es ignorarlo y revocar aprobaciones.'}
+     hint:'¿Puedes deshacer el cambio que firmaste ayer?',explanation:'Nadie puede deshacer el cambio: el enlace es casi seguro otra estafa. Lo prudente es ignorarlo y revocar aprobaciones.'}
    ]
   },
   {

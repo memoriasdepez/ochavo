@@ -100,4 +100,17 @@ export default {track:'etfs',world:100,lessons:[
   {"type":"learn","title":"El más barato no basta","body":"Cuál sale más barato depende de cómo lo uses: importe, frecuencia y bróker. Además, un coste menor no compensa una exposición o un riesgo que no encajan contigo.","takeaway":"Barato no es suficiente."},
   {"type":"match","title":"Une cada decisión con su valoración","body":"El fondo A tiene menor TER; el B, menor coste de operar para ti.","pairs":[{"left":"Comparar el coste total en tu caso","right":"Correcto"},{"left":"Elegir A solo por su TER","right":"Incompleto"}],"explanation":"Con costes repartidos de forma distinta, solo el total en tu caso dice cuál es más barato.","hint":"El TER es solo una de las partidas."}
  ]}
-]};
+],
+ examCopy:{
+  5: {
+    "options": [
+      {
+        "text": "Solo tienes costes cuando operas en tu cuenta."
+      },
+      {
+        "text": "Las operaciones internas pueden generar costes soportados por la cartera."
+      }
+    ]
+  }
+ }
+};

@@ -78,7 +78,7 @@ export default {track:'etfs',world:104,lessons:[
   {"type":"learn","title":"Por qué se amplía","body":"El diferencial puede ampliarse por más preocupación sobre los pagos del emisor, pero también por falta de compradores u otras condiciones del mercado. No mide solo la probabilidad de impago.","takeaway":"No mide solo el riesgo de impago."},
   {"type":"multi","title":"¿Qué dos frases son correctas?","body":"Sobre el diferencial de crédito.","options":[{"text":"Compensa riesgos frente a la referencia"},{"text":"Es un beneficio extra asegurado"},{"text":"Puede ampliarse por falta de compradores"}],"answers":[0,2],"explanation":"El diferencial compensa riesgos y también refleja el mercado. No es dinero extra seguro.","hint":"Desconfía de lo «asegurado»."},
   {"type":"learn","title":"Más rendimiento, más riesgo","body":"Si dos bonos de plazo parecido rinden muy distinto, parte de la diferencia suele compensar riesgos distintos. Compara su solvencia, su liquidez y las condiciones del contrato.","takeaway":"Rendimiento extra suele implicar más riesgo."},
-  {"type":"choice","title":"¿Verdadero o falso?","body":"Dos bonos a 5 años rinden un 3 % y un 7 %.","explanation":"La diferencia suele compensar más riesgo de crédito o menos liquidez. No es dinero gratis.","hint":"¿Por qué alguien exigiría más rendimiento?","activity":{"kind":"truth","rows":[{"label":"El 7 % es dinero extra sin riesgo.","options":["Verdadero","Falso"],"answer":1},{"label":"Puede compensar más riesgo de crédito.","options":["Verdadero","Falso"],"answer":0}],"instruction":"Verdadero o falso."}}
+  {"type":"choice","title":"¿Verdadero o falso?","body":"Dos bonos a 5 años rinden un 3 % y un 7 %.","explanation":"La diferencia suele compensar más riesgo de crédito o menos liquidez. No es dinero gratis.","hint":"¿Por qué exigirías más rendimiento?","activity":{"kind":"truth","rows":[{"label":"El 7 % es dinero extra sin riesgo.","options":["Verdadero","Falso"],"answer":1},{"label":"Puede compensar más riesgo de crédito.","options":["Verdadero","Falso"],"answer":0}],"instruction":"Verdadero o falso."}}
  ]},
  {id:1048,title:"Rentabilidad de los bonos frente a rentabilidad futura del ETF",steps:[
   {"type":"learn","title":"Rentabilidad a vencimiento","body":"La rentabilidad a vencimiento resume los pagos previstos y el precio de un bono. Supone que el emisor paga todo y que los cupones se reinvierten al mismo rendimiento.","takeaway":"Es un cálculo con hipótesis."},
@@ -100,4 +100,19 @@ export default {track:'etfs',world:104,lessons:[
   {"type":"learn","title":"Una estimación, no una previsión","body":"La cuenta sirve para medir la sensibilidad, no para predecir tu saldo. Deja fuera los cupones que cobrarás, los cambios de crédito y otros factores.","takeaway":"Mide sensibilidad; no predice tu saldo."},
   {"type":"choice","title":"¿Qué es esa cifra?","body":"Con la duración estimas una caída del 5 % si suben los tipos.","options":[{"text":"Tu pérdida exacta del año"},{"text":"Una pérdida máxima garantizada"},{"text":"Una estimación de sensibilidad"}],"answer":2,"explanation":"Es una aproximación del efecto de los tipos. No incluye cupones, crédito ni otros cambios.","hint":"¿Qué factores deja fuera la cuenta?"}
  ]}
-]};
+],
+ examCopy:{
+  0: {
+    "body": "Compras un bono. La empresa emisora promete devolverte el principal y pagarte intereses.\n\n¿Qué interpretación puedes justificar?",
+    "explanation": "Al comprar el bono prestas dinero y dependes de que el emisor cumpla. El precio al que compras puede ser distinto del principal.",
+    "options": [
+      {
+        "text": "Al comprar el bono prestas dinero y dependes de que el emisor cumpla."
+      },
+      {
+        "text": "El pago prometido elimina el riesgo de impago."
+      }
+    ]
+  }
+ }
+};

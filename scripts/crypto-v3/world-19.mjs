@@ -96,12 +96,12 @@ export default {
    takeaway:'La minería ordena las operaciones y su coste protege el historial.',
    hook:'Lees que Bitcoin «gasta electricidad para nada». ¿Para qué sirve ese consumo?',
    steps:[
-    {type:'learn',title:'Una lotería de cálculos',body:'El minero junta operaciones en un bloque y **prueba números sin parar** hasta que la huella del bloque cumple un objetivo. No hay atajo.\n\nQuien acierta primero difunde el bloque, y los demás nodos comprueban en un instante que es válido.',takeaway:'Crear un bloque cuesta mucho; comprobarlo, muy poco.',
+    {type:'learn',title:'Una lotería de cálculos',body:'Al minar, juntas operaciones en un bloque y **pruebas números sin parar** hasta que la huella del bloque cumple un objetivo. No hay atajo.\n\nSi aciertas primero, difundes el bloque y los demás nodos comprueban en un instante que es válido.',takeaway:'Crear un bloque cuesta mucho; comprobarlo, muy poco.',
      terms:[{word:'Minero',meaning:'Participante que dedica capacidad de cálculo a crear bloques y cobra una recompensa por cada uno.'}],
      figure:{kind:'chain',caption:'Datos inventados',blocks:[{label:'Bloque 101',lines:['1.950 operaciones'],hash:'0000a9',prev:'0000f2'},{label:'Bloque 102',lines:['2.310 operaciones'],hash:'00003c',prev:'0000a9'}]}},
-    {type:'choice',title:'¿Qué paso falta?',body:'Cómo gana un minero un bloque.',
-     activity:{kind:'sequence',instruction:'Elige el paso que falta.',sequence:['Reúne operaciones de la mempool','Prueba miles de millones de números','?','Los nodos lo comprueban'],options:['Encuentra un resultado y lo difunde','Pide permiso a una fundación','Los usuarios votan quién gana'],answer:0},
-     hint:'Antes de que lo comprueben, alguien tiene que acertar.',explanation:'Cuando encuentra un número válido, el minero difunde el bloque y los nodos comprueban que cumple las reglas.'},
+    {type:'choice',title:'¿Qué paso falta?',body:'Imagina que minas un bloque de Bitcoin.',
+     activity:{kind:'sequence',instruction:'Elige el paso que falta.',sequence:['Reúnes operaciones de la mempool','Pruebas miles de millones de números','?','Los nodos lo comprueban'],options:['Encuentras un resultado y lo difundes','Pides permiso a una fundación','Los usuarios votan quién gana'],answer:0},
+     hint:'¿Qué debes encontrar antes de que los nodos lo comprueben?',explanation:'Cuando encuentras un número válido, difundes el bloque y los nodos comprueban que cumple las reglas.'},
     {type:'learn',title:'Siempre unos 10 minutos',body:'Cada **2.016 bloques** (unas dos semanas), la red mira cuánto han tardado y ajusta la dificultad.\n\nSi los bloques han ido rápidos, la sube; si han ido lentos, la baja. Así el ritmo se mantiene cerca de 10 minutos.',takeaway:'El ajuste de dificultad mantiene unos 10 minutos por bloque.',
      terms:[{word:'Dificultad',meaning:'Lo difícil que es encontrar un bloque válido. Se ajusta cada 2.016 bloques.'}],
      figure:{kind:'line',caption:'Ejemplo inventado',values:[10,9.6,9.1,8.7,10,10.1,9.9],labels:['','','','Ajuste','','',''],unit:'min',decimals:1,min:6,max:12,marks:[{at:3,label:'Sube la dificultad'}]}},
@@ -198,7 +198,7 @@ export default {
     {type:'choice',title:'¿Verdadero o falso?',body:'Sobre las bifurcaciones.',
      activity:{kind:'truth',instruction:'Marca cada frase.',rows:[{label:'En una suave, los nodos antiguos aceptan los bloques nuevos.',options:['Verdadero','Falso'],answer:0},{label:'Una dura nunca puede dividir la cadena.',options:['Verdadero','Falso'],answer:1}]},
      hint:'Piensa en qué hacen los nodos que no actualizan.',explanation:'En la suave, los nodos antiguos siguen de acuerdo. En la dura los rechazan, y la cadena puede dividirse.'},
-    {type:'learn',title:'Tocar los 21 millones',body:'Cada persona con un nodo decide qué programa usa. Si unos mineros crearan más bitcoins, **los nodos rechazarían esos bloques**.\n\nSubir el límite exigiría que casi toda la red aceptara la regla nueva. Quien no lo hiciera seguiría en la cadena original.',takeaway:'Cambiar el límite exigiría el acuerdo de casi toda la red.'},
+    {type:'learn',title:'Tocar los 21 millones',body:'Si tienes un nodo, decides qué programa usar. Si unos mineros crearan más bitcoins, **los nodos rechazarían esos bloques**.\n\nSubir el límite exigiría que casi toda la red aceptara la regla nueva. Quien no lo hiciera seguiría en la cadena original.',takeaway:'Cambiar el límite exigiría el acuerdo de casi toda la red.'},
     {type:'multi',title:'¿Qué pasaría?',body:'Unos mineros crean bloques con 10 BTC de recompensa, en vez de 3,125.',options:['Los nodos rechazarían esos bloques','La oferta máxima subiría para todos','Perderían la electricidad gastada'],answers:[0,2],
      hint:'Un bloque rechazado no le sirve de nada al minero.',explanation:'Los nodos rechazan esos bloques, así que los mineros pierden lo gastado. La oferta máxima no cambia.'}
    ]

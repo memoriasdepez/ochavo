@@ -42,11 +42,11 @@ export default {
    hook:'Si tienes 500 USDC, ¿puedes pedir a Circle que te reembolse 500 dólares?',
    steps:[
     {type:'learn',title:'Circle Mint, para empresas',body:'La puerta directa a Circle se llama **Circle Mint**. Es para **empresas aprobadas**: envían dólares y reciben USDC, o devuelven USDC y reciben dólares.\n\nAl reembolsar, Circle destruye esos USDC.',takeaway:'Las empresas con cuenta en Circle Mint crean y reembolsan USDC directamente.',
-     figure:{kind:'flow',items:['La empresa verifica su cuenta','Envía dólares a Circle','Circle crea los USDC','Al reembolsar, los destruye']}},
+     figure:{kind:'flow',items:['Verificas la cuenta de tu empresa','Envías dólares a Circle','Circle crea los USDC','Al reembolsar, los destruye']}},
     {type:'choice',title:'Ordena el reembolso',body:'Desde tu empresa con Circle Mint cambias USDC por dólares.',
      activity:{kind:'sort',instruction:'Del primero al último.',items:['Circle destruye los USDC','Envías los USDC a Circle','Los dólares llegan a tu banco'],answer:[1,0,2]},
      hint:'Primero se entregan los tokens; los dólares llegan al final.',explanation:'Envías los USDC, Circle los destruye para que no sigan circulando y después te transfiere los dólares.'},
-    {type:'learn',title:'Los demás, en plataformas',body:'No tienes cuenta en Circle Mint. Para salir de tus 500 USDC, lo normal es **venderlos en una plataforma**, al precio de mercado.\n\nEl arbitraje de las empresas mantiene ese precio muy cerca de 1 $.',takeaway:'El usuario normal sale vendiendo en una plataforma.',
+    {type:'learn',title:'Si no tienes Circle Mint',body:'No tienes cuenta en Circle Mint. Para salir de tus 500 USDC, lo normal es **venderlos en una plataforma**, al precio de mercado.\n\nEl arbitraje de las empresas mantiene ese precio muy cerca de 1 $.',takeaway:'Sin Circle Mint, normalmente vendes tus USDC en una plataforma.',
      figure:{kind:'compare',columns:[{title:'Empresa con Circle Mint',tone:'neutral',items:['Reembolso directo a 1 $']},{title:'Sin Circle Mint',tone:'neutral',items:['Vendes en una plataforma','Al precio de mercado']}]}},
     {type:'choice',title:'¿Reembolso o venta?',body:'La forma más habitual de salir de USDC.',
      activity:{kind:'classify',instruction:'Elige el grupo de cada caso.',rows:[{label:'Tu empresa de pagos con Circle Mint',options:['Reembolso con Circle','Venta en plataforma'],answer:0},{label:'Tienes 500 USDC en una app',options:['Reembolso con Circle','Venta en plataforma'],answer:1}]},

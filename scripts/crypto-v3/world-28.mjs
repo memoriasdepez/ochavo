@@ -42,9 +42,9 @@ export default {
    steps:[
     {type:'learn',title:'Se usa sobre todo para especular',body:'Con DOGE se puede enviar dinero, dar propinas y pagar en algunas tiendas. Pero **la mayor parte de la actividad es compraventa**: comprar esperando que suba.\n\nMuy pocos lo gastan.',takeaway:'Se puede pagar con DOGE, pero casi todo el movimiento es compraventa.',
      figure:{kind:'donut',caption:'Ejemplo inventado',labels:['Compraventa','Envíos','Pagos','Propinas'],values:[80,12,5,3],unit:'',center:'100 operaciones'}},
-    {type:'choice',title:'¿Pago o especulación?',body:'Lo que hacen tres personas con sus DOGE.',
+    {type:'choice',title:'¿Pago o especulación?',body:'Distingue para qué usas tus DOGE en cada caso.',
      activity:{kind:'classify',instruction:'Elige el grupo de cada caso.',rows:[{label:'Pagas un café con 20 DOGE',options:['Pago','Especulación'],answer:0},{label:'Compras por una publicación viral',options:['Pago','Especulación'],answer:1},{label:'Pagas una camiseta con DOGE',options:['Pago','Especulación'],answer:0}]},
-     hint:'¿Usa DOGE para pagar algo o para ganar con el cambio de precio?',explanation:'Pagar un café o una camiseta es usar DOGE como medio de pago. Comprar por un famoso es especular con el precio.'},
+     hint:'¿Usas DOGE para pagar algo o para ganar con el cambio de precio?',explanation:'Al pagar un café o una camiseta usas DOGE como medio de pago. Si compras esperando una subida tras una publicación viral, especulas con el precio.'},
     {type:'learn',title:'Sin staking',body:'Dogecoin es una red sencilla, como Bitcoin. No está pensada para aplicaciones complejas y, al usar prueba de trabajo, **no tiene staking**.\n\nTener DOGE no da recompensas: solo ganas si lo vendes más caro.',takeaway:'Tener DOGE no da recompensas: solo ganas si el precio sube.',
      figure:{kind:'compare',columns:[{title:'Ethereum',tone:'neutral',items:['Aplicaciones complejas','Staking']},{title:'Dogecoin',tone:'neutral',items:['Envíos sencillos','Sin staking']}]}},
     {type:'choice',title:'¿Qué puedes hacer con DOGE?',body:'Revisa tu lista de posibles usos.',
@@ -138,7 +138,7 @@ export default {
     {type:'match',title:'Une cada regla con su red',body:'Tres redes de prueba de trabajo.',pairs:[{left:'Máximo de 21 millones',right:'Bitcoin'},{left:'10.000 monedas por bloque',right:'Dogecoin'},{left:'Bloque cada 2,5 minutos',right:'Litecoin'}],
      hint:'Una tiene techo, otra recompensa fija y otra prestó el algoritmo.',explanation:'Bitcoin tiene un máximo de 21 millones, Dogecoin crea 10.000 DOGE por bloque y Litecoin apunta a un bloque cada 2,5 minutos.'},
     {type:'learn',title:'Los mineros venden',body:'Todos los DOGE nuevos van a los **mineros**. Pagan luz y máquinas en euros, así que muchos venden parte.\n\nEso crea una presión de venta diaria: alguien tiene que comprar esos DOGE para que el precio no baje.',takeaway:'Los mineros reciben los DOGE nuevos y suelen vender parte.',
-     figure:{kind:'flow',items:['Un bloque crea 10.000 DOGE','El minero cobra la recompensa','Vende una parte para pagar costes','Alguien tiene que comprarlos']}},
+     figure:{kind:'flow',items:['Un bloque crea 10.000 DOGE','El minero cobra la recompensa','Vende una parte para pagar costes','Hacen falta compradores']}},
     {type:'choice',title:'¿Cuántos euros hay que absorber?',body:'Los mineros venden la mitad de los 14,4 millones de DOGE diarios. 1 DOGE vale 0,20 € (precio inventado). ¿Cuántos euros al día deben poner los compradores?',
      activity:{kind:'short',instruction:'Escribe la cantidad en euros.',answer:1440000,unit:'€'},
      hint:'Calcula la mitad de 14,4 millones y multiplícala por 0,20.',explanation:'La mitad son 7,2 millones de DOGE. 7.200.000 × 0,20 € = 1.440.000 € al día.'}

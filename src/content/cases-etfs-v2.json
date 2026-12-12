@@ -1975,7 +1975,7 @@
             "kind": "flow",
             "caption": "Bono simplificado",
             "items": [
-              "El inversor presta dinero al emisor",
+              "Prestas dinero al emisor",
               "Recibe los intereses pactados si el emisor cumple",
               "Al vender, recibe el precio de mercado de ese momento"
             ]
@@ -2020,7 +2020,7 @@
             "kind": "flow",
             "caption": "Bono simplificado",
             "items": [
-              "El inversor presta dinero al emisor",
+              "Prestas dinero al emisor",
               "Recibe los intereses pactados si el emisor cumple",
               "Al vender, recibe el precio de mercado de ese momento"
             ]
@@ -4120,7 +4120,7 @@
             }
           ],
           "answer": 1,
-          "explanation": "El procedimiento determina cómo sale el inversor y qué valor se liquida. El cierre no garantiza recuperar el coste de compra ni significa una pérdida total.",
+          "explanation": "El procedimiento determina cómo sales del fondo y qué valor se liquida. El cierre no garantiza recuperar el coste de compra ni significa una pérdida total.",
           "hint": "No sustituyas el procedimiento por una suposición sobre el precio.",
           "figure": {
             "kind": "flow",

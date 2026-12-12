@@ -35,7 +35,7 @@ export default {track:'stocks',world:45,lessons:[
   {"type":"choice","title":"¿Quién recibe el dinero?","body":"Compras acciones que la panadería acaba de emitir para abrir otro local.","options":[{"text":"Otro accionista"},{"text":"La panadería"},{"text":"Tu banco"}],"answer":1,"hint":"Las acciones son nuevas: ¿quién las vende?","explanation":"Las acciones son nuevas y las vende la propia empresa, así que el dinero va a la panadería."},
   {"type":"learn","title":"Cuánto entra en la empresa","body":"El importe recibido antes de gastos se calcula multiplicando las acciones nuevas por su precio. Si se crean 5 acciones y se venden a 4 € cada una, entran 20 €. Este cálculo cuenta solo las nuevas: las que ya existían no generan un nuevo ingreso por el mero hecho de seguir existiendo.","takeaway":"Acciones nuevas × precio = dinero que entra.","figure":{"kind":"table","headers":["Dato","Importe"],"rows":[["Acciones nuevas","5"],["Precio de cada una","4 €"],["Dinero que entra","5 × 4 = 20 €"]],"caption":"Ejemplo inventado"}},
   {"type":"numeric","title":"¿Cuánto recibe la empresa?","body":"Una empresa tenía 100 acciones. Crea 10 nuevas y las vende a 5 € cada una. No cuentes gastos.","answer":50,"unit":"€","tolerance":0.02,"hint":"Solo cuentan las 10 acciones nuevas.","explanation":"10 × 5 = 50 €. Las 100 acciones que ya existían no aportan dinero nuevo."},
-  {"type":"learn","title":"Vender acciones que ya existen","body":"Una vez creadas las acciones, su dueño puede venderlas a otra persona. En esa operación se intercambia propiedad que ya existía: paga el comprador y cobra el vendedor. La empresa no recibe ese dinero. La clave es preguntar quién vende y si las acciones son nuevas o ya existían.","takeaway":"En una reventa cobra el vendedor, no la empresa."},
+  {"type":"learn","title":"Vender acciones que ya existen","body":"Si vendes tus acciones, recibes el dinero y dejas de poseer esa parte del negocio. La empresa no ingresa nada por tu venta. Para entender a dónde va el dinero en cada operación, fíjate en quién vende y si las acciones son nuevas o ya existían.","takeaway":"En una reventa cobra el vendedor, no la empresa."},
   {"type":"choice","title":"¿Quién cobra en cada operación?","body":"Compras acciones nuevas de la panadería y luego las vendes.","activity":{"kind":"classify","instruction":"Elige quién cobra.","rows":[{"label":"Compras acciones nuevas a la empresa.","options":["La empresa","Tú"],"answer":0},{"label":"Vendes tus acciones en bolsa.","options":["La empresa","Tú"],"answer":1}]},"hint":"Pregunta quién vende en cada caso.","explanation":"Cuando compras acciones nuevas, cobra la empresa que las emite. Si después las vendes en bolsa, cobras tú."},
   {"type":"learn","title":"Del proyecto al dinero","body":"Para financiar un proyecto con una emisión, primero se define qué se quiere financiar; después se crean y ofrecen acciones; cuando los compradores aportan el dinero, la empresa dispone de recursos para pagar el proyecto. Que consiga dinero no garantiza que el proyecto funcione: financiación y éxito son cosas distintas.","takeaway":"Conseguir dinero no asegura que el proyecto salga bien."},
   {"type":"order","title":"Ordena los pasos","body":"Una empresa quiere abrir una tienda nueva.","items":["Los inversores pagan las acciones","Decide qué quiere financiar","Usa el dinero en la tienda","Crea y ofrece acciones nuevas"],"answer":[1,3,0,2],"hint":"Primero la idea; el dinero llega al final.","explanation":"Decide qué financiar, ofrece acciones, los inversores pagan y entonces usa el dinero."},
@@ -58,9 +58,9 @@ export default {track:'stocks',world:45,lessons:[
   {"type":"learn","title":"Vender no crea acciones","body":"Si tienes 10 acciones y vendes 4, conservas 6. Las otras 4 cambian de titular. **El número total de acciones de la empresa sigue siendo el mismo** porque la venta no crea ni elimina acciones.","takeaway":"Una venta cambia el dueño, no el total."},
   {"type":"numeric","title":"Reparte las acciones","body":"Tienes 6 de las 10 acciones de una empresa y vendes 2. Reparte las acciones tras la venta.","hint":"Resta las 2 que vendes. El total sigue siendo 10.","explanation":"Conservas 4 acciones y las otras 6 quedan fuera de tu cartera. Siguen existiendo 10 acciones.","activity":{"kind":"allocate","instruction":"Reparte las 10 acciones.","labels":["Tu cartera","Fuera de tu cartera"],"budget":10,"tokenUnit":"una acción","answer":[4,6]}},
   {"type":"learn","title":"Una emisión suma acciones","body":"Una empresa puede crear nuevas acciones y ponerlas a la venta. Por ejemplo, si una empresa tiene 20 acciones y decide crear 5 más, pasará a tener **25 acciones en total**. Es importante distinguir entre las 5 acciones nuevas y las 25 en total que existen después de crearlas. Por ahora, solo estamos contando acciones, sin tener en cuenta cuánto dinero valen.","takeaway":"Emitir acciones aumenta el total.","figure":{"kind":"flow","items":["Existen 20 acciones","La empresa crea 5 nuevas","Ahora hay 20 + 5 = 25"]}},
-  {"type":"numeric","title":"¿Cuántas acciones existen?","body":"Una empresa tenía 80 acciones y crea 20 nuevas. Después, un accionista revende 5 de las suyas.","answer":100,"unit":"acciones","tolerance":0.02,"hint":"La reventa no cambia el total.","explanation":"80 + 20 = 100. La reventa de 5 acciones solo cambia de dueño, no el total."},
+  {"type":"numeric","title":"¿Cuántas acciones existen?","body":"Una empresa tenía 80 acciones y crea 20 nuevas. Después, revendes 5 de las tuyas.","answer":100,"unit":"acciones","tolerance":0.02,"hint":"La reventa no cambia el total.","explanation":"80 + 20 = 100. La reventa de 5 acciones solo cambia de dueño, no el total."},
   {"type":"learn","title":"Tres datos distintos","body":"Ahora puedes distinguir tres datos: cuántas acciones existen, quién las tiene y a qué precio se intercambian. Una reventa puede cambiar propietarios y precio sin cambiar el total. Una emisión cambia el total. Para evitar confusiones, describe cada dato por separado antes de hacer ninguna cuenta.","takeaway":"Total, dueños y precio son datos distintos."},
-  {"type":"choice","title":"¿Cambia el total de acciones?","body":"Dos operaciones de la misma empresa.","activity":{"kind":"table","instruction":"Elige para cada operación.","rows":[{"label":"Crea 10 acciones nuevas","options":["Aumenta","No cambia"],"answer":0},{"label":"Un socio vende 3 a otro","options":["Aumenta","No cambia"],"answer":1}]},"hint":"Solo crear acciones nuevas cambia el total.","explanation":"Emitir suma acciones nuevas. Una venta entre socios solo cambia quién las tiene."}
+  {"type":"choice","title":"¿Cambia el total de acciones?","body":"Dos operaciones de la misma empresa.","activity":{"kind":"table","instruction":"Elige para cada operación.","rows":[{"label":"Crea 10 acciones nuevas","options":["Aumenta","No cambia"],"answer":0},{"label":"Revendes 3 acciones","options":["Aumenta","No cambia"],"answer":1}]},"hint":"Solo crear acciones nuevas cambia el total.","explanation":"Emitir suma acciones nuevas. Una venta entre socios solo cambia quién las tiene."}
  ]},
  {id:456,title:"Qué porcentaje de la empresa te pertenece",steps:[
   {"type":"learn","title":"Pasar a porcentaje","body":"Un porcentaje expresa cuántas partes de cada cien te corresponden. Para calcular tu propiedad, divide tus acciones entre todas las acciones de la empresa y multiplica por 100. Por ejemplo, 2 de 20 es 2 ÷ 20 × 100 = 10 %. Suponemos acciones iguales, con los mismos derechos.","takeaway":"Tus acciones ÷ total × 100.","figure":{"kind":"table","headers":["Dato","Valor"],"rows":[["Tus acciones","2"],["Total","20"],["Tu parte","2 ÷ 20 × 100 = 10 %"]],"caption":"Ejemplo inventado"}},
@@ -94,7 +94,7 @@ export default {track:'stocks',world:45,lessons:[
  ]},
  {id:459,title:"Caso práctico: comprar una parte de una empresa",steps:[
   {"type":"learn","title":"Cuatro datos de una compra","body":"Vamos a unir las piezas. En una compra conviene separar: acciones totales de la empresa, acciones que adquieres, precio de cada una y quién vende. El precio sirve para calcular el coste; el total permite calcular tu porcentaje; el vendedor determina a quién llega el dinero. Son preguntas distintas, aunque se refieran a la misma compra.","takeaway":"Cada dato responde a una pregunta distinta."},
-  {"type":"match","title":"¿Para qué sirve cada dato?","body":"Compras 4 acciones a 5 € a una fundadora. Hay 20 en total.","pairs":[{"left":"Precio: 5 €","right":"Calcular el coste"},{"left":"Total: 20 acciones","right":"Calcular tu porcentaje"},{"left":"Vende la fundadora","right":"Saber quién cobra"}],"hint":"Coste, porcentaje y destino del dinero son preguntas distintas.","explanation":"El precio da el coste, el total da tu porcentaje y el vendedor dice a quién llega el dinero."},
+  {"type":"match","title":"¿Para qué sirve cada dato?","body":"Compras en bolsa 4 acciones ya emitidas a 5 € cada una. Hay 20 en total.","pairs":[{"left":"Precio: 5 €","right":"Calcular el coste"},{"left":"Total: 20 acciones","right":"Calcular tu porcentaje"},{"left":"Es una reventa","right":"Saber quién cobra"}],"hint":"Coste, porcentaje y destino del dinero son preguntas distintas.","explanation":"El precio da el coste, el total da tu porcentaje y el vendedor dice a quién llega el dinero."},
   {"type":"learn","title":"Euros por un lado, % por otro","body":"El coste está en euros; la propiedad se expresa como porcentaje. En un ejemplo de 2 acciones a 6 €, pagas 12 €. Si existen 10 acciones iguales, posees 2 ÷ 10 × 100 = 20 %. Pagar 12 € no significa poseer el 12 %: cada cuenta utiliza su propio total y su propia unidad.","takeaway":"El coste va en euros; la propiedad, en porcentaje.","figure":{"kind":"table","headers":["Pregunta","Cálculo"],"rows":[["¿Cuánto pagas?","2 × 6 = 12 €"],["¿Qué parte compras?","2 ÷ 10 × 100 = 20 %"]],"caption":"Ejemplo inventado"}},
   {"type":"numeric","title":"¿Qué porcentaje compras?","body":"Una empresa tiene 40 acciones iguales. Compras 6 a 5 € cada una.","answer":15,"unit":"%","tolerance":0.02,"hint":"El precio no hace falta: divide 6 entre 40.","explanation":"6 ÷ 40 × 100 = 15 %. El precio sirve para el coste (30 €), no para el porcentaje."},
   {"type":"learn","title":"Sigue el dinero y las acciones","body":"En una venta de acciones existentes, el comprador entrega dinero y recibe acciones; el vendedor hace lo contrario. El total de acciones permanece. Si en lugar de eso la empresa crea acciones, cobra la empresa y aumenta el total. Esta diferencia permite entender la operación antes de valorar si el precio parece adecuado.","takeaway":"Reventa: cobra el vendedor. Emisión: cobra la empresa."},
@@ -132,6 +132,36 @@ export default {track:'stocks',world:45,lessons:[
       }
     ],
     "explanation": "Puedes dirigir la empresa y tener acciones a la vez. Tu cargo y tu participación son independientes."
+  },
+  3: {
+    "body": "Revendes acciones que ya poseías. La empresa no emite acciones nuevas. ¿Quién cobra?",
+    "options": [
+      {
+        "text": "La empresa"
+      },
+      {
+        "text": "Tú, al vender tus acciones"
+      },
+      {
+        "text": "Todos los empleados"
+      }
+    ],
+    "explanation": "Cobras tú porque vendes acciones que ya tenías. La empresa no recibe ese dinero."
+  },
+  9: {
+    "body": "Hay 50 acciones iguales. Compras 5 ya emitidas a 4 € cada una. ¿Qué resumen es correcto?",
+    "explanation": "5 × 4 = 20 €; 5 ÷ 50 × 100 = 10 %. Son acciones existentes, por lo que cobra quien te las vende.",
+    "options": [
+      {
+        "text": "Pagas 20 €, posees el 10 % y cobra quien te las vende."
+      },
+      {
+        "text": "Pagas 20 €, posees el 20 % y cobra la empresa."
+      },
+      {
+        "text": "Pagas 50 €, posees el 5 % y cobra quien te las vende."
+      }
+    ]
   }
  }
 };

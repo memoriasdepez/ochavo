@@ -930,7 +930,7 @@
         },
         {
           "type": "learn",
-          "title": "Haz que otra persona pueda revisar tu lectura",
+          "title": "Deja constancia de cómo has hecho tu lectura",
           "body": "Un análisis claro nombra el periodo, señala los extremos escogidos y explica qué observación lo cambiaría. No basta con escribir «tendencia fuerte» sin definir fuerte ni identificar referencias. Para describir este gráfico real, empezarías por sus fechas y después consultarías los precios de los extremos. Si los extremos no forman una secuencia clara, puedes decirlo: un resultado indeterminado es mejor que forzar una etiqueta. La herramienta ayuda a comparar; no obliga a encontrar una tendencia en cada ventana.",
           "takeaway": "Es válido concluir que este tramo no basta para clasificar la estructura.",
           "visual": "none",
@@ -946,7 +946,7 @@
         {
           "type": "order",
           "title": "Ordena el procedimiento",
-          "body": "Ordena una lectura que otra persona pueda comprobar.",
+          "body": "Ordena los pasos para que puedas comprobar tu lectura.",
           "items": [
             "Fijar el tramo y el periodo de las velas",
             "Elegir máximos y mínimos con el mismo criterio",
@@ -1124,7 +1124,7 @@
         {
           "type": "learn",
           "title": "Cuánto margen estás dando a la zona",
-          "body": "La anchura de la zona hace explícita la tolerancia de tu lectura. En un ejemplo inventado, un soporte entre 95 y 100 euros abarca 5 euros. No es equivalente a una línea en 100: un precio de 98 sigue dentro del intervalo. Define también si tu criterio usa un cierre fuera de la zona o basta un extremo intradía. Sin esa distinción, dos personas pueden interpretar de manera opuesta exactamente la misma vela y creer que están aplicando la misma regla.\n\nAhora aplica el procedimiento al gráfico histórico de SOL-EUR. La pregunta siguiente identifica las fechas o los datos que debes usar; el ejemplo explicado arriba sigue siendo una simulación para aprender la cuenta.",
+          "body": "La anchura de la zona hace explícita la tolerancia de tu lectura. En un ejemplo inventado, un soporte entre 95 y 100 euros abarca 5 euros. No es equivalente a una línea en 100: un precio de 98 sigue dentro del intervalo. Define también si tu criterio usa un cierre fuera de la zona o basta un extremo intradía. Sin esa distinción, puedes interpretar de dos formas opuestas la misma vela sin darte cuenta de que has cambiado de regla.\n\nAhora aplica el procedimiento al gráfico histórico de SOL-EUR. La pregunta siguiente identifica las fechas o los datos que debes usar; el ejemplo explicado arriba sigue siendo una simulación para aprender la cuenta.",
           "takeaway": "Una zona necesita límites y una regla para interpretar el cierre.",
           "visual": "none",
           "explore": {
@@ -7657,7 +7657,7 @@
         },
         {
           "type": "learn",
-          "title": "Hacer que otra persona obtenga el mismo resultado",
+          "title": "Comprueba si puedes repetir el resultado",
           "body": "Una prueba reproducible guarda datos, fechas, zona horaria, fórmula y órdenes. También especifica qué ocurre si una vela toca dos niveles o si falta un dato. Elegir después la ejecución favorable cambiaría el resultado sin cambiar la etiqueta de la estrategia. La tabla de este caso permite revisar precios diarios, pero no reproduce el libro de órdenes ni todas las operaciones intradía. Esa limitación debe aparecer en el método, especialmente si las reglas dependen de qué nivel se tocó primero.",
           "takeaway": "La precisión del dato limita lo que puedes afirmar sobre la ejecución.",
           "visual": "none",
@@ -7895,7 +7895,7 @@
         {
           "type": "learn",
           "title": "Contar lo que quedó fuera",
-          "body": "Imagina un informe simulado que enseña ocho operaciones ganadoras y omite doce perdedoras porque «no eran representativas». Las veinte se produjeron bajo la misma regla, así que retirar las doce cambia la muestra de forma injustificada. Una exclusión válida necesitaría un criterio previo, por ejemplo un dato corrupto comprobable, aplicado por igual a ganancias y pérdidas. La cuestión no es si la curva queda bonita, sino si otra persona podría reproducirla sin saber qué resultados convenía eliminar.",
+          "body": "Imagina un informe simulado que enseña ocho operaciones ganadoras y omite doce perdedoras porque «no eran representativas». Las veinte se produjeron bajo la misma regla, así que retirar las doce cambia la muestra de forma injustificada. Una exclusión válida necesitaría un criterio previo, por ejemplo un dato corrupto comprobable, aplicado por igual a ganancias y pérdidas. Comprueba si podrías reconstruir la curva usando solo tus criterios iniciales, sin saber de antemano qué resultados te conviene eliminar.",
           "takeaway": "Las exclusiones necesitan una razón previa independiente del resultado.",
           "visual": "none",
           "explore": {

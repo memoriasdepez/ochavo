@@ -35,7 +35,7 @@ export default {
   },
   {
    title:'La dirección de destino',
-   summary:'Una dirección es una cadena larga de letras y números. Se copia o se escanea, nunca se teclea, y hay que compararla siempre: un carácter distinto lleva el dinero a otra persona.',
+   summary:'Una dirección es una cadena larga de letras y números. Se copia o se escanea, nunca se teclea, y hay que compararla siempre: un carácter distinto puede desviar tu dinero.',
    takeaway:'Copia de una fuente fiable, pega y compara principio y final antes de firmar.',
    hook:'Recibes una dirección de pago por WhatsApp. ¿Cómo puedes comprobar que es la correcta antes de enviar?',
    steps:[
@@ -44,20 +44,20 @@ export default {
     {type:'choice',title:'¿Qué formas son seguras?',body:'Necesitas la dirección de destino.',
      activity:{kind:'all',instruction:'Toca las dos seguras.',options:['Copiarla de un mensaje y verificarla por otra vía','Escanear el QR del monedero de destino','Escribirla de memoria','Copiarla de un comentario en redes'],answers:[0,1]},
      hint:'Busca una fuente directa que puedas verificar.',explanation:'Un mensaje verificado o un QR del monedero de destino te permiten comprobar la dirección. Si confías en tu memoria o en un comentario, te arriesgas a enviarlo mal.'},
-    {type:'learn',title:'Compara antes de firmar',body:'Después de pegar, compara la dirección con la original: como mínimo **los primeros y los últimos caracteres**; mejor, entera.\n\nLa red acepta cualquier dirección bien formada. Si te equivocas, el dinero llega a otra persona y no hay a quién reclamar.',takeaway:'La red acepta cualquier dirección válida; comprobarla es cosa tuya.',
+    {type:'learn',title:'Compara antes de firmar',body:'Después de pegar, compara la dirección con la original: como mínimo **los primeros y los últimos caracteres**; mejor, entera.\n\nLa red acepta cualquier dirección bien formada. Si te equivocas, tu dinero puede llegar a otra dirección y no tendrás a quién reclamar.',takeaway:'La red acepta cualquier dirección válida; comprobarla es cosa tuya.',
      figure:{kind:'flow',caption:'Comprobar una dirección pegada',items:['Pega la dirección','Compara los primeros caracteres','Compara los últimos caracteres','Si puedes, confírmala por otro canal']}},
     {type:'choice',title:'¿Qué trozo no coincide?',body:'Compara la dirección original con la que has pegado.',
      activity:{kind:'differences',instruction:'Toca el trozo distinto.',versionLabels:['Dirección original','Dirección pegada'],options:['Inicio','Centro','Final'],before:['0x7a3F','41B8 d07A','9c2E'],after:['0x7a3F','41D8 d07A','9c2E'],answers:[1]},
      hint:'Compara letra a letra, también lo que parece igual.',explanation:'Solo cambia el centro: «41B8» frente a «41D8». Con importes grandes, compara la dirección entera.'},
     {type:'learn',title:'El portapapeles trampa',body:'Hay **programas maliciosos** que vigilan lo que copias. Cuando detectan una dirección, la cambian por la del ladrón justo antes de que la pegues.\n\nPor eso hay que comparar lo pegado con el original. Si no coincide, no envíes.',takeaway:'Lo que pegas puede no ser lo que copiaste: compáralo siempre.',
      terms:[{word:'Programa malicioso',meaning:'Software instalado sin que lo sepas que espía o cambia lo que haces en tu dispositivo. También se llama malware.'}],
-     figure:{kind:'transfer',caption:'Si no compara, gana el ladrón',from:'Origen',to:'Dirección del ladrón',amount:50,unit:'USDC',network:'Polygon'}},
+     figure:{kind:'transfer',caption:'Si no comparas, puedes perder',from:'Origen',to:'Dirección falsa',amount:50,unit:'USDC',network:'Polygon'}},
     {type:'choice',title:'¿Qué debes hacer?',body:'La dirección original termina en «9c2E».',
      activity:{kind:'sequence',instruction:'Elige el paso que falta.',sequence:['Copias la dirección de destino','La pegas en tu monedero','La pegada termina en «b51A»','?'],options:['Envías porque el principio coincide','No envías y revisas tu móvil','Corriges a mano el final'],answer:1},
      hint:'Si el final cambió, ¿puedes fiarte del resto?',explanation:'Un final distinto indica que la dirección ha cambiado, quizá por un programa malicioso. Lo prudente es no enviar y revisar el móvil.'},
     {type:'learn',title:'Direcciones parecidas a propósito',body:'Algunos estafadores crean direcciones que empiezan y terminan igual que una tuya y te envían una cantidad mínima para que aparezcan en tu historial. Es el **envenenamiento de direcciones**.\n\nNo copies del historial: usa tu libreta de contactos.',takeaway:'No copies direcciones del historial: usa una fuente fiable o tu libreta de contactos.',
      terms:[{word:'Envenenamiento de direcciones',meaning:'Truco en el que un estafador envía una cantidad mínima desde una dirección parecida a una que usas, para que la copies por error.'}],
-     figure:{kind:'table',caption:'Ejemplo inventado',headers:['Origen','Dirección'],rows:[['Destino real','0x7a3F 91cB … 41B8 9c2E'],['Desconocido (0 USDC)','0x7a3F 0d55 … e7a1 9c2E']]}},
+     figure:{kind:'table',caption:'Ejemplo inventado',headers:['Origen','Dirección'],rows:[['Destino real','0x7a3F 91cB … 41B8 9c2E'],['Origen desconocido (0 USDC)','0x7a3F 0d55 … e7a1 9c2E']]}},
     {type:'choice',title:'Corrige los consejos',body:'Cada frase tiene una parte equivocada.',
      activity:{kind:'repair',instruction:'Elige la expresión correcta.',rows:[{label:'Si el principio coincide, la dirección es seguro la buena.',wrongWord:'es seguro',options:['siempre es','puede no ser','será'],answer:1},{label:'Lo más seguro es copiar la dirección de mi historial.',wrongWord:'de mi historial',options:['de una fuente fiable','de cualquier mensaje','de memoria'],answer:0},{label:'La red me avisa si la dirección no es la que buscaba.',wrongWord:'me avisa',options:['me devuelve el dinero','bloquea el envío','no me avisa'],answer:2}]},
      hint:'Recuerda: hay direcciones parecidas y la red acepta cualquiera válida.',explanation:'El principio no basta, el historial puede estar envenenado y la red no sabe de quién es cada dirección, así que no avisa.'}
@@ -98,7 +98,7 @@ export default {
    hook:'Guardas parte de tus USDC en una plataforma. ¿Cuánto retiras para que lleguen exactamente 50 USDC al destino?',
    steps:[
     {type:'learn',title:'Dos números distintos',body:'Desde tu monedero, la comisión de la red se paga aparte: envías 50 USDC y llegan 50.\n\nDesde una plataforma, a menudo **te descuentan la comisión del propio importe**: retiras 50 y llegan menos.',takeaway:'Desde una plataforma, la comisión suele restarse de lo que envías.',
-     figure:{kind:'compare',caption:'Ejemplo inventado',columns:[{title:'Desde tu monedero',tone:'neutral',items:['Envía 50 USDC','Llegan 50 USDC','Comisión aparte: 0,01 POL']},{title:'Desde la plataforma',tone:'neutral',items:['Retira 50 USDC','Comisión: 1 USDC','Llegan 49 USDC']}]}},
+     figure:{kind:'compare',caption:'Ejemplo inventado',columns:[{title:'Desde tu monedero',tone:'neutral',items:['Envías 50 USDC','Llegan 50 USDC','Comisión aparte: 0,01 POL']},{title:'Desde la plataforma',tone:'neutral',items:['Retira 50 USDC','Comisión: 1 USDC','Llegan 49 USDC']}]}},
     {type:'numeric',title:'¿Cuánto retiras para que lleguen 50?',body:'La plataforma descuenta 1 USDC de cada retirada. ¿Cuántos USDC debes retirar para que lleguen 50 al destino?',answer:51,unit:'USDC',tolerance:0.01,calculator:true,
      hint:'Suma la comisión a lo que quieres que llegue.',explanation:'Retiras 51 USDC, la plataforma se queda 1 y llegan 50. Si retirases 50, llegarían 49.'},
     {type:'learn',title:'La comisión de la red cambia',body:'La comisión de la red no es fija: **sube cuando mucha gente quiere usar la red a la vez**.\n\nCada red tiene además su nivel de precios: en unas cuesta céntimos y en otras, en hora punta, varios euros. El monedero te la estima antes de firmar.',takeaway:'La comisión sube cuando mucha gente usa la red a la vez.',
@@ -176,7 +176,7 @@ export default {
   {
    title:'Leer un explorador de bloques',
    summary:'Un explorador de bloques es una web que muestra el registro público de una red. Con el hash de una operación ves su estado, origen, destino, importe y comisión.',
-   takeaway:'El explorador es la prueba pública: lo que dice el registro, no lo que dice alguien.',
+   takeaway:'Con el explorador compruebas qué consta en el registro sin tener que fiarte de una promesa.',
    hook:'Aún no ves el dinero en tu monedero. Recibes un enlace con el «hash» del envío. ¿Cómo lo usas?',
    steps:[
     {type:'learn',title:'Una ventana al registro',body:'Un **explorador de bloques** es una web que muestra el registro de una red de forma legible; por ejemplo, Etherscan para Ethereum.\n\nNo necesitas cuenta: pegas una dirección, un bloque o el identificador de una operación.',takeaway:'Con un explorador, cualquiera puede consultar el registro público de una red.',
@@ -223,12 +223,12 @@ export default {
      figure:{kind:'transfer',caption:'Válido para la red',from:'Origen',to:'Dirección mal copiada',amount:300,unit:'USDC',network:'Polygon',confirmations:6,required:6}},
     {type:'choice',title:'¿Cuánto cuesta cada error?',body:'Tres errores al enviar.',
      activity:{kind:'classify',instruction:'Elige el grupo de cada error.',rows:[{label:'Dirección mal copiada',options:['Todo el importe','Depende de quien recibe','Solo la comisión'],answer:0},{label:'Depósito sin etiqueta',options:['Todo el importe','Depende de quien recibe','Solo la comisión'],answer:1},{label:'Fallo por gas insuficiente',options:['Todo el importe','Depende de quien recibe','Solo la comisión'],answer:2}]},
-     hint:'¿Quién controla el destino: un desconocido, la plataforma o nadie?',explanation:'Una dirección mal copiada es de otro: se pierde el importe. Sin etiqueta, depende de la plataforma. Una operación fallida solo cuesta la comisión.'},
-    {type:'learn',title:'Cuidado con los «recuperadores»',body:'Tras un error aparecen perfiles que prometen **recuperar tus fondos** a cambio de un pago o de tu frase de recuperación. Son estafas: nadie revierte una operación confirmada.\n\nEscribe solo al soporte oficial de la plataforma, con el hash.',takeaway:'Quien promete revertir una operación confirmada a cambio de dinero te está estafando.',
+     hint:'¿Tu envío llega a una dirección desconocida, a una plataforma o a un destino sin acceso?',explanation:'Una dirección mal copiada es de otro: se pierde el importe. Sin etiqueta, depende de la plataforma. Una operación fallida solo cuesta la comisión.'},
+    {type:'learn',title:'Cuidado con los «recuperadores»',body:'Tras un error aparecen perfiles que prometen **recuperar tus fondos** a cambio de un pago o de tu frase de recuperación. Son estafas: nadie revierte una operación confirmada.\n\nEscribe solo al soporte oficial de la plataforma, con el hash.',takeaway:'Si te piden dinero para revertir una operación confirmada, te están estafando.',
      figure:{kind:'compare',caption:'Después de un error',columns:[{title:'Lo que sí ayuda',tone:'good',items:['Soporte desde la web oficial','Aportar el hash']},{title:'Lo que es una estafa',tone:'bad',items:['«Lo recuperamos por 200 €»','Pedirte la frase']}]}},
     {type:'choice',title:'¿Qué paso es una trampa?',body:'Enviaste USDC a tu plataforma por una red que no admite.',
      activity:{kind:'intruder',instruction:'Toca la trampa.',options:['Pagar 150 € a un perfil que promete recuperarlo','Escribir al soporte desde la web oficial','Darle al soporte el hash de la operación'],answer:0},
-     hint:'Busca quién pide dinero por adelantado.',explanation:'Contactar con el soporte oficial y darle el hash es lo razonable. Pagar a un desconocido que promete recuperarlo es una segunda estafa.'}
+     hint:'Busca quién pide dinero por adelantado.',explanation:'Contacta con el soporte oficial y facilita el hash de tu envío. Si te piden un pago por adelantado para recuperarlo, estás ante otra estafa.'}
    ]
   },
   {
@@ -243,7 +243,7 @@ export default {
      activity:{kind:'sort',instruction:'Del primero al último.',items:['Retirar el resto','Ver que la prueba llegó','Retirar 10 USDC de prueba','Copiar la dirección de tu monedero'],answer:[3,2,1,0]},
      hint:'Sin dirección no puede enviar; el resto va al final.',explanation:'Primero copia tu dirección, envía la prueba, comprueba que llegó y, por último, envía el resto.'},
     {type:'learn',title:'Cuánto cuesta la prueba',body:'La prueba cuesta **una comisión más**. Si la plataforma cobra 1 USDC por retirada, pagarás 2 en lugar de 1.\n\nCompáralo con lo que arriesgas: 1 USDC extra para proteger 1.500.',takeaway:'Una comisión extra es un precio pequeño por proteger un importe grande.',
-     figure:{kind:'compare',caption:'Ejemplo inventado',columns:[{title:'Sin prueba',tone:'bad',items:['Comisiones: 1 USDC','Si falla, pierde 1.500 USDC']},{title:'Con prueba',tone:'good',items:['Comisiones: 2 USDC','Si falla, pierde 10 USDC']}]}},
+     figure:{kind:'compare',caption:'Ejemplo inventado',columns:[{title:'Sin prueba',tone:'bad',items:['Comisiones: 1 USDC','Si falla, pierdes1.500 USDC']},{title:'Con prueba',tone:'good',items:['Comisiones: 2 USDC','Si falla, pierdes10 USDC']}]}},
     {type:'numeric',title:'¿Cuántos USDC te llegan en total?',body:'La plataforma descuenta 1 USDC por retirada. Retiras 10 USDC de prueba y después 1.490.',answer:1498,unit:'USDC',tolerance:0.01,calculator:true,
      hint:'Cada retirada pierde 1 USDC por el camino.',explanation:'De la prueba llegan 9 USDC y del resto, 1.489: en total, 1.498 USDC. Has pagado 2 USDC de comisiones.'},
     {type:'learn',title:'Cuándo merece la pena',body:'No hace falta probar siempre. Tiene sentido si es la **primera vez** que usas esa dirección, red o plataforma, si hay memo o si el importe es grande para ti.\n\nA una dirección ya usada y guardada, el riesgo es menor.',takeaway:'Prueba cuando algo es nuevo para ti o el importe es grande.',
@@ -268,7 +268,7 @@ export default {
      figure:{kind:'table',caption:'Tu lista para esta retirada',headers:['Pregunta','Respuesta'],rows:[['Red','Polygon'],['Memo','No: es tu monedero'],['Comisión','1 USDC por retirada'],['Prueba','Sí: primera vez']]}},
     {type:'choice',title:'¿Qué fila no coincide?',body:'Compara lo que quieres hacer con lo que muestra el formulario.',
      activity:{kind:'differences',instruction:'Toca la fila distinta.',versionLabels:['Lo que quieres','Formulario'],options:['Red','Final de la dirección','Importe'],before:['Polygon','…3b7F','10 USDC'],after:['Ethereum','…3b7F','10 USDC'],answers:[0]},
-     hint:'La diferencia está en algo de la primera lección.',explanation:'El formulario tiene seleccionada Ethereum. Su monedero espera el saldo en Polygon: tiene que cambiar la red antes de seguir.'},
+     hint:'La diferencia está en algo de la primera lección.',explanation:'El formulario tiene seleccionada Ethereum. Tu monedero espera el saldo en Polygon. Tienes que cambiar la red antes de seguir.'},
     {type:'learn',title:'La prueba sale bien',body:'Con la red corregida, retiras 10 USDC. El explorador de Polygon marca la operación como **correcta**: llegan 9 USDC, porque la plataforma se quedó 1.\n\nEn tu monedero, en la red Polygon, ves los 9 USDC.',takeaway:'Prueba correcta: dirección, red y comisión confirmadas.',
      figure:{kind:'transfer',caption:'La prueba: 9 USDC recibidos',from:'Plataforma',to:'Tu monedero',amount:9,unit:'USDC',fee:1,feeUnit:'USDC',network:'Polygon',confirmations:6,required:6}},
     {type:'choice',title:'¿Qué haces ahora?',body:'La prueba ha llegado bien.',

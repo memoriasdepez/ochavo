@@ -51,7 +51,7 @@ export default {track:'etfs',world:102,lessons:[
   {"type":"numeric","title":"¿Cuántas participaciones quedan?","body":"Un fondo tiene 8.000 participaciones y una entidad autorizada reembolsa 500.","answer":7500,"tolerance":0.02,"unit":"participaciones","hint":"Resta las reembolsadas a las que había.","explanation":"8.000 − 500 = 7.500 participaciones. El fondo entregó activos por el valor de las 500 retiradas."}
  ]},
  {id:1025,title:"Qué hacen los participantes autorizados",steps:[
-  {"type":"learn","title":"Quiénes son","body":"Los participantes autorizados son entidades que pueden crear o reembolsar participaciones directamente con el fondo, según sus acuerdos. Un inversor particular, en cambio, compra y vende en bolsa.","takeaway":"Operan directamente con el fondo."},
+  {"type":"learn","title":"Quiénes son","body":"Los participantes autorizados son entidades que pueden crear o reembolsar participaciones directamente con el fondo, según sus acuerdos. Como particular, tú compras y vendes en bolsa.","takeaway":"Operan directamente con el fondo."},
   {"type":"choice","title":"¿Quién hace cada cosa?","body":"Dos formas de obtener participaciones de un ETF.","explanation":"Solo los participantes autorizados crean participaciones con el fondo. El particular compra en bolsa.","hint":"¿Quién tiene acuerdos directos con el fondo?","activity":{"kind":"classify","rows":[{"label":"Crea participaciones con el fondo","options":["Participante autorizado","Inversor particular"],"answer":0},{"label":"Compra en bolsa con su bróker","options":["Participante autorizado","Inversor particular"],"answer":1}],"instruction":"Clasifica cada acción."}},
   {"type":"learn","title":"Acercan precio y valor","body":"Si el ETF cotiza con prima, pueden crear participaciones y venderlas en bolsa. Si cotiza con descuento, pueden comprarlas y reembolsarlas. Así ayudan a acercar el precio al valor liquidativo cuando les compensa.","takeaway":"Su actividad tiende a reducir primas y descuentos.","figure":{"kind":"compare","columns":[{"title":"Con prima","tone":"neutral","items":["Crean participaciones","Las venden en bolsa"]},{"title":"Con descuento","tone":"neutral","items":["Compran en bolsa","Las reembolsan"]}]}},
   {"type":"choice","title":"¿Qué puede hacer con prima?","body":"El ETF cotiza claramente por encima de su valor liquidativo.","options":[{"text":"Crear participaciones y venderlas"},{"text":"Reembolsar participaciones"},{"text":"Nada, no puede intervenir"}],"answer":0,"explanation":"Con prima, crear participaciones al valor liquidativo y venderlas más caras en bolsa le compensa y empuja el precio a la baja.","hint":"Con prima, el ETF en bolsa está «caro»."},
@@ -103,7 +103,15 @@ export default {track:'etfs',world:102,lessons:[
 ],
  examCopy:{
   4: {
-    "body": "Compara dos operaciones. En A, una entidad autorizada devuelve participaciones al fondo y recibe la contrapartida prevista. En B, vendes tus participaciones en bolsa sin que intervenga el fondo.\n\n¿Qué diferencia debes tener en cuenta?"
+    "body": "Compara dos operaciones. En A, una entidad autorizada devuelve participaciones al fondo y recibe la contrapartida prevista. En B, vendes tus participaciones en bolsa sin que intervenga el fondo.\n\n¿Qué diferencia debes tener en cuenta?",
+    "options": [
+      {
+        "text": "Reembolso al fondo y venta entre inversores son procesos diferentes."
+      },
+      {
+        "text": "Cada vez que vendes se destruyen necesariamente participaciones del ETF."
+      }
+    ]
   }
  }
 };

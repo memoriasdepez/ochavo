@@ -5,7 +5,7 @@ def releaseStore = System.getenv('VIRUTA_KEYSTORE')
 def releasePassword = System.getenv('VIRUTA_STORE_PASSWORD')
 def releaseAlias = System.getenv('VIRUTA_KEY_ALIAS')
 def releaseRequested = gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') }
-def publicationVersionCode = (project.findProperty('virutaVersionCode') ?: '77').toInteger()
+def publicationVersionCode = (project.findProperty('virutaVersionCode') ?: '78').toInteger()
 if (publicationVersionCode < 1 || publicationVersionCode > 2100000000) {
     throw new GradleException('Android versionCode is outside the Google Play range.')
 }

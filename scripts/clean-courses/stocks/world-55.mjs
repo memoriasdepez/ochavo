@@ -100,4 +100,13 @@ export default {track:'stocks',world:55,lessons:[
   {"type":"learn","title":"Precio y demanda van juntos","body":"Si subes el precio, algunos clientes pueden dejar de comprar. No supongas que las unidades se mantienen.\n\n**Explica qué supuesto haces** y compruébalo con datos reales.","takeaway":"Di qué supones que no cambia."},
   {"type":"choice","title":"¿Qué datos necesitas?","body":"Quieres saber si subir el precio mejorará el beneficio.","options":[{"text":"Solo el precio nuevo"},{"text":"Contribución, ventas perdidas y costes"},{"text":"Solo las ventas del año pasado"}],"answer":1,"explanation":"Una subida de precio aumenta lo que deja cada venta, pero puede reducir las unidades; hay que mirar ambas cosas.","hint":"Piensa en cómo reaccionarán los clientes."}
  ]}
-]};
+],
+ examCopy:{
+  6: {
+    "body": "Recibes un pedido con contribución positiva. Para aceptarlo debes añadir un turno y desplazar ventas de otra línea. Solo has restado los materiales al precio.\n\n¿Qué conclusión puedes defender con estos datos?"
+  },
+  7: {
+    "body": "Tu tienda cubre justo el umbral contable de equilibrio. Crees que tienes margen suficiente para soportar una caída de ventas.\n\n¿Qué información revisarías para comprobar el problema?"
+  }
+ }
+};

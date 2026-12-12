@@ -2,9 +2,9 @@
 export default {track:'stocks',world:86,lessons:[
  {id:860,title:"Quién participa en un pago",steps:[
   {"type":"learn","title":"Muchos participantes","body":"En un pago con tarjeta intervienen el comprador, el comercio, el banco de cada uno, la red y el procesador. **Cada uno presta una función** y puede cobrar una parte de la comisión.","takeaway":"Cada participante cumple una función.","figure":{"kind":"flow","items":["El comprador paga","Bancos, red y procesador","El comercio cobra"]}},
-  {"type":"numeric","title":"¿Cuánto recibe el comercio?","body":"Un cliente paga 50 € con tarjeta. Las comisiones del pago suman 2 € y las paga el comercio.","answer":48,"unit":"€","tolerance":0.01,"explanation":"50 − 2 = 48 €. Los 2 € de comisión se reparten entre bancos, red y procesador.","hint":"Resta las comisiones al importe pagado.","calculation":{"operation":"sub","operands":[50,2]}},
+  {"type":"numeric","title":"¿Cuánto recibe el comercio?","body":"Pagas 50 € con tarjeta. Las comisiones del pago suman 2 € y las paga el comercio.","answer":48,"unit":"€","tolerance":0.01,"explanation":"50 − 2 = 48 €. Los 2 € de comisión se reparten entre bancos, red y procesador.","hint":"Resta las comisiones al importe pagado.","calculation":{"operation":"sub","operands":[50,2]}},
   {"type":"learn","title":"La comisión se reparte","body":"El comercio paga una comisión total, pero no se la queda una sola empresa: **se reparte** entre bancos, red y procesador. Para valorar a uno de ellos, sigue solo la parte que le toca.","takeaway":"Sigue la parte de cada participante."},
-  {"type":"choice","title":"¿Verdadero o falso?","body":"Un cliente paga 50 €. El comercio recibe 48 €; los 2 € se reparten entre banco, red y procesador.","explanation":"Los 2 € se reparten entre varios. La red solo ingresa la parte que le corresponde.","hint":"Cuenta cuántos participantes se reparten los 2 €.","activity":{"kind":"truth","rows":[{"label":"La red ingresa los 2 €.","options":["Verdadero","Falso"],"answer":1},{"label":"La red ingresa solo una parte de los 2 €.","options":["Verdadero","Falso"],"answer":0}],"instruction":"Verdadero o falso."}},
+  {"type":"choice","title":"¿Verdadero o falso?","body":"Pagas 50 €. El comercio recibe 48 €; los 2 € se reparten entre banco, red y procesador.","explanation":"Los 2 € se reparten entre varios. La red solo ingresa la parte que le corresponde.","hint":"Cuenta cuántos participantes se reparten los 2 €.","activity":{"kind":"truth","rows":[{"label":"La red ingresa los 2 €.","options":["Verdadero","Falso"],"answer":1},{"label":"La red ingresa solo una parte de los 2 €.","options":["Verdadero","Falso"],"answer":0}],"instruction":"Verdadero o falso."}},
   {"type":"learn","title":"La marca no lo dice todo","body":"Dos participantes pueden cobrar lo mismo y asumir riesgos muy distintos. La marca que aparece en la tarjeta **no dice quién presta el dinero** ni quién lleva la cuenta del comercio.","takeaway":"Mira la función, no la marca."},
   {"type":"match","title":"Une cada participante con su papel","body":"Tres participantes de un pago con tarjeta.","pairs":[{"left":"Banco del comprador","right":"Le da la tarjeta"},{"left":"Banco del comercio","right":"Le ayuda a cobrar"},{"left":"Red de tarjetas","right":"Conecta a los participantes"}],"explanation":"Cada banco atiende a su cliente: uno al comprador y otro al comercio. La red los conecta entre sí.","hint":"Piensa en a quién atiende cada uno."},
   {"type":"learn","title":"Dibuja el recorrido","body":"Antes de analizar tarifas y riesgos, dibuja el recorrido del pago: quién atiende a quién y **qué parte cobra cada uno**. El total que paga el comprador no es el ingreso de ninguno de ellos.","takeaway":"Un mapa del pago evita errores."},
@@ -62,9 +62,9 @@ export default {track:'stocks',world:86,lessons:[
  ]},
  {id:866,title:"Fraude, devoluciones y responsabilidades",steps:[
   {"type":"learn","title":"Por qué se devuelve un pago","body":"Un pago puede devolverse por una cancelación, un error o un fraude. Cada caso tiene reglas distintas sobre **quién paga** el reembolso, la gestión y la pérdida si nadie la recupera.","takeaway":"Cada motivo tiene sus reglas."},
-  {"type":"choice","title":"¿Qué motivo es?","body":"Clasifica cada devolución según su causa.","explanation":"Cancelar es decisión del cliente, cobrar dos veces es un error y usar una tarjeta robada es fraude.","hint":"Pregúntate si alguien engañó, se equivocó o cambió de idea.","activity":{"kind":"classify","rows":[{"label":"Alguien usa una tarjeta robada","options":["Cancelación","Fraude","Error"],"answer":1},{"label":"Se cobra dos veces la misma compra","options":["Cancelación","Fraude","Error"],"answer":2},{"label":"El cliente anula su pedido","options":["Cancelación","Fraude","Error"],"answer":0}],"instruction":"Clasifica cada devolución."}},
+  {"type":"choice","title":"¿Qué motivo es?","body":"Clasifica cada devolución según su causa.","explanation":"Cancelar es decisión del cliente, cobrar dos veces es un error y usar una tarjeta robada es fraude.","hint":"Distingue entre engaño, error y cambio de opinión.","activity":{"kind":"classify","rows":[{"label":"Detectas el uso de una tarjeta robada","options":["Cancelación","Fraude","Error"],"answer":1},{"label":"Se cobra dos veces la misma compra","options":["Cancelación","Fraude","Error"],"answer":2},{"label":"Anulas tu pedido","options":["Cancelación","Fraude","Error"],"answer":0}],"instruction":"Clasifica cada devolución."}},
   {"type":"learn","title":"Devolución no es fraude","body":"Un reembolso no demuestra que haya fraude: puede deberse a una cancelación o a un error. Después, **el contrato decide** quién paga el importe y quién paga la gestión.","takeaway":"El contrato reparte el coste."},
-  {"type":"choice","title":"¿Qué concluyes?","body":"Un cliente cancela una compra de 30 €. El contrato carga el reembolso al comercio, más 1 € de gestión.","options":[{"text":"Hubo fraude y paga la red"},{"text":"El comercio paga 31 €"},{"text":"Nadie pierde dinero"}],"answer":1,"explanation":"Es una cancelación, no un fraude. Según el contrato, el comercio devuelve 30 € y paga 1 € de gestión.","hint":"Lee a quién carga el contrato el reembolso."},
+  {"type":"choice","title":"¿Qué concluyes?","body":"Cancelas una compra de 30 €. El contrato carga el reembolso al comercio, más 1 € de gestión.","options":[{"text":"Hubo fraude y paga la red"},{"text":"El comercio paga 31 €"},{"text":"Nadie pierde dinero"}],"answer":1,"explanation":"Es una cancelación, no un fraude. Según el contrato, el comercio devuelve 30 € y paga 1 € de gestión.","hint":"Lee a quién carga el contrato el reembolso."},
   {"type":"learn","title":"Reclamar no es cobrar","body":"Una entidad puede tener que pagar primero y reclamar después a otra. **Reclamar no es cobrar**: hasta que llegue el dinero, la pérdida sigue en sus cuentas.","takeaway":"La pérdida sigue hasta recuperar."},
   {"type":"numeric","title":"¿Qué porcentaje pierde?","body":"De 500 € de pagos, la entidad reembolsa 10 € que no puede recuperar de nadie.","answer":2,"unit":"%","tolerance":0.02,"explanation":"10 ÷ 500 × 100 = 2 %. Es la pérdida directa sobre los pagos tramitados.","hint":"Divide lo perdido entre los pagos y multiplica por 100.","calculation":{"operation":"pct","operands":[10,500]}},
   {"type":"learn","title":"Revisa los acuerdos","body":"Para saber quién paga, revisa los acuerdos de responsabilidad, las reservas para pérdidas y lo ya recuperado. **No todas las pérdidas** del sistema son de la misma empresa.","takeaway":"Los acuerdos dicen quién pierde."},
@@ -100,4 +100,21 @@ export default {track:'stocks',world:86,lessons:[
   {"type":"learn","title":"La caja libre","body":"El flujo de caja libre es el efectivo de la actividad **menos la inversión**. Úsalo con escenarios de competencia y pérdidas, sin mezclar funciones que pertenecen a otras entidades.","takeaway":"Efectivo menos inversión."},
   {"type":"numeric","title":"¿Cuánta caja libre genera?","body":"Un procesador genera 70 € de efectivo con su actividad y necesita invertir 25 €.","answer":45,"unit":"€","tolerance":0.01,"explanation":"70 − 25 = 45 €. Es el efectivo que queda después de la inversión necesaria.","hint":"Resta la inversión al efectivo generado.","calculation":{"operation":"sub","operands":[70,25]}}
  ]}
-]};
+],
+ examCopy:{
+  0: {
+    "body": "Pagas 50 € con tarjeta. Lees una presentación que atribuye todo ese dinero a una sola compañía.\n\n¿Qué revisión permite comprobar ese problema?",
+    "options": [
+      {
+        "text": "Contar los 50 € que pagaste como ingreso de la red."
+      },
+      {
+        "text": "Identificar quién presta cada función y qué ingreso obtiene"
+      },
+      {
+        "text": "Tratar el importe de las compras como ingresos de la red"
+      }
+    ]
+  }
+ }
+};

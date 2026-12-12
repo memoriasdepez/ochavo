@@ -18,7 +18,7 @@ export default {
     {type:'choice',title:'¿Verdadero o falso?',body:'Dos frases sobre Avalanche.',
      activity:{kind:'truth',instruction:'Marca cada frase.',rows:[{label:'Es una única red con las mismas reglas.',options:['Verdadero','Falso'],answer:1},{label:'Un proyecto puede lanzar su propia red.',options:['Verdadero','Falso'],answer:0}]},
      hint:'Recuerda las dos piezas: la red principal y las L1.',explanation:'Avalanche combina una red principal con muchas L1. Cada proyecto puede lanzar la suya con sus reglas.'},
-    {type:'learn',title:'Se parece a Ethereum',body:'La cadena de contratos de la red principal, la **C-Chain**, funciona como Ethereum: mismos contratos y direcciones que empiezan por 0x.\n\nMarcos tiene algo de razón. La diferencia está en la arquitectura y en el consenso.',takeaway:'La C-Chain es compatible con Ethereum; la diferencia está en la arquitectura.',
+    {type:'learn',title:'Se parece a Ethereum',body:'La cadena de contratos de la red principal, la **C-Chain**, funciona como Ethereum: mismos contratos y direcciones que empiezan por 0x.\n\nPara distinguir las dos redes, fíjate en la arquitectura y en el consenso.',takeaway:'La C-Chain es compatible con Ethereum; la diferencia está en la arquitectura.',
      figure:{kind:'table',headers:['Aspecto','Ethereum','C-Chain'],rows:[['Contratos','Sí','Sí, los mismos'],['Direcciones','0x…','0x…'],['Comisiones en','ETH','AVAX']]}},
     {type:'match',title:'Une cada nombre con lo que es',body:'Las piezas de Avalanche.',pairs:[{left:'C-Chain',right:'Cadena de contratos compatible con Ethereum'},{left:'L1 de Avalanche',right:'Red propia de un proyecto'},{left:'AVAX',right:'Moneda de las comisiones'}],
      hint:'La «C» viene de contratos; «L1» es la red de cada proyecto.',explanation:'La C-Chain es compatible con Ethereum, las L1 son redes de proyectos y AVAX paga las comisiones.'},
@@ -254,7 +254,7 @@ export default {
      figure:{kind:'compare',columns:[{title:'Puede apoyar',tone:'good',items:['Más uso de la C-Chain','Más L1 pagando cuotas']},{title:'Puede restar',tone:'bad',items:['L1 con moneda propia','Emisión mayor que quema']}]}},
     {type:'choice',title:'¿Más uso de AVAX?',body:'Noticias inventadas.',
      activity:{kind:'classify',instruction:'Elige el efecto.',rows:[{label:'Una gran app llega a la C-Chain',options:['Más uso','Poco efecto'],answer:0},{label:'Una L1 con moneda propia dobla jugadores',options:['Más uso','Poco efecto'],answer:1},{label:'Cien L1 nuevas registran validadores',options:['Más uso','Poco efecto'],answer:0}]},
-     hint:'¿Alguien paga más AVAX, en comisiones o en cuotas?',explanation:'La app de la C-Chain paga comisiones y las L1 nuevas, cuotas. Doblar jugadores en una L1 con moneda propia apenas cambia nada.'}
+     hint:'¿Ves más pagos en AVAX por comisiones o cuotas?',explanation:'La app de la C-Chain paga comisiones y las L1 nuevas, cuotas. Doblar jugadores en una L1 con moneda propia apenas cambia nada.'}
    ]
   },
   {

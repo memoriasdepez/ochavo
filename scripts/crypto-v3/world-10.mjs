@@ -16,7 +16,7 @@ export default {
  lessons:[
   {
    title:'Para qué necesita el proyecto su token',
-   summary:'La primera pregunta al estudiar un token es para qué sirve. Algunos son imprescindibles para el servicio; otros podrían sustituirse por euros. Y tener una función no garantiza que alguien quiera guardarlo.',
+   summary:'Al estudiar un token, pregúntate para qué sirve. En algunos servicios lo necesitas. En otros podrías pagar en euros. Que puedas usarlo no significa que quieras guardarlo.',
    takeaway:'Antes del precio, pregunta para qué hace falta el token.',
    hook:'Descubres NUBE, una red inventada para guardar archivos. Antes de mirar el precio, pregúntate para qué necesitas el token.',
    steps:[
@@ -114,7 +114,7 @@ export default {
     {type:'choice',title:'¿Cuántos euros venden los proveedores?',body:'Reciben 30 millones de NUBE al año y venden el 60 %. NUBE vale 0,50 €. Responde en millones de euros.',
      activity:{kind:'short',instruction:'Escribe los millones de euros.',answer:9,unit:'millones €',tolerance:0.01},
      hint:'Calcula el 60 % de 30 millones y multiplica por el precio.',explanation:'El 60 % de 30 millones son 18 millones de NUBE. × 0,50 € = 9 millones € de ventas al año.'},
-    {type:'learn',title:'Alguien tiene que comprar',body:'Los usuarios compran NUBE por 6 millones € al año. Los proveedores venden por 9 millones €.\n\nLos 3 millones € que faltan tienen que venir de **otros compradores**, casi siempre especuladores. Y aún faltan los desbloqueos.',takeaway:'Si la compra por uso no cubre las ventas, el precio depende de los especuladores.',
+    {type:'learn',title:'¿Cuánta demanda falta?',body:'En NUBE ves compras por uso de 6 millones € al año y ventas de proveedores por 9 millones €.\n\nLos 3 millones € que faltan requieren **demanda adicional**, casi siempre especulativa. Y aún faltan los desbloqueos.',takeaway:'Si la compra por uso no cubre las ventas, el precio depende de los especuladores.',
      figure:{kind:'bars',caption:'Ejemplo inventado',labels:['Ventas de proveedores','Compras de usuarios'],values:[9,6],unit:'millones €'}},
     {type:'choice',title:'¿Cuánto falta por comprar?',body:'En otro token inventado se venden tokens nuevos por 12 millones € al año. Los usuarios compran por 7,5 millones €.',
      activity:{kind:'slider',instruction:'Mueve el control.',min:0,max:15,step:0.5,initial:7.5,answer:4.5,unit:'millones €'},
@@ -136,7 +136,7 @@ export default {
      figure:{kind:'compare',columns:[{title:'Con ingresos',tone:'good',items:['Pagan los usuarios','Dependen del uso real']},{title:'Con tokens nuevos',tone:'bad',items:['Se crean de la nada','Diluyen a todos']}]}},
     {type:'choice',title:'¿Ingresos o tokens nuevos?',body:'Tres recompensas distintas.',
      activity:{kind:'classify',instruction:'Elige el grupo de cada una.',rows:[{label:'Parte de lo que pagan los usuarios',options:['Ingresos','Tokens nuevos'],answer:0},{label:'NUBE creados cada año por la emisión',options:['Ingresos','Tokens nuevos'],answer:1},{label:'Un «bono» acuñado por el equipo',options:['Ingresos','Tokens nuevos'],answer:1}]},
-     hint:'¿La paga alguien que usa el servicio o se crea de la nada?',explanation:'Lo que pagan los usuarios son ingresos. La emisión y un bono acuñado son tokens nuevos que diluyen al resto.'},
+     hint:'¿El dinero viene del uso del servicio o de crear tokens?',explanation:'Lo que pagan los usuarios son ingresos. La emisión y un bono acuñado son tokens nuevos que diluyen al resto.'},
     {type:'learn',title:'El 40 % que no es un 40 %',body:'Si todos reciben un 40 % más de tokens, tú pasas de 1.000 a 1.400 NUBE. Pero el total también crece un 40 %.\n\nSin dinero nuevo, cada token vale menos. **Ganas unidades, no valor**.',takeaway:'Si todos reciben tokens nuevos, nadie gana valor: solo hay más unidades.',
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Momento','Tus NUBE','Tu valor'],rows:[['Antes','1.000 a 0,50 €','500 €'],['Después','1.400 a 0,357 €','500 €']]}},
     {type:'numeric',title:'¿Cuánto valen tus tokens después?',body:'Tienes 2.000 tokens a 1 €. Todos reciben un 25 % más de tokens y la capitalización no cambia. ¿Cuántos euros valen tus tokens?',answer:2000,unit:'€',tolerance:0.5,calculator:true,
@@ -159,7 +159,7 @@ export default {
    takeaway:'Una recompra solo pesa si es grande frente a la emisión.',
    hook:'NUBE anuncia que «recomprará y quemará» tokens. ¿Es lo mismo que recibir un dividendo?',
    steps:[
-    {type:'learn',title:'Qué recibe quien tiene el token',body:'Tener NUBE permite **votar** las tarifas y pagar con descuento. No da parte de la empresa ni de sus ingresos.\n\nFIESTA, otro token inventado, solo permite votar en encuestas sin efecto sobre nada importante.',takeaway:'Lee qué derechos da el token: a veces son muy pocos.',
+    {type:'learn',title:'Qué recibes con el token',body:'Tener NUBE te permite **votar** las tarifas y pagar con descuento. No da parte de la empresa ni de sus ingresos.\n\nFIESTA, otro token inventado, solo permite votar en encuestas sin efecto sobre nada importante.',takeaway:'Lee qué derechos da el token: a veces son muy pocos.',
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Derecho','NUBE','FIESTA'],rows:[['Pagar con descuento','Sí','No'],['Votar','Tarifas','Encuestas sin efecto'],['Parte de los ingresos','No','No']]}},
     {type:'choice',title:'¿Verdadero o falso?',body:'Mira la tabla de derechos.',
      activity:{kind:'truth',instruction:'Marca cada frase.',rows:[{label:'Tener NUBE da parte de los ingresos del proyecto.',options:['Verdadero','Falso'],answer:1},{label:'NUBE permite votar las tarifas de la red.',options:['Verdadero','Falso'],answer:0}]},
@@ -184,7 +184,7 @@ export default {
   {
    title:'Por qué el uso puede no beneficiar al token',
    summary:'Que un servicio tenga éxito no hace subir su token por sí solo. Si nadie guarda el token, si los ingresos van a una empresa o si la oferta crece más que la demanda, el precio puede bajar aunque el uso crezca.',
-   takeaway:'Pregunta por qué el éxito del servicio haría que alguien necesite más tokens.',
+   takeaway:'Pregúntate si al crecer el servicio necesitarías más tokens.',
    hook:'NUBE ha duplicado sus usuarios, pero el precio del token ha bajado. ¿Qué podría explicarlo?',
    steps:[
     {type:'learn',title:'El token solo está de paso',body:'En una nueva app de NUBE pagas **en euros**. La app compra NUBE para cubrir tu pago y esos tokens se venden enseguida.\n\nPor cada compra hay casi a la vez una venta. El uso apenas crea demanda.',takeaway:'Si el token se compra y se vende al instante, el uso apenas lo sostiene.',
@@ -196,15 +196,15 @@ export default {
      figure:{kind:'compare',columns:[{title:'Con mecanismo',tone:'good',items:['Más fianzas al crecer','Se queman comisiones']},{title:'Sin mecanismo',tone:'bad',items:['Beneficios para la empresa','Pago en euros al instante']}]}},
     {type:'choice',title:'¿Beneficia al token?',body:'Tres situaciones de NUBE.',
      activity:{kind:'classify',instruction:'Elige el grupo de cada una.',rows:[{label:'Parte de los ingresos recompra y quema NUBE',options:['Sí','No directamente'],answer:0},{label:'Los beneficios van a la empresa',options:['Sí','No directamente'],answer:1},{label:'Al crecer, hay que bloquear más fianzas',options:['Sí','No directamente'],answer:0}]},
-     hint:'¿Alguien tiene que comprar o mantener más tokens al crecer?',explanation:'Quemar con ingresos o exigir más fianzas crea demanda al crecer. Si los beneficios van a la empresa, no llega al token.'},
+     hint:'¿Al crecer el servicio hace falta comprar o mantener más tokens?',explanation:'Quemar con ingresos o exigir más fianzas crea demanda al crecer. Si los beneficios van a la empresa, no llega al token.'},
     {type:'learn',title:'Más uso, más tokens',body:'El uso de NUBE se duplicó y su capitalización subió de 150 a 180 millones €. Pero la oferta pasó de 300 a 450 millones.\n\n180 ÷ 450 = 0,40 €: **el precio bajó** aunque el uso creció.',takeaway:'Si la oferta crece más que la demanda, el precio baja aunque el uso suba.',
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Dato','Antes','Después'],rows:[['Capitalización','150 millones €','180 millones €'],['Oferta','300 millones','450 millones'],['Precio','0,50 €','0,40 €']]}},
     {type:'numeric',title:'¿Cuál es el nuevo precio?',body:'Un token inventado pasa de 100 a 120 millones € de capitalización y de 200 a 300 millones de unidades. ¿Cuál es el nuevo precio por unidad?',answer:0.4,unit:'€',tolerance:0.005,calculator:true,
      hint:'Divide la nueva capitalización entre las nuevas unidades.',explanation:'120 ÷ 300 = 0,40 €. Antes valía 0,50 €. La capitalización subió un 20 %, pero las unidades un 50 %.'},
-    {type:'learn',title:'La pregunta clave',body:'Pregúntate: si el servicio tiene el doble de usuarios, **¿por qué alguien compraría más tokens?**\n\nSi la respuesta es concreta, como más fianzas o más quema, hay conexión. Si es «será más famoso», no.',takeaway:'Exige un mecanismo concreto que conecte el uso con la demanda del token.',
+    {type:'learn',title:'La pregunta clave',body:'Si el servicio duplica sus usuarios, **¿qué crearía más demanda del token?**\n\nBusca un motivo concreto, como más fianzas o más quema. Con «será más famoso» no tienes suficiente.',takeaway:'Exige un mecanismo concreto que conecte el uso con la demanda del token.',
      figure:{kind:'table',headers:['Respuesta','¿Conecta?'],rows:[['Hay que bloquear más fianzas','Sí'],['Se queman más comisiones','Sí'],['Será más famoso','No']]}},
     {type:'choice',title:'¿Qué pregunta encaja?',body:'Lee esta respuesta sobre NUBE.',
-     activity:{kind:'reverse',instruction:'Elige la pregunta.',response:'«Los usuarios pagan en euros y los proveedores venden enseguida. Nadie necesita guardar el token.»',options:['¿Por qué no sube con más usuarios?','¿Cuánto vale la tesorería?','¿Qué es una multifirma?'],answer:0},
+     activity:{kind:'reverse',instruction:'Elige la pregunta.',response:'«Pagas en euros y los tokens se venden enseguida. No necesitas guardarlos.»',options:['¿Por qué no sube con más usuarios?','¿Cuánto vale la tesorería?','¿Qué es una multifirma?'],answer:0},
      hint:'La respuesta explica por qué algo no ocurre pese al uso.',explanation:'Explica que el token solo pasa de mano en mano. Responde a por qué el precio no sube aunque crezca el uso.'}
    ]
   },
@@ -272,7 +272,7 @@ export default {
      figure:{kind:'flow',caption:'Ejemplo inventado',items:['Usuarios: 6 millones € al año','Quema y fianzas retiran tokens','Recompensas y desbloqueos añaden']}},
     {type:'choice',title:'¿Qué hace cada flujo?',body:'Tres flujos de NUBE.',
      activity:{kind:'classify',instruction:'Elige el grupo de cada uno.',rows:[{label:'Usuarios que pagan el almacenamiento',options:['Crea demanda','Añade tokens'],answer:0},{label:'Recompensas nuevas para proveedores',options:['Crea demanda','Añade tokens'],answer:1},{label:'Desbloqueo de los inversores',options:['Crea demanda','Añade tokens'],answer:1}]},
-     hint:'¿Hace que alguien compre o pone tokens nuevos en manos de alguien?',explanation:'Los pagos de usuarios crean demanda. Las recompensas nuevas y los desbloqueos ponen más tokens en el mercado.'},
+     hint:'¿Ves una nueva razón para comprar o más tokens disponibles para vender?',explanation:'Los pagos de usuarios crean demanda. Las recompensas nuevas y los desbloqueos ponen más tokens en el mercado.'},
     {type:'learn',title:'La ficha de NUBE',body:'Resume cada apartado en una línea con una nota: **bien, dudoso o mal**.\n\nLa función de NUBE es clara. Pero la valoración, el reparto, la emisión y, sobre todo, las recompensas dejan dudas.',takeaway:'Una nota por apartado muestra los puntos fuertes y los débiles.',
      figure:{kind:'table',caption:'Ejemplo inventado',headers:['Apartado','Nota'],rows:[['Para qué sirve','Bien'],['Demanda: 25 veces ingresos','Dudoso'],['Emisión: 28 millones netos','Dudoso'],['Recompensas: 25 % de ingresos','Mal']]}},
     {type:'choice',title:'Pon nota a BOSQUE',body:'Otro token inventado.',
@@ -296,7 +296,7 @@ export default {
   {type:'numeric',title:'Presión de venta',body:'Los proveedores de un token reciben 40 millones de tokens nuevos al año y venden la mitad. El token cuesta 0,25 €. ¿Cuántos millones de euros salen a la venta cada año?',answer:5,unit:'millones €',tolerance:0.01,explanation:'La mitad de 40 millones son 20 millones de tokens. × 0,25 € = 5 millones € de ventas al año.',review:3},
   {type:'choice',title:'De dónde sale la recompensa',body:'Un token anuncia un 25 % anual. Un 5 % sale de comisiones pagadas por usuarios y un 20 % de tokens nuevos. ¿Qué parte crea valor sin diluir a nadie?',options:['El 25 % completo','El 5 % que sale de las comisiones','El 20 % que sale de tokens nuevos'],answer:1,explanation:'Solo las comisiones traen dinero de fuera. Los tokens nuevos reparten más unidades del mismo conjunto y diluyen a quien no los recibe.',review:4},
   {type:'numeric',title:'Aumento neto de la oferta',body:'Un token emite 60 millones de unidades al año y quema 15 millones con recompras. ¿En cuántos millones aumenta su oferta cada año?',answer:45,unit:'millones',tolerance:0.01,explanation:'60 − 15 = 45 millones. La recompra reduce el aumento, pero la oferta sigue creciendo.',review:5},
-  {type:'choice',title:'Más usuarios, precio más bajo',body:'Los usuarios de un servicio se duplican, pero el precio de su token baja. ¿Cuál puede ser la explicación?',options:['Los usuarios pagan en euros y nadie necesita guardar el token','El precio de un token siempre sube con los usuarios','Hay un error en los datos, porque eso es imposible'],answer:0,explanation:'Si el token solo pasa de mano en mano o la oferta crece más que la demanda, el precio puede bajar aunque el uso crezca.',review:6},
+  {type:'choice',title:'Más usuarios, precio más bajo',body:'Los usuarios de un servicio se duplican, pero el precio de su token baja. ¿Cuál puede ser la explicación?',options:['Pagas en euros y no necesitas guardar el token','El precio de un token siempre sube con los usuarios','Hay un error en los datos, porque eso es imposible'],answer:0,explanation:'Si el token solo pasa de mano en mano o la oferta crece más que la demanda, el precio puede bajar aunque el uso crezca.',review:6},
   {type:'multi',title:'Leer las mayores carteras',body:'Las diez mayores carteras de un token tienen el 80 % del circulante. Marca las que NO son personas que puedan vender por decisión propia.',options:['Una plataforma de intercambio con depósitos de miles de clientes','El contrato que guarda las fianzas de la red','La cartera que recibió los tokens del fundador'],answers:[0,1],explanation:'Una plataforma guarda tokens de sus clientes y el contrato de fianzas es un programa. La cartera del fundador sí puede vender cuando quiera.',review:7},
   {type:'match',title:'Cada señal con su riesgo',body:'Relaciona cada señal de alarma con el riesgo que supone.',pairs:[{left:'Recompensas del 1.000 % anual',right:'Dilución y caída del precio'},{left:'Solo circula el 3 % de las unidades',right:'Mucha oferta por llegar'},{left:'El creador puede acuñar tokens',right:'Puede crear unidades cuando quiera'}],explanation:'Las recompensas enormes se pagan con tokens nuevos que diluyen; una circulación mínima anuncia muchas unidades por llegar; y el permiso de acuñar deja tus tokens en manos del creador.',review:8},
   {type:'order',title:'La ficha de análisis',body:'Ordena los pasos para analizar la economía de un token.',items:['Escribe qué tendría que pasar para que se sostenga','Averigua para qué sirve el token','Revisa reparto, emisión y recompensas'],answer:[1,2,0],explanation:'Primero se entiende para qué sirve el token; después se estudian reparto, emisión y recompensas; y al final se convierte todo en condiciones concretas.',review:9}

@@ -100,4 +100,13 @@ export default {track:'stocks',world:59,lessons:[
   {"type":"learn","title":"¿Y el año que viene?","body":"Si desaparecen las entradas puntuales o la deuda nueva, ¿qué caja quedaría?\n\nEsa pregunta separa **un negocio sano** de uno que se sostiene por ventas de activos.","takeaway":"Piensa en qué se repetirá."},
   {"type":"numeric","title":"¿Cuánta caja sin la venta?","body":"Caja inicial de 10 €. La actividad consume 5 € y la venta de un edificio aporta 20 €. ¿Qué caja final habría sin esa venta?","answer":5,"unit":"€","tolerance":0.02,"explanation":"10 − 5 = 5 €. Sin el edificio, la caja habría bajado de 10 € a 5 €.","hint":"Quita la venta del edificio y suma el resto.","calculation":{"operation":"sub","operands":[10,5]}}
  ]}
-]};
+],
+ examCopy:{
+  1: {
+    "body": "Revisas un informe con cobros y pagos. Quieres distinguir los que proceden de la actividad del negocio de los que tienen otro origen.\n\n¿Qué información revisarías para comprobar el problema?"
+  },
+  7: {
+    "body": "Al conciliar saldos encuentras diferencias en una compañía con efectivo en varias monedas. Las atribuyes a un error sin revisar los ajustes de conversión.\n\n¿Qué información revisarías para comprobar el problema?"
+  }
+ }
+};

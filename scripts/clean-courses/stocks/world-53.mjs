@@ -10,8 +10,8 @@ export default {track:'stocks',world:53,lessons:[
   {"type":"learn","title":"Mira el reparto de ingresos","body":"Busca cómo reparte la empresa sus ingresos por producto o servicio.\n\nAsí compruebas de dónde llega de verdad el dinero, y no solo cuál es su producto más conocido. Vender equipos y cobrar mantenimiento son ingresos distintos.","takeaway":"Mira de qué producto llega cada euro."},
   {"type":"match","title":"Une cada ingreso con lo que necesita","body":"Tres formas de ganar dinero.","pairs":[{"left":"Vender un equipo","right":"Nuevas ventas"},{"left":"Cobrar el mantenimiento","right":"Equipos ya instalados"},{"left":"Mostrar anuncios gratis","right":"Anunciantes que paguen"}],"hint":"Piensa qué hace falta para repetir ese ingreso.","explanation":"Vender equipos exige nuevos clientes; el mantenimiento, equipos instalados; los anuncios, anunciantes."}
  ]},
- {id:531,title:"Qué problema resuelve para sus clientes",steps:[
-  {"type":"learn","title":"Por qué compra el cliente","body":"Un cliente paga porque obtiene algo que le compensa: ahorrar tiempo, reducir un coste o cumplir una obligación.\n\nSi la empresa resuelve una **necesidad que importa**, le resulta más fácil conservar a sus clientes.","takeaway":"El cliente paga si el beneficio le compensa."},
+ {id:531,summaryFromIntro:true,title:"Qué problema resuelve para sus clientes",steps:[
+  {"type":"learn","title":"Por qué compra el cliente","body":"Piensa en tu última compra. ¿Qué te compensó pagar? Quizá querías ahorrar tiempo, reducir un coste o cumplir una obligación.\n\nSi la empresa resuelve una **necesidad que importa**, le resulta más fácil conservar a sus clientes.","takeaway":"El cliente paga si el beneficio le compensa."},
   {"type":"match","title":"Une cada producto con su motivo","body":"Identifica qué te lleva a pagar en cada caso.","pairs":[{"left":"Gestoría por internet","right":"Ahorra tiempo"},{"left":"Bombilla de bajo consumo","right":"Reduce un coste"},{"left":"Seguro obligatorio del coche","right":"Cumple una obligación"}],"hint":"Pregúntate qué gana el cliente con cada uno.","explanation":"La gestoría ahorra tiempo, la bombilla gasta menos luz y el seguro es obligatorio."},
   {"type":"learn","title":"También compite con no comprar","body":"Que exista una necesidad no asegura la venta. El cliente puede esperar, resolverlo por su cuenta o elegir otra opción más barata.\n\nPor eso cada solución compite también con **no comprar**.","takeaway":"Compite incluso con hacerlo uno mismo."},
   {"type":"choice","title":"¿Qué puedes concluir?","body":"Un servicio ahorra tiempo, pero una alternativa gratuita hace parte de la tarea.","hint":"Piensa qué harías si quisieras ahorrar.","explanation":"La opción gratuita compite con él, así que debe demostrar que su precio compensa.","activity":{"kind":"all","options":["La alternativa gratuita es un rival","Tiene que justificar su precio","Ningún cliente lo dejará"],"answers":[0,1],"instruction":"Marca todas las correctas."}},
@@ -102,6 +102,9 @@ export default {track:'stocks',world:53,lessons:[
  ]}
 ],
  examCopy:{
+  3: {
+    "body": "Tu suscripción se renueva cada mes, pero puedes cancelarla libremente.\n\nMarca las dos respuestas que describen el caso o ayudan a investigarlo."
+  },
   9: {
     "body": "Te atrae el producto, pero aún no has identificado quién paga, cómo se entrega ni si los cobros cubren los costes.\n\n¿Qué te falta para evaluar el negocio?"
   }

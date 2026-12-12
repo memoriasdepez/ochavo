@@ -100,4 +100,10 @@ export default {track:'technical',world:151,lessons:[
   {"type":"learn","title":"El resultado final no basta","body":"Dos tramos pueden ganar lo mismo y haber tenido recorridos muy distintos. Si solo comparas el cambio final, te pierdes las oscilaciones. Para hablar de amplitud, indica qué medida usas y aplícala a todo el tramo.","takeaway":"Compara el recorrido, no solo el resultado."},
   {"type":"choice","title":"¿Justificada o no?","body":"Dos tramos tienen el mismo cambio final.","explanation":"El cambio final no muestra los vaivenes. Sin medir las oscilaciones no se puede comparar la amplitud.","hint":"Piensa en lo que pasó entre el inicio y el final.","activity":{"kind":"classify","instruction":"Clasifica cada conclusión.","rows":[{"label":"Tuvieron el mismo recorrido.","options":["Justificada","No justificada"],"answer":1},{"label":"Faltan sus oscilaciones para compararlos.","options":["Justificada","No justificada"],"answer":0}]}}
  ]}
-]};
+],
+ examCopy:{
+  9: {
+    "body": "Compara las dos últimas velas con las mismas unidades: rango de cada una y diferencia entre ambos. Después comprueba si has confundido amplitud con dirección al describirlas.\n\nCon los datos de este caso de examen, calcula: mayor rango entre las dos últimas velas. Responde en € y redondea a dos decimales si hace falta."
+  }
+ }
+};
