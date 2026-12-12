@@ -14,7 +14,7 @@ Reescribir cada lección para que se lea de un vistazo. Se puede (y se debe) cam
 
 **Pantallas `learn`:**
 - Título corto (≤40 caracteres), que diga la idea.
-- Cuerpo de **25–45 palabras** (máx. 50), 1 o 2 párrafos muy cortos, frases simples, **una** idea en negrita.
+- Cuerpo de **25–75 palabras** (máx. 75), 1 o 2 párrafos muy cortos, frases simples, **una** idea en negrita.
 - Nada de explicar dos cosas en la misma pantalla. Fuera ejemplos secundarios, matices y repeticiones.
 - Sin `explore` (pestañas): si había, convierte lo esencial en texto o gráfico.
 
@@ -36,6 +36,19 @@ Reescribir cada lección para que se lea de un vistazo. Se puede (y se debe) cam
 **Historia (`hook`):** ≤22 palabras, una situación concreta de Lucía o Marcos.
 
 **Examen:** no lo reescribas. Solo si una pregunta depende de algo que has quitado de la lección, ajústala para que siga siendo justa.
+
+## Ampliar explicaciones (diciembre de 2026)
+
+La persona responsable ha subido el límite de las explicaciones (`body` de los `learn`) a **unas 75 palabras** (máx. 75; lo comprueba el comprobador) y pide **completar las que se puedan enriquecer, pero solo si aporta algo a la explicación; no completar por completar**.
+
+Amplía una pantalla solo si le falta algo que ayuda de verdad a entender, por ejemplo:
+- el **porqué** de una regla que ahora solo se enuncia;
+- un **ejemplo concreto** (con cifras sencillas) cuando la idea es abstracta;
+- una **definición** de un término que se usa sin explicar, o que pide un ejercicio;
+- la **aclaración de una confusión** típica (lo que no significa la idea);
+- un **paso que falta** para que el ejercicio siguiente se pueda resolver con lo explicado.
+
+No amplíes: si la pantalla ya se entiende, si lo nuevo repite otra pantalla o el título, si es un matiz secundario, o si convierte la pantalla en dos ideas. Mantén frases cortas, como mucho una negrita y 2 párrafos. Lo esperable es que **la mayoría de pantallas queden igual**. No toques ejercicios salvo que una ampliación cambie algo que usen. Los datos nuevos deben ser correctos y generales (sin cifras de actualidad que caduquen); si dudas de un dato, no lo añadas.
 
 ## Cómo comprobar
 

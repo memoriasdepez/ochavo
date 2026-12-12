@@ -12,7 +12,7 @@ export function cleanStyleProblems(src,opts={}){
    const w=`${W} · paso ${k+1}`;
    if(s.type==='learn'){
     const kept=opts.protectedBody?.(l,k);
-    if(!kept&&words(s.body)>50)fail(w,`explicación de ${words(s.body)} palabras (máx. 50)`);
+    if(!kept&&words(s.body)>75)fail(w,`explicación de ${words(s.body)} palabras (máx. 75)`);
     if(len(s.title)>40)fail(w,'título de más de 40 caracteres');
     if(!kept&&(s.body.match(/\n\n/g)||[]).length>1)fail(w,'más de 2 párrafos');
     if(s.explore)fail(w,'sin pestañas «explore» en el formato limpio');
