@@ -357,6 +357,7 @@
     "example": "Una exposición de 200 € con 100 € propios hace que una caída del activo del 10 % suponga 20 € de pérdida antes de costes.",
     "tracks": [
       "stocks",
+      "etfs",
       "technical"
     ]
   },
@@ -556,9 +557,7 @@
     "definition": "Solicitud que todavía no se ha aprobado.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Backtest",
@@ -751,7 +750,9 @@
       "EPS"
     ],
     "example": "Un beneficio de 200 € dividido entre 100 acciones da un BPA de 2 €.",
-    "tracks": []
+    "tracks": [
+      "stocks"
+    ]
   },
   {
     "term": "Beneficio recurrente",
@@ -980,7 +981,8 @@
     "example": "",
     "tracks": [
       "etfs",
-      "crypto"
+      "crypto",
+      "technical"
     ]
   },
   {
@@ -1259,9 +1261,7 @@
     "definition": "Aproximación del tiempo entre financiar existencias y recuperar efectivo, considerando cobros y pagos operativos.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Ciclo económico",
@@ -1483,8 +1483,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
-      "technical"
+      "stocks"
     ]
   },
   {
@@ -1503,9 +1502,7 @@
     "definition": "Capacidad de funcionar con ciertos formatos o herramientas comunes.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Compatible con Ethereum",
@@ -1529,7 +1526,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "etfs",
       "crypto"
     ]
@@ -1589,7 +1585,9 @@
     "definition": "Hecho previamente identificado que justifica reexaminar una conclusión.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "technical"
+    ]
   },
   {
     "term": "Confidencialidad",
@@ -1616,6 +1614,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks",
       "crypto"
     ]
   },
@@ -1649,10 +1648,7 @@
     "definition": "Cumplimiento de las condiciones que permiten adquirir un derecho previsto en un plan.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks",
-      "technical"
-    ]
+    "tracks": []
   },
   {
     "term": "Consolidar saldos",
@@ -1668,8 +1664,7 @@
     "example": "",
     "tracks": [
       "stocks",
-      "etfs",
-      "technical"
+      "etfs"
     ]
   },
   {
@@ -1900,8 +1895,7 @@
     "example": "",
     "tracks": [
       "stocks",
-      "etfs",
-      "technical"
+      "etfs"
     ]
   },
   {
@@ -1986,8 +1980,7 @@
     "aliases": [],
     "example": "Comprar unidades no te concede automáticamente una parte de las ventas de una empresa.",
     "tracks": [
-      "crypto",
-      "technical"
+      "crypto"
     ]
   },
   {
@@ -2279,8 +2272,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
-      "etfs"
+      "stocks"
     ]
   },
   {
@@ -2371,7 +2363,8 @@
     "tracks": [
       "stocks",
       "etfs",
-      "crypto"
+      "crypto",
+      "technical"
     ]
   },
   {
@@ -2486,7 +2479,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "crypto",
       "technical"
     ]
@@ -2583,8 +2575,7 @@
     "tracks": [
       "stocks",
       "etfs",
-      "crypto",
-      "technical"
+      "crypto"
     ]
   },
   {
@@ -2662,7 +2653,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "crypto"
     ]
   },
@@ -2800,7 +2790,9 @@
     "definition": "Otro nombre del beneficio operativo, antes de intereses e impuestos.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "stocks"
+    ]
   },
   {
     "term": "EBITDA",
@@ -2890,6 +2882,7 @@
     "example": "",
     "tracks": [
       "stocks",
+      "etfs",
       "crypto"
     ]
   },
@@ -2939,9 +2932,7 @@
     "definition": "Directamente de una persona a otra, sin un intermediario central.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "technical"
-    ]
+    "tracks": []
   },
   {
     "term": "Envenenamiento de direcciones",
@@ -2977,7 +2968,8 @@
     "example": "",
     "tracks": [
       "stocks",
-      "crypto"
+      "crypto",
+      "technical"
     ]
   },
   {
@@ -2987,6 +2979,7 @@
     "example": "",
     "tracks": [
       "stocks",
+      "etfs",
       "crypto",
       "technical"
     ]
@@ -3041,6 +3034,7 @@
     "example": "",
     "tracks": [
       "stocks",
+      "etfs",
       "crypto",
       "technical"
     ]
@@ -3231,9 +3225,7 @@
     "definition": "Medida del valor atribuido a la actividad del negocio, separada de su caja sobrante, bajo los supuestos del caso.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "EV/EBIT",
@@ -3412,9 +3404,7 @@
     "definition": "Momento al que expresas todos los importes para poder compararlos.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Fianza",
@@ -3456,7 +3446,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "crypto"
     ]
   },
@@ -3508,7 +3497,9 @@
     "definition": "Cantidad prevista de dinero sin eliminar el efecto de la inflación.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "stocks"
+    ]
   },
   {
     "term": "Flujo para los propietarios",
@@ -3549,7 +3540,8 @@
     "tracks": [
       "stocks",
       "etfs",
-      "crypto"
+      "crypto",
+      "technical"
     ]
   },
   {
@@ -3585,7 +3577,9 @@
     "definition": "Un fondo que intenta seguir la evolución de un índice.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "etfs"
+    ]
   },
   {
     "term": "Frase de recuperación",
@@ -3722,7 +3716,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "etfs"
     ]
   },
@@ -4000,6 +3993,7 @@
     "aliases": [],
     "example": "En una tendencia alcista, subir de 20 € a 25 € puede ser un impulso.",
     "tracks": [
+      "etfs",
       "technical"
     ]
   },
@@ -4052,7 +4046,9 @@
     "definition": "Que busca seguir el resultado de un índice.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "etfs"
+    ]
   },
   {
     "term": "Índice",
@@ -4078,7 +4074,9 @@
     "definition": "Referencia que incorpora pagos según sus reglas.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "etfs"
+    ]
   },
   {
     "term": "Inflación",
@@ -4197,7 +4195,8 @@
     "tracks": [
       "stocks",
       "etfs",
-      "crypto"
+      "crypto",
+      "technical"
     ]
   },
   {
@@ -4303,6 +4302,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks",
       "etfs"
     ]
   },
@@ -4778,7 +4778,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks"
+      "stocks",
+      "technical"
     ]
   },
   {
@@ -5349,7 +5350,8 @@
     "tracks": [
       "stocks",
       "etfs",
-      "crypto"
+      "crypto",
+      "technical"
     ]
   },
   {
@@ -5452,7 +5454,9 @@
     "definition": "Obligación de la empresa, como un préstamo o una factura pendiente de pago.",
     "aliases": [],
     "example": "Una factura de 40 € que debe pagar a un proveedor es un pasivo.",
-    "tracks": []
+    "tracks": [
+      "stocks"
+    ]
   },
   {
     "term": "Pasivo por impuesto diferido",
@@ -5723,7 +5727,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "etfs"
     ]
   },
@@ -5753,7 +5756,9 @@
     "definition": "Proporción de respuestas u operaciones ganadoras respecto al total considerado. En inversión no basta para medir el resultado económico.",
     "aliases": [],
     "example": "Acertar 8 de 10 operaciones es un 80 %, pero dos pérdidas grandes pueden superar las ocho ganancias pequeñas.",
-    "tracks": []
+    "tracks": [
+      "technical"
+    ]
   },
   {
     "term": "PoSA",
@@ -5825,7 +5830,9 @@
     "definition": "Cantidad que pagas para adquirirlo en la operación indicada.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "etfs"
+    ]
   },
   {
     "term": "Precio ejecutable",
@@ -5867,9 +5874,7 @@
     "example": "",
     "tracks": [
       "stocks",
-      "etfs",
-      "crypto",
-      "technical"
+      "crypto"
     ]
   },
   {
@@ -5908,7 +5913,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks"
+      "etfs"
     ]
   },
   {
@@ -5916,9 +5921,7 @@
     "definition": "Límite de impacto aceptado para un escenario y objetivo definidos.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "technical"
-    ]
+    "tracks": []
   },
   {
     "term": "Presupuesto de seguridad",
@@ -6199,7 +6202,6 @@
     "aliases": [],
     "example": "Pasar del 5 % al 7 % son 2 puntos porcentuales y un aumento relativo del 40 %.",
     "tracks": [
-      "stocks",
       "etfs"
     ]
   },
@@ -6243,7 +6245,10 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "crypto"
+      "stocks",
+      "etfs",
+      "crypto",
+      "technical"
     ]
   },
   {
@@ -6293,7 +6298,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "crypto"
     ]
   },
@@ -6437,7 +6441,9 @@
     "definition": "Cambio de condiciones financieras o derechos para afrontar una dificultad.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "stocks"
+    ]
   },
   {
     "term": "Referencia de consulta",
@@ -6643,8 +6649,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
-      "etfs"
+      "stocks"
     ]
   },
   {
@@ -6700,9 +6705,7 @@
     "definition": "Sustitución de una secuencia de bloques por otra aceptada por las reglas.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Reparto gratuito",
@@ -6842,9 +6845,7 @@
     "definition": "Ganancia o pérdida después de considerar los movimientos relevantes.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Resultado esperado",
@@ -6966,8 +6967,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
-      "technical"
+      "stocks"
     ]
   },
   {
@@ -7011,7 +7011,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "etfs"
     ]
   },
@@ -7053,7 +7052,8 @@
     "aliases": [],
     "example": "Con beneficio de 10 € y patrimonio medio de 100 €, el ROE es del 10 %.",
     "tracks": [
-      "stocks"
+      "stocks",
+      "etfs"
     ]
   },
   {
@@ -7089,7 +7089,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks"
+      "stocks",
+      "etfs"
     ]
   },
   {
@@ -7301,7 +7302,8 @@
     "aliases": [],
     "example": "Probar solo con empresas que cotizan hoy puede excluir las que quebraron.",
     "tracks": [
-      "stocks"
+      "stocks",
+      "technical"
     ]
   },
   {
@@ -7319,7 +7321,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "etfs",
       "crypto"
     ]
@@ -7394,9 +7395,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
-      "etfs",
-      "technical"
+      "etfs"
     ]
   },
   {
@@ -7405,7 +7404,8 @@
     "aliases": [],
     "example": "Poseer activos valiosos no garantiza poder pagar una factura mañana si no puedes convertirlos en dinero a tiempo.",
     "tracks": [
-      "stocks"
+      "stocks",
+      "etfs"
     ]
   },
   {
@@ -7950,7 +7950,6 @@
     "example": "",
     "tracks": [
       "stocks",
-      "etfs",
       "technical"
     ]
   },
@@ -7969,9 +7968,7 @@
     "definition": "Producción efectiva dividida entre capacidad disponible, con período y definición comparables.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "UTXO",
@@ -7988,7 +7985,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "crypto"
     ]
   },
@@ -8235,6 +8231,7 @@
     "example": "",
     "tracks": [
       "stocks",
+      "etfs",
       "crypto",
       "technical"
     ]

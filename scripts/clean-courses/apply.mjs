@@ -47,7 +47,7 @@ export function applyCleanCourses(lessons,worlds){
       const lesson=lessons[id];
       if(!lesson){problems.push(`${src.track}: la lección ${id} no existe`);continue;}
       if(list.length!==lesson.steps.length||list.some((s,i)=>(s.type==='learn')!==(lesson.steps[i].type==='learn')))problems.push(`${src.track} · lección ${id}: los pasos deben conservar su número y su orden (explicación/ejercicio)`);
-      lesson.steps=list;lesson.clean=true;
+      lesson.steps=list;lesson.clean=true;lesson.directStart=true;
       // En la lección solo quedan título, texto, gráfico y opciones: la frase de la historia sigue en la ficha del punto.
       if(lesson.story)lesson.story={...lesson.story,hideDuringPractice:true};
       lesson.editorialRevision=(lesson.editorialRevision?lesson.editorialRevision+'+':'')+CLEAN_REVISION;

@@ -32,6 +32,9 @@ test('new lessons include visual reasoning, varied practice and substantial prio
       assert.equal(explanations.length,4,`Missing teaching in lesson ${l.id}`);
       assert.equal(new Set(explanations.map(s=>s.takeaway)).size,4,`Repeated teaching objective in lesson ${l.id}`);
       assert.ok(explanations.every(s=>s.body.length>60),`Missing teaching context in lesson ${l.id}`);
+    }else if(l.clean){
+      // Formato limpio (diciembre de 2026): explicaciones breves, una idea por pantalla.
+      assert.ok(explanations.length>=4&&explanations.every(s=>s.body.split(/\s+/).length>=15),`Missing teaching in lesson ${l.id}`);
     }else assert.ok(explanations.reduce((sum,s)=>sum+s.body.split(/\s+/).length,0)>=120,`Too little explanation in lesson ${l.id}`);
     for(const s of explanations){assert.ok(!bodies.has(s.body),`Repeated explanation in lesson ${l.id}`);bodies.add(s.body);}
   }

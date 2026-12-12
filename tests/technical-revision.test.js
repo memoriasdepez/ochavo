@@ -101,7 +101,7 @@ test('technical progression starts at its first point and requires its own compl
  const completed=Object.fromEntries(Array.from({length:10},(_,i)=>[1450+i,{firstTry:4}]));
  const waiting=mount({...emptySnapshot(),track:'technical',group:145,completed});await settle();waiting.click({detail:'1460'});assert.doesNotMatch(waiting.main.innerHTML,/data-start="1460"/);
  waiting.click({nav:'map'});waiting.click({examDetail:'145'});assert.match(waiting.main.innerHTML,/data-exam-start="145"/);
- const passed=mount({...emptySnapshot(),track:'technical',group:146,completed,passedExams:{145:{best:8,attempts:1,passed:true}}});await settle();passed.click({detail:'1460'});assert.match(passed.main.innerHTML,/data-start="1460"/);
+ const passed=mount({...emptySnapshot(),track:'technical',group:146,completed,passedExams:{145:{best:8,attempts:1,passed:true}}});await settle();passed.click({detail:'1460'});assert.equal(passed.main.dataset.view,'lesson','An open clean point starts directly');
  const last=mount({...emptySnapshot(),track:'technical',group:174,mapTarget:'br-point-1749'});await settle();assert.deepEqual(last.worlds,[173,174]);assert.equal(last.requests.length,2);
 });
 

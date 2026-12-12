@@ -20,7 +20,7 @@ const index = (v,n) => Number.isInteger(v) && v >= 0 && v < n;
 const setEqual = (a,b) => a.length === b.length && [...a].sort((x,y)=>x-y).every((v,i)=>v === [...b].sort((x,y)=>x-y)[i]);
 export const normalizeWord = v => String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLocaleLowerCase('es');
 export function numberValue(v) {
-  let s=String(v).trim().replace(/[\s\u00a0]/g,'');
+  let s=String(v).trim().replace(/[\s\u00a0]/g,'').replace(/^[\u2212\u2013]/,'-');
   if(!s)return NaN;
   if(s.includes(',')){if(!/^[+-]?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?$/.test(s))return NaN;s=s.replace(/\./g,'').replace(',','.');}
   else if(/^[+-]?\d{1,3}(?:\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
@@ -129,7 +129,7 @@ export function activityMarkup(a,d,locked=false){
     html=`<p class="br-ex-budget" aria-live="polite">${a.budget-used} fichas por repartir de ${a.budget} · cada ficha = ${esc(a.tokenUnit)}</p><div class="br-ex-allocation">${a.labels.map((v,i)=>`<div><strong>${esc(v)}</strong><div>${button('−','minus',i,false,locked||allocation[i]===0,`aria-label="Quitar una ficha a ${esc(v)}"`)}<output aria-label="Fichas en ${esc(v)}">${allocation[i]}</output>${button('+','plus',i,false,locked||used>=a.budget,`aria-label="Añadir una ficha a ${esc(v)}"`)}</div></div>`).join('')}</div>`;
   }else if(a.kind==='short'){
     const numeric=typeof a.answer==='number';
-    html=`<label class="br-ex-short">Tu respuesta${a.unit?' · '+esc(a.unit):''}<input data-ex-input="${numeric?'number':'word'}" type="text" ${numeric?'inputmode="decimal"':''} autocomplete="off" maxlength="${numeric?32:48}" value="${esc(numeric?d.number:d.vars.exerciseText||'')}" placeholder="${numeric?'Escribe el resultado':'Escribe la palabra'}" ${locked?'disabled':''}></label><p class="br-ex-note">${numeric?'Puedes utilizar una calculadora.':'Aceptamos mayúsculas, minúsculas y palabras sin tilde.'}</p>`;
+    html=`<label class="br-ex-short">Tu respuesta${a.unit?' · '+esc(a.unit):''}<input data-ex-input="${numeric?'number':'word'}" type="text" ${numeric?`inputmode="${a.answer<0?'text':'decimal'}"`:''} autocomplete="off" maxlength="${numeric?32:48}" value="${esc(numeric?d.number:d.vars.exerciseText||'')}" placeholder="${numeric?'Escribe el resultado':'Escribe la palabra'}" ${locked?'disabled':''}></label><p class="br-ex-note">${numeric?'Puedes utilizar una calculadora.':'Aceptamos mayúsculas, minúsculas y palabras sin tilde.'}</p>`;
   }else{
     if(a.kind==='audio')html+=`${button('Escuchar explicación','listen','',false,false)}<p class="br-ex-note" data-ex-audio-status aria-live="polite"></p><details class="br-ex-transcript"><summary>Leer la explicación del audio</summary><p>${esc(a.narration)}</p></details>`;
     if(a.kind==='clues')html+=`<div class="br-ex-clues"><ol>${a.clues.slice(0,d.vars.exerciseClues||0).map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${button((d.vars.exerciseClues||0)?'Mostrar otra pista':'Mostrar primera pista','clue','',false,locked||(d.vars.exerciseClues||0)>=a.clues.length)}</div>`;
