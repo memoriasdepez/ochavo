@@ -394,3 +394,112 @@ html.br-native #brote-preview#brote-preview .br-header{padding-top:calc(10px + v
     to { transform: translateY(-6px); }
   }
 }
+
+/* Reward cards use the same palette and raised edges as the course controls. */
+#brote-preview#brote-preview .och-reward-screen[open] {
+  display: grid;
+  place-items: safe center;
+  background: transparent;
+  padding: max(14px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+#brote-preview .och-reward-screen::backdrop {
+  background: rgb(10 20 34 / 68%);
+  backdrop-filter: blur(5px);
+}
+#brote-preview .och-reward-page {
+  --reward-tint: var(--oc-gold-soft);
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 430px);
+  min-height: 0;
+  padding: 26px clamp(18px, 5vw, 32px) 30px;
+  border-radius: 32px;
+  background: radial-gradient(ellipse at 50% 24%, var(--reward-tint), transparent 54%), var(--br-bg);
+  box-shadow: 0 6px var(--oc-line), 0 22px 65px #0003;
+}
+#brote-preview .is-chest-open .och-reward-page { --reward-tint: var(--oc-blue-soft); }
+#brote-preview .is-badge .och-reward-page { --reward-tint: var(--oc-green-soft); }
+#brote-preview .och-reward-art { width: min(100%, 300px); }
+#brote-preview#brote-preview .och-reward-top {
+  padding: 7px 14px;
+  border-radius: 24px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+#brote-preview#brote-preview .och-reward-page h1 {
+  font-size: clamp(24px, 6vw, 30px);
+  line-height: 1.08;
+  margin: 8px 0 10px;
+}
+#brote-preview .och-reward-total {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+#brote-preview#brote-preview .och-reward-total strong {
+  color: var(--oc-blue-ink);
+  font: 800 44px/1 var(--oc-display);
+}
+#brote-preview .och-reward-footer { padding-top: 20px; }
+#brote-preview .och-confetti { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #brote-preview .och-reward-page { animation: och-card-arrive .36s cubic-bezier(.2,.82,.29,1.18) both; }
+  #brote-preview .is-chest-open .och-reward-page { animation: none; }
+  #brote-preview .och-confetti {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+  }
+  .och-confetti i {
+    position: absolute;
+    inset: 50% 0 auto;
+    animation: och-scatter .95s var(--start) ease-out both;
+  }
+  .och-confetti i::before {
+    content: "";
+    display: block;
+    margin: auto;
+    width: 7px;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--particle, var(--oc-gold));
+    animation: och-tumble .95s var(--start) linear both;
+  }
+  .och-confetti i:nth-child(4n+1) { --particle: var(--oc-green); }
+  .och-confetti i:nth-child(4n+2) { --particle: var(--oc-blue); }
+  .och-confetti i:nth-child(4n+3) { --particle: var(--oc-purple); }
+  #brote-preview .och-motion-correct .och-motion-answer-mark {
+    background: var(--oc-green);
+    box-shadow: 0 3px var(--oc-green-edge);
+  }
+  .och-motion-correct .och-motion-answer-mark path {
+    stroke-dasharray: 24;
+    animation: och-draw-check .25s ease-out both;
+  }
+  .och-motion-correct .och-motion-answer-mark::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border: 2px solid var(--oc-green);
+    border-radius: 50%;
+    animation: och-echo .42s .09s ease-out both;
+  }
+}
+@keyframes och-card-arrive {
+  from { opacity: 0; transform: translateY(28px) scale(.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes och-scatter {
+  0% { opacity: 0; transform: translate(0, 0); }
+  12%, 72% { opacity: 1; }
+  46% { transform: translate(calc(var(--travel) * .85), var(--lift)); }
+  100% { opacity: 0; transform: translate(var(--travel), 96px); }
+}
+@keyframes och-tumble { to { transform: rotate(410deg) rotateX(540deg); } }
+@keyframes och-draw-check { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes och-echo { to { opacity: 0; transform: scale(1.7); } }

@@ -100,4 +100,10 @@ export default {track:'etfs',world:108,lessons:[
   {"type":"learn","title":"Lo que no garantiza","body":"Que un fondo cumpla tus criterios no garantiza rentabilidad ni resume todo su impacto. Es normal acabar la revisión con algunas preguntas sin respuesta, y conviene anotarlas.","takeaway":"Cumplir tus criterios no garantiza nada más."},
   {"type":"choice","title":"¿Qué conclusión es correcta?","body":"Un ETF cumple tus criterios de sostenibilidad.","options":[{"text":"También ganará dinero"},{"text":"No tiene ningún impacto negativo"},{"text":"Cumple tus criterios, sin más garantías"}],"answer":2,"explanation":"Cumplir tus criterios solo dice eso. No asegura ganancias ni que no tenga ningún impacto negativo.","hint":"Limítate a lo que has comprobado."}
  ]}
-]};
+],
+ examCopy:{
+  5: {
+    "body": "Pagas un precio que ya presupone un crecimiento extraordinario.\n\n¿Qué conclusión descartarías?"
+  }
+ }
+};

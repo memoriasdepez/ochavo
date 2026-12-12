@@ -30,7 +30,7 @@ export function mountLearningMotion({root,groups=[],doc=document,storage,onChang
       layer.replaceChildren();
       layer.className='och-reward-screen '+(view.kind==='badge'?'is-badge':view.phase==='open'?'is-chest-open':'is-chest-closed');
       const page=doc.createElement('div');page.className='och-reward-page';
-      const top=doc.createElement('p');top.className='och-reward-top';top.textContent='OCHAVO · CADA PASO CUENTA';
+      const top=doc.createElement('p');top.className='och-reward-top';top.textContent=view.kind==='badge'?'Nueva insignia':view.phase==='open'?'Cofre abierto':'Recompensa disponible';
       const art=doc.createElement('div');art.className='och-reward-art';art.setAttribute('aria-hidden','true');
       const title=doc.createElement('h1');title.id='och-reward-title';
       const subtitle=doc.createElement('p');subtitle.className='och-reward-copy';
@@ -38,14 +38,14 @@ export function mountLearningMotion({root,groups=[],doc=document,storage,onChang
       if(view.kind==='badge'){
         const badge=catalog.get(view.id)||{name:'Un nuevo logro',description:'Has dado otro paso en tu aprendizaje.',kind:'lessons',mark:'✓'};
         art.innerHTML='<span class="och-reward-rays"></span><span class="och-reward-halo"></span><span class="och-reward-laurel"></span><span class="och-reward-medal">'+badgeSVG(badge,true)+'<span class="och-medal-shine"></span></span>'+sparkles();
-        title.textContent='¡Logro desbloqueado!';
+        title.textContent='¡Lo has conseguido!';
         const name=doc.createElement('h2');name.className='och-reward-badge-name';name.textContent=badge.name;
         subtitle.textContent=badge.description;button.textContent='CONTINUAR';button.dataset.rewardAction='continue';
         page.append(top,art,title,name,subtitle);
       }else{
         art.innerHTML=chestMarkup()+sparkles();
-        title.textContent=view.phase==='open'?'¡Enhorabuena!':'Tu esfuerzo tiene premio';
-        subtitle.textContent=view.phase==='open'?'Estas son las gemas que has ganado. Sigue sumando ideas.':'Todas las gemas de este recorrido te esperan dentro.';
+        title.textContent=view.phase==='open'?'¡Gemas conseguidas!':'¡Tienes un cofre!';
+        subtitle.textContent=view.phase==='open'?'Ya están en tu saldo.':'Ábrelo para descubrir cuántas gemas has ganado.';
         page.append(top,art,title);
         if(view.phase==='open'){
           const total=doc.createElement('div');total.className='och-reward-total';
@@ -54,10 +54,25 @@ export function mountLearningMotion({root,groups=[],doc=document,storage,onChang
         }
         button.textContent=view.phase==='open'?'CONTINUAR':'ABRIR COFRE';button.dataset.rewardAction=view.phase==='open'?'continue':'open';page.append(subtitle);
       }
+      if(view.kind==='badge'||view.phase==='open'){
+        const confetti=doc.createElement('div');
+        confetti.className='och-confetti';
+        confetti.setAttribute('aria-hidden','true');
+        for(let i=0;i<24;i++){
+          const piece=doc.createElement('i');
+          const direction=i%2===0?1:-1;
+          piece.style.setProperty('--travel',direction*(22+(i*17)%28)+'%');
+          piece.style.setProperty('--lift',-(55+(i*37)%95)+'px');
+          piece.style.setProperty('--start',(i%6)*28+'ms');
+          confetti.append(piece);
+        }
+        art.append(confetti);
+      }
       const footer=doc.createElement('div');footer.className='och-reward-footer';
-      const note=doc.createElement('p');note.className='och-reward-next';note.textContent=view.remaining>1?`Después: ${view.remaining-1} ${view.remaining===2?'recompensa más':'recompensas más'}`:'Y seguimos aprendiendo';
+      const note=doc.createElement('p');note.className='och-reward-next';note.textContent=view.remaining>1?`Después: ${view.remaining-1} ${view.remaining===2?'recompensa más':'recompensas más'}`:'';
       const error=doc.createElement('p');error.className='och-reward-error';error.setAttribute('role','status');error.textContent=view.error||'';
-      footer.append(error,button,note);page.append(footer);layer.append(page);
+      footer.append(error,button);
+      if(view.remaining>1)footer.append(note);page.append(footer);layer.append(page);
       if(!layer.open){focusReturn=doc.activeElement;layer.showModal();}
       if(!view.saving)button.focus({preventScroll:true});
       if(view.kind==='badge')sensory?.play('badge');else if(view.phase==='open')sensory?.play('chest');
@@ -74,6 +89,7 @@ export function mountLearningMotion({root,groups=[],doc=document,storage,onChang
   function milestone(kind){
     const el=root.querySelector(kind==='exam'?'.br-exam-score.is-passed':'.br-celebrate .br-mascot');
     if(!el)return;
+    sensory?.play(kind==='exam'?'badge':'chest');
     const burst=doc.createElement('span');burst.className='och-motion-burst';burst.setAttribute('aria-hidden','true');
     for(let i=0;i<12;i++){
       const particle=doc.createElement('i'),angle=i*Math.PI/6;

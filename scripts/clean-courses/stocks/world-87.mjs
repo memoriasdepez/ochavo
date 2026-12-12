@@ -72,7 +72,7 @@ export default {track:'stocks',world:87,lessons:[
  ]},
  {id:877,title:"Concentración de clientes y proveedores",steps:[
   {"type":"learn","title":"Pocos clientes o proveedores","body":"Una empresa puede depender de pocos clientes para vender o de pocos proveedores para fabricar. Perder un gran cliente reduce ingresos; perder un fabricante **puede impedir servir a todos**.","takeaway":"Dos dependencias distintas."},
-  {"type":"numeric","title":"¿Qué peso tiene el cliente?","body":"Un cliente compra 50 € de las 200 € de ventas de un diseñador de chips.","answer":25,"unit":"%","tolerance":0.02,"explanation":"50 ÷ 200 × 100 = 25 %. Si se va ese cliente, se pierde una cuarta parte de las ventas.","hint":"Divide lo que compra el cliente entre las ventas totales.","calculation":{"operation":"pct","operands":[50,200]}},
+  {"type":"numeric","title":"¿Qué peso tiene el cliente?","body":"Vendes chips por 200 €. Facturas 50 € a una sola empresa.","answer":25,"unit":"%","tolerance":0.02,"explanation":"50 ÷ 200 × 100 = 25 %. Si se va ese cliente, se pierde una cuarta parte de las ventas.","hint":"Divide lo que compra el cliente entre las ventas totales.","calculation":{"operation":"pct","operands":[50,200]}},
   {"type":"learn","title":"Muchos clientes, una planta","body":"Vender a muchos clientes no protege si todos los chips salen **de una sola planta**. Si esa planta falla, todos los contratos sufren a la vez.","takeaway":"Un proveedor único afecta a todos."},
   {"type":"choice","title":"¿Qué riesgo vigilar?","body":"Un diseñador vende a 50 clientes, pero todos sus chips se fabrican en una sola planta externa.","options":[{"text":"Depender de una sola planta"},{"text":"Ninguno: tiene 50 clientes"},{"text":"Depender de un único cliente"}],"answer":0,"explanation":"Sus ventas están repartidas, pero su producción no. Si la planta falla, no puede servir a nadie.","hint":"Mira el lado de la fabricación."},
   {"type":"learn","title":"Sustituir lleva tiempo","body":"Cambiar de proveedor exige pruebas, certificaciones y capacidad libre. **Una lista de nombres no es una alternativa**: solo cuenta la que puede entregar a tiempo.","takeaway":"Solo cuenta la alternativa que entrega."},
@@ -100,4 +100,10 @@ export default {track:'stocks',world:87,lessons:[
   {"type":"learn","title":"La caja tras invertir","body":"El flujo de caja libre es el efectivo de la actividad **menos la inversión**. En semiconductores la inversión es enorme, así que compara varios escenarios y sus fechas.","takeaway":"Efectivo menos inversión."},
   {"type":"numeric","title":"¿Cuánta caja libre queda?","body":"En un escenario normal, la empresa genera 90 € de efectivo y necesita invertir 55 € en fábricas y equipos.","answer":35,"unit":"€","tolerance":0.01,"explanation":"90 − 55 = 35 €. Es el efectivo que queda tras la inversión necesaria para seguir produciendo.","hint":"Resta la inversión al efectivo generado.","calculation":{"operation":"sub","operands":[90,55]}}
  ]}
-]};
+],
+ examCopy:{
+  7: {
+    "body": "Analizas un negocio con la mayor parte de sus ingresos concentrada en un único cliente y un solo proveedor del producto clave.\n\n¿Qué revisión permite comprobar ese problema?"
+  }
+ }
+};

@@ -100,4 +100,17 @@ export default {track:'etfs',world:98,lessons:[
   {"type":"learn","title":"Completa no es adecuada","body":"Una ficha completa te dice **qué es** el ETF. No dice si es **bueno para ti**.\n\nEso depende también de tu objetivo y de cuándo necesitas el dinero.","takeaway":"Entender el ETF no lo hace adecuado para todos."},
   {"type":"multi","title":"¿Qué consigues con la ficha?","body":"Has completado la ficha de un ETF. Marca dos.","options":[{"text":"Saber qué estás comprando"},{"text":"Ver qué dudas quedan"},{"text":"Garantizar que es buena compra"}],"answers":[0,1],"explanation":"La ficha ordena lo que sabes y lo que falta. No garantiza que sea una buena compra.","hint":"Ninguna ficha garantiza un resultado."}
  ]}
-]};
+],
+ examCopy:{
+  5: {
+    "options": [
+      {
+        "text": "Si la cartera es la misma, tus condiciones serán idénticas."
+      },
+      {
+        "text": "Las condiciones de la clase pueden cambiar sin cambiar el mercado invertido."
+      }
+    ]
+  }
+ }
+};

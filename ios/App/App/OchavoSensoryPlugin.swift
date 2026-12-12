@@ -27,8 +27,8 @@ public class OchavoSensoryPlugin: CAPPlugin, CAPBridgedPlugin {
         player?.stop()
     }
 
-    private func resolve(_ call: CAPPluginCall, played: Bool, reason: String) {
-        call.resolve(["played": played, "hapticPlayed": false, "reason": reason])
+    private func resolve(_ call: CAPPluginCall, played: Bool, haptic: Bool = false, reason: String) {
+        call.resolve(["played": played, "hapticPlayed": haptic, "reason": reason])
     }
 
     @objc func play(_ call: CAPPluginCall) {
@@ -67,10 +67,16 @@ public class OchavoSensoryPlugin: CAPPlugin, CAPBridgedPlugin {
                 effect.prepareToPlay()
                 self.player = effect
                 let started = effect.play()
-                // iOS has no public reliable Silent-switch getter. Haptics can play in
-                // Silent even when ambient audio is muted. Don't guess from volume,
-                // isOutputMuted (session mute), or timing tricks: omit vibration here.
-                self.resolve(call, played: started, reason: started ? "ambient_system_controls_silence" : "audio_unavailable")
+                // Explicit device opt-in only. Ambient audio can be silent while haptics are enabled.
+                let haptic = started && call.getBool("haptics", false)
+                if haptic {
+                    if kind == "badge" {
+                        UINotificationFeedbackGenerator().notificationOccurred(.success)
+                    } else {
+                        UIImpactFeedbackGenerator(style: kind == "chest" ? .medium : .light).impactOccurred()
+                    }
+                }
+                self.resolve(call, played: started, haptic: haptic, reason: started ? "ambient_system_controls_silence" : "audio_unavailable")
             } catch {
                 self.stopSound()
                 self.resolve(call, played: false, reason: "audio_unavailable")

@@ -17,7 +17,7 @@ export default {track:'etfs',world:102,lessons:[
   {"type":"choice","title":"¿Qué explica la diferencia?","body":"Tras una noticia, el ETF se mueve; su valor liquidativo es de ayer.","explanation":"El precio ya recoge la noticia y el valor liquidativo todavía no. No hace falta suponer un error.","hint":"¿Cuál de las dos cifras conoce ya la noticia?","activity":{"kind":"clues","options":["Un error del mercado","El precio recoge información nueva"],"answer":1,"clues":["La noticia llegó hoy.","El valor liquidativo usa precios de ayer."],"instruction":"Elige una respuesta."}},
   {"type":"learn","title":"Compara lo comparable","body":"Antes de interpretar la diferencia, comprueba que ambas cifras sean del mismo momento, estén en la misma moneda y usen la misma forma de valorar los activos.","takeaway":"Mismo momento, misma moneda."},
   {"type":"choice","title":"¿Ayuda a interpretar la diferencia?","body":"El precio del ETF y su valor liquidativo no coinciden.","explanation":"Alinear horas permite comparar de verdad. Tomar la diferencia como beneficio se salta ese paso.","hint":"Primero hay que comparar cifras del mismo momento.","activity":{"kind":"classify","rows":[{"label":"Tomar la diferencia como beneficio","options":["Ayuda","No ayuda"],"answer":1},{"label":"Alinear la hora de ambas cifras","options":["Ayuda","No ayuda"],"answer":0}],"instruction":"Clasifica cada acción."}},
-  {"type":"learn","title":"No es dinero fácil","body":"Una diferencia en pantalla no demuestra que un inversor particular pueda ganar dinero con ella. Los costes, los horarios y la falta de acceso directo al fondo lo impiden en la práctica.","takeaway":"Una diferencia no es un beneficio seguro."},
+  {"type":"learn","title":"No es dinero fácil","body":"Una diferencia en pantalla no demuestra que puedas ganar dinero con ella. Los costes, los horarios y la falta de acceso directo al fondo lo impiden en la práctica.","takeaway":"Una diferencia no es un beneficio seguro."},
   {"type":"match","title":"¿Correcto o incorrecto?","body":"El valor liquidativo usa precios de ayer y la bolsa se mueve hoy.","pairs":[{"left":"Puede deberse a horas distintas","right":"Correcto"},{"left":"Es un beneficio sin riesgo","right":"Incorrecto"}],"explanation":"Las cifras son de momentos distintos, lo que explica parte de la diferencia. No hay ningún beneficio asegurado.","hint":"Fíjate en el día de cada cifra."}
  ]},
  {id:1022,title:"Primas y descuentos",steps:[
@@ -51,7 +51,7 @@ export default {track:'etfs',world:102,lessons:[
   {"type":"numeric","title":"¿Cuántas participaciones quedan?","body":"Un fondo tiene 8.000 participaciones y una entidad autorizada reembolsa 500.","answer":7500,"tolerance":0.02,"unit":"participaciones","hint":"Resta las reembolsadas a las que había.","explanation":"8.000 − 500 = 7.500 participaciones. El fondo entregó activos por el valor de las 500 retiradas."}
  ]},
  {id:1025,title:"Qué hacen los participantes autorizados",steps:[
-  {"type":"learn","title":"Quiénes son","body":"Los participantes autorizados son entidades que pueden crear o reembolsar participaciones directamente con el fondo, según sus acuerdos. Un inversor particular, en cambio, compra y vende en bolsa.","takeaway":"Operan directamente con el fondo."},
+  {"type":"learn","title":"Quiénes son","body":"Los participantes autorizados son entidades que pueden crear o reembolsar participaciones directamente con el fondo, según sus acuerdos. Como particular, tú compras y vendes en bolsa.","takeaway":"Operan directamente con el fondo."},
   {"type":"choice","title":"¿Quién hace cada cosa?","body":"Dos formas de obtener participaciones de un ETF.","explanation":"Solo los participantes autorizados crean participaciones con el fondo. El particular compra en bolsa.","hint":"¿Quién tiene acuerdos directos con el fondo?","activity":{"kind":"classify","rows":[{"label":"Crea participaciones con el fondo","options":["Participante autorizado","Inversor particular"],"answer":0},{"label":"Compra en bolsa con su bróker","options":["Participante autorizado","Inversor particular"],"answer":1}],"instruction":"Clasifica cada acción."}},
   {"type":"learn","title":"Acercan precio y valor","body":"Si el ETF cotiza con prima, pueden crear participaciones al valor liquidativo y venderlas en bolsa, más caras. Si cotiza con descuento, pueden comprarlas baratas en bolsa y reembolsarlas al valor liquidativo. Ganan esa diferencia y, al hacerlo, acercan el precio al valor cuando les compensa.","takeaway":"Su actividad tiende a reducir primas y descuentos.","figure":{"kind":"compare","columns":[{"title":"Con prima","tone":"neutral","items":["Crean participaciones","Las venden en bolsa"]},{"title":"Con descuento","tone":"neutral","items":["Compran en bolsa","Las reembolsan"]}]}},
   {"type":"choice","title":"¿Qué puede hacer con prima?","body":"El ETF cotiza claramente por encima de su valor liquidativo.","options":[{"text":"Crear participaciones y venderlas"},{"text":"Reembolsar participaciones"},{"text":"Nada, no puede intervenir"}],"answer":0,"explanation":"Con prima, crear participaciones al valor liquidativo y venderlas más caras en bolsa le compensa y empuja el precio a la baja.","hint":"Con prima, el ETF en bolsa está «caro»."},
@@ -100,4 +100,18 @@ export default {track:'etfs',world:102,lessons:[
   {"type":"learn","title":"Cuando desaparece","body":"Si la diferencia desaparece al actualizar los precios de la cartera, la causa era la valoración antigua. Eso explica este caso concreto, no todos los descuentos futuros.","takeaway":"Cada diferencia tiene su propia causa."},
   {"type":"choice","title":"¿Qué puedes concluir?","body":"El descuento desaparece al actualizar los precios de la cartera.","explanation":"La valoración antigua explicaba este descuento. Otros casos pueden tener otras causas.","hint":"Una explicación vale para este caso concreto.","activity":{"kind":"clues","options":["Todo descuento futuro será falso","La valoración antigua lo explicaba"],"answer":1,"clues":["El valor usado era antiguo.","Al actualizarlo, la diferencia se fue."],"instruction":"Elige la conclusión correcta."}}
  ]}
-]};
+],
+ examCopy:{
+  4: {
+    "body": "Compara dos operaciones. En A, una entidad autorizada devuelve participaciones al fondo y recibe la contrapartida prevista. En B, vendes tus participaciones en bolsa sin que intervenga el fondo.\n\n¿Qué diferencia debes tener en cuenta?",
+    "options": [
+      {
+        "text": "Reembolso al fondo y venta entre inversores son procesos diferentes."
+      },
+      {
+        "text": "Cada vez que vendes se destruyen necesariamente participaciones del ETF."
+      }
+    ]
+  }
+ }
+};

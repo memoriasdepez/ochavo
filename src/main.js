@@ -100,7 +100,7 @@ const welcome=createWelcomeController({backend:cloud?.welcome,storage:progressSt
 const gameBackend=cloud?createGameBackend(cloud.db):null;
 const referrals=cloud?createReferralBackend(cloud.db):null;
 const promotions=cloud&&!nativeMobile?createPromotions({db:cloud.db,getUser:()=>cloud.auth.currentUser}):null;
-const sensory=createLearningSensory({driver:nativeMobile?nativeSensory:createWebCueDriver(),storage:localStorage,native:nativeMobile});
+const sensory=createLearningSensory({driver:nativeMobile?nativeSensory:createWebCueDriver(),storage:localStorage,native:nativeMobile,android});
 const sensoryControls=mountSensoryControls({root:document.querySelector('#brote-preview'),controller:sensory});
 const motion=mountLearningMotion({root:document.querySelector('#brote-preview'),groups:JSON.parse(document.querySelector('#br-course').textContent).groups,
   storage:progressStorage,sensory,onChange:()=>social?.update(),onError:()=>social?.notify('No se pudo guardar la presentación de una recompensa. Tu saldo sigue protegido en tu cuenta.')});

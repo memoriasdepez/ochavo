@@ -527,10 +527,10 @@
         {
           "type": "choice",
           "title": "El aparato deja de funcionar",
-          "body": "Un usuario conserva una copia correcta y privada, pero su monedero físico ya no enciende. ¿Qué describe mejor la situación?",
+          "body": "Conservas una copia correcta y privada, pero tu monedero físico ya no enciende. ¿Qué describe mejor la situación?",
           "options": [
             {
-              "text": "Puede recuperar el acceso mediante un procedimiento compatible usando su copia."
+              "text": "Puedes recuperar el acceso mediante un procedimiento compatible usando tu copia."
             },
             {
               "text": "La dirección pública permite reconstruir la clave sin ninguna copia."
@@ -1682,7 +1682,7 @@
             "options": [
               {
                 "label": "Una sola clave",
-                "title": "Una persona puede actualizar",
+                "title": "Actualización con una sola firma",
                 "body": "Perder o comprometer ese acceso concentra el riesgo de modificación."
               },
               {
@@ -1699,7 +1699,7 @@
           "body": "Empareja cada riesgo con el control más directamente relacionado.",
           "pairs": [
             {
-              "left": "Una persona cambia todo por su cuenta",
+              "left": "Puedes cambiar todo con una sola firma",
               "right": "Exigir varias aprobaciones"
             },
             {
@@ -2048,10 +2048,10 @@
         {
           "type": "choice",
           "title": "Qué riesgo has añadido",
-          "body": "Una persona utiliza stETH como garantía de un préstamo en otra aplicación. ¿Qué regla debe revisar además de las del staking?",
+          "body": "Utilizas stETH como garantía de un préstamo en otra aplicación. ¿Qué regla debes revisar además de las del staking?",
           "options": [
             {
-              "text": "Solo el nombre de su monedero."
+              "text": "Solo el nombre de tu monedero."
             },
             {
               "text": "Ninguna: la posibilidad de transferir stETH elimina los demás riesgos."
@@ -2430,7 +2430,7 @@
         {
           "type": "choice",
           "title": "Corrige una expectativa",
-          "body": "Una persona necesita disponer en Ethereum de los fondos mañana y da por hecho que la retirada estándar de Arbitrum One será inmediata. ¿Qué debe revisar?",
+          "body": "Necesitas disponer de tus fondos en Ethereum mañana y das por hecho que la retirada estándar de Arbitrum One será inmediata. ¿Qué debes revisar?",
           "options": [
             {
               "text": "Solo el nombre del token; una coincidencia asegura llegada inmediata."
@@ -2439,12 +2439,12 @@
               "text": "Nada: las dos redes comparten necesariamente el mismo saldo disponible."
             },
             {
-              "text": "El período de espera de esa ruta, porque puede ser incompatible con su plazo."
+              "text": "El período de espera de esa ruta, porque puede ser incompatible con tu plazo."
             }
           ],
           "answer": 2,
           "explanation": "La ruta estándar documentada incluye una espera. El nombre del activo no elimina ese paso.",
-          "hint": "Compara el plazo que necesita con todos los pasos de salida."
+          "hint": "Compara el plazo que necesitas con todos los pasos de salida."
         },
         {
           "type": "learn",

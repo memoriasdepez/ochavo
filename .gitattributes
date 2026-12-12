@@ -16,3 +16,6 @@
 *.wav filter=lfs diff=lfs merge=lfs -text
 *.mov filter=lfs diff=lfs merge=lfs -text
 src/content/technical-curriculum-v1.json filter=lfs diff=lfs merge=lfs -text
+
+# Short synthesized cues ship with every checkout, including CI without LFS.
+public/sounds/*.wav -filter -diff -merge -text

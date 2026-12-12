@@ -18,7 +18,6 @@ const fresh=()=>{const lessons=parts.flatMap(p=>structuredClone(p.lessons));retu
 const original=fresh();
 const variety=[...await read('exercise-variety'),...await read('stocks-variety-v2'),...await read('etfs-variety-v2'),...await read('crypto-variety-v2')];
 applyExerciseVariety(original,variety);
-// Explicaciones revisadas por la persona responsable: su texto no se toca.
 export const PROTECTED=id=>id>=450&&id<=509;
 const protectedBody=(l,k)=>PROTECTED(l.id)&&l.steps[k]?.type==='learn';
 
@@ -53,9 +52,9 @@ for(const n of numbers){
   if(!problems.length){
     // Lo que comprueba la app al construir el curso, con este mundo ya en formato limpio.
     try{
-      const lessons=fresh();applyExerciseVariety(lessons,variety);applyCleanCourses(lessons,[src]);
+      const lessons=fresh(),exams=structuredClone(parts.flatMap(p=>p.exams));applyExerciseVariety(lessons,variety);applyCleanCourses(lessons,[src],exams);
       const tracks=TRACKS.map(t=>({...t}));
-      validateCourse({lessons,exams:parts.flatMap(p=>p.exams),course:{blockSize:10,examPassCount:8,courseComplete:false,tracks,legacyTracks:LEGACY_TRACKS,groups:parts.flatMap(p=>p.groups),sources:[]}});
+      validateCourse({lessons,exams,course:{blockSize:10,examPassCount:8,courseComplete:false,tracks,legacyTracks:LEGACY_TRACKS,groups:parts.flatMap(p=>p.groups),sources:[]}});
     }catch(e){problems.push('Validación de la app: '+e.message.split('\n').filter(x=>/Lesson (\d+)/.exec(x)&&Math.floor(+/Lesson (\d+)/.exec(x)[1]/10)===n||!/Lesson \d+/.test(x)).slice(0,30).join('\n   '));}
   }
   if(problems.length){bad++;console.log(`✗ Mundo ${n}: ${problems.length} problemas`);for(const p of problems)console.log('   - '+p);}

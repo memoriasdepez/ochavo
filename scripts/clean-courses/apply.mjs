@@ -39,14 +39,29 @@ export function compileCleanWorld(src,{strict=false}={}){
 }
 
 /** Replaces the steps of every lesson that has a clean source, and marks it for the clean layout. */
-export function applyCleanCourses(lessons,worlds){
+export function applyCleanCourses(lessons,worlds,exams){
   const problems=[];
   for(const src of worlds){
+    // Las correcciones de redacción del examen no cambian claves ni puntuación.
+    if(exams)for(const [i,copy] of Object.entries(src.examCopy||{})){
+      const step=exams[src.world]?.steps[i];
+      if(!step||Object.keys(copy).some(k=>!['body','title','options','explanation','hint'].includes(k))
+         ||(copy.options&&(copy.options.length!==step.options?.length||copy.options.some(o=>typeof o.text!=='string'||Object.keys(o).length!==1)))){
+        problems.push('Texto de examen inválido en el mundo '+src.world+', paso '+i);
+        continue;
+      }
+      const {options,...text}=copy;
+      Object.assign(step,text);
+      if(options)step.options.forEach((option,j)=>{option.text=options[j].text;});
+    }
     const {steps,problems:p}=compileCleanWorld(src);problems.push(...p);
     for(const [id,list] of steps){
       const lesson=lessons[id];
       if(!lesson){problems.push(`${src.track}: la lección ${id} no existe`);continue;}
       if(list.length!==lesson.steps.length||list.some((s,i)=>(s.type==='learn')!==(lesson.steps[i].type==='learn')))problems.push(`${src.track} · lección ${id}: los pasos deben conservar su número y su orden (explicación/ejercicio)`);
+      const source=src.lessons.find(item=>item.id===id);
+      if(source.summaryFromIntro)lesson.summary=list[0].body;
+      if(source.storyText&&lesson.story)lesson.story.text=source.storyText;
       lesson.steps=list;lesson.clean=true;lesson.directStart=true;
       // En la lección solo quedan título, texto, gráfico y opciones: la frase de la historia sigue en la ficha del punto.
       if(lesson.story)lesson.story={...lesson.story,hideDuringPractice:true};

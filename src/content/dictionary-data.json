@@ -3777,7 +3777,9 @@
     "definition": "Unión de mineros que suman su potencia y se reparten las recompensas según lo que aporta cada uno.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "crypto"
+    ]
   },
   {
     "term": "Grupo de staking",
@@ -4783,6 +4785,7 @@
     "example": "",
     "tracks": [
       "stocks",
+      "etfs",
       "technical"
     ]
   },
@@ -6355,9 +6358,7 @@
     "definition": "Registro en resultados de los bienes o servicios transferidos según el criterio aplicable.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Reconstitución",
@@ -7494,7 +7495,8 @@
     "example": "",
     "tracks": [
       "stocks",
-      "etfs"
+      "etfs",
+      "crypto"
     ]
   },
   {

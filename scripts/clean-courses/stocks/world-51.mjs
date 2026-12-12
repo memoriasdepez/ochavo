@@ -22,7 +22,7 @@ export default {track:'stocks',world:51,lessons:[
  ]},
  {id:512,title:"Diversificar entre empresas",steps:[
   {"type":"learn","title":"Repartir entre varias empresas","body":"**Diversificar** es repartir tu dinero entre varias inversiones.\n\nSi una empresa pequeña de tu cartera fracasa y las demás no cambian, el daño al total es menor. Aun así, las empresas pueden compartir riesgos.","takeaway":"Repartir limita el daño de un fracaso aislado."},
-  {"type":"choice","title":"¿Quién pierde menos?","body":"Ana tiene 100 € en Sol. Bruno, 20 € en Sol y 80 € en otras cuatro. Sol quiebra.","options":[{"text":"Bruno, con 20 € en Sol"},{"text":"Ana, con todo en Sol"},{"text":"Pierden lo mismo"}],"answer":0,"hint":"Mira cuánto tiene cada uno en Sol.","explanation":"Ana pierde sus 100 €. Bruno pierde 20 € y conserva los otros 80 €."},
+  {"type":"choice","title":"¿En qué cartera pierdes menos?","body":"Inviertes 100 € por cartera. A solo contiene Sol. En B destinas 20 € a Sol. Sol quiebra.","options":[{"text":"En B, con 20 € en Sol"},{"text":"En A, con todo en Sol"},{"text":"Pierdes lo mismo en ambas"}],"answer":0,"hint":"Mira cuánto inviertes en Sol en cada cartera.","explanation":"En A pierdes los 100 €. En B pierdes 20 € y conservas los otros 80 €."},
   {"type":"learn","title":"Problemas de una sola empresa","body":"Repartir reduce lo que dependes de una sola empresa.\n\nUn pedido perdido, una mala decisión o un fraude en una compañía no tienen por qué afectar a las demás empresas de tu cartera.","takeaway":"Lo que solo afecta a una empresa pesa menos."},
   {"type":"choice","title":"¿Verdadero o falso?","body":"Tienes cinco empresas con igual peso. Una sufre un fraude interno.","hint":"Un fraude interno es un problema de esa empresa.","explanation":"El fraude daña a esa empresa. Las otras cuatro no tienen por qué sufrirlo.","activity":{"kind":"truth","rows":[{"label":"El fraude no tiene por qué afectar a las otras.","options":["Verdadero","Falso"],"answer":0},{"label":"Pierdes lo mismo en las cinco.","options":["Verdadero","Falso"],"answer":1}],"instruction":"Marca cada frase."}},
   {"type":"learn","title":"Contar nombres no basta","body":"Diez empresas no son diez veces más seguras. Si una reúne casi todo el dinero, la cartera sigue dependiendo de ella.\n\nAdemás, dos nombres pueden depender del mismo hecho, como un gran cliente.","takeaway":"Importan los pesos y los riesgos comunes."},
@@ -76,7 +76,7 @@ export default {track:'stocks',world:51,lessons:[
   {"type":"learn","title":"Tres caminos de una crisis","body":"Un problema general llega por varios caminos: **menos demanda**, financiación más cara o costes mayores.\n\nEmpresas muy distintas siguen expuestas a esos cambios al mismo tiempo.","takeaway":"Los riesgos generales llegan por varios caminos."},
   {"type":"match","title":"Une cada hecho con su efecto","body":"Tres problemas generales que dañan a muchas empresas.","pairs":[{"left":"Crisis económica","right":"Menos ventas"},{"left":"Suben los tipos de interés","right":"Financiación más cara"},{"left":"Sube la energía","right":"Costes mayores"}],"hint":"Piensa en qué parte del negocio golpea cada hecho.","explanation":"Una crisis reduce ventas, los tipos encarecen la deuda y la energía sube los costes."},
   {"type":"learn","title":"Vender en mal momento","body":"Diversificar no te protege de necesitar el dinero en una mala fecha.\n\nSi debes pagar un gasto importante pronto, podrías tener que vender justo cuando los precios han bajado. El **plazo** es otro riesgo.","takeaway":"El plazo es un riesgo aparte del reparto."},
-  {"type":"choice","title":"¿Verdadero o falso?","body":"Lola tiene una cartera muy diversificada y en tres meses paga la entrada de un piso.","hint":"Tres meses es poco tiempo para esperar una recuperación.","explanation":"Si la bolsa cae justo antes, tendría que vender barato. Diversificar no resuelve el plazo.","activity":{"kind":"truth","rows":[{"label":"Podría tener que vender con pérdidas.","options":["Verdadero","Falso"],"answer":0},{"label":"El reparto le asegura el dinero a tiempo.","options":["Verdadero","Falso"],"answer":1}],"instruction":"Marca cada frase."}},
+  {"type":"choice","title":"¿Verdadero o falso?","body":"Tienes una cartera muy diversificada y en tres meses debes pagar la entrada de un piso.","hint":"Tres meses es poco tiempo para esperar una recuperación.","explanation":"Si la bolsa cae justo antes, podrías tener que vender barato. Diversificar no alarga tu plazo.","activity":{"kind":"truth","rows":[{"label":"Podrías tener que vender con pérdidas.","options":["Verdadero","Falso"],"answer":0},{"label":"Diversificar te asegura el dinero a tiempo.","options":["Verdadero","Falso"],"answer":1}],"instruction":"Marca cada frase."}},
   {"type":"learn","title":"Une tus planes a tu cartera","body":"Compara tus pagos previstos con el dinero que tendrás disponible y sus fechas.\n\nUna cartera bien repartida puede no encajar con una necesidad cercana. Estudia por separado plazo, moneda y facilidad de venta.","takeaway":"Revisa plazo, moneda y facilidad de venta."},
   {"type":"choice","title":"¿Lo resuelve diversificar?","body":"Tres riesgos de una cartera.","hint":"Diversificar solo diluye lo que afecta a una empresa.","explanation":"Repartir limita el daño de una quiebra. No evita una crisis general ni vender en mal momento.","activity":{"kind":"classify","rows":[{"label":"Que una empresa quiebre","options":["Sí","No"],"answer":0},{"label":"Necesitar el dinero en una caída","options":["Sí","No"],"answer":1},{"label":"Una crisis económica general","options":["Sí","No"],"answer":1}],"instruction":"Elige el grupo de cada riesgo."}}
  ]},
@@ -97,7 +97,33 @@ export default {track:'stocks',world:51,lessons:[
   {"type":"choice","title":"¿Verdadero o falso?","body":"Una cartera mezcla bancos, aseguradoras y una empresa de crédito del mismo país.","hint":"Piensa de qué depende que sus clientes paguen.","explanation":"Las tres dependen de la misma economía. Tres etiquetas no hacen tres riesgos distintos.","activity":{"kind":"truth","rows":[{"label":"Puede caer entera si esa economía se debilita.","options":["Verdadero","Falso"],"answer":0},{"label":"Al ser tres sectores, sus riesgos son independientes.","options":["Verdadero","Falso"],"answer":1}],"instruction":"Marca cada frase."}},
   {"type":"learn","title":"Busca conexiones entre grupos","body":"Después de agrupar por sector, busca conexiones entre grupos.\n\nEmpresas de sectores distintos pueden compartir clientes, materias primas o financiación. Esa relación explica por qué podrían caer juntas.","takeaway":"Clientes, materias o financiación comunes las conectan."},
   {"type":"order","title":"Ordena el análisis","body":"Revisas si tu cartera está concentrada.","items":["Busca conexiones entre grupos","Anota el valor actual de cada posición","Agrupa las posiciones por sector"],"answer":[1,2,0],"hint":"Sin valores no puedes agrupar ni comparar.","explanation":"Primero los valores, después los grupos y, al final, las conexiones entre grupos."},
-  {"type":"learn","title":"Explica tu conclusión","body":"Presenta cada concentración como porcentaje de la cartera e indica qué has agrupado y por qué.\n\nAsí otra persona puede comprobar tu razonamiento, en vez de fiarse de una etiqueta como «bien diversificada».","takeaway":"Da el porcentaje y explica cómo agrupaste."},
-  {"type":"choice","title":"¿Qué le preguntaron?","body":"Un analista responde así:","hint":"La respuesta da un porcentaje y una causa común.","explanation":"Responde cuánto depende del crédito y explica qué posiciones sumó y por qué.","activity":{"kind":"reverse","response":"«Un 60 %: sumé dos bancos y una aseguradora, porque dependen del crédito.»","options":["¿Cuánto de tu cartera depende del crédito?","¿Cuántas empresas tienes en cartera?"],"answer":0,"instruction":"Elige la pregunta."}}
+  {"type":"learn","title":"Explica tu conclusión","body":"Presenta cada concentración como porcentaje de la cartera e indica qué has agrupado y por qué.\n\nAsí puedes comprobar tu razonamiento, en vez de fiarse de una etiqueta como «bien diversificada».","takeaway":"Da el porcentaje y explica cómo agrupaste."},
+  {"type":"choice","title":"¿A qué pregunta respondes?","body":"Has anotado esta respuesta sobre tu cartera.","hint":"La respuesta da un porcentaje y una causa común.","explanation":"Responde cuánto depende del crédito y explica qué posiciones sumó y por qué.","activity":{"kind":"reverse","response":"«Un 60 %: sumé dos bancos y una aseguradora, porque dependen del crédito.»","options":["¿Cuánto de tu cartera depende del crédito?","¿Cuántas empresas tienes en cartera?"],"answer":0,"instruction":"Elige la pregunta."}}
  ]}
-]};
+],
+ examCopy:{
+  2: {
+    "body": "Cambias una posición concentrada por acciones de dos empresas que venden al mismo gran cliente. Crees que ya has separado las causas de pérdida.\n\n¿Qué conclusión puedes defender con estos datos?"
+  },
+  6: {
+    "body": "Repartes tu inversión entre empresas y una posición pequeña pierde todo su valor. ¿Qué parte del daño depende solo de esa empresa y qué podría extenderse a tu cartera?"
+  },
+  7: {
+    "body": "Durante una caída general del crédito y la demanda, retroceden posiciones de numerosos sectores. Esperabas que diversificar evitara cualquier pérdida conjunta.\n\n¿Qué información revisarías para comprobar el problema?",
+    "options": [
+      {
+        "text": "Solo las pérdidas de cada posición"
+      },
+      {
+        "text": "Los factores de mercado que comparten tus posiciones."
+      },
+      {
+        "text": "Solo la diversidad de nombres"
+      }
+    ]
+  },
+  8: {
+    "body": "Compras dos fondos que mantienen casi las mismas empresas en proporciones similares.\n\nMarca las dos respuestas que describen tu cartera o te ayudan a analizarla."
+  }
+ }
+};

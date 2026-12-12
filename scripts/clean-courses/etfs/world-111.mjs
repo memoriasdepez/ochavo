@@ -88,7 +88,7 @@ export default {track:'etfs',world:111,lessons:[
   {"type":"learn","title":"Dos caminos, distinto coste","body":"Puedes acercarte al objetivo vendiendo lo que sobra o llevando las aportaciones a lo que falta. El segundo camino suele evitar ventas e impuestos, pero tarda más si la diferencia es grande.","takeaway":"Vender es rápido; aportar evita ventas."},
   {"type":"match","title":"Une cada camino con su efecto","body":"Dos formas de volver al objetivo.","pairs":[{"left":"Vender lo que pesa de más","right":"Rápido, con posibles impuestos"},{"left":"Aportar a lo que pesa de menos","right":"Sin vender, pero más lento"}],"explanation":"Vender corrige de inmediato, pero puede tributar. Aportar evita la venta, aunque necesita tiempo y dinero nuevo.","hint":"¿Cuál de los dos implica una venta?"},
   {"type":"learn","title":"Tus normas fiscales","body":"Los impuestos de los ejemplos son supuestos. Lo que pagues depende de las normas de tu país y de tu situación personal. Antes de vender, comprueba qué se aplica en tu caso.","takeaway":"Comprueba la fiscalidad de tu caso antes de vender."},
-  {"type":"choice","title":"¿Qué haces antes de vender?","body":"Quieres reequilibrar vendiendo un ETF con mucha ganancia acumulada.","options":[{"text":"Comprobar el efecto fiscal en tu caso"},{"text":"Suponer el impuesto de un amigo"},{"text":"No pensar en los impuestos"}],"answer":0,"explanation":"El impuesto depende de tus normas y tu situación. Comprobarlo antes evita sorpresas al reequilibrar.","hint":"Cada persona tiene una situación fiscal distinta."}
+  {"type":"choice","title":"¿Qué haces antes de vender?","body":"Quieres reequilibrar vendiendo un ETF con mucha ganancia acumulada.","options":[{"text":"Comprobar el efecto fiscal en tu caso"},{"text":"Aplicar un impuesto sin comprobarlo"},{"text":"No pensar en los impuestos"}],"answer":0,"explanation":"El impuesto depende de las normas que se te apliquen y de tu situación. Comprobarlo antes evita sorpresas al reequilibrar.","hint":"Piensa en tu situación fiscal antes de vender."}
  ]},
  {id:1119,title:"Caso práctico: actualizar una cartera con nuevas aportaciones",steps:[
   {"type":"learn","title":"Tres cifras antes de comprar","body":"Para actualizar la cartera con una aportación, calcula tres cifras en orden: el total nuevo, el importe objetivo de cada bloque y cuánto le falta a cada uno. Después compras lo que falta.","takeaway":"Total nuevo, objetivo y diferencia de cada bloque."},
@@ -100,4 +100,24 @@ export default {track:'etfs',world:111,lessons:[
   {"type":"learn","title":"Compara antes y después","body":"Una tabla con los pesos antes y después permite comprobar si el nuevo reparto coincide con el plan. Pueden quedar pequeñas diferencias, porque los precios cambian mientras operas.","takeaway":"Pequeñas diferencias tras operar son normales."},
   {"type":"choice","title":"¿Verdadero o falso?","body":"Tras comprar, tus pesos son 49,6 % y 50,4 %. El objetivo era 50/50.","explanation":"Una diferencia de menos de medio punto es normal: los precios se mueven mientras compras. El plan se ha cumplido.","hint":"¿Es grande la diferencia?","activity":{"kind":"truth","rows":[{"label":"El plan ha fallado.","options":["Verdadero","Falso"],"answer":1},{"label":"Es una diferencia pequeña y normal.","options":["Verdadero","Falso"],"answer":0}],"instruction":"Verdadero o falso."}}
  ]}
-]};
+],
+ examCopy:{
+  0: {
+    "body": "Dispones del dinero hoy y te planteas invertirlo por etapas.\n\n¿Qué interpretación puedes justificar?"
+  },
+  4: {
+    "explanation": "La conclusión que hay que evitar es: «El reparto inicial se conserva hasta que operes.». Calcular los pesos sobre el valor actual total. Los pesos se desplazan por los movimientos de precio.",
+    "options": [
+      {
+        "text": "Los pesos se desplazan por los movimientos de precio."
+      },
+      {
+        "text": "El reparto inicial se conserva hasta que operes."
+      }
+    ]
+  },
+  8: {
+    "explanation": "La mejora del reparto debe valorarse junto a esos efectos. El cálculo económico no fija por sí solo tu obligación fiscal."
+  }
+ }
+};

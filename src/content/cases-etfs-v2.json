@@ -154,7 +154,7 @@
         {
           "type": "multi",
           "title": "Dos conclusiones que sí se sostienen",
-          "body": "Una persona afirma: «Con una participación de este fondo ya tengo una inversión global». ¿Qué dos aclaraciones completan bien esa frase?",
+          "body": "Compras una participación de este fondo y consideras que ya tienes una inversión global. ¿Qué dos matices añadirías?",
           "options": [
             {
               "text": "Sigo expuesto a que bajen las acciones de la cartera."
@@ -1369,7 +1369,7 @@
         {
           "type": "learn",
           "title": "Antes de pulsar comprar",
-          "body": "Imagina que has identificado la clase de iShares World que quieres estudiar y abres una pantalla de compra simulada. El precio vendedor es lo que alguien pide por venderte participaciones; el comprador es lo que alguien ofrece si tú vendes. Una orden a mercado intenta ejecutarse con los precios disponibles. Una orden limitada establece un máximo al comprar o un mínimo al vender. Ese límite protege el precio, pero puede dejar la orden pendiente si no encuentra suficientes participaciones compatibles.",
+          "body": "Imagina que has identificado la clase de iShares World que quieres estudiar y abres una pantalla de compra simulada. El precio vendedor es lo que pagarías al comprar participaciones y el comprador es lo que recibirías al venderlas. Una orden a mercado intenta ejecutarse con los precios disponibles. Una orden limitada establece un máximo al comprar o un mínimo al vender. Ese límite protege el precio, pero puede dejar la orden pendiente si no encuentra suficientes participaciones compatibles.",
           "takeaway": "Una orden limitada fija una condición; no promete que la operación se complete.",
           "figure": {
             "kind": "table",
@@ -1757,7 +1757,7 @@
         {
           "type": "learn",
           "title": "Global no siempre significa lo mismo",
-          "body": "El iShares Core MSCI World busca exposición a empresas de países desarrollados. El Vanguard FTSE All-World incluye países desarrollados y emergentes, dentro de empresas grandes y medianas. Aquí no comparamos cuál rendirá más: comprobamos qué universo cubre cada uno. Si una persona quiere incluir ambos grupos de países, el nombre World por sí solo no basta. También debe revisar qué queda fuera. Un fondo de acciones internacionales no incorpora automáticamente bonos, empresas pequeñas ni todos los mercados que puedas imaginar.",
+          "body": "El iShares Core MSCI World busca exposición a empresas de países desarrollados. El Vanguard FTSE All-World incluye países desarrollados y emergentes, dentro de empresas grandes y medianas. Aquí no comparamos cuál rendirá más: comprobamos qué universo cubre cada uno. Si quieres incluir ambos grupos de países, el nombre World por sí solo no basta. También debes revisar qué queda fuera. Un fondo de acciones internacionales no incorpora automáticamente bonos, empresas pequeñas ni todos los mercados que puedas imaginar.",
           "takeaway": "La cobertura la decide el índice, no una palabra del nombre.",
           "figure": {
             "kind": "table",
@@ -1975,7 +1975,7 @@
             "kind": "flow",
             "caption": "Bono simplificado",
             "items": [
-              "El inversor presta dinero al emisor",
+              "Prestas dinero al emisor",
               "Recibe los intereses pactados si el emisor cumple",
               "Al vender, recibe el precio de mercado de ese momento"
             ]
@@ -2006,7 +2006,7 @@
               "right": "Cupón"
             },
             {
-              "left": "Hoy alguien ofrece 95 € por comprarlo",
+              "left": "Hoy puedes venderlo por 95 €",
               "right": "Precio de mercado"
             },
             {
@@ -2020,7 +2020,7 @@
             "kind": "flow",
             "caption": "Bono simplificado",
             "items": [
-              "El inversor presta dinero al emisor",
+              "Prestas dinero al emisor",
               "Recibe los intereses pactados si el emisor cumple",
               "Al vender, recibe el precio de mercado de ese momento"
             ]
@@ -2192,7 +2192,7 @@
         {
           "type": "choice",
           "title": "Una conclusión demasiado fuerte",
-          "body": "Una persona compra un ETF de bonos con año objetivo 2028 por 1.000 € y dice: «En 2028 recuperaré exactamente 1.000 €». ¿Qué falta considerar?",
+          "body": "Compras un ETF de bonos con año objetivo 2028 por 1.000 € y esperas recuperar exactamente 1.000 € en 2028. ¿Qué te falta considerar?",
           "options": [
             {
               "text": "El precio pagado, los cobros, los costes y posibles incumplimientos."
@@ -3338,19 +3338,19 @@
         {
           "type": "learn",
           "title": "La mezcla debe encajar con la necesidad",
-          "body": "La tolerancia al riesgo es cómo te sientes ante una caída; la capacidad de asumirlo depende de qué consecuencias tendría en tu vida. Alguien puede sentirse tranquilo con las oscilaciones y necesitar el dinero muy pronto para un pago importante. En ese caso, la fecha de la necesidad importa tanto como su confianza. Una cartera sencilla ayuda a seguir el plan, pero primero el plan debe tener sentido. Antes de añadir un ETF, describe qué problema resuelve y qué riesgo nuevo introduce.",
+          "body": "La tolerancia al riesgo es cómo te sientes ante una caída; la capacidad de asumirlo depende de qué consecuencias tendría en tu vida. Puedes tolerar bien las oscilaciones y necesitar el dinero muy pronto para un pago importante. En ese caso, la fecha del pago importa tanto como tu confianza. Una cartera sencilla ayuda a seguir el plan, pero primero el plan debe tener sentido. Antes de añadir un ETF, describe qué problema resuelve y qué riesgo nuevo introduce.",
           "takeaway": "Un reparto comprensible empieza por objetivos, plazos y consecuencias de una pérdida."
         },
         {
           "type": "choice",
           "title": "El plazo cambia la decisión",
-          "body": "Una persona dice tolerar bien las caídas, pero necesita todo el dinero para un pago obligatorio dentro de tres meses. ¿Qué dato debe pesar especialmente al elegir la cartera?",
+          "body": "Toleras bien las caídas, pero necesitas todo el dinero para un pago obligatorio dentro de tres meses. ¿Qué dato debe pesar especialmente al elegir la cartera?",
           "options": [
             {
               "text": "Que el número de ETFs sea superior a cinco."
             },
             {
-              "text": "Su capacidad de atender ese pago si las inversiones bajan."
+              "text": "Tu capacidad de atender ese pago si las inversiones bajan."
             },
             {
               "text": "Que un fondo incluya la palabra global."
@@ -4120,7 +4120,7 @@
             }
           ],
           "answer": 1,
-          "explanation": "El procedimiento determina cómo sale el inversor y qué valor se liquida. El cierre no garantiza recuperar el coste de compra ni significa una pérdida total.",
+          "explanation": "El procedimiento determina cómo sales del fondo y qué valor se liquida. El cierre no garantiza recuperar el coste de compra ni significa una pérdida total.",
           "hint": "No sustituyas el procedimiento por una suposición sobre el precio.",
           "figure": {
             "kind": "flow",
