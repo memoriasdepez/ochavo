@@ -572,7 +572,8 @@
     "aliases": [],
     "example": "Activos de 200 € y obligaciones de 80 € dejan un patrimonio neto de 120 €.",
     "tracks": [
-      "stocks"
+      "stocks",
+      "etfs"
     ]
   },
   {
@@ -1348,6 +1349,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks",
       "crypto"
     ]
   },
@@ -2714,7 +2716,8 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "crypto"
+      "crypto",
+      "technical"
     ]
   },
   {
@@ -3731,7 +3734,9 @@
     "definition": "Gestión que busca seguir una referencia o unas reglas definidas, en lugar de seleccionar inversiones para superar esa referencia.",
     "aliases": [],
     "example": "Un fondo que sigue un índice debe gestionar sus compras y ajustes; pasivo no significa sin riesgo ni sin costes.",
-    "tracks": []
+    "tracks": [
+      "etfs"
+    ]
   },
   {
     "term": "Gestor de contraseñas",
@@ -4055,7 +4060,8 @@
     "example": "Un índice puede dar más peso a las empresas de mayor valor de mercado; no todas cuentan necesariamente lo mismo.",
     "tracks": [
       "stocks",
-      "etfs"
+      "etfs",
+      "technical"
     ]
   },
   {
@@ -7208,6 +7214,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks",
       "crypto"
     ]
   },

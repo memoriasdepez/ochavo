@@ -491,7 +491,7 @@
     {
      "type": "learn",
      "title": "El precio cambia todo el rato",
-     "body": "Una criptomoneda no tiene un precio fijo. Vale lo que alguien pague por ella en cada momento.\n\nSi el precio baja un 15 %, Lucía tiene **las mismas unidades**, pero valen menos euros.",
+     "body": "Una criptomoneda no tiene un precio fijo. Vale lo que alguien pague por ella en cada momento.\n\nSi el precio baja un 15 %, Lucía tiene **las mismas unidades**, pero valen menos euros: lo que valía 100 € pasa a valer 85 €.",
      "takeaway": "Las mismas unidades pueden valer menos euros.",
      "figure": {
       "kind": "line",
@@ -1018,7 +1018,7 @@
     {
      "type": "learn",
      "title": "Muchas desaparecen",
-     "body": "La mayoría de tokens pierden casi todo su valor o dejan de usarse. Algunos se crearon solo para atraer compradores y desaparecer con su dinero.\n\n**Cuanto más nuevo y desconocido, más riesgo.**",
+     "body": "La mayoría de tokens pierden casi todo su valor o dejan de usarse. Si un token pasa de 10 € a 1 €, ha perdido 9 € de cada 10: un 90 %. Algunos se crearon solo para atraer compradores y desaparecer con su dinero.\n\n**Cuanto más nuevo y desconocido, más riesgo.**",
      "takeaway": "Lo nuevo y desconocido suele ser lo más arriesgado.",
      "figure": {
       "kind": "line",
@@ -1606,7 +1606,7 @@
     {
      "type": "learn",
      "title": "Monedas estables",
-     "body": "Una **moneda estable** (stablecoin) es un token que intenta valer siempre lo mismo que una moneda normal, casi siempre 1 dólar. Ejemplos reales: USDT y USDC.\n\nDepende de que su emisor tenga de verdad el dinero que la respalda.",
+     "body": "Una **moneda estable** (stablecoin) es un token que intenta valer siempre lo mismo que una moneda normal, casi siempre 1 dólar. Ejemplos reales: USDT y USDC.\n\nDepende de que su emisor tenga de verdad el dinero que la respalda. Si ese respaldo falla, puede dejar de valer 1 dólar.",
      "takeaway": "Una moneda estable intenta valer 1 dólar, pero depende de su emisor.",
      "terms": [
       {
@@ -1792,7 +1792,7 @@
     {
      "type": "learn",
      "title": "Nadie fija el precio",
-     "body": "Nadie decide cuánto vale una criptomoneda. El precio que ves es el de la **última compraventa**: lo que alguien pagó y otro aceptó hace un momento.\n\nPor eso puede variar un poco de una plataforma a otra.",
+     "body": "Nadie decide cuánto vale una criptomoneda. El precio que ves es el de la **última compraventa**: lo que alguien pagó y otro aceptó hace un momento.\n\nPor eso puede variar un poco de una plataforma a otra. Y si compras ya, no pagas ese precio: pagas lo que pide el vendedor más barato.",
      "takeaway": "El precio que ves es el de la última compraventa.",
      "figure": {
       "kind": "orderbook",
@@ -4070,7 +4070,7 @@
     {
      "type": "learn",
      "title": "Pendiente no es confirmado",
-     "body": "Mientras espera, la transacción **no está en el registro**: Marcos aún no debería contar con ese dinero.\n\nAl entrar en un bloque tiene 1 confirmación. Cada bloque nuevo encima suma otra y la hace más difícil de deshacer.",
+     "body": "Mientras espera, la transacción **no está en el registro**: Marcos aún no debería contar con ese dinero.\n\nAl entrar en un bloque tiene 1 confirmación. Cada bloque nuevo encima suma otra y la hace más difícil de deshacer. Si entró en el bloque 100 y el último es el 102, lleva 3.",
      "takeaway": "Cada bloque añadido encima suma una confirmación.",
      "terms": [
       {
@@ -6421,7 +6421,7 @@
     {
      "type": "learn",
      "title": "La factura de la luz",
-     "body": "Minar gasta **mucha electricidad**. Solo compensa si lo que se cobra supera lo que cuestan la luz y las máquinas.\n\nPor eso los mineros buscan luz barata. Si el precio de la moneda cae mucho, algunos apagan sus máquinas.",
+     "body": "Minar gasta **mucha electricidad**. Solo compensa si lo que se cobra supera lo que cuestan la luz y las máquinas. La luz se paga por kWh: una máquina de 2 kW encendida 10 horas gasta 20 kWh.\n\nPor eso los mineros buscan luz barata. Si el precio de la moneda cae mucho, algunos apagan sus máquinas.",
      "takeaway": "Minar solo compensa si los ingresos superan la luz y las máquinas.",
      "figure": {
       "kind": "table",
@@ -6607,7 +6607,7 @@
     {
      "type": "learn",
      "title": "Quién propone cada bloque",
-     "body": "En cada turno, el programa **elige al azar** a un validador para proponer el bloque. Cuantas más monedas tiene bloqueadas, más probable es que le toque.\n\nDato real de Ethereum: un turno cada 12 segundos; un validador propio necesita 32 ETH.",
+     "body": "En cada turno, el programa **elige al azar** a un validador para proponer el bloque. Cuantas más monedas tiene bloqueadas, más probable es que le toque: con el 10 % de la garantía, le toca de media 1 de cada 10 turnos.\n\nDato real de Ethereum: un turno cada 12 segundos; un validador propio necesita 32 ETH.",
      "takeaway": "Cuanta más garantía, más probabilidad de proponer bloques.",
      "figure": {
       "kind": "donut",
@@ -13668,7 +13668,7 @@
     {
      "type": "learn",
      "title": "Mira cómo termina el dominio",
-     "body": "Lee la dirección hasta la primera barra. Lo que manda es **cómo termina el nombre** justo antes de ella.\n\nEn «app.criptonia.com», el dominio es criptonia.com. En «criptonia.com.verificar.top», es verificar.top.",
+     "body": "Lee la dirección hasta la primera barra. Lo que manda es **cómo termina el nombre** justo antes de ella.\n\nEn «app.criptonia.com», el dominio es criptonia.com. En «criptonia.com.verificar.top», es verificar.top. Y léelo letra a letra: en «cr1ptonia.com», un 1 ocupa el sitio de la i.",
      "takeaway": "Mira el final del dominio, justo antes de la primera barra.",
      "terms": [
       {
@@ -14454,7 +14454,7 @@
     {
      "type": "learn",
      "title": "Haz la cuenta",
-     "body": "Un 2 % diario parece poco, pero se acumula. Con 1.000 €, en seis meses serían **más de 35.000 €**.\n\nNinguna inversión real hace eso. Para pagarlo, solo queda usar el dinero de clientes nuevos.",
+     "body": "Un 2 % diario parece poco. Con 1.000 €, son 20 € al día: 600 € en un mes sin reinvertir. Y si se reinvierte, en seis meses serían **más de 35.000 €**.\n\nNinguna inversión real hace eso. Para pagarlo, solo queda usar el dinero de clientes nuevos.",
      "takeaway": "Las cifras de una estafa no aguantan una calculadora.",
      "figure": {
       "kind": "line",
@@ -17906,7 +17906,7 @@
     {
      "type": "learn",
      "title": "Se paga al entrar y al salir",
-     "body": "Una comisión del 0,5 % sobre 300 € son 1,50 €. Parece poco, pero **se paga al comprar y otra vez al vender**.\n\nSi además pagas con tarjeta un 1,8 %, entrar ya te cuesta 6,90 €.",
+     "body": "Una comisión del 0,5 % sobre 300 € son 1,50 €. Parece poco, pero **se paga al comprar y otra vez al vender**. Al vender, se aplica a lo que cobras: si vendes por 400 €, son 2 €.\n\nSi además pagas con tarjeta un 1,8 %, entrar ya te cuesta 6,90 €.",
      "takeaway": "Los porcentajes pequeños se suman y se pagan al entrar y al salir.",
      "figure": {
       "kind": "bars",
@@ -18599,7 +18599,7 @@
     {
      "type": "learn",
      "title": "La misma cantidad cada mes",
-     "body": "Las **compras periódicas** invierten la misma cantidad cada mes, suba o baje el precio. Si está barato, compras más unidades; si está caro, menos.\n\nNo garantiza ganar: si el precio cae y no se recupera, pierdes.",
+     "body": "Las **compras periódicas** invierten la misma cantidad cada mes, suba o baje el precio. Si está barato, compras más unidades; si está caro, menos. Tu precio medio es lo invertido entre las unidades: 100 € por 0,05 ETH salen a 2.000 € por ETH.\n\nNo garantiza ganar: si el precio cae y no se recupera, pierdes.",
      "takeaway": "Comprar lo mismo cada mes reparte el precio de entrada, pero no asegura ganar.",
      "figure": {
       "kind": "table",
@@ -20378,7 +20378,7 @@
     {
      "type": "learn",
      "title": "Por qué pesa en el precio",
-     "body": "Quien recibe tokens desbloqueados los consiguió barato y puede querer vender. Si sale mucho más de lo que se negocia, **hacen falta muchos compradores**.\n\nNo siempre baja el precio: a veces el mercado ya lo esperaba.",
+     "body": "Quien recibe tokens desbloqueados los consiguió barato y puede querer vender. Si sale mucho más de lo que se negocia, **hacen falta muchos compradores**. Para medirlo, pásalo a euros y compáralo con el volumen diario: 10 millones € liberados, con 5 millones € negociados al día, son dos días enteros de compras.\n\nNo siempre baja el precio: a veces el mercado ya lo esperaba.",
      "takeaway": "Un desbloqueo grande frente al volumen puede crear presión de venta.",
      "figure": {
       "kind": "bars",
@@ -21984,7 +21984,7 @@
     {
      "type": "learn",
      "title": "El cambio también cuenta",
-     "body": "Muchas webs dan los precios en dólares. Si gastas en euros, cuenta también el **tipo de cambio**.\n\nEl token pasa de 100 $ a 110 $: +10 %. Pero 1 € pasa de valer 1,00 $ a 1,10 $. En euros, sigue valiendo 100 €.",
+     "body": "Muchas webs dan los precios en dólares. Si gastas en euros, cuenta también el **tipo de cambio**.\n\nEl token pasa de 100 $ a 110 $: +10 %. Pero 1 € pasa de valer 1,00 $ a 1,10 $. En euros, sigue valiendo 100 €: 110 $ ÷ 1,10 = 100 €.",
      "takeaway": "Una subida en dólares puede ser menor, o nula, en euros.",
      "terms": [
       {
@@ -22549,7 +22549,7 @@
     {
      "type": "learn",
      "title": "Recuperar cuesta más",
-     "body": "Para recuperar una caída hace falta una **subida mayor**, porque se sube desde menos dinero.\n\nTras caer un 60 %, Marcos necesita que su token suba un 150 % para volver a 150 €.",
+     "body": "Para recuperar una caída hace falta una **subida mayor**, porque se sube desde menos dinero.\n\nTras caer un 60 %, Marcos necesita que su token suba un 150 % para volver a 150 €. La cuenta: 150 ÷ 60 = 2,5 veces lo que tiene, es decir, +150 %.",
      "takeaway": "Cuanto mayor es la caída, más se dispara la subida necesaria.",
      "figure": {
       "kind": "table",
@@ -24349,7 +24349,7 @@
     {
      "type": "learn",
      "title": "La tesorería",
-     "body": "La tesorería tiene 220 millones de NUBE: 110 millones € hoy. Paga sus gastos **vendiendo tokens**, lo que añade presión de venta.\n\nPregunta quién la controla: ¿una sola persona o una multifirma que publica sus gastos?",
+     "body": "La tesorería tiene 220 millones de NUBE: 110 millones € hoy. Paga sus gastos **vendiendo tokens**, lo que añade presión de venta. Si gasta 10 millones € al año, le llega para 11 años; si el precio baja, para menos.\n\nPregunta quién la controla: ¿una sola persona o una multifirma que publica sus gastos?",
      "takeaway": "La tesorería financia el proyecto vendiendo tokens: mira quién decide.",
      "terms": [
       {
@@ -28275,7 +28275,7 @@
     {
      "type": "learn",
      "title": "Más señales, más confianza",
-     "body": "Ninguna señal es una garantía, pero varias juntas suman: **varias auditorías** con informe público, una recompensa para quien avise de fallos y años funcionando sin incidentes.",
+     "body": "Ninguna señal es una garantía, pero varias juntas suman: **varias auditorías** con informe público, una recompensa para quien avise de fallos y años funcionando sin incidentes.\n\nLo último pesa porque, si hay mucho dinero dentro, los atacantes llevan todo ese tiempo buscando fallos sin encontrarlos.",
      "takeaway": "Varias señales juntas dan más confianza que un solo sello.",
      "figure": {
       "kind": "meter",
@@ -29415,7 +29415,7 @@
     {
      "type": "learn",
      "title": "Tokens frente a reserva",
-     "body": "Los emisores serios publican **informes de reservas**. Comparan dos cifras: tokens en circulación y valor de la reserva.\n\nSi la reserva iguala o supera a los tokens, la cobertura es del 100 % o más. Si no, no hay para pagar a todos.",
+     "body": "Los emisores serios publican **informes de reservas**. Comparan dos cifras: tokens en circulación y valor de la reserva.\n\nLa cobertura es reserva ÷ tokens × 100. Con 1.000 millones de tokens y 990 millones de $ de reserva, es del 99 %. Si llega al 100 % o más, hay para pagar a todos. Si no, no.",
      "takeaway": "Cobertura = reserva ÷ tokens en circulación.",
      "figure": {
       "kind": "table",
@@ -30237,7 +30237,7 @@
     {
      "type": "learn",
      "title": "Estabilidad sin reserva",
-     "body": "Una moneda **algorítmica** intenta valer 1 $ sin guardar dólares. Usa un segundo token.\n\nSi cae a 0,98 $, puedes cambiar 1 moneda por 1 $ en el segundo token, que el sistema crea nuevo. Funciona mientras ese token tenga valor.",
+     "body": "Una moneda **algorítmica** intenta valer 1 $ sin guardar dólares. Usa un segundo token.\n\nSi cae a 0,98 $, puedes cambiar 1 moneda por 1 $ en el segundo token, que el sistema crea nuevo. Quien compra a 0,98 $ y cambia gana 0,02 $, y sus compras empujan el precio hacia 1 $: es arbitraje. Funciona mientras ese token tenga valor.",
      "takeaway": "La moneda algorítmica se apoya en un segundo token que se crea según reglas.",
      "terms": [
       {
@@ -38319,7 +38319,7 @@
     {
      "type": "learn",
      "title": "Cómo alejarse del peligro",
-     "body": "Con ETH a 1.200 $, el factor de Lucía es 1,20. Tiene dos salidas:\n\n**Devolver 200 USDC**: factor 1,60 y liquidación a 750 $.\nAñadir 0,5 ETH: factor 1,80 y liquidación a unos 667 $.",
+     "body": "Con ETH a 1.200 $, el factor de Lucía es 1,20. Para saber cuánto devolver, calcula la deuda que da el factor que quieres: garantía × umbral ÷ factor. Tiene dos salidas:\n\n**Devolver 200 USDC**: factor 1,60 y liquidación a 750 $.\nAñadir 0,5 ETH: factor 1,80 y liquidación a unos 667 $.",
      "takeaway": "Devolver deuda o añadir garantía baja tu precio de liquidación.",
      "figure": {
       "kind": "compare",
@@ -43332,7 +43332,7 @@
     {
      "type": "learn",
      "title": "Sube aunque nadie deposite",
-     "body": "El TVL usa los precios del momento. Si lo depositado sube de precio, **el TVL sube sin depósitos nuevos**.\n\nEjemplo inventado: 1.000 ETH a 2.000 € son 2 millones. Si ETH pasa a 3.000 €, el TVL llega a 3 millones.",
+     "body": "El TVL usa los precios del momento. Si lo depositado sube de precio, **el TVL sube sin depósitos nuevos**.\n\nEjemplo inventado: 1.000 ETH a 2.000 € son 2 millones. Si ETH pasa a 3.000 €, el TVL llega a 3 millones. Lo depositado en monedas estables, en cambio, vale lo mismo: solo sube la parte en ETH.",
      "takeaway": "El TVL puede subir solo porque suben los precios.",
      "figure": {
       "kind": "line",
@@ -45782,7 +45782,7 @@
     {
      "type": "learn",
      "title": "Los impuestos también cuentan",
-     "body": "En España, vender cripto por euros o **cambiarla por otra cripto** puede generar una ganancia que se declara en el IRPF. Pasarla entre dos monederos tuyos, no.\n\nLa ganancia es lo que obtienes menos lo que te costó, con comisiones.",
+     "body": "En España, vender cripto por euros o **cambiarla por otra cripto** puede generar una ganancia que se declara en el IRPF. Pasarla entre dos monederos tuyos, no.\n\nLa ganancia es lo que cobras al vender menos lo que pagaste al comprar. Las comisiones de compra y de venta se restan de la ganancia.",
      "takeaway": "Vender o cambiar cripto puede generar una ganancia que declarar.",
      "figure": {
       "kind": "table",
@@ -47483,7 +47483,7 @@
     {
      "type": "learn",
      "title": "Trozos y cambio",
-     "body": "Bitcoin no apunta un saldo: apunta **trozos recibidos sin gastar** (UTXO). Al pagar, se gasta un trozo entero y el cambio vuelve a ti, como al pagar con un billete de 20 €.\n\nLo que falta es la comisión del minero.",
+     "body": "Bitcoin no apunta un saldo: apunta **trozos recibidos sin gastar** (UTXO). Al pagar, se gasta un trozo entero y el cambio vuelve a ti, como al pagar con un billete de 20 €.\n\nLa comisión del minero también sale del trozo. Con un trozo de 100.000 sats pagas 60.000, dejas 1.000 de comisión y vuelven 39.000.",
      "takeaway": "Al pagar se gasta un trozo entero y el cambio vuelve a ti.",
      "terms": [
       {
@@ -50675,7 +50675,7 @@
     {
      "type": "learn",
      "title": "Cuándo es definitivo",
-     "body": "32 ranuras forman una época. Cuando validadores con dos tercios del ETH depositado votan dos puntos de control seguidos, el bloque queda **finalizado**.\n\nCambiarlo costaría muchísimo ETH.",
+     "body": "32 ranuras forman una época, y el primer bloque de cada época es un punto de control. Cuando validadores con dos tercios del ETH depositado votan dos puntos de control seguidos, el bloque queda **finalizado**.\n\nCambiarlo costaría muchísimo ETH.",
      "takeaway": "Un bloque finalizado es casi imposible de cambiar.",
      "terms": [
       {
@@ -53505,7 +53505,7 @@
     {
      "type": "learn",
      "title": "Una inflación que baja",
-     "body": "La inflación de SOL empezó en el 8 % anual y **baja un 15 % cada año**, hasta quedarse en el 1,5 %.\n\nEn agosto de 2026 se votó bajarla el doble de rápido. Falta una actualización para activarlo.",
+     "body": "La inflación de SOL empezó en el 8 % anual y **baja un 15 % cada año**, hasta quedarse en el 1,5 %. Es un 15 % de sí misma, no 15 puntos: del 8 % se pasa al 6,8 %.\n\nEn agosto de 2026 se votó bajarla el doble de rápido. Falta una actualización para activarlo.",
      "takeaway": "Inflación inicial del 8 %, baja un 15 % al año hasta el 1,5 %; se aprobó acelerarla.",
      "figure": {
       "kind": "line",
@@ -55429,7 +55429,7 @@
     {
      "type": "learn",
      "title": "BNB como garantía",
-     "body": "En las aplicaciones de BSC, BNB se puede intercambiar o dejar **como garantía de un préstamo**.\n\nSi su precio cae mucho, la aplicación vende tu garantía para cobrarse: es la liquidación.",
+     "body": "En las aplicaciones de BSC, BNB se puede intercambiar o dejar **como garantía de un préstamo**.\n\nCada aplicación fija un límite: lo prestado no puede superar cierto porcentaje del valor de la garantía. Si BNB cae y se pasa ese límite, la aplicación vende tu garantía para cobrarse: es la liquidación.",
      "takeaway": "En DeFi, BNB se intercambia, se aporta a reservas o sirve de garantía, con los riesgos habituales.",
      "figure": {
       "kind": "meter",
@@ -55868,7 +55868,7 @@
     {
      "type": "learn",
      "title": "La quema de cada trimestre",
-     "body": "Cada trimestre se quema una cantidad que sale de una fórmula pública, llamada Auto-Burn. Depende de los bloques producidos y del precio de BNB.\n\nOjo: **si el precio sube, se queman menos unidades**.",
+     "body": "Cada trimestre se quema una cantidad que sale de una fórmula pública, llamada Auto-Burn. Depende de los bloques producidos y del precio de BNB.\n\nOjo: **si el precio sube, se queman menos unidades**, porque la fórmula divide entre el precio de BNB.",
      "takeaway": "Auto-Burn quema más unidades cuando el precio baja y menos cuando sube.",
      "terms": [
       {
@@ -56473,7 +56473,7 @@
     {
      "type": "learn",
      "title": "El escaparate de Binance",
-     "body": "Binance tiene **millones de clientes** que pueden comprar BNB con un clic. Eso le da mucha liquidez: se compra y se vende sin mover mucho el precio.\n\nSi Binance perdiera clientes, BNB perdería parte de ese escaparate.",
+     "body": "Binance tiene **millones de clientes** que pueden comprar BNB con un clic. Eso le da mucha liquidez: se compra y se vende sin mover mucho el precio. Una señal: la diferencia entre la venta más barata y la compra más cara es muy pequeña.\n\nSi Binance perdiera clientes, BNB perdería parte de ese escaparate.",
      "takeaway": "Binance da a BNB visibilidad y liquidez, que también podría perder.",
      "figure": {
       "kind": "orderbook",
@@ -58086,7 +58086,7 @@
     {
      "type": "learn",
      "title": "Más del 80 %",
-     "body": "Una versión del registro se confirma cuando **más del 80 %** de la lista de confianza está de acuerdo.\n\nSi no se alcanza, la red se para antes de confirmar algo erróneo: mejor parar que equivocarse.",
+     "body": "Una versión del registro se confirma cuando **más del 80 %** de la lista de confianza está de acuerdo. Con 10 validadores, 8 no bastan (es justo el 80 %): hacen falta 9.\n\nSi no se alcanza, la red se para antes de confirmar algo erróneo: mejor parar que equivocarse.",
      "takeaway": "Hace falta más del 80 % de acuerdo; si no se alcanza, la red se para antes que equivocarse.",
      "figure": {
       "kind": "meter",
@@ -66945,7 +66945,7 @@
     {
      "type": "learn",
      "title": "Recompensa menos inflación",
-     "body": "Una recompensa de staking no es toda ganancia si la oferta crece casi lo mismo.\n\nPara valorarla, **resta la inflación a la recompensa**. Y recuerda que el precio en euros no lo garantiza nadie.",
+     "body": "Una recompensa de staking no es toda ganancia si la oferta crece casi lo mismo. Si tus DOT aumentan un 4 % y el total de DOT un 3 %, tu parte del total solo crece en torno a un 1 %.\n\nPara valorarla, **resta la inflación a la recompensa**. Y recuerda que el precio en euros no lo garantiza nadie.",
      "takeaway": "Compara siempre la recompensa de staking con el crecimiento de la oferta.",
      "figure": {
       "kind": "table",
@@ -68632,7 +68632,7 @@
     {
      "type": "learn",
      "title": "El oráculo valora tu garantía",
-     "body": "Si tu garantía pierde demasiado valor, te **liquidan**: venden parte de ella para pagar la deuda.\n\nEl valor lo calcula el contrato con el precio del oráculo. La aplicación de Marcos multiplica sus 2 ETH por ese precio.",
+     "body": "Si tu garantía pierde demasiado valor, te **liquidan**: venden parte de ella para pagar la deuda.\n\nEl valor lo calcula el contrato con el precio del oráculo. Ejemplo: si la deuda no puede superar el 80 % de la garantía y sus 2 ETH valen 4.000 $, Marcos puede deber hasta 3.200 $.",
      "takeaway": "El valor de tu garantía lo calcula el contrato con el precio del oráculo.",
      "figure": {
       "kind": "table",
@@ -68743,7 +68743,7 @@
     {
      "type": "learn",
      "title": "Un precio demasiado alto: LUNA",
-     "body": "En mayo de 2022, LUNA se desplomó. La fuente de Chainlink tenía **un precio mínimo de 0,10 $**, mientras el mercado caía mucho más.\n\nAlgunos atacantes compraron LUNA barata, la depositaron como garantía y pidieron prestados otros activos.",
+     "body": "En mayo de 2022, LUNA se desplomó. La fuente de Chainlink tenía **un precio mínimo de 0,10 $**, mientras el mercado caía mucho más.\n\nAlgunos atacantes compraron LUNA barata, la depositaron como garantía y pidieron prestados otros activos. Como el contrato la valoraba por encima de su precio real, lo prestado valía más que la garantía: no les compensaba devolverlo.",
      "takeaway": "Un precio erróneamente alto permite pedir prestado contra una garantía que no vale.",
      "figure": {
       "kind": "line",
@@ -74258,7 +74258,7 @@
     {
      "type": "learn",
      "title": "Un colchón que se mueve",
-     "body": "Como parte de la reserva es oro y bitcoin, **el colchón sube y baja** con sus precios.\n\nEn 2026 pasó de unos 8.230 millones en marzo a 4.110 millones en junio, y volvió a 7.950 en septiembre.",
+     "body": "Como parte de la reserva es oro y bitcoin, **el colchón sube y baja** con sus precios. Los USDT emitidos no cambian: si el oro pierde 1.000 millones de valor, el colchón baja esos 1.000 millones.\n\nEn 2026 pasó de unos 8.230 millones en marzo a 4.110 millones en junio, y volvió a 7.950 en septiembre.",
      "takeaway": "El colchón de Tether depende en parte del precio del oro y de bitcoin.",
      "figure": {
       "kind": "bars",
