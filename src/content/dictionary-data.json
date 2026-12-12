@@ -1945,9 +1945,7 @@
     "definition": "Supuesto de crecimiento de largo plazo compatible con recursos, riesgo y escala de la empresa.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Crecimiento orgánico",
@@ -5319,9 +5317,7 @@
     "definition": "Instrucción para negociar con las ofertas disponibles según las reglas del servicio.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Orden de mercado",
@@ -7160,9 +7156,7 @@
     "definition": "Cantidad que queda después de los movimientos indicados.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Salida no gastada",
