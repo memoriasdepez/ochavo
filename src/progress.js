@@ -51,7 +51,7 @@ function sanitizeVars(input) {
   const output = {};
   if (!record(input)) return output;
   const contentRevision=own(input,'contentRevision');
-  if(typeof contentRevision==='string'&&/^[a-z0-9-]{1,48}$/.test(contentRevision))output.contentRevision=contentRevision;
+  if(typeof contentRevision==='string'&&/^[a-z0-9-]{1,48}(?:\+limpio-2026-12)?(?:\+texto-0364)?$/.test(contentRevision))output.contentRevision=contentRevision;
   for (const [key, [min, max]] of Object.entries(VARIABLE_RANGES)) {
     const value = own(input, key);
     if (typeof value === 'number' && Number.isFinite(value)) output[key] = Math.min(max, Math.max(min, value));
