@@ -8,6 +8,11 @@ const slot=(html,id)=>JSON.parse(html.match(new RegExp('<script[^>]*id="'+id+'"[
 const reference='referencias/ochavo-app-2026-10-21/';
 const continuity='referencias/continuidad-2026-10-30/';
 const revision=JSON.parse(text(continuity+'revision.json'));
+// Worlds 45–49 were rewritten as a unit, including the exam keys. The new
+// version and its continuity with 0.36.8 are checked in stocks-foundations.
+const rewritten=id=>id>=45&&id<=49;
+const earlierLessons=list=>list.filter((_,i)=>!rewritten(Math.floor(i/10)));
+const earlierWorlds=list=>list.filter((_,i)=>!rewritten(i));
 function expectedSlot(html,id){
  const data=slot(html,id);
  if(id==='br-invest-lessons')for(const [lesson,metadata] of Object.entries(revision.lessonMetadata))data[lesson]=metadata;
@@ -25,12 +30,12 @@ test('the rebuilt curriculum and all 175 world payloads reproduce the published 
   const cleanLesson=l=>/\+limpio-2026-12(?:\+texto-0364)?$/.test(l?.editorialRevision||'');
   const withoutClean=list=>list.map(l=>{if(!cleanLesson(l))return l;const {steps,editorialRevision,...rest}=l,before=editorialRevision.replace(/\+?limpio-2026-12(?:\+texto-0364)?$/,'');return before?{...rest,editorialRevision:before}:rest;});
   const cleanIds=new Set(slot(actual,'br-invest-lessons').filter(cleanLesson).map(l=>l.id));
-  assert.deepEqual(withoutClean(slot(actual,'br-invest-lessons').slice(0,1750)),expectedSlot(expected,'br-invest-lessons').map(l=>{if(!cleanIds.has(l?.id))return l;const {steps,...rest}=l;return rest;}),'Published metadata: br-invest-lessons');
-  assert.deepEqual(slot(actual,'br-exams').slice(0,175),expectedSlot(expected,'br-exams'),'Published metadata: br-exams');
+  assert.deepEqual(earlierLessons(withoutClean(slot(actual,'br-invest-lessons').slice(0,1750))),earlierLessons(expectedSlot(expected,'br-invest-lessons').map(l=>{if(!cleanIds.has(l?.id))return l;const {steps,...rest}=l;return rest;})),'Published metadata: br-invest-lessons');
+  assert.deepEqual(earlierWorlds(slot(actual,'br-exams').slice(0,175)),earlierWorlds(expectedSlot(expected,'br-exams')),'Published metadata: br-exams');
   const oldCourse=expectedSlot(expected,'br-course'),newCourse=slot(actual,'br-course');
   for(const key of ['blockSize','examPassCount','courseComplete','continuation'])assert.deepEqual(newCourse[key],oldCourse[key],'course.'+key);
-  assert.deepEqual(newCourse.groups.slice(0,175),oldCourse.groups,'course.groups');
-  const cleanWorld=w=>w.lessonIds.some(id=>cleanIds.has(id));
+  assert.deepEqual(earlierWorlds(newCourse.groups.slice(0,175)),earlierWorlds(oldCourse.groups),'course.groups');
+  const cleanWorld=w=>rewritten(w.id)||w.lessonIds.some(id=>cleanIds.has(id));
   assert.deepEqual(newCourse.worldFiles.filter(w=>w.id<175&&!cleanWorld(w)),oldCourse.worldFiles.filter(w=>!cleanWorld(w)),'course.worldFiles');
   assert.deepEqual(newCourse.worldFiles.filter(w=>w.id<175).map(w=>[w.id,w.lessonIds]),oldCourse.worldFiles.map(w=>[w.id,w.lessonIds]),'course.worldFiles ids');
   assert.deepEqual(newCourse.tracks.filter(t=>t.id!=='crypto'),oldCourse.tracks.filter(t=>t.id!=='crypto'),'course.tracks');
@@ -63,7 +68,7 @@ test('current lesson and exam copy addresses the learner without named character
     const world=JSON.parse(text('public'+file.url));
     checkText(world,'Character in world '+file.id);
     for(const step of world.exam.steps)assert.doesNotMatch(step.body??'',/\b(?:el alumno|una persona quiere|alguien cambia|un fundador vende)\b/i,'Third-person premise in exam '+file.id);
-    if(file.id<175){
+    if(file.id<175&&!rewritten(file.id)){
       const exam=JSON.parse(text('public'+originals[file.id].url)).exam;
       assert.deepEqual(world.exam.steps.map(keys),exam.steps.map(keys),'Exam scoring '+file.id);
     }
@@ -74,12 +79,12 @@ test('current lesson and exam copy addresses the learner without named character
   }
 });
 
-test('0.36.4 restarts only the 231 revised lessons and leaves exam drafts intact',()=>{
+test('0.36.4 retains its revision on the 181 untouched lessons outside the 50 rewritten points',()=>{
   const html=text('index.html');
   const lessons=slot(html,'br-invest-lessons');
   const revised=lessons.filter(l=>l.editorialRevision?.endsWith('+texto-0364'));
-  assert.equal(revised.length,231);
-  assert.ok(revised.some(l=>l.id===498));
+  assert.equal(revised.length,231-50);
+  assert.ok(revised.every(l=>!rewritten(Math.floor(l.id/10))));
   assert.ok(!slot(html,'br-exams').some(e=>e.editorialRevision?.endsWith('+texto-0364')));
   for(const w of slot(html,'br-course').worldFiles){
     for(const lesson of JSON.parse(text('public'+w.url)).lessons)

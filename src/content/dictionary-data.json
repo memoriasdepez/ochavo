@@ -981,6 +981,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks",
       "etfs",
       "crypto",
       "technical"
@@ -1642,6 +1643,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks",
       "crypto"
     ]
   },
@@ -1665,7 +1667,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "etfs"
     ]
   },
@@ -1938,9 +1939,7 @@
     "definition": "Aplicar cada cambio al valor acumulado, incluidos los cambios anteriores.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Crecimiento estable",
@@ -2479,6 +2478,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks",
       "crypto",
       "technical"
     ]
@@ -2633,9 +2633,7 @@
     "definition": "Cantidad que corresponde a cada acción en el reparto considerado.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Divisa",
@@ -2731,7 +2729,9 @@
     "definition": "Caída desde un máximo anterior hasta un valor posterior del capital o del precio, según la serie medida.",
     "aliases": [],
     "example": "Pasar de un máximo de 1.000 € a 800 € supone un drawdown del 20 %.",
-    "tracks": []
+    "tracks": [
+      "stocks"
+    ]
   },
   {
     "term": "DRep",
@@ -2891,9 +2891,7 @@
     "definition": "Creación de acciones adicionales a cambio de recursos para la empresa.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Emisor",
@@ -3684,9 +3682,7 @@
     "definition": "Ganancia que se ha cobrado al vender.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Garantía",
@@ -3920,7 +3916,9 @@
     "definition": "Diferencia entre precio vendedor y comprador.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "stocks"
+    ]
   },
   {
     "term": "Hueco de apertura",
@@ -4071,6 +4069,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks",
       "etfs"
     ]
   },
@@ -4210,7 +4209,6 @@
     "aliases": [],
     "example": "Con 100 € y un 10 % constante, pasas a 110 € el primer año y a 121 € el segundo. El segundo año ganas 11 €, no 10 €.",
     "tracks": [
-      "stocks",
       "etfs",
       "crypto"
     ]
@@ -4384,6 +4382,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks",
       "crypto"
     ]
   },
@@ -4783,7 +4782,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "etfs",
       "technical"
     ]
@@ -5503,9 +5501,7 @@
     "definition": "Proporción del beneficio distribuida como dividendo bajo una definición y período dados.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Penalización",
@@ -6019,6 +6015,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks",
       "etfs",
       "crypto"
     ]
@@ -6495,7 +6492,9 @@
     "definition": "Relación de movimientos con identidad, fecha, estado y contexto.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "stocks"
+    ]
   },
   {
     "term": "Registro del ensayo",
@@ -6634,7 +6633,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "crypto"
     ]
   },
@@ -6660,7 +6658,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "etfs",
       "crypto"
     ]
@@ -6670,9 +6667,7 @@
     "definition": "Resultado expresado sin descontar el efecto de la inflación.",
     "aliases": [],
     "example": "Ganar un 5 % nominal no implica aumentar un 5 % lo que puedes comprar.",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Rentabilidad ponderada por dinero",
@@ -6689,6 +6684,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks",
       "etfs"
     ]
   },
@@ -7029,6 +7025,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks",
       "etfs"
     ]
   },
@@ -7542,9 +7539,7 @@
     "definition": "Resultado de un periodo expresado como una tasa anual equivalente, usando las hipótesis del cálculo.",
     "aliases": [],
     "example": "Un 5 % en seis meses equivaldría a un 10,25 % anual si el siguiente semestre repitiera ese 5 %. No es una previsión.",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Tasa de comisión efectiva",

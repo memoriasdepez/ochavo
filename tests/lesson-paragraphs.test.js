@@ -23,7 +23,7 @@ function explanation(id,step=0){
 }
 
 test('lesson explanations separate sentences without losing words or breaking abbreviations',()=>{
- assert.match(explanation(450),/parte de esa empresa\.<\/p><p>Una acción es/);
+ assert.match(explanation(450),/llamadas <strong>acciones<\/strong>\.<\/p><p>Cuando adquieres/);
  assert.match(explanation(1032,2),/igual\.<\/p><p>En muchos índices globales de acciones, EE\. UU\. pesa/);
  assert.match(explanation(1733),/el precio\.<\/p><p>Una medida habitual/);
 });
@@ -37,8 +37,9 @@ test('existing short paragraphs, line breaks, emphasis and numbers stay together
 
 test('a locked introduction shows formatted paragraphs without opening or saving the lesson',()=>{
  const app=mount();
- app.click({detail:'457'});
- assert.match(app.main.innerHTML,/derechos\.<\/p><p><strong>El derecho a recibir dinero<\/strong>/);
- assert.doesNotMatch(app.main.innerHTML,/data-start="457"/);
+ app.click({detail:'504'});
+ assert.match(app.main.innerHTML,/<p>También existe el <strong>stop limitado<\/strong>/);
+ assert.match(app.main.innerHTML,/<\/p><p><strong>Por ejemplo:<\/strong>/);
+ assert.doesNotMatch(app.main.innerHTML,/data-start="504"/);
  assert.equal(app.saved,null);
 });

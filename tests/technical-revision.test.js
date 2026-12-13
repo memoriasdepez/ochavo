@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
-import {fullCourseTestData} from './course-fixture.js';
+import {fullCourseTestData,groupsBeforeFoundations} from './course-fixture.js';
 import {TRACKS,LESSON_COUNT,WORLD_COUNT} from '../src/tracks.js';
 import {emptySnapshot,sanitizeSnapshot} from '../src/progress.js';
 import {createCourseContent} from '../src/course-content.js';
@@ -30,7 +30,7 @@ test('the fourth path retains stable IDs and rewards while hiding the redundant 
  // All active pathways are now revised. Historical curricula must stay byte-identical.
  assert.equal(hash(lessons.slice(0,450)),editorialBaseline.historicalLessons);
  assert.equal(hash(exams.slice(0,45)),editorialBaseline.historicalExams);
- assert.equal(hash(course.groups.slice(0,145)),'aa13e62403e59f1b8db3c2f41e1038c17535f3c154ac5d1e8772e78845a66f92');
+ assert.equal(hash(groupsBeforeFoundations(course.groups.slice(0,145))),'aa13e62403e59f1b8db3c2f41e1038c17535f3c154ac5d1e8772e78845a66f92');
  const historical=Object.entries(catalog).filter(([key])=>{
   if(['answer-453-9','answer-462-9','answer-471-9'].includes(key))return false; // Separately requested fifth exercises in points 4, 13 and 22.
   const study=key.match(/^(?:case-|complete-case-)(\d+)$/);if(study)return Number(study[1])<=45;

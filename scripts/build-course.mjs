@@ -15,7 +15,7 @@ const base=parts[0],byName=Object.fromEntries(COURSE_PARTS.map((name,i)=>[name,p
 const lessons=parts.flatMap(p=>p.lessons),exams=parts.flatMap(p=>p.exams),groups=parts.flatMap(p=>p.groups);
 applyExerciseVariety(lessons,[...await read('exercise-variety'),...await read('stocks-variety-v2'),...await read('etfs-variety-v2'),...await read('crypto-variety-v2')]);
 // Formato limpio (diciembre de 2026): última etapa de Acciones, ETFs y Análisis técnico.
-applyCleanCourses(lessons,await loadCleanWorlds(),exams);
+applyCleanCourses(lessons,await loadCleanWorlds(),exams,groups);
 // Only lessons edited since 0.36.3 invalidate an unfinished attempt. IDs and rewards stay stable.
 const revisedLessons0364=[
   450,451,452,453,454,455,456,457,458,459,460,461,462,463,464,465,466,467,
@@ -32,7 +32,7 @@ const revisedLessons0364=[
   1735,1744,1751,1753,1755,1756,1764,1773,1774,1800,1803,1816,1819,1826,1833,1835,1842,1857,
   1862,1865,1895,1915,1924,1931,1944,1956,1963,1965,1967,1973,2007,2014,2035,
 ];
-for(const id of revisedLessons0364)lessons[id].editorialRevision+='+texto-0364';
+for(const id of revisedLessons0364)if(id<450||id>499)lessons[id].editorialRevision+='+texto-0364';
 const caseParts=await Promise.all(CASE_PARTS.map(read));
 const cases=caseParts.flatMap(part=>part.cases);
 // Only the catalogue is public. Full explanations and answer keys live in protected Firestore documents.

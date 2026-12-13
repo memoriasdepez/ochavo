@@ -52,9 +52,9 @@ for(const n of numbers){
   if(!problems.length){
     // Lo que comprueba la app al construir el curso, con este mundo ya en formato limpio.
     try{
-      const lessons=fresh(),exams=structuredClone(parts.flatMap(p=>p.exams));applyExerciseVariety(lessons,variety);applyCleanCourses(lessons,[src],exams);
+      const lessons=fresh(),exams=structuredClone(parts.flatMap(p=>p.exams)),groups=parts.flatMap(p=>p.groups);applyExerciseVariety(lessons,variety);applyCleanCourses(lessons,[src],exams,groups);
       const tracks=TRACKS.map(t=>({...t}));
-      validateCourse({lessons,exams,course:{blockSize:10,examPassCount:8,courseComplete:false,tracks,legacyTracks:LEGACY_TRACKS,groups:parts.flatMap(p=>p.groups),sources:[]}});
+      validateCourse({lessons,exams,course:{blockSize:10,examPassCount:8,courseComplete:false,tracks,legacyTracks:LEGACY_TRACKS,groups,sources:[]}});
     }catch(e){problems.push('Validación de la app: '+e.message.split('\n').filter(x=>/Lesson (\d+)/.exec(x)&&Math.floor(+/Lesson (\d+)/.exec(x)[1]/10)===n||!/Lesson \d+/.test(x)).slice(0,30).join('\n   '));}
   }
   if(problems.length){bad++;console.log(`✗ Mundo ${n}: ${problems.length} problemas`);for(const p of problems)console.log('   - '+p);}

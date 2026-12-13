@@ -1,0 +1,20 @@
+// Short authoring helpers. Each prompt, answer, explanation and example is written with its lesson.
+export const lesson=(id,title,summary,takeaway,...steps)=>({id,title,summary,takeaway,steps});
+export const learn=(title,body,takeaway,extra)=>({type:'learn',title,body,takeaway,...extra});
+export const table=(headers,...rows)=>({figure:{kind:'table',headers,rows}});
+export const lab=(kind,title,prompt,values,compareYears=[])=>({growthLab:{kind,title,prompt,values,compareYears}});
+export const reference=(title,url)=>({sourceLabel:'Consultar la fuente',sources:[{title,url}]});
+export const flow=(...items)=>({figure:{kind:'flow',items}});
+export const ask=(title,body,spec,hint,explanation,extra)=>({title,body,...spec,hint,explanation,...extra});
+export const exam=(reviewLesson,title,body,spec,explanation,extra)=>({reviewLesson,title,body,...spec,explanation,...extra});
+export const choose=(answer,...options)=>({type:'choice',options,answer});
+export const multi=(answers,...options)=>({type:'multi',options,answers});
+export const num=(answer,unit='€',tolerance=.01)=>({type:'numeric',unit,answer,tolerance,calculator:true});
+export const match=(...pairs)=>({type:'match',pairs:pairs.map(([left,right])=>({left,right}))});
+export const order=(answer,...items)=>({type:'order',items,answer});
+export const activity=(kind,instruction,data)=>({type:'choice',activity:{kind,instruction,...data}});
+export const classify=(options,...rows)=>activity('classify','Clasifica cada caso.',{rows:rows.map(([label,answer])=>({label,options,answer}))});
+export const truth=(...rows)=>activity('truth','Valora cada afirmación.',{rows:rows.map(([label,answer])=>({label,options:['Verdadero','Falso'],answer:answer?0:1}))});
+export const repair=(label,wrongWord,answer,...options)=>activity('repair','Corrige la parte señalada.',{rows:[{label,wrongWord,options,answer}]});
+export const cells=(...rows)=>activity('table','Completa cada fila.',{rows:rows.map(([label,answer,...options])=>({label,options,answer}))});
+export const slide=(min,max,step,answer,unit,initial=min)=>activity('slider','Ajusta el valor.',{min,max,step,answer,unit,initial,tolerance:step/10});

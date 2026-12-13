@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {emptySnapshot,makeEnvelope,mergeProgress} from '../src/progress.js';
 import {TRACKS} from '../src/tracks.js';
 import {mount,openLesson,lessons,exams} from './current-course-harness.js';
-import {fullCourseTestData} from './course-fixture.js';
+import {fullCourseTestData,groupsBeforeFoundations} from './course-fixture.js';
 import {interpretationCases} from '../scripts/technical-authoring/interpretation-cases.mjs';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
@@ -24,7 +24,7 @@ test('the editorial change preserves historical content, introductory worlds and
  assert.equal(hash(exams.slice(145,148)),baseline.technicalFirstExams);
  // Lessons 1750+ and worlds 175+ are the December 2026 Cripto course; everything before stays exact.
  assert.equal(hash(lessons.slice(0,1750).map(x=>[x.id,x.title,x.prerequisites])),baseline.titles);
- assert.equal(hash(course.groups.slice(0,175)),baseline.groups);
+ assert.equal(hash(groupsBeforeFoundations(course.groups.slice(0,175))),baseline.groups);
 });
 
 test('Stocks world two teaches interpretation, evidence and decisions alongside six useful calculations',()=>{
@@ -59,7 +59,9 @@ test('technical worlds formerly repeating chart calculations now include 120 dis
 
 test('revision metadata is available before fetching a world, so stale answers never reach new questions',()=>{
  const html=read('index.html');
- for(const [slot,full]of [['br-invest-lessons',JSON.parse(fullCourseTestData()['br-invest-lessons'])],['br-exams',exams]]){
+ const live=fullCourseTestData();
+ for(const slot of ['br-invest-lessons','br-exams']){
+  const full=JSON.parse(live[slot]);
   const meta=JSON.parse(html.match(new RegExp('<script[^>]*id="'+slot+'"[^>]*>([\\s\\S]*?)</script>'))[1]);
   for(const t of TRACKS)for(const id of slot==='br-exams'?t.groupIds:t.lessonIds){
    assert.equal(meta[id].editorialRevision,full[id].editorialRevision,`${slot}/${id}`);

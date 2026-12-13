@@ -1,5 +1,23 @@
 # Formato limpio de Acciones, ETFs y Análisis técnico (diciembre de 2026)
 
+## Acciones, mundos 1–5 · Revisión 0.36.9
+
+Para los puntos 450–499 prevalece esta revisión sobre las notas históricas que siguen. Los archivos `stocks/world-45.mjs` a `stocks/world-49.mjs` son la fuente de títulos, resúmenes, explicaciones, retos, casos finales y exámenes. Se conservan las diez posiciones por mundo, incluidos el caso práctico en la décima, las claves de recompensa y el orden de desbloqueo. Los estudios de empresa de la pestaña Casos son independientes.
+
+| Mundo | Qué aprende a hacer | Caso del punto 10 | Qué se reserva para más adelante |
+|---|---|---|---|
+| 1 | Identificar la sociedad, separar funciones y obligaciones, reconstruir participaciones y decidir según un acuerdo | El cine de la plaza | El dividendo se explica en el 2. Gobierno corporativo y clases de voto se estudian en el 33. |
+| 2 | Conciliar compras, cobros y ventas parciales y reconstruir lo ganado sin contar dos veces el mismo ingreso | Las cuentas de Bruma | La política de reparto de la empresa se estudia en el 18. |
+| 3 | Interpretar cruces, una subasta, la profundidad del mercado y el alcance de una noticia | La sesión de Lumbre | Las instrucciones al intermediario y sus tarifas corresponden al 6. |
+| 4 | Enlazar rendimientos, comparar periodos, identificar el efecto de los flujos y calcular una brecha de ahorro | El horno de Taller Sur | La valoración por descuento se desarrolla en el 26. |
+| 5 | Distinguir déficit, volatilidad y caída máxima y comprobar si un pago sigue siendo viable bajo tensión | La gira de Orilla | La diversificación de la cartera se desarrolla en el 7. |
+
+Al recuperar una noción, cambia la decisión que debe tomar el alumno. Por ejemplo, el mundo 4 demuestra cuándo el orden de las tasas deja invariante el resultado y el 5 estudia cómo rompe esa propiedad una retirada obligatoria. Cada examen plantea diez situaciones nuevas, una por punto, y enlaza cada error con el punto correspondiente mediante `reviewLesson`.
+
+Ejecuta `node scripts/clean-courses/check.mjs 45 46 47 48 49` y reconstruye con `pnpm run prebuild`. Las pruebas de `tests/stocks-foundations.test.js` comparan con la edición 0.36.8, comprueban las claves y simulan el cambio de dispositivo. Si cambian las respuestas o se reordenan los pasos, actualiza la revisión de los borradores afectados en `apply.mjs`. Las reediciones de estilo mantienen su revisión. La copia de lectura se genera con `node scripts/clean-courses/review-foundations.mjs ruta-de-salida.html` fuera de la carpeta de publicación.
+
+## Notas de la edición anterior
+
 La persona responsable de Ochavo se quejó: «hay demasiado texto, todo es muy pequeño, títulos y subtítulos redundantes; no se lee ni se hacen bien los ejercicios». El curso de Cripto ya se rehízo así y le gustó. Ahora toca Acciones (mundos 45–94), ETFs (95–114) y Análisis técnico (145, 146, 148–174).
 
 La app ya muestra estas lecciones en el **formato limpio**: letra grande, sin ruta, sin etiqueta del tipo de ejercicio, sin «La idea clave» (`takeaway` no se ve en la lección), sin la frase de la historia, sin «Volver a la explicación» y **sin la instrucción de la actividad** (`activity.instruction` no se ve). En pantalla solo quedan **título**, **cuerpo**, gráfico y opciones/actividad.

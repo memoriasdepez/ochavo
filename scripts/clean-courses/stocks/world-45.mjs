@@ -1,167 +1,298 @@
-// Acciones · mundo 45. Formato limpio: ver scripts/clean-courses/GUIA.md.
-export default {track:'stocks',world:45,lessons:[
- {id:450,title:"Una acción es una parte de una empresa",steps:[
-  {"type":"learn","title":"Comprar una acción","body":"Si compras pan, recibes un producto. Si compras una acción de la empresa que hace el pan, recibes una pequeña parte de esa empresa. Una acción es una unidad de propiedad: te convierte en accionista, es decir, en uno de sus propietarios.","takeaway":"Una acción te hace propietario de una parte del negocio."},
-  {"type":"choice","title":"¿Qué te convierte en accionista?","body":"Compras una acción de una panadería y una barra de pan. ¿Qué compra te convierte en accionista?","options":[{"text":"Solo la acción"},{"text":"Solo la barra de pan"},{"text":"Las dos compras"}],"answer":0,"explanation":"Al comprar la acción adquieres parte de la empresa. Al comprar pan, recibes un producto.","hint":"Piensa en lo que recibes a cambio de cada pago."},
-  {"type":"learn","title":"Tienes una parte del conjunto","body":"Imagina la panadería dividida en diez acciones iguales. Cada acción es una parte de todo el negocio, no una pieza concreta como el horno o una mesa del local. Los bienes siguen siendo de la empresa. Si compras más acciones iguales, tu parte del conjunto crece.","takeaway":"Ser accionista no te permite llevarte los bienes de la empresa.","figure":{"kind":"flow","items":["La empresa tiene sus bienes","Su propiedad se divide en acciones","Cada accionista tiene sus acciones"]}},
-  {"type":"choice","title":"¿Verdadero o falso?","body":"Tienes una de las diez acciones de la panadería.","explanation":"Tienes una parte del negocio, pero el horno pertenece a la empresa.","hint":"Los bienes siguen siendo de la empresa.","activity":{"kind":"truth","rows":[{"label":"Tienes una parte de la empresa.","options":["Verdadero","Falso"],"answer":0},{"label":"Puedes llevarte un horno.","options":["Verdadero","Falso"],"answer":1}],"instruction":"Verdadero o falso."}},
-  {"type":"learn","title":"Cliente, trabajador o accionista","body":"Son papeles distintos. Si compras lo que vende la empresa, eres cliente. Si trabajas para ella, prestas tu trabajo y cobras un salario. Si tienes acciones, eres accionista. Puedes tener varios papeles, pero uno no implica los otros: cobrar un sueldo, por sí solo, no te hace propietario.","takeaway":"Para identificar a un accionista, busca quién posee acciones."},
-  {"type":"match","title":"Relaciona cada acción con tu papel","body":"Imagina que haces estas tres cosas en una tienda.","pairs":[{"left":"Cobras por atender","right":"Personal de la tienda"},{"left":"Tienes dos acciones","right":"Accionista"},{"left":"Compras una tarta","right":"Cliente"}],"explanation":"Cobrar un sueldo es trabajo, tener acciones es propiedad y comprar es consumo.","hint":"Fíjate en cuándo tienes acciones."},
-  {"type":"learn","title":"Primero, entiende el negocio","body":"Como propietario de una parte, tu suerte va ligada a la del negocio. Si la empresa consigue más clientes y más beneficios, tus acciones pueden subir de valor. Si le va mal, puedes perder dinero.\n\nAntes de comprar, entiende cómo funciona la empresa, cómo gana dinero y qué posibilidades tiene de crecer.","takeaway":"Antes del precio, entiende qué negocio estás comprando."},
-  {"type":"choice","title":"¿Qué preguntas primero?","body":"Te ofrecen acciones de una empresa que no conoces.","options":[{"text":"¿Qué vende y a quién?"},{"text":"¿Cuánto pagó el último comprador?"},{"text":"¿Qué precio tuvo el año pasado?"}],"answer":0,"explanation":"Saber qué vende y quién le paga es el primer paso. Los precios pasados no explican el negocio.","hint":"Antes que el precio, el negocio."}
- ]},
- {id:451,title:"Qué compras cuando compras una acción",steps:[
-  {"type":"learn","title":"Comprar no es prestar","body":"Al comprar una acción, entregas dinero a cambio de propiedad. En un préstamo, entregas dinero con el acuerdo de que te lo devuelvan según unas condiciones. Pagar una acción no crea una deuda: la empresa no tiene que devolverte el dinero en una fecha fija.","takeaway":"Comprar acciones da propiedad, no una deuda."},
-  {"type":"choice","title":"¿Compra o préstamo?","body":"Entregas dinero a una empresa. Identifica qué recibes a cambio en cada caso.","activity":{"kind":"classify","instruction":"Clasifica cada caso.","rows":[{"label":"Recibes acciones.","options":["Compra","Préstamo"],"answer":0},{"label":"Recuperarás el importe en un año según el contrato.","options":["Compra","Préstamo"],"answer":1}]},"hint":"Fíjate en si adquieres parte del negocio o un derecho de cobro.","explanation":"Al comprar acciones adquieres parte de la empresa. Al prestar dinero, tienes derecho a que te lo devuelvan."},
-  {"type":"learn","title":"Cuánto pagas","body":"Para saber cuánto pagas, multiplica las acciones que compras por el precio de cada una. Tres acciones a 4 € cuestan 12 €. Por ahora dejamos fuera las comisiones, que son los gastos por operar. Ojo: el coste no indica por sí solo qué porcentaje de la empresa posees.","takeaway":"Acciones × precio = coste de la compra.","figure":{"kind":"table","headers":["Dato","Importe"],"rows":[["Acciones","3"],["Precio de cada una","4 €"],["Coste","3 × 4 = 12 €"]],"caption":"Ejemplo inventado"}},
-  {"type":"numeric","title":"¿Cuánto pagas en total?","body":"Compras 4 acciones a 6 € cada una, sin comisiones.","answer":24,"unit":"€","tolerance":0.02,"hint":"Multiplica el número de acciones por el precio de cada una.","explanation":"4 × 6 = 24 €. Es lo que pagas por toda la compra."},
-  {"type":"learn","title":"Precio por acción o coste total","body":"El precio por acción es lo que cuesta una unidad. El coste total suma todas las que compras. Si cada acción cuesta 3 € y compras cinco, el precio sigue siendo 3 €, pero pagas 15 € en total. Ante una cifra, comprueba si es de una acción o de toda la operación.","takeaway":"Mira si la cifra es de una acción o de toda la compra."},
-  {"type":"choice","title":"Corrige el resumen","body":"Compras 3 acciones a 7 € cada una, sin gastos.","activity":{"kind":"repair","instruction":"Cambia el importe erróneo.","rows":[{"label":"Pagué 7 € en total.","wrongWord":"7 €","options":["10 €","21 €","3 €"],"answer":1}]},"hint":"Son tres acciones y cada una cuesta 7 €.","explanation":"3 × 7 = 21 €. Los 7 € son el precio de una sola acción, no de las tres."},
-  {"type":"learn","title":"Lo que sabes y lo que no","body":"Separa lo que pagas hoy de lo que pasará después. La compra te hace propietario, pero no te asegura recuperar lo pagado ni cobrar un salario. Cómo se gana o se pierde dinero con acciones lo veremos más adelante. Por ahora, quédate con esto: eres dueño de una parte, con un resultado incierto.","takeaway":"La compra está clara; el resultado futuro, no."},
-  {"type":"multi","title":"¿Qué dos cosas son seguras?","body":"Compras 2 acciones a 9 € cada una, sin gastos.","options":[{"text":"Has pagado 18 €."},{"text":"Tienes una parte de la empresa."},{"text":"Recuperarás 18 € en un mes."}],"answers":[0,1],"hint":"Una compra de acciones no incluye ninguna promesa de devolución.","explanation":"Pagas 2 × 9 = 18 € y adquieres parte del negocio. La compra no te garantiza recuperar el dinero."}
- ]},
- {id:452,title:"Accionistas, directivos y trabajadores",steps:[
-  {"type":"learn","title":"Propiedad, dirección y trabajo","body":"Los accionistas son los propietarios. Los directivos organizan y toman decisiones de gestión, como abrir una tienda o contratar personal. Los trabajadores hacen las tareas de la empresa a cambio de un salario. Tener acciones no es dirigir ni trabajar en ella: un pequeño accionista normalmente no decide cómo se organiza cada jornada.","takeaway":"Tener acciones no es dirigir ni trabajar.","figure":{"kind":"table","headers":["Papel","Qué lo define"],"rows":[["Accionista","Tener acciones"],["Directivo","Decidir la gestión"],["Trabajo asalariado","Trabajar por un salario"]]}},
-  {"type":"match","title":"¿Qué papel tienes en cada caso?","body":"¿Qué papel desempeñas en cada situación dentro de una empresa?","pairs":[{"left":"Tienes acciones","right":"Accionista"},{"left":"Decides abrir tiendas","right":"Dirección"},{"left":"Preparas pedidos por un sueldo","right":"Trabajo asalariado"}],"hint":"Distingue entre tener acciones, dirigir y cobrar un sueldo.","explanation":"Tener acciones es propiedad, decidir es dirigir y preparar pedidos por un sueldo es trabajar."},
-  {"type":"learn","title":"Puedes dirigir y tener acciones","body":"Puedes dirigir una empresa y ser accionista de ella a la vez. Si tienes acciones de la empresa que diriges, ganas cuando suben de valor.\n\nA esto se le llama **alineación de intereses con los accionistas**: la dirección y los propietarios quieren lo mismo, que la empresa prospere. Así, tienes un incentivo más para decidir bien a largo plazo.","takeaway":"Si diriges la empresa y tienes acciones, también participas en su valor."},
-  {"type":"choice","title":"¿Por qué te interesa que suba?","body":"Diriges una empresa y tienes muchas acciones de ella. ¿Qué pasa si sube su cotización?","options":[{"text":"Tu sueldo se duplica por ley"},{"text":"Dejas de dirigir la empresa"},{"text":"Tus acciones valen más"}],"answer":2,"hint":"Piensa en lo que ganas como accionista.","explanation":"Si sube la cotización, aumenta el valor de tus acciones. Te beneficia como accionista, independientemente de tu cargo."},
-  {"type":"learn","title":"Salario o dividendo","body":"El salario paga tu trabajo. Un **dividendo** es dinero que la empresa decide repartir entre sus accionistas. No todas las empresas reparten dividendos, ni están obligadas a hacerlo cada año. Si trabajas en una empresa y tienes acciones de ella, puedes cobrar las dos cosas, por motivos distintos.","takeaway":"El salario paga el trabajo; el dividendo, la propiedad."},
-  {"type":"choice","title":"¿Por qué cobras?","body":"Trabajas en una empresa y también tienes acciones de ella.","activity":{"kind":"table","instruction":"Elige el motivo de cada cobro.","rows":[{"label":"1.500 € al mes por tu trabajo","options":["Salario","Dividendo"],"answer":0},{"label":"20 € del reparto a los accionistas","options":["Salario","Dividendo"],"answer":1}]},"hint":"Un cobro viene del trabajo y el otro de tener acciones.","explanation":"Recibes el sueldo por tu trabajo y el dividendo por tus acciones."},
-  {"type":"learn","title":"El cargo no mide la propiedad","body":"Dirigir una empresa no dice cuántas acciones tienes. Para comparar propietarios, mira sus acciones, siempre que sean de la misma empresa y tengan los mismos derechos. Puedes trabajar en ella y tener más acciones que quien la dirige, o dirigirla sin tener ninguna. Puesto y propiedad se comprueban por separado.","takeaway":"Puesto y propiedad se comprueban por separado."},
-  {"type":"choice","title":"¿Verdadero o falso?","body":"Diriges una empresa y tienes 2 de sus 10 acciones. Las otras 8 tienen los mismos derechos.","activity":{"kind":"truth","instruction":"Marca cada frase.","rows":[{"label":"Tienes la mayoría de las acciones.","options":["Verdadero","Falso"],"answer":1},{"label":"Suman más las acciones que no son tuyas.","options":["Verdadero","Falso"],"answer":0}]},"hint":"Compara acciones, no cargos.","explanation":"Tienes 2 de 10 acciones. Dirigir la empresa no aumenta tu parte de la propiedad."}
- ]},
- {id:453,title:"Por qué una empresa emite acciones",steps:[
-  {"type":"learn","title":"Crear acciones para conseguir dinero","body":"Emitir acciones es crear acciones nuevas y ofrecerlas a cambio de dinero. Una empresa puede hacerlo para abrir otra tienda o financiar un proyecto. Quien las compra aporta dinero y recibe propiedad. Esta operación se llama ampliación de capital.","takeaway":"La empresa crea acciones y cobra por ellas."},
-  {"type":"choice","title":"¿Quién recibe el dinero?","body":"Compras acciones que la panadería acaba de emitir para abrir otro local.","options":[{"text":"Otro accionista"},{"text":"La panadería"},{"text":"Tu banco"}],"answer":1,"hint":"Las acciones son nuevas: ¿quién las vende?","explanation":"Las acciones son nuevas y las vende la propia empresa, así que el dinero va a la panadería."},
-  {"type":"learn","title":"Cuánto entra en la empresa","body":"Para saber cuánto dinero entra en la empresa, antes de gastos, multiplica las acciones nuevas por su precio. Si se crean 5 acciones y se venden a 4 € cada una, entran 20 €. Solo cuentan las nuevas: las que ya existían no aportan dinero nuevo por seguir existiendo.","takeaway":"Acciones nuevas × precio = dinero que entra.","figure":{"kind":"table","headers":["Dato","Importe"],"rows":[["Acciones nuevas","5"],["Precio de cada una","4 €"],["Dinero que entra","5 × 4 = 20 €"]],"caption":"Ejemplo inventado"}},
-  {"type":"numeric","title":"¿Cuánto recibe la empresa?","body":"Una empresa tenía 100 acciones. Crea 10 nuevas y las vende a 5 € cada una. No cuentes gastos.","answer":50,"unit":"€","tolerance":0.02,"hint":"Solo cuentan las 10 acciones nuevas.","explanation":"10 × 5 = 50 €. Las 100 acciones que ya existían no aportan dinero nuevo."},
-  {"type":"learn","title":"Vender acciones que ya existen","body":"Si vendes tus acciones, recibes el dinero y dejas de poseer esa parte del negocio. La empresa no ingresa nada por tu venta. Para entender a dónde va el dinero en cada operación, fíjate en quién vende y si las acciones son nuevas o ya existían.","takeaway":"En una reventa cobra el vendedor, no la empresa."},
-  {"type":"choice","title":"¿Quién cobra en cada operación?","body":"Compras acciones nuevas de la panadería y luego las vendes.","activity":{"kind":"classify","instruction":"Elige quién cobra.","rows":[{"label":"Compras acciones nuevas a la empresa.","options":["La empresa","Tú"],"answer":0},{"label":"Vendes tus acciones en bolsa.","options":["La empresa","Tú"],"answer":1}]},"hint":"Pregunta quién vende en cada caso.","explanation":"Cuando compras acciones nuevas, cobra la empresa que las emite. Si después las vendes en bolsa, cobras tú."},
-  {"type":"learn","title":"Del proyecto al dinero","body":"Financiar un proyecto con una emisión sigue estos pasos: se decide qué financiar, se crean y ofrecen acciones, los compradores pagan y la empresa usa ese dinero en el proyecto. Conseguir el dinero no garantiza que el proyecto funcione: financiarse y tener éxito son cosas distintas.","takeaway":"Conseguir dinero no asegura que el proyecto salga bien."},
-  {"type":"order","title":"Ordena los pasos","body":"Una empresa quiere abrir una tienda nueva.","items":["Los inversores pagan las acciones","Decide qué quiere financiar","Usa el dinero en la tienda","Crea y ofrece acciones nuevas"],"answer":[1,3,0,2],"hint":"Primero la idea; el dinero llega al final.","explanation":"Decide qué financiar, ofrece acciones, los inversores pagan y entonces usa el dinero."},
-  {"type":"learn","title":"Tu parte se hace más pequeña","body":"Hay **dilución** si se crean acciones nuevas y conservas las tuyas: son menor parte del total. Con 2 de 10 tienes el 20 % (2 ÷ 10 × 100: 20 de cada 100); con 2 de 20, el 10 %.\n\nNo siempre es peor: si la ampliación hace crecer la empresa, el 10 % de 300 € vale más que el 20 % de 100 €. Si fracasa, al revés.","takeaway":"Mira cuánto vale tu parte, no solo su porcentaje.","figure":{"kind":"table","headers":["Momento","Tu parte","Valor"],"rows":[["Antes","20 % de 100 €","20 €"],["Después","10 % de 300 €","30 €"]],"caption":"Ejemplo inventado"}},
-  {"type":"choice","title":"¿Dónde vale más tu parte?","body":"Tienes 2 acciones. Mira los dos escenarios.","options":[{"text":"Sin ampliación"},{"text":"Con ampliación"},{"text":"Valen lo mismo"}],"answer":1,"calculator":true,"figure":{"kind":"table","headers":["Escenario","Acciones totales","Valor final"],"rows":[["Sin ampliación","10","200 €"],["Con ampliación","20","600 €"]],"caption":"Ejemplo inventado"},"hint":"Calcula tu porcentaje y aplícalo al valor final.","explanation":"Sin ampliación: 20 % de 200 € = 40 €. Con ampliación: 10 % de 600 € = 60 €."}
- ]},
- {id:454,title:"Qué significa cotizar en bolsa",steps:[
-  {"type":"learn","title":"Un mercado con reglas","body":"Cotizar en bolsa significa que las acciones se negocian en un mercado organizado. Allí, compradores y vendedores presentan ofertas y operan según unas reglas. La cotización es el precio al que se negocian. No todas las empresas cotizan: una empresa puede tener accionistas aunque sus acciones no estén en bolsa.","takeaway":"Cotizar es negociarse en bolsa; no todas cotizan."},
-  {"type":"choice","title":"¿Verdadero o falso?","body":"Una pequeña empresa tiene tres dueños y nunca ha salido a bolsa.","activity":{"kind":"truth","instruction":"Marca cada frase.","rows":[{"label":"Tiene accionistas.","options":["Verdadero","Falso"],"answer":0},{"label":"Sus acciones cotizan en bolsa.","options":["Verdadero","Falso"],"answer":1}]},"hint":"Se puede tener acciones sin estar en bolsa.","explanation":"Sus tres dueños son accionistas, pero sus acciones no se negocian en bolsa."},
-  {"type":"learn","title":"El último precio no es el tuyo","body":"El precio que ves suele ser el de la última compraventa. Pero los precios cambian sin parar, según las ofertas de compra y venta de cada momento. Por ejemplo, una acción aparece a 50 €, pero al comprarla quizá tengas que pagar 50,10 €.\n\n**El último precio no tiene por qué ser el precio al que comprarás o venderás.**","takeaway":"El último precio puede no ser el que pagues.","figure":{"kind":"table","headers":["Precio","Por acción"],"rows":[["Última compraventa","50 €"],["Lo que pide un vendedor","50,10 €"]],"caption":"Ejemplo inventado"}},
-  {"type":"choice","title":"¿A cuánto puedes comprar ya?","body":"La última compraventa fue a 8 €. Los vendedores piden ahora 9 €.","options":[{"text":"A 8 €"},{"text":"A unos 9 €"},{"text":"A 4 €"}],"answer":1,"hint":"Para comprar ya, debes aceptar lo que piden los vendedores.","explanation":"Los 8 € son de una operación pasada. Para comprar ahora tendrás que pagar lo que piden: unos 9 €."},
-  {"type":"learn","title":"El dinero va al vendedor","body":"Si compras en bolsa acciones que vende otro inversor, el dinero va a ese vendedor, no a la empresa. La empresa sigue trabajando; solo cambia uno de sus propietarios. No lo confundas con una emisión de acciones nuevas, en la que el dinero sí va a la empresa.","takeaway":"En bolsa, al comprar pagas a otro inversor."},
-  {"type":"match","title":"¿Qué ocurre cuando vendes?","body":"Vendes en bolsa unas acciones que ya tenías. Relaciona cada parte con su función.","pairs":[{"left":"Tú","right":"Entregas acciones y cobras"},{"left":"Parte compradora","right":"Paga y recibe acciones"},{"left":"La empresa","right":"No recibe dinero"}],"hint":"Las acciones ya existían: solo cambian de dueño.","explanation":"Al vender tus acciones, recibes el dinero de la compra. La empresa no cobra por ese intercambio."},
-  {"type":"learn","title":"Cotizar no te protege","body":"Un mercado organizado facilita encontrar ofertas y conocer las operaciones. Pero cotizar no garantiza que el negocio gane dinero ni que la acción suba. Al revisar una inversión, separa cómo funciona el mercado de la calidad de la empresa. Un precio público te dice cuánto se paga, no si la inversión es adecuada.","takeaway":"Un precio público no dice si la inversión es buena."},
-  {"type":"multi","title":"¿Qué dos frases son ciertas?","body":"Las acciones de una empresa cotizan en bolsa.","options":[{"text":"Su precio se puede consultar"},{"text":"Su beneficio está garantizado"},{"text":"Su acción puede bajar"}],"answers":[0,2],"hint":"La bolsa muestra precios, pero no garantiza nada.","explanation":"Cotizar da un precio público, pero la acción puede bajar y el negocio puede ir mal."}
- ]},
- {id:455,title:"Cuántas acciones tiene una empresa",steps:[
-  {"type":"learn","title":"Tu parte depende del total","body":"Imagina que una empresa es una pizza y sus acciones, las porciones. Si la pizza tiene 10 porciones y tienes una, eres dueño del 10 %. Si tiene 100 porciones y tienes una, tu parte es el 1 %.\n\n**Para saber tu porcentaje, necesitas tus acciones y el total de acciones que existen.**","takeaway":"Tu porcentaje depende de tus acciones y del total."},
-  {"type":"choice","title":"¿Dónde tienes una parte mayor?","body":"Tienes 2 acciones de A, que tiene 10, y 2 de B, que tiene 100.","options":[{"text":"En A"},{"text":"En B"},{"text":"Igual en las dos"}],"answer":0,"hint":"Compara 2 de 10 con 2 de 100.","explanation":"2 de 10 es el 20 % de A. 2 de 100 es solo el 2 % de B."},
-  {"type":"learn","title":"Vender no crea acciones","body":"Tienes 10 acciones y vendes 4. Te quedas con 6 y las otras 4 cambian de manos. **El total de acciones de la empresa no cambia**, porque no se ha creado ninguna nueva.","takeaway":"Una venta cambia el dueño, no el total."},
-  {"type":"numeric","title":"Reparte las acciones","body":"Tienes 6 de las 10 acciones de una empresa y vendes 2. Reparte las acciones tras la venta.","hint":"Resta las 2 que vendes. El total sigue siendo 10.","explanation":"Conservas 4 acciones y las otras 6 quedan fuera de tu cartera. Siguen existiendo 10 acciones.","activity":{"kind":"allocate","instruction":"Reparte las 10 acciones.","labels":["Tu cartera","Fuera de tu cartera"],"budget":10,"tokenUnit":"una acción","answer":[4,6]}},
-  {"type":"learn","title":"Una emisión suma acciones","body":"Una empresa puede crear acciones nuevas y ponerlas a la venta. Si tiene 20 acciones y crea 5 más, pasa a tener **25 en total**. Distingue las 5 nuevas de las 25 que existen después. Por ahora solo contamos acciones, no cuánto dinero valen.","takeaway":"Emitir acciones aumenta el total.","figure":{"kind":"flow","items":["Existen 20 acciones","La empresa crea 5 nuevas","Ahora hay 20 + 5 = 25"]}},
-  {"type":"numeric","title":"¿Cuántas acciones existen?","body":"Una empresa tenía 80 acciones y crea 20 nuevas. Después, revendes 5 de las tuyas.","answer":100,"unit":"acciones","tolerance":0.02,"hint":"La reventa no cambia el total.","explanation":"80 + 20 = 100. La reventa de 5 acciones solo cambia de dueño, no el total."},
-  {"type":"learn","title":"Tres datos distintos","body":"Hay tres datos distintos: cuántas acciones existen, quién las tiene y a qué precio se intercambian. Una reventa puede cambiar los dueños y el precio, pero no el total. Una emisión sí cambia el total. Antes de hacer cuentas, describe cada dato por separado.","takeaway":"Total, dueños y precio son datos distintos."},
-  {"type":"choice","title":"¿Cambia el total de acciones?","body":"Dos operaciones de la misma empresa.","activity":{"kind":"table","instruction":"Elige para cada operación.","rows":[{"label":"Crea 10 acciones nuevas","options":["Aumenta","No cambia"],"answer":0},{"label":"Revendes 3 acciones","options":["Aumenta","No cambia"],"answer":1}]},"hint":"Solo crear acciones nuevas cambia el total.","explanation":"Emitir suma acciones nuevas. Una venta entre socios solo cambia quién las tiene."}
- ]},
- {id:456,title:"Qué porcentaje de la empresa te pertenece",steps:[
-  {"type":"learn","title":"Pasar a porcentaje","body":"Un porcentaje indica cuántas partes de cada cien te corresponden. Para calcular tu propiedad, divide tus acciones entre todas las de la empresa y multiplica por 100. Por ejemplo, 2 de 20 es 2 ÷ 20 × 100 = 10 %. Suponemos acciones iguales, con los mismos derechos.","takeaway":"Tus acciones ÷ total × 100.","figure":{"kind":"table","headers":["Dato","Valor"],"rows":[["Tus acciones","2"],["Total","20"],["Tu parte","2 ÷ 20 × 100 = 10 %"]],"caption":"Ejemplo inventado"}},
-  {"type":"numeric","title":"¿Qué porcentaje es tuyo?","body":"Tienes 6 acciones de una empresa con 40 acciones iguales en total.","answer":15,"unit":"%","tolerance":0.02,"hint":"Divide 6 entre 40 y multiplica por 100.","explanation":"6 ÷ 40 × 100 = 15 %. Te pertenece el 15 % de la empresa."},
-  {"type":"learn","title":"Divide entre todas","body":"El total incluye tus acciones y las de todos los demás. Si tienes 3 y los demás tienen 9, el total es 12: tu parte es 3 de 12, no 3 de 9. Dividir solo entre las acciones de los demás compara tu cantidad con la suya, pero no mide tu parte de la empresa.","takeaway":"El total también incluye tus acciones."},
-  {"type":"choice","title":"¿Qué cálculo está mal?","body":"Tienes 4 acciones y los demás tienen 16.","activity":{"kind":"intruder","instruction":"Toca el cálculo incorrecto.","options":["Total: 4 + 16 = 20","4 ÷ 16 × 100 = 25 %","4 ÷ 20 × 100 = 20 %"],"answer":1},"hint":"El total suma tus acciones y las de los demás.","explanation":"Hay que dividir entre 20, no entre 16. Tu parte es el 20 %."},
-  {"type":"learn","title":"Compara proporciones","body":"Tener más acciones no siempre significa tener más porcentaje. Para comparar participaciones en empresas distintas, calcula la proporción de cada una: 5 de 50 y 10 de 100 son el mismo 10 %. Eso no significa que cuesten lo mismo: comparamos propiedad, no dinero invertido.","takeaway":"Más acciones no siempre es más porcentaje."},
-  {"type":"choice","title":"¿Qué porcentaje tienes en cada caso?","body":"Todas las acciones de cada empresa son iguales.","activity":{"kind":"table","instruction":"Elige el porcentaje.","rows":[{"label":"Tienes 5 de 50","options":["5 %","10 %","50 %"],"answer":1},{"label":"Tienes 10 de 100","options":["10 %","1 %","20 %"],"answer":0},{"label":"Tienes 3 de 10","options":["3 %","10 %","30 %"],"answer":2}]},"hint":"Divide tus acciones entre el total y multiplica por 100.","explanation":"Tanto 5 de 50 como 10 de 100 te dan un 10 %. Con 3 de 10 tienes un 30 %."},
-  {"type":"learn","title":"Porcentaje no es ganancia","body":"Tener el 10 % significa poseer una décima parte de la propiedad, si todas las acciones son iguales. No significa ganar un 10 % al año ni cobrar el 10 % de las ventas: la empresa tiene gastos y puede decidir no repartir dinero. No confundas porcentaje de propiedad con resultado de la inversión.","takeaway":"Tener un 10 % no es ganar un 10 %."},
-  {"type":"multi","title":"¿Qué dos frases son ciertas?","body":"Tienes el 20 % de las acciones de una empresa. Todas dan los mismos derechos.","options":[{"text":"Tienes una quinta parte de la propiedad"},{"text":"Ganarás un 20 % al año"},{"text":"Queda un 80 % fuera de tu cartera"}],"answers":[0,2],"hint":"El 20 % habla de propiedad, no de ganancias.","explanation":"El 20 % equivale a una quinta parte del negocio. Con ese dato no puedes saber cuánto ganarás."}
- ]},
- {id:457,title:"Derechos económicos y derechos de voto",steps:[
-  {"type":"learn","title":"Cobrar y votar","body":"Una acción puede darte **dos tipos de derechos**. Uno económico: recibir dinero, como los dividendos, que son la parte de los beneficios que la empresa decide repartir. Otro de voto: votar en algunas decisiones importantes, como elegir a los miembros del consejo de administración.\n\nTener acciones no te deja decidir el día a día de la empresa. Y no todas las acciones dan los mismos derechos.","takeaway":"Las acciones pueden dar derecho a cobrar y a votar."},
-  {"type":"match","title":"¿Qué derecho es?","body":"Tres situaciones de un accionista.","matchStyle":"arrows","pairs":[{"left":"Cobra parte del beneficio repartido","right":"Derecho económico"},{"left":"Vota en la junta de accionistas","right":"Derecho de voto"},{"left":"Elige el horario de la tienda","right":"No le corresponde"}],"hint":"Un accionista no gestiona el día a día.","explanation":"Cobrar dividendos es un derecho económico y votar en la junta, un derecho de voto. La gestión diaria no le toca."},
-  {"type":"learn","title":"Calcular un dividendo","body":"Si se aprueba un dividendo de 2 € por acción y tienes 3 acciones con derecho a cobrarlo, recibes 6 €: multiplica el reparto por acción por tus acciones. Es un pago de la empresa al accionista. No es un salario ni exige vender: después de cobrar, conservas las mismas acciones.","takeaway":"Dividendo por acción × tus acciones.","figure":{"kind":"table","headers":["Dato","Valor"],"rows":[["Tus acciones","3"],["Dividendo por acción","2 €"],["Cobras","3 × 2 = 6 €"]],"caption":"Ejemplo inventado"}},
-  {"type":"numeric","title":"¿Cuánto cobras?","body":"Tienes 8 acciones y se aprueba un dividendo de 0,50 € por acción. Calcula antes de impuestos.","answer":4,"unit":"€","tolerance":0.02,"hint":"Multiplica 8 acciones por 0,50 €.","explanation":"8 × 0,50 = 4 €. Cobras y sigues teniendo tus 8 acciones."},
-  {"type":"learn","title":"Clases A y C de Alphabet","body":"Alphabet es la matriz de Google. Sus acciones de clase A (GOOGL en bolsa) dan un voto por acción. Las de clase C (GOOG) no dan voto ordinario. Ambas son propiedad de Alphabet y cobran el mismo dividendo cuando se aprueba.\n\nTambién existe la clase B, con diez votos por acción. La letra no significa lo mismo en todas las empresas: **comprueba la clase concreta**, no solo el nombre.","takeaway":"Comprueba la clase: no todas dan voto.","figure":{"kind":"table","headers":["Clase","En bolsa","Voto"],"rows":[["A","GOOGL","1 por acción"],["C","GOOG","Sin voto"]],"caption":"Alphabet, informe anual 2025"},"sources":[{"title":"Alphabet · informe anual 2025: clases y derechos de las acciones","url":"https://d18rn0p25nwr6d.cloudfront.net/CIK-0001652044/e6a3f2b6-bb98-4f54-900f-2a8794a582cf.html","period":"Ejercicio 2025","checkedAt":"2026-10-12"}]},
-  {"type":"choice","title":"¿Clase A, clase C o las dos?","body":"Acciones de Alphabet.","activity":{"kind":"classify","instruction":"Clasifica cada frase.","rows":[{"label":"Da un voto por acción","options":["Clase A","Clase C","Las dos"],"answer":0},{"label":"No da voto ordinario","options":["Clase A","Clase C","Las dos"],"answer":1},{"label":"Cobra el dividendo aprobado","options":["Clase A","Clase C","Las dos"],"answer":2}]},"hint":"Las dos clases difieren en el voto, no en el dividendo.","explanation":"La clase A vota y la C no. Las dos cobran el mismo dividendo cuando se aprueba."},
-  {"type":"learn","title":"Sin reparto, no hay cobro","body":"Tus acciones pueden darte derecho a dividendos, que son pagos de la empresa a sus accionistas. Pero **tener ese derecho no significa cobrar todos los años**. La empresa puede decidir no repartir y usar el dinero para crecer, invertir en nuevos proyectos o afrontar dificultades. Solo cobras si decide repartir.","takeaway":"Solo cobras si la empresa aprueba un dividendo."},
-  {"type":"choice","title":"¿Qué puedes concluir?","body":"Tus acciones pueden recibir dividendos, pero este año no se aprobó ninguno.","options":[{"text":"La empresa te debe el dividendo"},{"text":"Has perdido tus acciones"},{"text":"Este año no cobras dividendo"}],"answer":2,"hint":"El derecho solo se cobra si se aprueba un reparto.","explanation":"Sin reparto aprobado no hay pago. Sigues siendo accionista y la empresa no te debe nada."}
- ]},
- {id:458,title:"Qué puedes perder como accionista",steps:[
-  {"type":"learn","title":"Lo invertido, no más","body":"Si compras acciones con tu propio dinero, **puedes perder todo lo invertido, pero no más**. Si pagas 50 € y la empresa quiebra, las acciones podrían dejar de valer: pierdes tus 50 €, sin tener que pagar nada más. Esto cambia si usas dinero prestado o productos financieros más complejos, que pueden tener riesgos mayores.","takeaway":"Sin préstamos, como mucho pierdes lo invertido.","figure":{"kind":"table","headers":["Sin préstamos","Importe"],"rows":[["Pagas","50 €"],["Si no valen nada","0 €"],["Pierdes","50 €"]],"caption":"Ejemplo inventado"}},
-  {"type":"choice","title":"¿Cuánto pierdes si vendes hoy?","body":"Compraste por 40 €. Llegaron a valer 60 €. Hoy puedes venderlas por 30 €.","options":[{"text":"10 €"},{"text":"30 €"},{"text":"40 €"}],"answer":0,"hint":"Compara con lo que pagaste, no con el máximo.","explanation":"40 − 30 = 10 €. Los 60 € no cuentan: no vendiste en ese momento."},
-  {"type":"learn","title":"Hasta el último euro","body":"En una compra normal de acciones, pagada con tu dinero, puedes perder hasta todo lo invertido. Si pagaste 50 € y la inversión acaba sin valor, pierdes 50 €. Aquí no hay dinero prestado ni otros contratos: esos casos pueden tener riesgos distintos y se estudian más adelante.","takeaway":"Con tu dinero, puedes perder hasta el 100 %."},
-  {"type":"numeric","title":"¿Cuánto has perdido?","body":"Compraste acciones con 80 € propios y al venderlas recuperas 15 €. Sin préstamos ni gastos.","answer":65,"unit":"€","tolerance":0.02,"hint":"Resta lo que recuperas de lo que pagaste.","explanation":"80 − 15 = 65 €. Es el dinero que no has recuperado."},
-  {"type":"learn","title":"Los accionistas cobran los últimos","body":"Si una empresa quiebra y cierra, puede vender sus bienes para pagar sus deudas. **Los accionistas cobran los últimos**: antes se paga a los acreedores, como los bancos. Si consigue 100.000 € con sus bienes pero debe 120.000 €, no queda nada para los accionistas. Tener acciones no garantiza recuperar lo invertido.","takeaway":"En una quiebra, primero cobran los acreedores."},
-  {"type":"choice","title":"¿Verdadero o falso?","body":"La empresa cierra: vende sus bienes por 70 € y debe 90 €.","activity":{"kind":"truth","instruction":"Marca cada frase.","rows":[{"label":"Los accionistas recuperan algo.","options":["Verdadero","Falso"],"answer":1},{"label":"Los acreedores no cobran todo.","options":["Verdadero","Falso"],"answer":0}]},"hint":"Primero se paga a quienes prestaron dinero.","explanation":"Los 70 € no llegan para pagar los 90 € de deudas, así que no queda nada para los accionistas."},
-  {"type":"learn","title":"¿Y si lo pierdo?","body":"Antes de invertir, pregúntate: **¿qué pasaría si perdiera este dinero?** Si inviertes 1.000 €, podrías perderlos. Invierte solo dinero que no necesites para tus gastos importantes y evita pedir préstamos para comprar acciones.\n\nQue una empresa sea muy conocida, o que sus acciones hayan subido mucho en el pasado, no hace que tu inversión sea segura.","takeaway":"Invierte solo dinero que puedas perder."},
-  {"type":"multi","title":"¿Qué dos ideas son prudentes?","body":"Quieres comprar acciones con 100 € de tu bolsillo.","options":[{"text":"Puedes perder hasta 100 €"},{"text":"Si la empresa es famosa, no hay riesgo"},{"text":"Mejor usar dinero que no necesites"}],"answers":[0,2],"hint":"Que una empresa sea conocida no la hace segura.","explanation":"Puedes perder los 100 €. Usa dinero que no necesites, aunque la empresa sea muy conocida."}
- ]},
- {id:459,title:"Caso práctico: comprar una parte de una empresa",steps:[
-  {"type":"learn","title":"Cuatro datos de una compra","body":"Vamos a unir las piezas. En una compra hay cuatro datos: acciones totales de la empresa, acciones que compras, precio de cada una y quién vende. Con el precio calculas el coste; con el total, tu porcentaje; y el vendedor te dice a quién llega el dinero. Son preguntas distintas sobre la misma compra.","takeaway":"Cada dato responde a una pregunta distinta."},
-  {"type":"match","title":"¿Para qué sirve cada dato?","body":"Compras en bolsa 4 acciones ya emitidas a 5 € cada una. Hay 20 en total.","pairs":[{"left":"Precio: 5 €","right":"Calcular el coste"},{"left":"Total: 20 acciones","right":"Calcular tu porcentaje"},{"left":"Es una reventa","right":"Saber quién cobra"}],"hint":"Coste, porcentaje y destino del dinero son preguntas distintas.","explanation":"El precio da el coste, el total da tu porcentaje y el vendedor dice a quién llega el dinero."},
-  {"type":"learn","title":"Euros por un lado, % por otro","body":"El coste se mide en euros; la propiedad, en porcentaje. Con 2 acciones a 6 €, pagas 12 €. Si existen 10 acciones iguales, posees 2 ÷ 10 × 100 = 20 %. Pagar 12 € no significa tener el 12 %: cada cuenta usa su propio total y su propia unidad.","takeaway":"El coste va en euros; la propiedad, en porcentaje.","figure":{"kind":"table","headers":["Pregunta","Cálculo"],"rows":[["¿Cuánto pagas?","2 × 6 = 12 €"],["¿Qué parte compras?","2 ÷ 10 × 100 = 20 %"]],"caption":"Ejemplo inventado"}},
-  {"type":"numeric","title":"¿Qué porcentaje compras?","body":"Una empresa tiene 40 acciones iguales. Compras 6 a 5 € cada una.","answer":15,"unit":"%","tolerance":0.02,"hint":"El precio no hace falta: divide 6 entre 40.","explanation":"6 ÷ 40 × 100 = 15 %. El precio sirve para el coste (30 €), no para el porcentaje."},
-  {"type":"learn","title":"Sigue el dinero y las acciones","body":"Al comprar acciones existentes, entregas dinero y recibes acciones. Al venderlas, entregas acciones y cobras el dinero. En ambos casos el total de acciones sigue igual. Si compras acciones de una nueva emisión, tu dinero va a la empresa y el total aumenta.","takeaway":"Reventa: cobra el vendedor. Emisión: cobra la empresa."},
-  {"type":"choice","title":"Completa el resultado","body":"Tienes 12 de las 20 acciones de una empresa. Vendes 4 a 3 € cada una.","activity":{"kind":"table","instruction":"Elige cada dato.","rows":[{"label":"Acciones que conservas","options":["8","12","16"],"answer":0},{"label":"Dinero que cobras","options":["3 €","12 €","4 €"],"answer":1},{"label":"Acciones totales","options":["24","16","20"],"answer":2}]},"hint":"Es una reventa: el total no cambia.","explanation":"Te quedan 12 − 4 = 8 acciones y cobras 4 × 3 = 12 €. Siguen existiendo 20 acciones."},
-  {"type":"learn","title":"Falta conocer la empresa","body":"Entender qué compras no basta para saber si es una buena inversión. Ya sabes calcular tu parte, el coste y quién cobra. Falta estudiar cómo funciona la empresa y qué precio tiene sentido. Además, el porcentaje que posees no te dice qué dividendo o ganancia tendrás. Ese análisis es el siguiente paso.","takeaway":"Entender la compra no basta para juzgarla."},
-  {"type":"choice","title":"¿Qué investigas ahora?","body":"Comprarías un 10 % de una empresa por 30 € a otro accionista.","options":[{"text":"El color de su logotipo"},{"text":"Cómo gana dinero la empresa"},{"text":"El nombre del vendedor"}],"answer":1,"hint":"Para juzgar una inversión hay que entender el negocio.","explanation":"Ya conoces el coste y tu parte. Ahora toca estudiar el negocio y si el precio tiene sentido."}
- ]}
-],
- examCopy:{
-  0: {
-    "body": "Compras una acción de una fábrica. ¿Qué adquieres?",
-    "options": [
-      {
-        "text": "Una parte de la empresa"
-      },
-      {
-        "text": "Una máquina que puedes llevarte"
-      },
-      {
-        "text": "Un puesto de trabajo"
-      }
-    ]
+// Acciones · mundo 1. Los nombres, las cifras y los acuerdos son ficticios.
+// Cada reto se plantea antes de ver su respuesta y conserva su propia pista y corrección.
+const learn=(title,body,takeaway,extra={})=>({type:'learn',title,body,takeaway,...extra});
+const choice=(options,answer)=>({type:'choice',options,answer});
+const multi=(options,answers)=>({type:'multi',options,answers});
+const numeric=(answer,unit)=>({type:'numeric',answer,unit,tolerance:0});
+const match=(...pairs)=>({type:'match',matchStyle:'arrows',pairs:pairs.map(([left,right])=>({left,right}))});
+const order=(items,answer)=>({type:'order',items,answer});
+const task=(kind,instruction,data)=>({type:'choice',activity:{kind,instruction,...data}});
+const row=(label,options,answer)=>({label,options,answer});
+const question=(title,body,exercise,hint,explanation,extra={})=>({title,body,...exercise,hint,explanation,...extra});
+const table=(headers,rows)=>({figure:{kind:'table',headers,rows,caption:'Ejemplo ficticio'}});
+const flow=(...items)=>({figure:{kind:'flow',items}});
+const compare=(...columns)=>({figure:{kind:'compare',columns:columns.map(([title,...items])=>({title,items}))}});
+const timeline=(...events)=>({figure:{kind:'timeline',events:events.map(([when,label])=>({when,label})),caption:'Ejemplo ficticio'}});
+const examQuestion=(reviewLesson,title,body,exercise,explanation)=>({reviewLesson,title,body,...exercise,explanation});
+
+export default {
+ track:'stocks',world:45,
+ group:{title:'Entrar en una empresa',short:'Ser accionista',sub:'Qué parte es tuya, qué puedes decidir y a qué te comprometes'},
+ lessons:[
+  {
+   id:450,title:'La empresa detrás del escaparate',
+   summary:'Tienes una acción de una librería. Al volver, encuentras un nombre nuevo en la puerta. ¿Cómo averiguas si sigues participando en esa tienda?',
+   takeaway:'La propiedad sigue a la sociedad que figura en la acción, aunque uses otra marca para reconocerla.',
+   steps:[
+    learn('Tu primera acción','Imagina que varias personas juntan dinero para abrir una librería. Crean una sociedad, una empresa con nombre propio, y dividen su propiedad en partes llamadas **acciones**.\n\nCuando adquieres una de ellas te conviertes en accionista, aunque hayas comprado una sola.','Una acción representa una parte de la propiedad de una sociedad.'),
+    question('¿Qué te hace copropietario?','La librería ofrece tres cosas por el mismo importe.',
+     choice(['Una acción de la sociedad','Un abono anual de lecturas','Una tarjeta de compra sin caducidad'],0),
+     'Piensa qué derecho te quedaría tras gastar todo el saldo.','La acción te da una parte de la empresa. Con un abono o una tarjeta recibes libros o servicios.'),
+    learn('Dos nombres en un mismo recibo','La marca es el nombre con el que reconoces una oferta. La sociedad es quien desarrolla la actividad. A veces los nombres coinciden y otras veces no.\n\nEn la puerta lees «Luna». En el recibo, la línea «Vendido por» identifica a Libros del Río, la sociedad que lleva la tienda.','La marca y el nombre de quien vende pueden ser distintos.',
+     table(['Dónde miras','Nombre'],[['Rótulo','Luna'],['Vendido por','Libros del Río']])),
+    question('Relaciona cada nombre con su función','En Café Azul compras un libro de Editorial Roca. El recibo dice «Vendido por Librerías Sal».',
+     match(['Editorial Roca','Edita el libro'],['Librerías Sal','Vende el libro'],['Café Azul','Da nombre al local']),
+     'La editorial puede vender sus libros a través de otros.','El recibo identifica a la sociedad vendedora. El rótulo y el sello editorial corresponden a funciones distintas.'),
+    learn('Qué ocurre al cambiar el rótulo','La librería cambia el rótulo Luna por «Página». El local sigue siendo de Libros del Río y tus acciones siguen a tu nombre.\n\nLa tienda ha cambiado su imagen. Tú conservas la misma parte en la sociedad, igual que si hubiera cambiado el color de la fachada.','Cambiar la imagen comercial de un local deja intactas tus acciones.',
+     table(['Mes','Rótulo','Vendedor'],[['Mayo','Luna','Libros del Río'],['Junio','Página','Libros del Río']])),
+    question('Señala las dos pruebas insuficientes','La tienda reabre el lunes. ¿Qué dos datos, por sí solos, dejan dudas sobre si la sociedad sigue al frente?',
+     task('all','Distingue las pistas de la confirmación.',{options:['El contrato confirma que otra sociedad la explota','Las bolsas llevan el logotipo nuevo','El personal de la tienda sigue siendo el mismo'],answers:[1,2]}),
+     '¿Qué dato identifica directamente a la empresa que lleva el local?','El diseño puede cambiar en la misma sociedad y el personal puede continuar con otra. El contrato identifica a la empresa responsable.'),
+    learn('La tienda se vende por separado','Después, Libros del Río abre una segunda librería y vende la primera a otra sociedad. El rótulo Página se queda en la puerta por acuerdo entre ambas.\n\nEn la operación, lo que cambia de manos es la primera tienda. Conservas tus acciones de Libros del Río y la segunda librería sigue en esa sociedad.','Si una empresa vende una tienda, tus acciones siguen vinculadas a la empresa.'),
+    question('¿De qué empresa conservas acciones?','Tienes acciones de Norte. Norte vende su tienda de deportes a Sur por dinero y conserva su taller.',
+     choice(['De Sur, que tiene la tienda','De Norte, que conserva el taller','De las dos sociedades por igual'],1),
+     'Fíjate en lo que compró Sur y en quién recibió el dinero.','Sur compró la tienda, no tus acciones. Sigues participando en Norte, que conserva el taller y ha cobrado la venta.')
+   ]
   },
-  2: {
-    "body": "Diriges una empresa y tienes acciones de ella. ¿Cómo describirías tu relación con la empresa?",
-    "options": [
-      {
-        "text": "Gestionas la empresa y tienes parte de ella."
-      },
-      {
-        "text": "Solo puedes desempeñar uno de esos papeles."
-      },
-      {
-        "text": "Las acciones sustituyen tu trabajo."
-      }
-    ],
-    "explanation": "Puedes dirigir la empresa y tener acciones a la vez. Tu cargo y tu participación son independientes."
+  {
+   id:451,title:'Una persona con tres funciones',
+   summary:'Dejas la dirección de tu taller, sigues reparando bicicletas y conservas tus acciones. ¿Qué ha cambiado exactamente?',
+   takeaway:'La función que alguien desempeña hoy y las acciones que conserva pueden cambiar en fechas distintas.',
+   steps:[
+    learn('Un taller de bicicletas','Tienes todas las acciones del taller, decides qué reparaciones aceptar y arreglas frenos. Concentras tres funciones distintas.\n\nLa **propiedad** depende de quién tiene acciones. La dirección organiza la actividad. El trabajo consiste aquí en reparar bicicletas. Puedes asumir una sola función o varias.','Las funciones se identifican por las acciones que tienes y las tareas que realizas.',
+     table(['Lo que haces','Función'],[['Conservas las acciones','Propiedad'],['Asignas encargos','Dirección'],['Montas ruedas','Trabajo técnico']])),
+    question('¿Qué función ejerces en cada momento?','Tienes acciones de la imprenta y también trabajas en ella.',
+     task('classify','Clasifica cada tarea.',{rows:[row('Encuadernas un pedido',['Dirección','Técnica'],1),row('Eliges al proveedor de papel',['Dirección','Técnica'],0),row('Ajustas el rodillo',['Dirección','Técnica'],1)]}),
+     'Separa decidir cómo se organiza el negocio de manejar la maquinaria.','Elegir al proveedor es organizar los recursos de la imprenta. Ajustar y encuadernar forman parte del oficio.'),
+    learn('Delegar la dirección','El taller crece. Contratas a un director para organizar el equipo y autorizar compras de hasta 500 €. Esa cesión de tareas se llama **delegar**.\n\nEl encargo delimita lo que el director puede hacer. Para comprar una máquina más cara necesitará otra autorización, aunque lleve la dirección.','Mira qué decisiones se han delegado y hasta dónde llega el encargo.'),
+    question('Señala el encargo que excede el límite','El director puede organizar turnos y autorizar compras de hasta 500 € cada una.',
+     task('intruder','Busca la excepción.',{options:['Cambiar el turno del sábado','Aprobar una pieza de 500 €','Encargar una máquina de 550 €'],answer:2}),
+     'Comprueba si el importe coincide con el tope o lo sobrepasa.','La máquina supera el importe autorizado en 50 €. Una compra de 500 € cabe exactamente dentro del encargo.'),
+    learn('Al dejar el empleo','Recibes un sueldo por reparar bicicletas y conservas tus acciones. Si dejas el empleo sin venderlas, dejas de cobrar ese sueldo por el trabajo futuro y mantienes tu parte del taller.\n\nTambién podrías vender todas tus acciones y seguir en el equipo con el mismo contrato laboral.','Un cambio de empleo y una transmisión de acciones producen efectos diferentes.'),
+    question('Actualiza tu ficha en el taller','Tienes todas las acciones. Dejas la dirección para dedicarte a reparar motores y conservas las acciones.',
+     task('table','Actualiza cada dato.',{columnLabels:['Dato','Después'],rows:[row('Titular de las acciones',['Otra persona','Tú'],1),row('Tu tarea',['Reparar','Dirigir'],0)]}),
+     'Fíjate en qué ha cambiado y qué conservas.','Has cambiado de tarea dentro del taller. La propiedad sigue en tus manos porque conservas las acciones.'),
+    learn('El dato que envejece','Ser fundador cuenta quién puso en marcha un negocio. Hace falta otra prueba para saber si esa persona sigue siendo propietaria años más tarde.\n\nUna fotografía de la inauguración y un cargo actual pueden llevarte a la misma conclusión equivocada. Busca el reparto actualizado de las acciones.','Para saber quién participa hoy importa la fecha de la información.'),
+    question('¿Qué falta por comprobar?','La fundadora de la fábrica la dirigió hasta ayer. El nuevo director te responde lo siguiente.',
+     task('reverse','Elige la pregunta sin respuesta.',{response:'La fundadora ya ha dejado su puesto. He firmado hoy y asumiré todas sus tareas.',options:['¿Conserva la fundadora sus acciones?','¿Quién asume las tareas de la fundadora?','¿Quién dirige la fábrica desde hoy?'],answer:0}),
+     'Fíjate en lo que acredita la firma del nuevo director.','La entrevista aclara el relevo. Para saber si la fundadora conserva acciones falta consultar el reparto actual.')
+   ]
   },
-  3: {
-    "body": "Revendes acciones que ya poseías. La empresa no emite acciones nuevas. ¿Quién cobra?",
-    "options": [
-      {
-        "text": "La empresa"
-      },
-      {
-        "text": "Tú, al vender tus acciones"
-      },
-      {
-        "text": "Todos los empleados"
-      }
-    ],
-    "explanation": "Cobras tú porque vendes acciones que ya tenías. La empresa no recibe ese dinero."
+  {
+   id:452,title:'La caja y las llaves del local',
+   summary:'Una lavandería usa máquinas alquiladas, cobra encargos y cuida ropa ajena. Distingue lo que posee de lo que tiene a mano.',
+   takeaway:'Para saber de quién es un bien o un cobro, sigue el acuerdo de compra, alquiler o custodia.',
+   steps:[
+    learn('Dos patrimonios separados','El **patrimonio** de una sociedad reúne sus bienes, sus derechos y sus obligaciones. Se lleva por separado del patrimonio personal de sus socios.\n\nSi tienes todas las acciones de una lavandería, entre tus bienes figuran esas acciones. La furgoneta que compró la sociedad figura entre los bienes de la lavandería.','El patrimonio de la sociedad está separado del de sus accionistas.'),
+    question('Corrige el inventario personal','Tienes todas las acciones de Sol. Sol compró la furgoneta.',
+     task('repair','Sustituye el bien mal asignado.',{rows:[{...row('En mi inventario personal incluyo la furgoneta.',['el dinero de Sol','la maquinaria de Sol','las acciones de Sol'],2),wrongWord:'la furgoneta'}]}),
+     'Comprueba qué compró la sociedad y qué posees tú.','Incluyes tus acciones. Si añadieras la furgoneta como propia, te atribuirías un bien que pertenece a Sol.'),
+    learn('Usar una máquina ajena','El alquiler permite usar un bien durante un tiempo a cambio de pagos. La lavandería puede lavar cien prendas al día en una máquina alquilada y seguir sin ser su dueña.\n\nLa pregunta útil al terminar el contrato es qué hay que devolver y qué puede quedarse en el local.','Un contrato de alquiler da uso durante el plazo pactado.'),
+    question('Separa lo que se queda y lo que sale','Se acaba el plazo. La lavandería compró el mobiliario y alquiló los aparatos sin opción de compra.',
+     task('classify','Ordena el inventario.',{rows:[row('Secadora',['Se queda','Se devuelve'],1),row('Mostrador',['Se queda','Se devuelve'],0),row('Plancha de vapor',['Se queda','Se devuelve'],1)]}),
+     'Mira el contrato de cada objeto, aunque todos se utilicen a diario.','La firma conserva el mueble comprado. Los contratos de la secadora y la plancha solo daban derecho a utilizarlas.'),
+    learn('Guardar algo por encargo','En el local hay tres abrigos limpios pendientes de recogida. La custodia consiste en guardar algo para otra persona.\n\nEl cliente sigue siendo dueño del abrigo. Si falta pagar la limpieza, la lavandería tiene un **derecho de cobro**, es decir, puede reclamar el importe acordado por el servicio.','Custodiar un objeto y tener derecho a cobrar por el servicio son cosas distintas.',
+     compare(['Cliente','Conserva el abrigo','Debe el importe acordado'],['Lavandería','Guarda la prenda','Puede cobrar la limpieza'])),
+    question('Une cada elemento con su dueño','La joyería Brillo repara tu reloj con una lupa prestada por el taller vecino. Falta pagar la reparación.',
+     match(['Reloj','Tú'],['Derecho a cobrar','Brillo'],['Lupa','El taller vecino']),
+     'Reconstruye quién encarga la reparación, quién la hace y quién presta la herramienta.','Conservas el reloj, Brillo puede cobrar el servicio y el taller vecino recuperará su lupa. Solo cambia quién tiene los objetos a mano.'),
+    learn('El peligro de contar dos veces','La lavandería tiene 70 € en su cuenta y le deben 30 €. Cuando el cliente paga, el dinero sube a 100 € y el derecho a reclamar esos 30 € desaparece.\n\nSumar el saldo nuevo y la factura ya pagada contaría dos veces el mismo importe.','Cada cobro reduce lo que queda pendiente por ese encargo.',
+     table(['Momento','Cuenta','Por cobrar'],[['Antes','70 €','30 €'],['Después','100 €','0 €']])),
+    question('¿Qué importe queda por cobrar?','Te deben dos facturas, una de 35 € y otra de 50 €. Cobras la primera y 20 € de la segunda.',
+     numeric(30,'€'),'Tacha la factura ya cobrada y resta el pago parcial de la que queda.','La primera queda saldada. De los 50 € de la segunda ya has recibido 20 €, así que quedan pendientes 30 €.')
+   ]
   },
-  9: {
-    "body": "Hay 50 acciones iguales. Compras 5 ya emitidas a 4 € cada una. ¿Qué resumen es correcto?",
-    "explanation": "5 × 4 = 20 €; 5 ÷ 50 × 100 = 10 %. Son acciones existentes, por lo que cobra quien te las vende.",
-    "options": [
-      {
-        "text": "Pagas 20 €, posees el 10 % y cobra quien te las vende."
-      },
-      {
-        "text": "Pagas 20 €, posees el 20 % y cobra la empresa."
-      },
-      {
-        "text": "Pagas 50 €, posees el 5 % y cobra quien te las vende."
-      }
-    ]
+  {
+   id:453,title:'Dos maneras de financiar un proyecto',
+   summary:'Un laboratorio necesita dinero para fabricar una cámara. Compara los compromisos de aceptar un préstamo o incorporar a alguien como socio.',
+   takeaway:'Antes de elegir una fuente de dinero, identifica qué se promete a cambio y en qué fecha.',
+   steps:[
+    learn('Lo que hay que devolver','**Financiar** un proyecto es conseguir los recursos para realizarlo. Si el laboratorio pide un préstamo de 8.000 €, se compromete a devolver ese dinero según el contrato.\n\nQuien se lo presta se llama acreedor. El laboratorio, que debe pagarlo, es el deudor.','El préstamo crea una obligación de pago y un derecho a cobrar.'),
+    question('¿Quién le debe a quién?','La asociación presta dinero al estudio. El estudio, a su vez, presta una parte a la imprenta.',
+     task('diagram','Completa la cadena de préstamos.',{rows:[row('La imprenta debe dinero…',['al estudio','a la asociación'],0),row('La asociación puede reclamar…',['a la imprenta','al estudio'],1)]}),
+     'Sigue cada contrato por separado, aunque el dinero venga del mismo lugar.','El estudio tiene una deuda con la asociación y un derecho de cobro frente a la imprenta. Hay dos contratos.'),
+    learn('El coste de pedir prestado','Los intereses son el importe que se paga por usar dinero prestado. El vencimiento es la fecha en que toca pagar.\n\nEl laboratorio recibe 8.000 € y pacta un solo pago al cabo de un año, con 400 € de intereses. Necesitará reunir **8.400 €** para ese día.','Distingue lo que recibes al principio del pago total pactado al final.',
+     timeline(['Inicio','Entran 8.000 €'],['Al año','Salen 8.000 € más 400 €'])),
+    question('¿Cuánto te cuesta el préstamo?','Recibes 6.000 € y al cabo de un año haces un único pago de 6.360 €. El único coste son los intereses.',
+     numeric(360,'€'),'Descuenta del pago la cantidad que te habían entregado.','De los 6.360 €, devuelves 6.000 € prestados. La diferencia de 360 € corresponde a los intereses.'),
+    learn('La alternativa de compartir','El laboratorio podría arrancar con otra socia que aportase los 8.000 € a cambio de acciones. Esa aportación pasa a formar parte del **capital** de la sociedad.\n\nLos fundadores comparten la propiedad con ella. El laboratorio puede dedicar el dinero al proyecto sin prometer que se lo devolverá en un año.','Al aportar capital recibes acciones y asumes cómo le vaya a la empresa.',
+     compare(['Préstamo','Pagar en la fecha pactada','Sin dar acciones'],['Capital','Dar acciones a la socia','Sin fecha de devolución'])),
+    question('Marca las dos ofertas compatibles','Al fundar una empresa quieres mantener toda la propiedad. Considera únicamente las condiciones indicadas.',
+     multi(['Préstamo a dos años','Dinero a cambio de acciones','Préstamo sin intereses'],[0,2]),
+     'El coste y el reparto de la propiedad son condiciones distintas.','Los dos préstamos dejan intacto el reparto de acciones. Aunque no haya intereses, sigue habiendo que devolver lo prestado.'),
+    learn('El encargo llega tarde','Un cliente aplaza su pedido de cámaras. El laboratorio espera cobrar en octubre, pero el préstamo vence en julio.\n\nAunque el cobro previsto supere la deuda, las fechas dejan un hueco. Los socios tendrán que conseguir dinero antes de julio o acordar otras condiciones con quien se lo prestó.','Un cobro posterior al vencimiento llega tarde para atender ese pago.'),
+    question('¿Qué cambio permite pagar a tiempo?','No tienes saldo. Debes 5.000 € en agosto y cobrarás 8.000 € en noviembre. Prueba cada opción por separado.',
+     choice(['Cobrar 10.000 € en noviembre','Aplazar el pago a septiembre','Cobrar 5.000 € por adelantado en julio'],2),
+     'Sitúate en agosto y cuenta solo el dinero que ya ha entrado.','El anticipo de julio cubre la deuda en agosto. Septiembre sigue siendo anterior a noviembre, por mucho que aumente el cobro.'),
+    learn('La misma persona, dos acuerdos','Una socia aporta 5.000 € al capital y presta otros 3.000 € al laboratorio. Ha entregado 8.000 €, pero solo hay una deuda de 3.000 € con ella.\n\nSi la empresa devuelve el préstamo completo, la socia conserva sus acciones. Cada acuerdo sigue sus propias condiciones.','Separa lo que la socia entregó por sus acciones de lo que prestó.',
+     table(['Acuerdo','Entregado','A cambio'],[['Capital','5.000 €','Acciones'],['Préstamo','3.000 €','Cobro futuro']])),
+    question('Reparte las diez fichas de 1.000 €','Un socio entrega 10.000 €. La empresa devolverá 4.000 € sin intereses. El resto corresponde a sus acciones.',
+     task('allocate','Asigna el importe a cada acuerdo.',{labels:['Capital','Préstamo'],budget:10,tokenUnit:'1.000 €',answer:[6,4]}),
+     'Reserva una ficha por cada mil euros que la empresa tendrá que devolver.','La obligación de devolver 4.000 € identifica cuatro fichas de préstamo. Las otras seis corresponden al capital.')
+   ]
+  },
+  {
+   id:454,title:'Reconstruir el reparto de acciones',
+   summary:'Dos socios te enseñan su número de acciones. Para comparar qué parte tiene cada uno, necesitas saber cuántas componen cada empresa.',
+   takeaway:'En una sociedad con acciones iguales, tu parte se calcula sobre todas las acciones que forman su capital.',
+   steps:[
+    learn('¿Cinco acciones son muchas?','Imagina dos empresas con acciones iguales dentro de cada una. En la primera tienes 5 de sus 10 acciones. En la segunda, 5 de 100.\n\nEn la primera te corresponde la mitad. En la segunda, harían falta veinte paquetes como el tuyo para reunirlas todas.','Para interpretar una cantidad de acciones hace falta el total de la misma sociedad.',
+     table(['Empresa','Tuyas','En total'],[['Papel','5','10'],['Tinta','5','100']])),
+    question('¿Dónde tienes la parte más grande?','Tienes diez acciones en cada sociedad. Dentro de cada una, todas las acciones son iguales. Compara los totales.',
+     task('hotspot','Elige la empresa.',{options:['Ola','Sal','Red'],values:[100,40,80],answer:1,axis:'Acciones totales de cada empresa ficticia'}),
+     'Reparte las mismas diez acciones sobre totales distintos.','En Sal tienes 10 de 40, una cuarta parte. En Red tienes una octava parte y en Ola una décima.'),
+    learn('Llevar una fracción a cien','Un porcentaje indica cuántas partes te corresponderían si el total se dividiera en cien. El total equivale al 100 %.\n\nPara convertir tus acciones en un porcentaje, **divide las tuyas entre el total y multiplica por 100**. Si tienes 6 de 40, el resultado es 15 %.','6 ÷ 40 × 100 = 15 %.'),
+    question('Ajusta tu porcentaje de propiedad','Tienes 18 de las 60 acciones iguales de una empresa.',
+     task('slider','Marca el porcentaje.',{min:0,max:100,initial:50,step:5,answer:30,tolerance:0,unit:'%'}),
+     'Divide primero 18 entre 60. Después multiplica el resultado por cien.','18 ÷ 60 = 0,30. Expresado sobre cien, tu participación es del 30 %.'),
+    learn('El reparto tiene que cuadrar','Si el listado recoge a todos los accionistas una sola vez, sus porcentajes exactos deben sumar 100 %.\n\nUna suma de 110 % señala un error si los datos son exactos. Si la suma es 99,9 % y los porcentajes se han redondeado, conviene consultar las cantidades originales antes de sacar conclusiones.','Un total extraño puede ser un error de registro o un efecto del redondeo.',
+     table(['Socia','Acciones','Redondeado'],[['Primera','1','33,3 %'],['Segunda','1','33,3 %'],['Tercera','1','33,3 %'],['Total','3','99,9 %']])),
+    question('Encuentra el reparto imposible','Cada fila recoge a todos los socios. Los porcentajes son exactos.',
+     task('intruder','Señala la fila incorrecta.',{options:['55 %, 30 % y 15 %','40 %, 35 % y 30 %','62 %, 28 % y 10 %'],answer:1}),
+     'Comprueba cuánto queda para la tercera persona al sumar las otras dos.','El segundo reparto da un 105 %. Después de asignar el 40 % y el 35 %, queda solo un 25 %.'),
+    learn('Cuando falta el número de acciones','Puedes recorrer la cuenta al revés. Si tu parte es el 20 % de 80 acciones, multiplica 80 por 20 y divide entre 100. Tienes 16 acciones.\n\nSi sabes que esas 16 son una quinta parte, también puedes reconstruir el total multiplicando 16 por cinco.','Convierte el porcentaje en fracción para pasar de la parte al total y viceversa.'),
+    question('¿Cuántas acciones hay en total?','Tus 35 acciones representan un 25 % de la empresa. Todas las acciones son iguales.',
+     numeric(140,'acciones'),'El 25 % es una cuarta parte. ¿Cuántas partes iguales necesitas?','Cuatro paquetes de 35 acciones completan el 100 %. Por tanto, la sociedad tiene 140 acciones.')
+   ]
+  },
+  {
+   id:455,title:'Montar una empresa con dinero y bienes',
+   summary:'Dos personas fundan una empresa de reparto. Una aporta una furgoneta. ¿Cómo encaja en el reparto y cuánto dinero hay para arrancar?',
+   takeaway:'Distingue el valor aportado a la sociedad, la propiedad que recibe cada socio y el efectivo disponible.',
+   steps:[
+    learn('Una furgoneta a cambio de acciones','Al constituir una sociedad, sus fundadores pueden aportar dinero o transmitirle la propiedad de un bien que pueda valorarse en euros.\n\nEn este ejemplo ficticio, aportas una furgoneta valorada en 20.000 € y tu socio ingresa 60.000 €. Entre los dos aportáis 80.000 €, aunque solo haya 60.000 € en la cuenta.','Una aportación de bienes cuenta para el capital, aunque no entre dinero.',
+     table(['Socio','Aportación','Valor'],[['Tú','Furgoneta','20.000 €'],['Tu socio','Dinero','60.000 €']])),
+    question('¿Qué saldo queda en el banco?','Al crear la sociedad, ingresas 50.000 € y tu socio aporta equipos por 30.000 €. La empresa paga 8.000 € de alquiler.',
+     numeric(42000,'€'),'De las dos aportaciones, solo una entra en la cuenta bancaria.','El banco recibe 50.000 € y salen 8.000 €. Los equipos forman parte del negocio, pero no aumentan el saldo de la cuenta.'),
+    learn('Ponerle una cifra al bien','Para hacer el reparto, la cifra asignada a la furgoneta importa tanto como el dinero ingresado. En este pacto, cada 1.000 € reconocidos dan una acción.\n\nCon una valoración de 20.000 € te corresponden 20 acciones. Si se aceptaran 25.000 €, recibirías cinco más por el mismo vehículo. De ahí el interés de contrastar esa cifra.','Una valoración exagerada favorece a quien entrega el bien en un reparto proporcional.'),
+    question('¿Qué prueba ayuda a valorar la máquina?','Una socia aporta una máquina usada y propone valorarla como nueva.',
+     choice(['El precio de otra usada del mismo modelo y estado','Lo que le gustaría recibir a cambio','El saldo bancario del resto de socios'],0),
+     'Busca una referencia comparable que tenga en cuenta el desgaste.','Una máquina similar y en el mismo estado ofrece una referencia independiente para discutir la cifra propuesta.'),
+    learn('Hacer el reparto proporcional','En un reparto proporcional, cada socio recibe la misma fracción de acciones que representa su aportación sobre lo aportado por todos.\n\nTu furgoneta representa 20.000 de los 80.000 €. Eso equivale a una cuarta parte. Si se crean 80 acciones iguales, 20 serán tuyas y 60 serán de tu socio.','Comprueba que la fracción aportada coincide con la fracción recibida.'),
+    question('Distribuye las doce acciones','Aportas un vehículo de 30.000 €. El taller ingresa 20.000 € y la fábrica, 10.000 €. El reparto es proporcional.',
+     task('allocate','Reparte las acciones según lo aportado.',{labels:['Tú','Taller','Fábrica'],budget:12,tokenUnit:'1 acción',answer:[6,4,2]}),
+     'Entre los tres aportan 60.000 €. Divide esa cifra por las doce acciones.','Cada 5.000 € aportados dan una acción. Recibes seis, el taller cuatro y la fábrica dos. Entre todos completáis las doce.'),
+    learn('Lo que hace falta para abrir','El reparto puede ser justo y, aun así, faltar dinero para el primer día. Los fundadores necesitan saber qué gastos deben pagar ahora y qué bienes tienen ya.\n\nSi la furgoneta cubre la necesidad de transporte, puedes quitar su compra del presupuesto. Para pagar el seguro sigue haciendo falta dinero.','Un bien puede evitar una compra sin servir para pagar los demás gastos.'),
+    question('¿Qué plan permite abrir hoy?','Necesitas una máquina y 12.000 € para otros pagos. Comprar la máquina costaría 20.000 €. No puedes venderla.',
+     task('table','Comprueba los dos planes.',{columnLabels:['Recursos','¿Bastan?'],rows:[row('Máquina y 13.000 €',['Sí','No'],0),row('Solo 30.000 €',['Sí','No'],1)]}),
+     'Si la máquina aún no está, añade su coste a los demás pagos.','Con máquina basta tener 12.000 €. Sin ella necesitas 32.000 €, por lo que faltan 2.000 € en el segundo plan.')
+   ]
+  },
+  {
+   id:456,title:'El coste de conseguir una participación',
+   summary:'¿Puede quien menos ha pagado tener más acciones? Compara recibos y averigua qué se puede deducir de cada cifra.',
+   takeaway:'La factura depende del precio pagado por cada acción. La participación depende de cuántas acciones iguales tienes sobre el total.',
+   steps:[
+    learn('Leer un importe por unidad','Te ofrecen tres acciones a 14 € cada una. Los 14 € son el precio unitario. Para hallar el importe conjunto, multiplica ese precio por el número de acciones. Aquí pagarías 42 €.\n\nEn esta lección dejamos aparte los gastos de compra para aislar el efecto del precio.','Importe de la compra = precio de cada acción × cantidad adquirida.'),
+    question('¿Qué pareja de recibos encaja?','Compras 4 acciones a 7 € y después 3 a 8 €. Elige el importe sin gastos de cada compra.',
+     task('diagram','Completa los dos recibos.',{rows:[row('Primera compra',['11 €','28 €','32 €'],1),row('Segunda compra',['24 €','21 €','11 €'],0)]}),
+     'Cada grupo tiene su propio precio. Calcula los importes por separado.','El primer recibo recoge 4 × 7 = 28 €. En el segundo, 3 × 8 = 24 €. La cantidad y el precio han cambiado.'),
+    learn('La misma parte a distinto precio','Pagaste 100 € por diez acciones en enero y tu hermana pagó 120 € por otras diez en junio. Conserváis todas y son acciones iguales de la misma sociedad.\n\nLas veinte tienen los mismos derechos por unidad. Los 20 € extra que desembolsó tu hermana no le dan una parte mayor de la empresa.','Los derechos de dos acciones iguales no dependen de lo que pagó cada titular.',
+     table(['Titular','Acciones','Coste'],[['Tú','10','100 €'],['Tu hermana','10','120 €']])),
+    question('¿Quién posee una parte mayor?','Compras 12 acciones a 5 €. Tu socio compra 10 a 7 €. Son acciones iguales de la misma empresa.',
+     choice(['Tu socio, que gastó más','Los dos tenéis la misma parte','Tú, que compraste más acciones'],2),
+     'Compara los títulos que conserva cada cual. El coste responde a otra pregunta.','Tienes dos acciones más pese a pagar 60 € en total. Los 70 € que pagó tu socio compraron una parte menor.',{calculator:true}),
+    learn('¿Cuántas caben en tu presupuesto?','Si el precio es fijo, divide tu presupuesto entre el precio unitario. Cuando solo puedes comprar acciones enteras, quédate con el número entero que cabe sin pasarte.\n\nCon 50 € a 12 € cada una puedes comprar cuatro. Te sobran 2 €, insuficientes para la quinta.','Comprueba que el importe cabe en tu presupuesto y que una unidad más lo superaría.'),
+    question('Marca la compra máxima posible','Tienes 95 € y solo puedes comprar acciones enteras a 12 € cada una, sin gastos.',
+     task('slider','Ajusta el número de acciones.',{min:0,max:12,step:1,initial:4,answer:7,tolerance:0,unit:'acciones'}),
+     'Prueba dos cantidades consecutivas y compara el coste con el dinero disponible.','Siete cuestan 84 € y ocho costarían 96 €. Aunque te falte un solo euro para la octava, el límite son siete.'),
+    learn('Partir del porcentaje deseado','Quieres tener el 10 % de una empresa formada por 200 acciones iguales. Primero traduce ese objetivo a 20 acciones.\n\nSi ya tienes 5, te faltan 15. Para calcular lo que te costaría completar tu parte, aplica el precio que te piden ahora solo a esas 15 acciones.','Para ampliar tu parte cuenta cuánto te falta, sin volver a pagar las acciones que ya tienes.',
+     flow('Objetivo del 10 % de 200','20 acciones en total','Ya tienes 5','Te faltan 15')),
+    question('¿Cuánto te falta por gastar?','Ya tienes 8 de las 120 acciones iguales de un negocio. Quieres llegar al 25 %. Puedes comprar las que te faltan a 6 € cada una, sin gastos.',
+     numeric(132,'€'),'Calcula la cuarta parte de 120, resta las que tienes y multiplica por el precio.','Necesitas 30 acciones en total. Compras las 22 que faltan a 6 € cada una y pagas 132 €.')
+   ]
+  },
+  {
+   id:457,title:'¿Sale adelante la propuesta?',
+   summary:'Una sociedad quiere cambiar su nombre. Descubre cómo el mismo apoyo puede producir resultados distintos al cambiar las reglas de la reunión.',
+   takeaway:'Comprueba quién está representado, sobre qué total se cuentan los votos y qué mínimo exige el acuerdo.',
+   steps:[
+    learn('Una reunión de accionistas','La **junta** es la reunión en la que los accionistas votan determinados asuntos de la sociedad. Vamos a usar las reglas de una empresa ficticia que quiere cambiar de nombre.\n\nEn ella, cada acción da un voto. Una persona con seis acciones puede tener más votos que cinco personas con una acción cada una.','Cuando cada acción aporta un voto, contar personas puede llevar a un resultado erróneo.'),
+    question('¿Qué opción reúne más votos?','Cada acción da un voto. Tienes 7 acciones. Dos socios con 3 y 2 acciones apoyan la otra opción.',
+     choice(['La de tus dos socios','La tuya','Hay empate'],1),
+     'Cuenta primero las acciones de quienes se han unido.','Tus dos socios reúnen cinco votos. Con tus siete acciones sumas siete votos aunque votes en solitario.'),
+    learn('El mínimo para poder decidir','Para celebrar esta junta se exige que estén representadas al menos 60 de las 100 acciones. A ese mínimo se le llama **quórum**.\n\nCuenta también a quien haya autorizado a otra persona a representarle. Evita sumar dos veces las mismas acciones.','El quórum exige suficiente participación antes de contar votos a favor.',
+     table(['Representación','Acciones'],[['En persona','48'],['Por delegación','12'],['Sin representar','40']])),
+    question('Señala las dos reuniones válidas','Hacen falta al menos 60 acciones representadas. Cada acción aparece en una sola categoría.',
+     task('all','Marca las que alcanzan el mínimo.',{options:['40 en persona y 20 delegadas','55 en persona y 4 delegadas','61 en persona, ninguna delegada','29 en persona y 30 delegadas'],answers:[0,2]}),
+     'Suma las dos formas de participar. Llegar justo a 60 es suficiente.','Las representaciones suman 60, 59, 61 y 59 acciones. La primera y la tercera reunión cumplen el requisito.'),
+    learn('¿Más de la mitad de qué?','En la junta hay 70 acciones representadas. Para aprobar el cambio se exige **más de la mitad de las representadas**, incluidas las que se abstienen, es decir, las que no votan ni a favor ni en contra.\n\nCon 35 votos favorables llegas justo a la mitad. El primer resultado que sirve es 36.','El acuerdo fija el conjunto sobre el que se calcula la mayoría.'),
+    question('¿Cuántos votos a favor faltan?','Hay 80 acciones representadas. Hacen falta más de la mitad de las representadas. El recuento provisional lleva 38 votos a favor y aún quedan votos por contar.',
+     numeric(3,'votos'),'Busca el primer número entero que supere la mitad de 80.','El mínimo son 41 votos. Con 38 ya contados hacen falta otros tres. Con dos llegarías justo al 50 %.'),
+    learn('El efecto de una abstención','Con 30 votos a favor, 25 en contra y 15 abstenciones, el resultado depende de la regla.\n\nSi solo cuentas los votos a favor y en contra, ganan los 30 síes entre 55 votos. Si necesitas más de la mitad de las 70 acciones presentes, la propuesta queda por debajo.','Una abstención puede alterar el resultado si cambia el total que se usa como referencia.',
+     compare(['Sobre 55 votos','Solo síes y noes','Mínimo de 28 síes','30 bastan'],['Sobre 70 presentes','Incluye abstenciones','Mínimo de 36 síes','30 no bastan'])),
+    question('Aplica las dos reglas al recuento','Votan 42 a favor, 38 en contra y 10 se abstienen. En ambos casos se exige superar la mitad.',
+     task('table','Calcula el resultado en cada caso.',{columnLabels:['Base de cálculo','¿Se aprueba?'],rows:[row('90 presentes',['Sí','No'],1),row('80 votos sí o no',['Sí','No'],0)]}),
+     'Compara 42 con la mitad de cada base de cálculo.','Sobre 90, los 42 síes quedan por debajo de 45. Sobre 80, superan los 40. La votación es idéntica.',{calculator:true})
+   ]
+  },
+  {
+   id:458,title:'¿Qué deudas son tuyas?',
+   summary:'Tus acciones pierden todo su valor. ¿Se hace cargo la sociedad de lo que pediste prestado para comprarlas? ¿Y tú de las facturas que debe ella?',
+   takeaway:'La inversión en acciones y los préstamos que has firmado por tu cuenta tienen compromisos distintos.',
+   steps:[
+    learn('El nombre que figura en la deuda','Pides un préstamo para comprar acciones de una promotora de conciertos. Ese mismo día, la promotora pide otro para renovar sus instrumentos.\n\nLos dos contratos tienen relación con el mismo negocio. Para saber quién ha de devolver cada importe, mira a nombre de quién se ha pedido cada préstamo.','Identifica al deudor de cada contrato, aunque los préstamos tengan el mismo destino.'),
+    question('¿A quién debe reclamar el banco?','La sociedad pidió el préstamo para reformar el local. Tu préstamo personal sirvió para comprar sus acciones.',
+     match(['Importe de la reforma del local','A la sociedad'],['Dinero para tus acciones','A ti']),
+     'La finalidad puede estar relacionada. Comprueba quién recibió cada préstamo.','La sociedad devuelve el dinero que pidió para reformar el local. Tu contrato te obliga a devolver el préstamo personal.'),
+    learn('El precio que pagaste y el cierre','Al cerrar definitivamente una sociedad se resuelven los cobros y pagos pendientes. Si sobra dinero, se reparte. En esta sociedad ficticia, cada acción recibe la misma **cuota de liquidación**, el importe final que le corresponde.\n\nEl reparto depende de las acciones que conservas, aunque hubieras pagado mucho más por ellas.','El precio que pagaste por la acción no garantiza que vayas a recuperarlo.',
+     {sourceLabel:'Consultar el criterio de la CNMV',sources:[{title:'CNMV · Derecho a la cuota de liquidación',url:'https://www.cnmv.es/portal/inversor/Acciones?lang=es'}]}),
+    question('¿Qué parte de tu compra recuperas?','Pagaste 1.200 € por 30 acciones. La cuota definitiva al cierre es de 10 € por acción. Escribe el porcentaje de lo pagado que recibes.',
+     numeric(25,'%'),'Calcula el importe recibido y exprésalo como una fracción de tu desembolso.','Las 30 acciones dan derecho a 300 €. Recibes 300 de los 1.200 € que pagaste, una cuarta parte o un 25 %.'),
+    learn('Cuando el dinero se acaba','En una sociedad anónima, o S. A., ser accionista por sí solo no te obliga a pagar las deudas de la empresa con tus bienes personales. Es la **responsabilidad limitada**.\n\nSi pagaste tus acciones por completo y la sociedad cierra sin sobrante, puedes perder toda la inversión. Las deudas que hayas asumido aparte se rigen por sus propios acuerdos.','En este supuesto, el importe que recibe el accionista puede caer hasta cero.',
+     {sourceLabel:'Consultar la regla para sociedades anónimas',sources:[{title:'Ley de Sociedades de Capital · Artículo 1.3',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544#a1'}]}),
+    question('Corrige el reparto de la pérdida','A una sociedad anónima le faltan 6.000 €. Solo eres accionista y pagaste íntegramente tu mitad del capital.',
+     task('repair','Sustituye el importe incorrecto.',{rows:[{...row('Por ser accionista debo aportar 3.000 € al cierre.',['0 €','6.000 €','1.500 €'],0),wrongWord:'3.000 €'}]}),
+     '¿Produce un déficit la misma clase de reparto que un sobrante?','Puedes quedarte sin recuperar nada. Tener el 50 % de las acciones no te obliga a cubrir la mitad del déficit de la sociedad.'),
+    learn('La deuda que firmaste tú','Pagaste 1.000 € por tus acciones usando 600 € de tu bolsillo y 400 € que te prestó tu hermana. Esa deuda es tuya porque tú pediste el préstamo.\n\nSi la empresa cierra sin dejar sobrante, las acciones quedan sin valor y sigues debiendo 400 €. El préstamo financió parte de esos mismos 1.000 €.','Un préstamo personal para comprar acciones sigue pendiente aunque la inversión desaparezca.'),
+    question('Marca las dos conclusiones válidas','Pagaste 900 € por acciones, 300 € con un préstamo personal pendiente sin intereses. Al cerrar no recuperas nada.',
+     task('all','Elige dos conclusiones.',{options:['El préstamo queda cancelado','Sigo debiendo 300 €','He perdido los 900 € invertidos','La pérdida total suma 1.200 €'],answers:[1,2]}),
+     'Los 300 € prestados ya estaban dentro del precio de compra.','Pierdes los 900 € y sigues debiendo 300 €. Sumarlos a la pérdida contaría dos veces la parte financiada.')
+   ]
+  },
+  {
+   id:459,title:'Caso práctico · El cine de la plaza',
+   summary:'Fundas un cine de verano con dos negocios de tu barrio. Sigue el proyecto desde el reparto de acciones hasta una oferta por el cine.',
+   takeaway:'Combina tus acciones, los acuerdos del cine y las condiciones de la oferta para evaluar el desenlace.',
+   steps:[
+    learn('Un cine en el barrio','En este caso ficticio fundas Cine de la Plaza con la librería y el bar del barrio. Acordáis entregar una acción por cada 1.000 € aportados al capital.\n\nTransmites al cine un proyector valorado en 30.000 €. Los otros dos socios aportan dinero. El ayuntamiento os alquila la plaza durante dos veranos.','Solo cuentan para el reparto las aportaciones de capital de los tres socios.',
+     table(['Socio','Aportación','Importe'],[['Tú','Proyector','30.000 €'],['Librería','Ingreso','40.000 €'],['Bar','Ingreso','10.000 €']])),
+    question('Completa la ficha de apertura','Aportas equipo por 30.000 €. Los otros socios ingresan 50.000 €. Cada 1.000 € aportados dan una acción.',
+     task('table','Reconstruye el punto de partida.',{columnLabels:['Concepto','Al abrir'],rows:[row('Acciones entre todos',['50','80','30'],1),row('Dinero en cuenta',['50.000 €','80.000 €','30.000 €'],0)]}),
+     'Haz dos sumas distintas. Incluye el proyector solo en la del capital.','Se reconocen 80.000 € de capital, suficientes para 80 acciones. En la cuenta hay 50.000 € porque el resto es equipo.'),
+    learn('La primera tormenta','En junio, las lluvias obligan a suspender varios pases y toca devolver entradas. Faltan 6.000 € para atender los pagos del mes.\n\nEl bar, que tiene diez acciones, ofrece prestar al cine ese importe sin intereses hasta septiembre. El acuerdo se firma por separado y ese mismo día llega la transferencia.','El cine recibe dinero con una fecha de devolución y mantiene el reparto inicial.'),
+    question('Detecta el error en el acta','El cine acepta los 6.000 € del bar como préstamo sin intereses. Señala la anotación incorrecta.',
+     task('intruder','Localiza la anotación errónea.',{options:['El bar pasa a tener 16 acciones','El cine deberá devolver 6.000 €','La cuenta del cine recibe 6.000 €'],answer:0}),
+     '¿Se aplica el acuerdo de una acción por cada mil euros a cualquier ingreso?','La regla de las acciones se aplicaba al capital. El bar es acreedor por los 6.000 € y conserva sus diez acciones.'),
+    learn('La votación del segundo verano','Tras devolver el préstamo en septiembre, estudiáis cambiar el horario para el segundo verano y acordáis someterlo a votación.\n\nEstán representadas las 80 acciones. Cada una tiene un voto y hace falta más de la mitad de los 80 para cambiar el horario. Cada socio votará con todas sus acciones en el mismo sentido.','Para cambiar el horario hacen falta al menos 41 de los 80 votos.',
+     table(['Socio','Votos'],[['Librería','40'],['Tú','30'],['Bar','10']])),
+    question('Elige las dos alianzas que bastan','Hay que superar 40 votos. La librería tiene 40, tú 30 y el bar 10. Prueba cada pareja por separado.',
+     multi(['La librería y tú','El bar y tú','La librería y el bar'],[0,2]),
+     'Suma los votos de cada pareja y descarta la que solo alcanza la mitad.','Con la librería reúnes 70 votos. La librería y el bar suman 50. Con el bar te quedas en 40 y empatas con el resto.'),
+    learn('La oferta del festival','Tras el segundo verano, un festival propone comprar las 80 acciones del cine al mismo precio por acción. El acuerdo solo se cerrará si aceptáis los tres socios.\n\nCada socio tiene un mínimo que quiere cobrar por su parte. Divide cada mínimo entre las acciones de ese socio. Para que aceptéis todos hay que alcanzar el mayor precio por acción que salga.','Una oferta por todas las acciones debe satisfacer a cada vendedor si se exige unanimidad.',
+     table(['Socio','Acciones','Mínimo'],[['Tú','30','18.000 €'],['Librería','40','20.000 €'],['Bar','10','7.000 €']])),
+    question('¿Cuál es la oferta mínima por el cine?','El festival compra las 80 acciones al mismo precio por acción. Las tres partes deben aceptar. Usa los mínimos que pide cada socio.',
+     numeric(56000,'€'),'Calcula el precio mínimo por acción de cada socio y multiplica el mayor por 80.','Tú pides 600 € por acción, la librería 500 € y el bar 700 €. Para que los tres aceptéis hacen falta 700 × 80 = 56.000 €.',
+     table(['Socio','Acciones','Mínimo'],[['Tú','30','18.000 €'],['Librería','40','20.000 €'],['Bar','10','7.000 €']]))
+   ]
   }
- }
+ ],
+ exam:[
+  examQuestion(450,'¿Qué hecho cambia lo que posees?','Tienes acciones de la sociedad que explota un teatro. Quieres saber en qué caso dejas de ser accionista de esa sociedad.',
+   choice(['El teatro adopta una nueva marca','Vendes todas tus acciones','La sociedad abre otro teatro'],1),
+   'Al vender todas tus acciones dejas de participar en la sociedad. Un cambio de marca o de locales no transfiere tus acciones.'),
+  examQuestion(451,'Elige las dos conclusiones seguras','Vendes todas tus acciones de la fábrica al encargado. Conservas tu puesto en la dirección hasta diciembre.',
+   multi(['El encargado adquiere acciones','El encargado te sustituye hoy en la dirección','Sigues dirigiendo la fábrica sin tener acciones'],[0,2]),
+   'El encargado recibe las acciones. El acuerdo te mantiene en tu puesto hasta diciembre, aunque hayas vendido toda tu participación.'),
+  examQuestion(452,'¿A quién corresponde cada derecho?','El taller alquila su local a la sociedad Nube. Nube entrega un encargo a un cliente que aún debe pagarlo. Posees todas las acciones de Nube.',
+   match(['Propiedad del local','El taller'],['Cobro del encargo','Nube'],['Propiedad de las acciones','Tú']),
+   'La sociedad ocupa un local ajeno y puede reclamar el pago de su servicio. Tú posees las acciones y el taller conserva el local.'),
+  examQuestion(453,'¿Qué pago tiene fecha de vencimiento?','Una fundadora entrega 20.000 € en dos acuerdos. Aporta 12.000 € por acciones y presta el resto a un año, con 300 € de intereses totales. Se paga todo al final.',
+   numeric(8300,'€'),'La parte prestada suma 8.000 €. Añadir los intereses da un pago de 8.300 € al año.'),
+  examQuestion(454,'¿Qué porcentaje tiene la tercera socia?','Una empresa tiene 200 acciones iguales y tres socias. La primera posee 70 y la segunda tiene el 40 %.',
+   numeric(25,'%'),'70 de 200 son el 35 %. Sumado al 40 % da un 75 %. A la tercera socia le corresponde el 25 % restante.'),
+  examQuestion(455,'¿Qué cambia al sustituir la aportación?','Se sustituye una aportación de 25.000 € en dinero por una máquina del mismo valor. Se mantiene la misma regla de acciones por euro aportado.',
+   choice(['El capital baja 25.000 €','El socio obtiene menos acciones','Hay 25.000 € menos en la cuenta'],2),
+   'La máquina mantiene el importe aportado y las acciones asignadas. La sociedad arranca con menos efectivo.'),
+  examQuestion(456,'Ordena de menor a mayor desembolso','Ordena las compras por su coste total, sin gastos. Cada precio es por acción.',
+   order(['8 acciones a 9 €','5 acciones a 14 €','10 acciones a 6 €'],[2,1,0]),
+   'Diez a 6 € cuestan 60 €. Cinco a 14 € cuestan 70 €. Ocho a 9 € cuestan 72 €.'),
+  examQuestion(457,'¿Es válido el cambio?','Se exigen al menos 75 acciones representadas y más de la mitad de ellas a favor. Hay 31 síes, 29 noes y 15 abstenciones. Cada acción da un voto.',
+   choice(['Hay quórum, pero faltan votos a favor','Se aprueba porque los síes ganan a los noes','Falta quórum porque solo hay 60 síes y noes'],0),
+   'Están representadas 75 acciones, incluidas las abstenciones. Hacen falta 38 síes y solo hay 31.'),
+  examQuestion(458,'¿Cuánto sigues debiendo personalmente?','Invertiste 3.000 € en acciones de una sociedad anónima. Te prestaron personalmente 1.200 € sin intereses y has devuelto 500 €. La sociedad cierra sin sobrante y sin otras obligaciones tuyas.',
+   numeric(700,'€'),'La deuda personal queda en 1.200 − 500 = 700 €. El cierre de la sociedad no cancela ese préstamo.'),
+  examQuestion(459,'¿Cuánto recibes por ambos acuerdos?','Al cerrar, la sociedad te devuelve 10.000 € que le prestaste. Después de todos los pagos queda un sobrante definitivo de 40.000 €. Tienes 15 de las 60 acciones iguales.',
+   numeric(20000,'€'),'Recibes 10.000 € por el préstamo. Del sobrante te corresponde una cuarta parte, otros 10.000 €. Suman 20.000 €.')
+ ]
 };

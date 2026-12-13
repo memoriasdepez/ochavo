@@ -1,0 +1,164 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {applyCleanCourses,FOUNDATIONS_REVISION} from '../scripts/clean-courses/apply.mjs';
+import {emptySnapshot,makeEnvelope,mergeProgress} from '../src/progress.js';
+import {editorialDrafts} from './editorial-drafts.js';
+import {mount,openExam,openLesson,useCleanCourses} from './current-course-harness.js';
+
+// Keep real 0.36.8 payloads as input. Rebuilding the old drafts from today's
+// questions would miss changes to answer formats and to the exam revision.
+const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const hashes=['0d2796935c957b9d','c5321e29489db87f','856c5598d66c32b0','443bb0987683e052','f8c279d7ba3ddcaf'];
+const previous=hashes.map((hash,i)=>JSON.parse(read('public/course/world-'+(45+i)+'-'+hash+'.json')));
+const worlds=await Promise.all(previous.map(async w=>(await import('../scripts/clean-courses/stocks/world-'+w.worldId+'.mjs')).default));
+const lessons=[],exams=[],groups=[];
+for(const {worldId,lessons:list,exam} of previous){
+ for(const l of list)lessons[l.id]=structuredClone(l);
+ exams[worldId]=structuredClone(exam);
+}
+applyCleanCourses(lessons,worlds,exams,groups);
+useCleanCourses();
+const completed=Object.fromEntries(previous.flatMap(w=>w.lessons.map(l=>[l.id,{firstTry:3}])));
+const passedExams=Object.fromEntries(previous.map(w=>[w.worldId,{best:9,attempts:2,passed:true}]));
+const account={...emptySnapshot(),completed,passedExams};
+const order=Array.from({length:10},(_,i)=>i);
+const pending=(exam,step=0)=>({id:exam.id,step,order,drafts:editorialDrafts(exam),submitted:false});
+const withExam=exam=>({...account,group:exam.id,exam,examSessions:{stocks:exam}});
+// A change of numbers or emphasis alone does not make a new challenge.
+const normalized=s=>s.toLocaleLowerCase('es').replaceAll('*','').replace(/\d+([.,]\d+)*/g,'#').replace(/\s+/g,' ').trim();
+const plain=data=>JSON.parse(JSON.stringify(data));
+
+test('the first five shipped stock worlds contain nine lessons and a case, each assessed once',()=>{
+ const course=JSON.parse(read('index.html').match(/id="br-course"[^>]*>([\s\S]*?)<\/script>/)[1]);
+ const bodies=new Set(),titles=new Set(),reasons=new Set();
+ for(const old of previous){
+  const id=old.worldId,ids=old.lessons.map(l=>l.id);
+  const manifest=course.worldFiles.find(w=>w.id===id);
+  assert.deepEqual(manifest.lessonIds,ids);
+  assert.deepEqual(course.groups[id],groups[id]);
+  const published=JSON.parse(read('public'+manifest.url));
+  assert.deepEqual(published.lessons,plain(ids.map(i=>lessons[i])));
+  assert.deepEqual(published.exam,plain(exams[id]));
+  assert.equal(published.lessons.length,10);
+  const kinds=new Set();
+  for(const [index,l] of published.lessons.entries()){
+   assert.equal(/^Caso práctico\b/i.test(l.title),index===9,l.title);
+   assert.equal(titles.has(normalized(l.title)),false,l.title);
+   titles.add(normalized(l.title));
+   assert.equal(l.editorialRevision,FOUNDATIONS_REVISION);
+   assert.deepEqual(l.prerequisites,old.lessons[index].prerequisites);
+   // Odd slots are the existing reward IDs. New formats cannot mint extra claims.
+   assert.deepEqual(l.steps.map(s=>s.type==='learn'),old.lessons[index].steps.map(s=>s.type==='learn'));
+   const formats=new Set(l.steps.filter(s=>s.type!=='learn').map(s=>s.activity?.kind||s.type));
+   assert.ok(formats.size>=3,l.title);
+   for(const kind of formats)kinds.add(kind);
+  }
+  assert.ok(kinds.size>=10,groups[id].title);
+  assert.equal(published.exam.editorialRevision,FOUNDATIONS_REVISION);
+  assert.deepEqual(published.exam.steps.map(s=>s.reviewLesson).sort((a,b)=>a-b),ids);
+  assert.deepEqual([...new Set(published.exam.steps.map(s=>s.type))].sort(),['choice','match','multi','numeric','order']);
+  for(const step of [...published.lessons.flatMap(l=>l.steps),...published.exam.steps]){
+   const body=normalized(step.body);
+   assert.ok(body&&!bodies.has(body),'Repeated or empty text: '+step.body);
+   bodies.add(body);
+   if(step.type!=='learn'){
+    const reason=normalized(step.explanation);
+    assert.ok(reason&&!reasons.has(reason),'Repeated or empty correction: '+step.explanation);
+    reasons.add(reason);
+   }
+   if(step.activity?.kind==='reverse')assert.ok(step.activity.response?.trim(),step.title);
+  }
+ }
+});
+
+test('the live lesson engine restores and grades all 203 new challenges, including the five cases',()=>{
+ let answered=0;
+ for(const {worldId:group,lessons:list} of previous){
+  const sessions=list.map(l=>[l.id,0,editorialDrafts(lessons[l.id])]);
+  const app=mount(makeEnvelope({...account,group,sessions}).snapshot);
+  for(const {id} of list){
+   openLesson(app,id);
+   for(const [i,s] of lessons[id].steps.entries()){
+    const where='Lesson '+id+', step '+(i+1);
+    assert.equal(app.main.dataset.view,'lesson',where);
+    assert.equal(app.course.reportContext().stepIndex,i,where);
+    const html=app.main.querySelector('#br-activity').innerHTML;
+    assert.doesNotMatch(html,/undefined|NaN/,where);
+    if(s.type!=='learn'){
+     if(s.activity)assert.ok(html.includes('data-exercise-kind="'+s.activity.kind+'"'),where);
+     app.setNumber(s.type==='numeric'&&!s.activity?String(s.answer).replace('.',','):null);
+     app.click({check:''});
+     assert.equal(app.saved.sessions.find(x=>x[0]===id)[2][i].p,1,where);
+     answered++;
+    }
+    app.click({next:''});
+   }
+   assert.equal(app.main.dataset.view,'success',String(id));
+   assert.equal(app.saved.sessions.some(x=>x[0]===id),false);
+  }
+ }
+ assert.equal(answered,203);
+});
+
+test('every revised exam accepts all ten authored answers after a save and reload',()=>{
+ for(const {worldId:id} of previous){
+  const exam=exams[id];
+  let app=mount(makeEnvelope(withExam(pending(exam))).snapshot);
+  openExam(app,id);
+  for(const [i,step] of exam.steps.entries()){
+   if(i===4){
+    const synced=mergeProgress(makeEnvelope(account,null,100),makeEnvelope(app.saved,null,200)).snapshot;
+    app=mount(synced);
+    openExam(app,id);
+    assert.equal(app.saved.exam.step,i);
+    assert.deepEqual(app.saved.exam.order,order);
+   }
+   app.setNumber(step.type==='numeric'?String(step.answer).replace('.',','):null);
+   app.click({examNext:''});
+  }
+  assert.equal(app.main.dataset.view,'exam-result');
+  assert.equal(app.saved.exam.score,10,'Exam '+id);
+ }
+});
+
+test('0.36.8 answers never carry into new lessons or exams, but completed records survive sync',()=>{
+ const {lessons:oldLessons,exam:oldExam}=previous[0];
+ const old=oldLessons[0];
+ const incompatible=editorialDrafts(old);
+ incompatible[1].p=1;
+ const input={...withExam(pending(oldExam,4)),activeId:old.id,activeByTrack:{stocks:old.id},
+  sessions:[[old.id,3,incompatible]]};
+ const device=mergeProgress(makeEnvelope(account,null,100),makeEnvelope(input,null,200)).snapshot;
+ assert.equal(device.sessions[0][1],3);
+ assert.equal(device.exam.step,4);
+ const app=mount(device);
+ openLesson(app,old.id);
+ const restarted=app.saved.sessions.find(s=>s[0]===old.id);
+ assert.equal(restarted[1],0);
+ assert.deepEqual(restarted[2],[{v:{contentRevision:FOUNDATIONS_REVISION}},...old.steps.slice(1).map(()=>({}))]);
+ assert.equal(app.saved.exam,null);
+ assert.equal(app.saved.examSessions.stocks,undefined);
+ assert.deepEqual(app.saved.completed,completed);
+ assert.deepEqual(app.saved.passedExams,passedExams);
+ app.window.virutaAttemptId=()=> '10000000-0000-4000-8000-000000000001';
+ openExam(app,oldExam.id);
+ assert.equal(app.saved.exam.step,0);
+ assert.equal(app.saved.exam.drafts[0].v.contentRevision,FOUNDATIONS_REVISION);
+ assert.ok(app.saved.exam.drafts.every(d=>d.c===undefined&&!d.s&&!d.n&&!d.m&&!d.p));
+ assert.deepEqual(app.saved.completed,completed);
+ assert.deepEqual(app.saved.passedExams,passedExams);
+});
+
+test('a current lesson resumes the same exercise with the prior answer, partial input and claim ID',()=>{
+ const lesson=lessons[461],id=lesson.id;
+ const drafts=editorialDrafts(lesson);
+ drafts[1].p=1;
+ drafts[3]={n:'12,',q:'10000000-0000-4000-8000-000000000002'};
+ const snapshot={...account,group:46,activeId:id,activeByTrack:{stocks:id},sessions:[[id,3,drafts]]};
+ const device=mergeProgress(makeEnvelope(account,null,100),makeEnvelope(snapshot,null,200)).snapshot;
+ const app=mount(device);
+ openLesson(app,id);
+ assert.equal(app.course.reportContext().stepIndex,3);
+ assert.deepEqual(app.saved.sessions.find(s=>s[0]===id)[2],drafts);
+});

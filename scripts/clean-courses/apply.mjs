@@ -4,6 +4,7 @@
 import {readdir} from 'node:fs/promises';
 import {compileExercise,plainCheck,figureCheck} from '../crypto-v3/compile.mjs';
 export const CLEAN_REVISION='limpio-2026-12';
+export const FOUNDATIONS_REVISION='acciones-inicio-2026-12-13';
 export const CLEAN_TRACKS=['stocks','etfs','technical'];
 const root=new URL('../../',import.meta.url);
 
@@ -39,9 +40,26 @@ export function compileCleanWorld(src,{strict=false}={}){
 }
 
 /** Replaces the steps of every lesson that has a clean source, and marks it for the clean layout. */
-export function applyCleanCourses(lessons,worlds,exams){
+export function applyCleanCourses(lessons,worlds,exams,groups){
   const problems=[];
   for(const src of worlds){
+    const rewrite=src.track==='stocks'&&src.world>=45&&src.world<=49;
+    if(rewrite){
+      const {world,group,exam}=src;
+      if(!group?.title||!group.sub||src.lessons.length!==10||src.lessons.some((l,i)=>l.id!==10*world+i||!l.title||!l.summary||!l.takeaway)
+        ||!Array.isArray(exam)||exam.length!==10||src.examCopy)throw Error('Mundo de iniciación incompleto: '+world);
+      if(groups)groups[world]={title:group.title,short:group.short||group.title,sub:group.sub};
+      const steps=exam.map((q,i)=>{
+        const where='Acciones · examen '+world+' · pregunta '+(i+1);
+        const fail=m=>problems.push(m);
+        if(q.activity)fail(where+' usa una actividad de práctica');
+        const step={...q};
+        plainCheck(step,where,fail,true);
+        figureCheck(step.figure,where,fail);
+        return step;
+      });
+      exams[world]={id:world,title:'Examen '+(world-44)+' · '+group.title,summary:group.sub,editorialRevision:FOUNDATIONS_REVISION,steps};
+    }
     // Las correcciones de redacción del examen no cambian claves ni puntuación.
     if(exams)for(const [i,copy] of Object.entries(src.examCopy||{})){
       const step=exams[src.world]?.steps[i];
@@ -60,6 +78,14 @@ export function applyCleanCourses(lessons,worlds,exams){
       if(!lesson){problems.push(`${src.track}: la lección ${id} no existe`);continue;}
       if(list.length!==lesson.steps.length||list.some((s,i)=>(s.type==='learn')!==(lesson.steps[i].type==='learn')))problems.push(`${src.track} · lección ${id}: los pasos deben conservar su número y su orden (explicación/ejercicio)`);
       const source=src.lessons.find(item=>item.id===id);
+      if(rewrite){
+        // Retain progress keys and the reward slots, never the previous topic's copy or citations.
+        const {title,summary,takeaway}=source;
+        lessons[id]={id,title,short:source.short||title,subtitle:src.group.title,summary,takeaway,
+          minutes:source.minutes||lesson.minutes,prerequisites:lesson.prerequisites,clean:true,directStart:true,
+          story:{scene:title,text:source.hook||summary,hideDuringPractice:true},steps:list,editorialRevision:FOUNDATIONS_REVISION};
+        continue;
+      }
       if(source.summaryFromIntro)lesson.summary=list[0].body;
       if(source.storyText&&lesson.story)lesson.story.text=source.storyText;
       lesson.steps=list;lesson.clean=true;lesson.directStart=true;

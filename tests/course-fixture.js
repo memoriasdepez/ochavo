@@ -3,6 +3,12 @@ import {TRACKS,LEGACY_TRACKS} from '../src/tracks.js';
 import {COURSE_PARTS} from '../src/content-files.js';
 import {applyExerciseVariety} from '../src/exercise-variety.js';
 const app=new URL('../',import.meta.url);
+// The clean edition now replaces the first five group labels as well as steps.
+// Only historical checksum tests should use the original labels here.
+export function groupsBeforeFoundations(groups){
+ const stocks=JSON.parse(readFileSync(new URL('src/content/stocks-curriculum-v2.json',app),'utf8'));
+ return groups.map((group,i)=>i>=45&&i<=49?stocks.groups[i-45]:group);
+}
 /** Existing engine tests use real complete content; the production HTML stays metadata-only. */
 // Lessons as they were before the clean format (December 2026) of Acciones, ETFs and Análisis
 // técnico: the historical editorial tests keep checking that content and its draft migrations.
