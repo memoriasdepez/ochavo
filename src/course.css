@@ -172,6 +172,7 @@
 #brote-preview .br-game-tag{font-size:10px;margin-bottom:7px;letter-spacing:1px}
 #brote-preview .br-body{font-size:14px;line-height:1.6;font-weight:600;margin-top:12px}
 #brote-preview .br-body strong{font-weight:900}
+#brote-preview .br-body>p+p,#brote-preview .br-detail-box>p+p{margin-top:.7em}
 #brote-preview .br-activity{margin-top:19px}
 #brote-preview .br-choice-list{gap:10px}
 #brote-preview .br-choice{padding:12px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:flex-start;line-height:1.45;width:100%}

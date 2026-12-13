@@ -8,6 +8,9 @@
 #brote-preview .och-sensory-header.is-vibration .och-haptic-icon{display:block;}
 #brote-preview .och-sensory-header.is-muted{display:flex;align-items:center;gap:4px;width:auto;padding:5px 9px;color:var(--oc-blue-ink);background:var(--oc-blue-soft);font:700 13px/1.1 var(--oc-font);}
 #brote-preview .och-sensory-header.is-muted span{display:inline;}
+@media(max-width:360px){
+  #brote-preview .och-sensory-header.is-muted span{max-width:4em;white-space:normal;}
+}
 #brote-preview .och-sensory-header.is-muted svg{width:19px;height:19px;}
 #brote-preview .och-sensory-settings{padding:18px 20px;margin:20px 0;border:1px solid var(--br-line);border-radius:20px;background:var(--br-panel);}
 #brote-preview .och-sensory-settings h2{margin:0 0 6px;font-size:20px;}
