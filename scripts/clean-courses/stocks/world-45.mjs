@@ -62,7 +62,11 @@ export default {
     question('Actualiza tu ficha en el taller','Tienes todas las acciones. Dejas la dirección para dedicarte a reparar motores y conservas las acciones.',
      task('table','Actualiza cada dato.',{columnLabels:['Dato','Después'],rows:[row('Titular de las acciones',['Otra persona','Tú'],1),row('Tu tarea',['Reparar','Dirigir'],0)]}),
      'Fíjate en qué ha cambiado y qué conservas.','Has cambiado de tarea dentro del taller. La propiedad sigue en tus manos porque conservas las acciones.'),
-    learn('El dato que envejece','Ser fundador cuenta quién puso en marcha un negocio. Hace falta otra prueba para saber si esa persona sigue siendo propietaria años más tarde.\n\nUna fotografía de la inauguración y un cargo actual pueden llevarte a la misma conclusión equivocada. Busca el reparto actualizado de las acciones.','Para saber quién participa hoy importa la fecha de la información.'),
+    learn('El dato que envejece','A veces, los fundadores venden parte o la totalidad de sus acciones y pierden el control de la empresa. Los nuevos dueños podrían entonces apartarlos de la dirección.\n\nTambién se puede dejar el cargo y conservar las acciones. En 1985, Steve Jobs, cofundador de Apple, dimitió tras enfrentarse al director ejecutivo, John Sculley. Seguía siendo **el mayor accionista de Apple**.','Un fundador puede dejar de dirigir la empresa y seguir siendo accionista.',
+     {sourceLabel:'Ver qué ocurrió en Apple',sources:[
+      {title:'Steve Jobs Archive · La salida de Apple en 1985',url:'https://book.stevejobsarchive.com/',period:'Entrevista con Newsweek en 1985 (en inglés)'},
+      {title:'The Washington Post · La dimisión de Jobs y sus acciones',url:'https://www.washingtonpost.com/archive/business/1985/09/20/apple-verifies-jobs-exodus-from-firm/17fe98ab-cce8-44c5-864e-40e8360b0d4d/',period:'Septiembre de 1985 (en inglés)'}
+     ]}),
     question('¿Qué falta por comprobar?','La fundadora de la fábrica la dirigió hasta ayer. El nuevo director te responde lo siguiente.',
      task('reverse','Elige la pregunta sin respuesta.',{response:'La fundadora ya ha dejado su puesto. He firmado hoy y asumiré todas sus tareas.',options:['¿Conserva la fundadora sus acciones?','¿Quién asume las tareas de la fundadora?','¿Quién dirige la fábrica desde hoy?'],answer:0}),
      'Fíjate en lo que acredita la firma del nuevo director.','La entrevista aclara el relevo. Para saber si la fundadora conserva acciones falta consultar el reparto actual.')
