@@ -1,7 +1,7 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
+import { CUE_KINDS } from './learning-sensory.js';
 
 const OchavoSensory = registerPlugin('OchavoSensory');
-const kinds = new Set(['correct', 'chest', 'badge']);
 const quiet = reason => ({ played: false, hapticPlayed: false, reason });
 
 /**
@@ -13,12 +13,12 @@ export function createNativeSensoryAdapter({ platform = Capacitor, plugin = Ocha
   const native = platform.isNativePlatform() && ['android', 'ios'].includes(platform.getPlatform());
   return {
     native,
-    async play(kind, { enabled = true, haptics = true } = {}) {
+    async play(kind, { enabled = true, sound = true, haptics = true } = {}) {
       if (!native) return quiet('not_native');
-      if (!kinds.has(kind)) return quiet('invalid_kind');
-      if (enabled !== true) return quiet('disabled');
+      if (!CUE_KINDS.includes(kind)) return quiet('invalid_kind');
+      if (enabled !== true || (sound !== true && haptics !== true)) return quiet('disabled');
       try {
-        const result = await plugin.play({ kind, enabled: true, haptics: haptics === true });
+        const result = await plugin.play({ kind, enabled: true, sound: sound === true, haptics: haptics === true });
         return {
           played: result?.played === true,
           hapticPlayed: result?.hapticPlayed === true,

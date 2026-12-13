@@ -372,19 +372,73 @@ html.br-native #brote-preview#brote-preview .br-header{padding-top:calc(10px + v
   padding: max(24px, var(--br-safe-top)) 24px max(24px, var(--br-safe-bottom));
 }
 #brote-preview .br-loading {
+  position: relative;
+  width: min(100%, 288px);
+  min-width: 0;
   text-align: center;
 }
 #brote-preview .br-loading img {
   display: block;
-  margin: 0 auto 12px;
+  margin: 0 auto 6px;
 }
 #brote-preview#brote-preview .br-loading .br-brand {
   justify-content: center;
+  gap: 6px;
   font-size: 36px;
+  line-height: 1.15;
 }
-#brote-preview .br-loading p {
-  margin: 8px 0 0;
-  color: var(--br-muted);
+#brote-preview .br-loading progress {
+  display: block;
+  appearance: none;
+  overflow: hidden;
+  width: 100%;
+  height: 16px;
+  margin: 26px 0 10px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--oc-line);
+  --fill: linear-gradient(to bottom, #59d66c 0 26%, var(--oc-green) 26% 82%, var(--oc-green-edge) 82%);
+}
+#brote-preview .br-loading progress::-webkit-progress-bar { background: transparent; }
+#brote-preview .br-loading progress::-webkit-progress-value { background: var(--fill); border-radius: 20px; }
+#brote-preview .br-loading progress::-moz-progress-bar { background: var(--fill); border-radius: 20px; }
+#brote-preview .br-loading-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  text-align: left;
+  font: 500 14px/1.4 var(--oc-font);
+}
+#brote-preview .br-loading-percent {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Keep a working reload link even if the script bundle itself never arrives. */
+#brote-preview .br-loading-retry {
+  position: absolute;
+  inset: calc(100% + 24px) 0 auto;
+  visibility: hidden;
+  /* A delayed visibility change, not motion. Also needed in reduced-motion mode. */
+  animation: ochavo-loading-retry 0s 12s forwards !important;
+}
+@keyframes ochavo-loading-retry {
+  to { visibility: visible; }
+}
+#brote-preview .br-loading-retry p { margin: 0; font-size: 14px; line-height: 1.45; }
+#brote-preview .br-loading-retry a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--br-ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+@media (max-height: 510px) {
+  #brote-preview .br-loading img { width: 72px; height: auto; }
+  #brote-preview .br-loading progress { margin-top: 12px; }
+  #brote-preview .br-loading-retry { top: calc(100% + 10px); }
 }
 @media (prefers-reduced-motion: no-preference) {
   #brote-preview .br-loading img {

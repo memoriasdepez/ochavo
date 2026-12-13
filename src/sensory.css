@@ -2,7 +2,13 @@
 #brote-preview .och-sensory-header svg{width:23px;height:23px;}
 #brote-preview .och-sensory-header .och-sound-cross,#brote-preview .och-sensory-header.is-muted .och-sound-waves{display:none;}
 #brote-preview .och-sensory-header.is-muted .och-sound-cross{display:block;}
-#brote-preview .och-sensory-header.is-muted{color:var(--br-muted);}
+#brote-preview .och-sensory-header span,
+#brote-preview .och-sensory-header .och-haptic-icon,
+#brote-preview .och-sensory-header.is-vibration svg:first-child{display:none;}
+#brote-preview .och-sensory-header.is-vibration .och-haptic-icon{display:block;}
+#brote-preview .och-sensory-header.is-muted{display:flex;align-items:center;gap:4px;width:auto;padding:5px 9px;color:var(--oc-blue-ink);background:var(--oc-blue-soft);font:700 13px/1.1 var(--oc-font);}
+#brote-preview .och-sensory-header.is-muted span{display:inline;}
+#brote-preview .och-sensory-header.is-muted svg{width:19px;height:19px;}
 #brote-preview .och-sensory-settings{padding:18px 20px;margin:20px 0;border:1px solid var(--br-line);border-radius:20px;background:var(--br-panel);}
 #brote-preview .och-sensory-settings h2{margin:0 0 6px;font-size:20px;}
 #brote-preview .och-sensory-settings p{font-size:14px;line-height:1.55;color:var(--br-muted);margin:6px 0;}
@@ -12,5 +18,7 @@
 #brote-preview [aria-checked="true"] .och-switch-track{background:var(--br-green);}
 #brote-preview [aria-checked="true"] .och-switch-track i{transform:translateX(18px);background:#fff;}
 #brote-preview .och-sensory-settings .och-sensory-note{font-size:12px;}
-#brote-preview [data-sensory-toggle]:focus-visible{outline:3px solid var(--br-green);outline-offset:3px;}
+#brote-preview .och-sensory-settings .och-sensory-preview{width:100%;margin:4px 0 8px;}
+#brote-preview .och-sensory-settings .och-sensory-preview:disabled{opacity:.52;cursor:default;}
+#brote-preview :is([data-sensory-toggle],.och-sensory-switch,.och-sensory-preview):focus-visible{outline:3px solid var(--br-green);outline-offset:3px;}
 @media(prefers-reduced-motion:reduce){#brote-preview .och-switch-track,#brote-preview .och-switch-track i{transition:none;}}

@@ -28,7 +28,7 @@ workflows:
     max_build_duration: 60
     environment:
       node: 24.19.0
-      xcode: "26.6"
+      xcode: "27.2"
     scripts:
       - *install_dependencies
       - *sync_ios
@@ -55,7 +55,7 @@ workflows:
       app_store_connect: ochavo-app-store
     environment:
       node: 24.19.0
-      xcode: "26.6"
+      xcode: "27.2"
       ios_signing:
         distribution_type: app_store
         bundle_identifier: app.brote.inversion

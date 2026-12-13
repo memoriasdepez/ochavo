@@ -64,7 +64,11 @@ const rich=v=>esc(v).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*
 function parseNumber(value){let s=String(value).trim().replace(/[\s\u00a0]/g,'').replace(/^[\u2212\u2013]/,'-');if(!s)return NaN;if(s.includes(',')){if(!/^[+-]?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?$/.test(s))return NaN;s=s.replace(/\./g,'').replace(',','.');}else if(/^[+-]?\d{1,3}(?:\.\d{3})+$/.test(s))s=s.replace(/\./g,'');else if(!/^[+-]?\d+(?:\.\d+)?$/.test(s))return NaN;return Number(s);}
 const fmt=(n,d=0)=>new Intl.NumberFormat('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
 // Decorative HUD signal (game-hud.js); never blocks or alters progress.
-const earnXp=detail=>{try{document.dispatchEvent(new CustomEvent('ochavo:xp',{detail}));}catch{}};
+function earnXp(detail){
+ // The HUD marks a level change synchronously so it replaces the completion cue.
+ try{document.dispatchEvent(new CustomEvent('ochavo:xp',{detail}));}catch{return false;}
+ return detail.levelUp===true;
+}
 const icon=name=>`<i data-lucide="${name}" aria-hidden="true"></i>`;
 const mascot=(mood)=>{try{const html=window.OchavoMascot?.(mood);if(typeof html==='string')return html;}catch{}return '<div class="br-mascot" aria-hidden="true"><div class="br-leaf"></div><div class="br-leaf other"></div><div class="br-seed"><span class="br-mouth"></span></div></div>';};
 const groups=course.groups.map((g,i)=>({...g,ids:lessons.filter(l=>Math.floor(l.id/BLOCK_SIZE)===i).map(l=>l.id)}));
@@ -248,7 +252,26 @@ function renderExam(){const a=state.exam;if(!a||a.submitted){state.page=a?'exam-
 
 function advanceExam(){if(!canLearn())return false;if(state.exam.pendingSubmit){if(game())void finishExamWithGame();return;}const s=currentStep(),d=draft();if(!isAnswered(s,d)){feedback={kind:'bad',title:'Completa tu respuesta',text:s.type==='match'?'Relaciona todas las situaciones antes de seguir.':'Deja tu respuesta antes de pasar a la siguiente pregunta.'};renderFeedback();return;}feedback=null;if(state.exam.step<9){state.exam.step++;render();save();return;}if(game())void finishExamWithGame();else finishExam();}
 
-function finishExam(){if(!canLearn())return false;const a=state.exam,e=exams[a.id];if(a.submitted)return;const missing=e.steps.findIndex((s,i)=>!isAnswered(s,a.drafts[i]));if(missing>=0){a.step=a.order.indexOf(missing);render();return;}const score=e.steps.reduce((n,s,i)=>n+(evaluate(s,a.drafts[i])?1:0),0),old=state.passedExams[a.id];a.submitted=true;a.pendingSubmit=false;a.score=score;state.passedExams[a.id]={best:Math.max(old?.best||0,score),attempts:(old?.attempts||0)+1,passed:!!old?.passed||score>=PASS_COUNT};state.page='exam-result';render();save();if(score>=PASS_COUNT)window.OchavoMotion?.milestone('exam');if(score>=PASS_COUNT&&!old?.passed)earnXp({kind:'exam',amount:100});void window.virutaReconcile?.();void window.virutaLessonCompleted?.({kind:'exam',track:currentTrack().id,world_id:a.id,score,passed:score>=PASS_COUNT,attemptId:'exam-'+a.attemptId});}
+function finishExam(){
+ if(!canLearn())return false;
+ const a=state.exam,e=exams[a.id];
+ if(a.submitted)return;
+ const missing=e.steps.findIndex((s,i)=>!isAnswered(s,a.drafts[i]));
+ if(missing>=0){a.step=a.order.indexOf(missing);render();return;}
+ const score=e.steps.reduce((n,s,i)=>n+(evaluate(s,a.drafts[i])?1:0),0);
+ const old=state.passedExams[a.id],passed=score>=PASS_COUNT;
+ a.submitted=true;
+ a.pendingSubmit=false;
+ a.score=score;
+ state.passedExams[a.id]={best:Math.max(old?.best||0,score),attempts:(old?.attempts||0)+1,passed:!!old?.passed||passed};
+ state.page='exam-result';
+ render();
+ save();
+ const levelUp=passed&&!old?.passed&&earnXp({kind:'exam',amount:100});
+ window.OchavoMotion?.milestone(passed?'exam':'exam-retry',{levelUp});
+ void window.virutaReconcile?.();
+ void window.virutaLessonCompleted?.({kind:'exam',track:currentTrack().id,world_id:a.id,score,passed,attemptId:'exam-'+a.attemptId});
+}
 
 function answerText(s,d){if(s.type==='choice')return s.options[d.choice]?.text||'Sin respuesta';if(s.type==='multi')return d.selected.map(i=>s.options[i]?.text).join(' · ');if(s.type==='numeric')return d.number+' '+(s.unit||'');if(s.type==='order')return d.order.map(i=>s.items[i]).join(' → ');if(s.type==='match')return s.pairs.map((p,i)=>p.left+' → '+(s.pairs[Number(d.matches[i])]?.right||'Sin respuesta')).join(' · ');return '';}
 
@@ -460,7 +483,23 @@ function isAnswered(s,d){const a=activity(s,d);if(a)return formats().activityAns
 function evaluate(s,d){const a=activity(s,d);if(a)return formats().activityCorrect(a,d);if(s.type==='choice')return d.choice===s.answer;if(s.type==='multi')return JSON.stringify([...d.selected].sort((a,b)=>a-b))===JSON.stringify([...s.answers].sort((a,b)=>a-b));if(s.type==='match')return s.pairs.every((_,i)=>Number(d.matches[i])===i);if(s.type==='order')return JSON.stringify(d.order)===JSON.stringify(s.answer);if(s.type==='numeric')return Math.abs(parseNumber(d.number)-s.answer)<=(s.tolerance??.01)+1e-8;return false;}
 function check(){if(!canLearn())return false;const s=currentStep(),d=draft();if(d.passed)return;if(!isAnswered(s,d)){feedback={kind:'bad',title:'Falta una parte de tu respuesta',text:s.type==='match'?'Asocia todos los conceptos antes de comprobar.':'Completa tu respuesta y veremos por qué encaja o qué conviene revisar.'};renderFeedback();return;}d.attempts++;const good=evaluate(s,d);if(good){d.passed=true;feedback={kind:'good',title:d.attempts===1?'Idea bien aplicada':'Ya has encontrado la clave',text:stepText(s,d,'explanation')};}else feedback={kind:'bad',title:'Revisa esta parte del razonamiento',text:stepText(s,d,'hint')||stepText(s,d,'explanation')};renderLesson();save();window.OchavoMotion?.answer(good);if(good)focusNext();else main.querySelector('[data-check]')?.focus({preventScroll:true});}
 function advance(){if(!canLearn())return false;if(inCase()&&!hasCaseAccess()){state.page='cases';render();return;}const s=currentStep(),d=draft();if(s.type!=='learn'&&!d.passed&&!previewPassed(d))return;if(s.type==='learn')d.passed=true;feedback=null;if(activeSession().step===activeContent().steps.length-1){if(inCase())finishCase();else if(game()&&state.active.drafts.some(x=>x.gameAttemptId))void finishWithAnswers();else finish();return;}activeSession().step++;render();save();main.querySelector('[data-exit]')?.focus({preventScroll:true});}
-function finish(){if(!canLearn())return false;const active=state.active,l=lessons[active.id];const firstTry=l.steps.reduce((n,s,i)=>n+(s.type!=='learn'&&active.drafts[i].attempts===1&&!active.drafts[i].hinted?1:0),0);const repeated=!!state.completed[l.id];state.completed[l.id]={firstTry:Math.max(state.completed[l.id]?.firstTry||0,firstTry)};lastResult={id:l.id,firstTry,repeated};delete state.sessions[l.id];state.active=null;state.page='success';render();save();earnXp({kind:'lesson',amount:repeated?10:40,firstTry,total:l.steps.filter(x=>x.type!=='learn').length});window.OchavoMotion?.milestone('point');void window.virutaReconcile?.();void window.virutaLessonCompleted?.({kind:'lesson',track:currentTrack().id,lesson_id:l.id,attemptId:'lesson-'+l.id+'-'+newAttempt()});}
+function finish(){
+ if(!canLearn())return false;
+ const active=state.active,l=lessons[active.id];
+ const firstTry=l.steps.reduce((n,s,i)=>n+(s.type!=='learn'&&active.drafts[i].attempts===1&&!active.drafts[i].hinted?1:0),0);
+ const repeated=!!state.completed[l.id];
+ state.completed[l.id]={firstTry:Math.max(state.completed[l.id]?.firstTry||0,firstTry)};
+ lastResult={id:l.id,firstTry,repeated};
+ delete state.sessions[l.id];
+ state.active=null;
+ state.page='success';
+ render();
+ save();
+ const levelUp=earnXp({kind:'lesson',amount:repeated?10:40,firstTry,total:l.steps.filter(x=>x.type!=='learn').length});
+ window.OchavoMotion?.milestone('point',{levelUp});
+ void window.virutaReconcile?.();
+ void window.virutaLessonCompleted?.({kind:'lesson',track:currentTrack().id,lesson_id:l.id,attemptId:'lesson-'+l.id+'-'+newAttempt()});
+}
 function renderSuccess(){const r=lastResult,l=lessons[r.id],checkpoint=(r.id+1)%BLOCK_SIZE===0;main.innerHTML=`<div class="br-page br-celebrate">${mascot('cheer')}<p class="br-eyebrow">${r.repeated?'Una idea más afianzada':'Punto '+pointNumber(r.id)+' de '+currentTrack().name+' completado'}</p><h1>${checkpoint?'Ahora conecta<br>las ideas.':currentTrack().id==='etfs'?'Una idea más<br>aprendida.':'La historia<br>continúa.'}</h1><p class="br-section-intro">${esc(l.title)}</p><div class="br-summary-stats"><div><strong>${r.repeated?'✓':'+40'}</strong><span>${r.repeated?'Capítulo repasado':'Puntos de aprendizaje'}</span></div><div><strong>${r.firstTry} / ${l.steps.filter(s=>s.type!=='learn').length}</strong><span>A la primera, sin pistas</span></div></div><div class="br-takeaway"><strong>La idea que te llevas</strong>${esc(l.takeaway)}</div><div id="ochavo-result-ad" class="och-result-ad" hidden></div><p class="br-bridge">${esc(checkpoint?'Has recorrido diez puntos. El examen te ayudará a comprobar cómo encajan sus ideas antes de seguir.':l.bridge)}</p>${checkpoint?`<button class="br-main-button br-wide cursor-interaction" data-exam-detail="${Math.floor(r.id/BLOCK_SIZE)}">Ir a la casilla de examen</button>`:nextLesson(r.id)!==undefined?`<button class="br-main-button br-wide cursor-interaction" data-start="${nextLesson(r.id)}">Seguir: ${esc(lessons[nextLesson(r.id)].short)}</button>`:''}<button class="br-secondary br-wide cursor-interaction" style="margin-top:13px" data-nav="map">Volver a Aprende</button></div>`;}
 function pathGlossary(){return [...new Map([...(currentTrack().glossary||support.glossary),...pathLessons().flatMap(l=>l.steps.flatMap(s=>(s.terms||[]).map(t=>[t.word,t.meaning])))].map(([word,meaning])=>[word.toLocaleLowerCase('es'),[word,meaning]])).values()].sort((a,b)=>a[0].localeCompare(b[0],'es'));}
 function pathSources(){return currentTrack().sources?.length?[...new Map(currentTrack().sources.map(s=>[s.url,[s.title,s.url]])).values()]:sources;}
@@ -647,7 +686,21 @@ window.BroteCourse={
 
 
 async function startCase(id){if(!canLearn())return false;const generation=accessGeneration;const metadata=cases.find(x=>x.id===id);if(!metadata||gameBusy)return false;if(!hasCaseAccess()){window.virutaSocial?.plus();return false;}setCourseBusy(true);try{const c=await window.virutaCaseAccess.load(metadata);assertAccess(generation);if(!hasCaseAccess())throw Error('Tu suscripción necesita confirmación.');loadedCases.set(caseKey(c),c);state.activeCase=state.caseSessions[caseKey(c)]||{id:caseKey(c),step:0,drafts:c.steps.map(emptyDraft)};state.page='case-lesson';feedback=null;render();save();main.scrollIntoView({block:'start',behavior:'instant'});return true;}finally{setCourseBusy(false);void window.virutaAfterAction?.();}}
-function finishCase(){if(!canLearn())return false;const a=state.activeCase,c=caseByKey(a.id),firstTry=c.steps.reduce((n,s,i)=>n+(s.type!=='learn'&&a.drafts[i].attempts===1&&!a.drafts[i].hinted?1:0),0);const repeated=!!state.completedCases[a.id];state.completedCases[a.id]={firstTry:Math.max(state.completedCases[a.id]?.firstTry||0,firstTry)};lastResult={caseId:a.id,firstTry,repeated};delete state.caseSessions[a.id];state.activeCase=null;state.page='case-success';render();save();void window.virutaReconcile?.();}
+function finishCase(){
+ if(!canLearn())return false;
+ const a=state.activeCase,c=caseByKey(a.id);
+ const firstTry=c.steps.reduce((n,s,i)=>n+(s.type!=='learn'&&a.drafts[i].attempts===1&&!a.drafts[i].hinted?1:0),0);
+ const repeated=!!state.completedCases[a.id];
+ state.completedCases[a.id]={firstTry:Math.max(state.completedCases[a.id]?.firstTry||0,firstTry)};
+ lastResult={caseId:a.id,firstTry,repeated};
+ delete state.caseSessions[a.id];
+ state.activeCase=null;
+ state.page='case-success';
+ render();
+ save();
+ window.OchavoMotion?.milestone('case');
+ void window.virutaReconcile?.();
+}
 function renderCaseSuccess(){const r=lastResult,c=caseByKey(r.caseId);main.innerHTML=`<div class="br-page br-celebrate">${mascot('cheer')}<p class="br-eyebrow">${r.repeated?'Una investigación más afianzada':'Caso de estudio completado'}</p><h1>Las ideas,<br>puestas a prueba.</h1><p class="br-section-intro">${esc(c.company)} · ${esc(c.title)}</p><div class="br-summary-stats"><div><strong>${r.firstTry} / 3</strong><span>A la primera, sin pistas</span></div><div><strong>${r.repeated?'✓':'+10'}</strong><span>${r.repeated?'Ya completado':'Gemas al confirmar'}</span></div></div><div class="br-takeaway"><strong>La idea que te llevas</strong>${esc(c.takeaway)}</div><button class="br-main-button br-wide" data-nav="cases">Volver a los casos</button><div class="br-source-list" style="margin-top:25px">${c.sources.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)} ↗</a>`).join('')}</div></div>`;}
 async function transaction(fn){if(gameBusy||!canLearn())return;const generation=accessGeneration;setCourseBusy(true);try{await fn(generation);}catch(e){if(!accessCurrent(generation)){if(!canLearn())render();return;}feedback={kind:'bad',title:'Este intento necesita confirmación',text:window.virutaOperationError?.(e)||e.message||'Vuelve a intentarlo cuando tengas conexión. Conservamos tu respuesta.'};if(state.page==='lesson')renderLesson();else if(inExam())renderExam();renderFeedback();}finally{setCourseBusy(false);window.virutaSocial?.update();void window.virutaAfterAction?.();}}
 async function persistAttempt(){if(save()===false||await window.broteStore?.flushLocal?.()===false)throw Error('No se pudo guardar el intento en este dispositivo. No hemos descontado vidas; libera espacio o reintenta el guardado.');}
@@ -701,12 +754,16 @@ async function checkWithGame(){
  if(!isAnswered(s,d)){check();return;}
  const g=game().getView(),background=[...answerJobs.values()].some(job=>job.status==='saving');
  if(!g.canPlay&&!g.pending&&!d.gameAttemptId&&!(background&&g.status==='saving')){showGameBlock(g);return;}
+ const retrying=Boolean(d.gameAttemptId);
  d.gameAttemptId||=newAttempt();
  if(evaluate(s,d)){
   retryCorrectAnswers();
   if(!answerJobs.has(d))scheduleCorrectAnswer(state.active,state.active.step);
   feedback={kind:'good',title:d.attempts===0?'Idea bien aplicada':'Ya has encontrado la clave',text:stepText(s,d,'explanation')};
-  renderLesson();save();window.OchavoMotion?.answer(true);focusNext();return;
+  renderLesson();save();
+  // A retry only confirms the same answer whose feedback we already showed.
+  if(!retrying)window.OchavoMotion?.answer(true);
+  focusNext();return;
  }
  // A mistake still needs a confirmed life debit before it can be retried.
  const session=state.active,step=session.step;

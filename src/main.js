@@ -28,6 +28,7 @@ const gameCatalog={...publishedCatalog,...crypto2026Catalog};
 import './social.css';
 import {createProgressStore} from './sync.js';
 import {learningAccess} from './access.js';
+import {createLoadingProgress} from './loading-progress.js';
 import {progressMessages as messages,disconnectedProgressStatus} from './progress-status.js';
 import {mountAccountUI} from './account-ui.js';
 import {PASSWORD_REQUIREMENTS_TEXT, passwordRequirementMessage} from './password-policy.js';
@@ -75,6 +76,8 @@ import {mountGameHud,createDailyStore} from './game-hud.js';
 import {paintNav} from './arcade-icons.js';
 
 window.lucide={createIcons:options=>createIcons({...options,icons:{Lock,Route,BookOpen,FlaskConical,ChartNoAxesCombined,Layers,Blocks,UserRound,BriefcaseBusiness,Store,Globe,Repeat,Scale,ChartPie,Network,KeyRound,CircleDollarSign,Vote,Building2,Landmark,ShieldCheck,Coins,Monitor,Factory,Play,Search,ChartColumnIncreasing,Trophy,Flag,ChevronRight,Check,Sprout,Hourglass,FastForward,Gem,ChartCandlestick,Receipt,Server,Settings,Puzzle,Laptop,Flame,Zap,Cpu,Palette,ShoppingBasket,House,Plane,CreditCard,Fuel,Warehouse,Pill,FileSearch,MousePointer2,ArrowLeftRight,Map,CalendarDays,Languages,Filter,Leaf,ListChecks,PieChart,RefreshCw,Split,Mail,Chip:Cpu}})};
+const startup=createLoadingProgress(document.getElementById('br-loading'));
+startup.advance(30,'Preparando Ochavo…');
 const android=isAndroidNative();
 const nativeMobile=isNativeMobile();
 const platformName=android?'Android':nativeMobile?'iOS':'Web';
@@ -102,7 +105,8 @@ const referrals=cloud?createReferralBackend(cloud.db):null;
 const promotions=cloud&&!nativeMobile?createPromotions({db:cloud.db,getUser:()=>cloud.auth.currentUser}):null;
 const sensory=createLearningSensory({driver:nativeMobile?nativeSensory:createWebCueDriver(),storage:localStorage,native:nativeMobile,android});
 const sensoryControls=mountSensoryControls({root:document.querySelector('#brote-preview'),controller:sensory});
-const motion=mountLearningMotion({root:document.querySelector('#brote-preview'),groups:JSON.parse(document.querySelector('#br-course').textContent).groups,
+const courseMetadata=JSON.parse(document.getElementById('br-course').textContent);
+const motion=mountLearningMotion({root:document.querySelector('#brote-preview'),groups:courseMetadata.groups,
   storage:progressStorage,sensory,onChange:()=>social?.update(),onError:()=>social?.notify('No se pudo guardar la presentación de una recompensa. Tu saldo sigue protegido en tu cuenta.')});
 window.OchavoMotion=motion;
 const gameStore=createGameStore({storage:progressStorage,backend:gameBackend,catalog:gameCatalog,isOnline:()=>nativeOnline??navigator.onLine,onView:game=>{motion.setOwner(game.owner);social?.update();window.BroteCourse?.refreshPremium?.();window.BroteCourse?.refreshWorldSkips?.();maybePresentRewards();},onEvent:event=>motion.receive(event)});
@@ -130,7 +134,7 @@ function renderAccess(access){
   document.querySelector('.br-phone').hidden=!access.canLearn;
   document.querySelector('.br-phone').inert=!access.canLearn||Boolean(window.BroteCourse?.isBusy());
   const loading=access.mode==='loading';
-  document.querySelector('#br-loading').hidden=!loading;
+  startup.showAccess(access.mode,view.busy);
   document.querySelector('#br-auth-gate').hidden=access.canLearn||loading;
   const signup=document.querySelector('#br-auth-signup'),login=document.querySelector('#br-auth-login'),verify=document.querySelector('#br-auth-verify'),retry=document.querySelector('#br-auth-retry');
   signup.hidden=login.hidden=['unverified','blocked','unavailable'].includes(access.mode);
@@ -189,7 +193,7 @@ store=createProgressStore({
   onStatus:status=>{view.status=status;view.statusText=messages[status]||messages.error;view.ready=!['loading','storage-invalid','update-required'].includes(status);update();}
 });
 window.broteStore=store;
-social=mountSocialUI({game:visibleGame,store,cases:JSON.parse(document.querySelector('#br-cases').textContent),groups:JSON.parse(document.querySelector('#br-course').textContent).groups,getUser:()=>view.user,onAccount:()=>ui?.open(),onLogout:()=>ui?.logout(),onRetrySync:recoverSession,onPreferences:()=>privacyUI?.open(),referrals,onReconcile:reconcileGame,purchases,promotions,isNative:nativeMobile,sensory,onProfile:()=>sensoryControls.refresh()});
+social=mountSocialUI({game:visibleGame,store,cases:JSON.parse(document.querySelector('#br-cases').textContent),groups:courseMetadata.groups,getUser:()=>view.user,onAccount:()=>ui?.open(),onLogout:()=>ui?.logout(),onRetrySync:recoverSession,onPreferences:()=>privacyUI?.open(),referrals,onReconcile:reconcileGame,purchases,promotions,isNative:nativeMobile,sensory,onProfile:()=>sensoryControls.refresh()});
 window.virutaSocial=social;
 window.virutaReconcile=reconcileGame;
 window.virutaLessonCompleted=result=>{
@@ -229,19 +233,49 @@ window.OchavoLaboratory=createLaboratory({
   mascot:()=>coinMascot('think')
 });
 window.OchavoCourseContent=createCourseContent({
-  course:JSON.parse(document.getElementById('br-course').textContent),
+  course:courseMetadata,
   lessons:JSON.parse(document.getElementById('br-invest-lessons').textContent),
   exams:JSON.parse(document.getElementById('br-exams').textContent)
 });
 window.OchavoMascot=coinMascot;
+startup.advance(48,'Preparando las lecciones…');
 await import('./course.js');
 for(const mark of document.querySelectorAll('.br-brand-mark'))mark.innerHTML=COIN_MARK;
 paintNav();
 window.OchavoHud=mountGameHud({getUser:()=>view.user,canLearn:()=>window.virutaAccess.canLearn()});
+startup.advance(60,'Comprobando tu sesión…');
+async function refreshInvitations(generation){
+  try{
+    await social.refreshReferrals();
+    if(generation!==selectionGeneration)return;
+    social.update();
+    window.BroteCourse?.refreshSocial();
+  }catch(error){
+    if(generation===selectionGeneration)social.notify(readableError(error).message);
+  }
+}
 async function reconcileGame(){
  if(reconciling)return reconciling;
  if(!gameStore.getView().canSpend)return;
- reconciling=(async()=>{try{await gameStore.openApp();await gameStore.reconcileProgress(store.getSnapshot());await social.refreshReferrals();social.update();window.BroteCourse?.refreshSocial();}catch(e){social.notify(readableError(e).message);}finally{reconciling=null;maybePresentRewards();}})();
+ const generation=selectionGeneration;
+ reconciling=(async()=>{
+   try{
+     await gameStore.openApp();
+     if(generation!==selectionGeneration)return;
+     if(gameSelecting)startup.advance(94,'Actualizando tus logros…');
+     await gameStore.reconcileProgress(store.getSnapshot());
+     if(generation!==selectionGeneration)return;
+     // Invitations can take several extra round trips. They do not determine
+     // access to the course, so let the learner enter as soon as it is ready.
+     const invitations=refreshInvitations(generation);
+     if(!gameSelecting)await invitations;
+   }catch(error){
+     if(generation===selectionGeneration)social.notify(readableError(error).message);
+   }finally{
+     reconciling=null;
+     maybePresentRewards();
+   }
+ })();
  return reconciling;
 }
 async function selectStores(user){
@@ -249,11 +283,23 @@ async function selectStores(user){
  motion.setOwner(user?.emailVerified&&!user?.isAnonymous?user.uid:null);motion.reset();
  gameSelecting=true;caseAccess.clear();window.BroteCourse?.clearPremium?.();social.reset();update();
  if(user?.emailVerified){
+  startup.advance(68,'Verificando tu cuenta…');
   try{await ensureVerifiedSession({user,getUser:()=>cloud.auth.currentUser,getTokenResult:getIdTokenResult,refreshToken:getIdToken});}
   catch(error){if(generation===selectionGeneration){gameSelecting=false;view.ready=false;view.status='error';view.statusText=readableError(error).message;update();}throw error;}
   if(generation!==selectionGeneration)return;
  }
- try{await purchases.select(user).catch(error=>social.notify(error.message||'No se pudieron actualizar tus compras.'));if(generation!==selectionGeneration)return;const result=await Promise.allSettled([store.select(user),gameStore.select(user)]);if(result[0].status==='rejected')throw result[0].reason;if(result[1].status==='fulfilled')await reconcileGame();else social.notify(readableError(result[1].reason).message);}
+ try{
+   if(user?.emailVerified)startup.advance(75,'Recuperando tu progreso…');
+   await purchases.select(user).catch(error=>social.notify(error.message||'No se pudieron actualizar tus compras.'));
+   if(generation!==selectionGeneration)return;
+   const [progress,game]=await Promise.allSettled([store.select(user),gameStore.select(user)]);
+   if(generation!==selectionGeneration)return;
+   if(progress.status==='rejected')throw progress.reason;
+   if(game.status==='fulfilled'){
+     if(user?.emailVerified)startup.advance(88,'Comprobando tu racha…');
+     await reconcileGame();
+   }else social.notify(readableError(game.reason).message);
+ }
  finally{if(generation===selectionGeneration){gameSelecting=false;update();social.update();}}
 }
 async function resumeGame(){if(!accessState().canLearn||gameSelecting||view.busy||window.BroteCourse?.isBusy()||window.BroteCourse?.hasPendingAnswers()||social?.busy())return;try{await purchases.refresh();await gameStore.retry();await reconcileGame();}catch{social.update();}}

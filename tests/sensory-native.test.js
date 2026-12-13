@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, realpathSync } from 'node:fs';
+import { readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { createNativeSensoryAdapter } from '../src/sensory-native.js';
+import { CUE_KINDS } from '../src/learning-sensory.js';
 
 const native = platform => ({ isNativePlatform: () => true, getPlatform: () => platform });
 
@@ -16,13 +17,33 @@ test('native feedback forwards only validated effects and settings', async () =>
   assert.deepEqual(await adapter.play('correct'), { played: true, hapticPlayed: true, reason: 'played' });
   await adapter.play('chest', { haptics: false });
   await adapter.play('badge', { enabled: false });
+  await adapter.play('badge', { sound: false, haptics: false });
   await adapter.play('../arbitrary-audio');
   assert.equal(await adapter.stop(), true);
   assert.deepEqual(calls, [
-    { kind: 'correct', enabled: true, haptics: true },
-    { kind: 'chest', enabled: true, haptics: false },
+    { kind: 'correct', enabled: true, sound: true, haptics: true },
+    { kind: 'chest', enabled: true, sound: true, haptics: false },
     'stop',
   ]);
+});
+
+test('all packaged cues reach both native adapters even when only haptics are enabled', async () => {
+  const samples = readdirSync('public/sounds').filter(file => file.endsWith('.wav')).map(file => file.slice(0, -4));
+  assert.deepEqual(new Set(samples), new Set(CUE_KINDS));
+  for (const os of ['android', 'ios']) {
+    const calls = [];
+    const adapter = createNativeSensoryAdapter({ platform: native(os), plugin: {
+      play: async args => {
+        calls.push(args);
+        return { played: false, hapticPlayed: true, reason: 'sound_disabled' };
+      },
+    } });
+    for (const kind of samples) {
+      const result = await adapter.play(kind, { sound: false, haptics: true });
+      assert.deepEqual(result, { played: false, hapticPlayed: true, reason: 'sound_disabled' });
+    }
+    assert.deepEqual(calls, samples.map(kind => ({ kind, enabled: true, sound: false, haptics: true })));
+  }
 });
 
 test('unknown native support stays quiet without a web fallback', async () => {

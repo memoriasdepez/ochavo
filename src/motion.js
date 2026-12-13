@@ -18,8 +18,15 @@ export function mountLearningMotion({root,groups=[],doc=document,storage,onChang
   }
   const rewards=createRewardMotion({
     storage,onChange,onError,
-    clear:()=>{sensory?.stop();if(layer.open)layer.close();layer.replaceChildren();presentedKey=null;if(focusReturn?.isConnected)focusReturn.focus({preventScroll:true});focusReturn=null;},
-    present:view=>{
+    clear:()=>{
+      // Continue is immediate. Finishing the dialog needn't cut off its sound.
+      if(layer.open)layer.close();
+      layer.replaceChildren();
+      presentedKey=null;
+      if(focusReturn?.isConnected)focusReturn.focus({preventScroll:true});
+      focusReturn=null;
+    },
+    present:(view,announce)=>{
       const key=[view.kind,view.id,view.phase,view.gems].join(':');
       layer.setAttribute('aria-busy',String(view.saving));
       if(layer.open&&presentedKey===key){
@@ -75,21 +82,29 @@ export function mountLearningMotion({root,groups=[],doc=document,storage,onChang
       if(view.remaining>1)footer.append(note);page.append(footer);layer.append(page);
       if(!layer.open){focusReturn=doc.activeElement;layer.showModal();}
       if(!view.saving)button.focus({preventScroll:true});
-      if(view.kind==='badge')sensory?.play('badge');else if(view.phase==='open')sensory?.play('chest');
+      if(announce){
+        if(view.kind==='badge')sensory?.play('badge');
+        else sensory?.play(view.phase==='open'?'chest':'reward');
+      }
     }
   });
   layer.addEventListener('cancel',event=>event.preventDefault());
   layer.addEventListener('click',event=>{const action=event.target.closest('[data-reward-action]');if(!action||action.disabled)return;if(action.dataset.rewardAction==='open')rewards.openChest();else void rewards.continue();});
   function answer(correct){
-    if(correct)sensory?.play('correct');
+    sensory?.play(correct?'correct':'wrong');
     const icon=doc.createElement('span');icon.className='och-motion-answer-mark';icon.setAttribute('aria-hidden','true');
     icon.innerHTML=`<svg viewBox="0 0 24 24" fill="none"><path d="${correct?'m5 12 4 4 10-10':'m7 7 10 10M17 7 7 17'}" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     decorate(root.querySelector('#br-feedback .br-feedback'),correct?'och-motion-correct':'och-motion-wrong',icon,650);
   }
-  function milestone(kind){
+  function milestone(kind,{levelUp=false}={}){
+    if(kind==='exam-retry'){
+      sensory?.play('wrong');
+      return;
+    }
+    const completion=kind==='exam'?'exam':'lesson';
+    sensory?.play(levelUp?'level':completion);
     const el=root.querySelector(kind==='exam'?'.br-exam-score.is-passed':'.br-celebrate .br-mascot');
     if(!el)return;
-    sensory?.play(kind==='exam'?'badge':'chest');
     const burst=doc.createElement('span');burst.className='och-motion-burst';burst.setAttribute('aria-hidden','true');
     for(let i=0;i<12;i++){
       const particle=doc.createElement('i'),angle=i*Math.PI/6;

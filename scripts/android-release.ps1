@@ -36,7 +36,7 @@ try{
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         $ochavoSoundArchive = [IO.Compression.ZipFile]::OpenRead($virutaApk)
         try {
-            foreach ($ochavoSound in @('correct','chest','badge')) {
+            foreach ($ochavoSound in @('correct','wrong','reward','chest','badge','lesson','exam','level')) {
                 $ochavoSoundEntry = $ochavoSoundArchive.GetEntry('assets/public/sounds/' + $ochavoSound + '.wav')
                 if (-not $ochavoSoundEntry -or $ochavoSoundEntry.Length -lt 44 -or $ochavoSoundEntry.CompressedLength -ne $ochavoSoundEntry.Length) {
                     throw ('El sonido Android debe estar presente y sin comprimir: ' + $ochavoSound)

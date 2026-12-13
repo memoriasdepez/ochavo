@@ -15,7 +15,7 @@ const copy=value=>JSON.parse(JSON.stringify(value));
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 
 // Exercise the actual engine and click handlers. DOM layout and the two durable stores are adapters.
-function mount(snapshot=emptySnapshot(),{admitted=true,accessHelper=true,useFormats=false}={}){
+function mount(snapshot=emptySnapshot(),{admitted=true,accessHelper=true,useFormats=false,onXp}={}){
   const handlers={},nodes=new Map(),calls=[],afterAction=[];
   let saved=null,attempted=null,saveOK=true,flush=async()=>true,answer=async()=>{},exam=async()=>{},loadCase=async()=>{},nextId=0;
   const node=selector=>{
@@ -37,7 +37,10 @@ function mount(snapshot=emptySnapshot(),{admitted=true,accessHelper=true,useForm
     virutaSocial:{update(){},render(){},lives(){throw Error('Unexpected lives dialog');}},
     virutaAfterAction:()=>afterAction.push(window.BroteCourse.isBusy()),
   };
-  vm.runInNewContext(source,{window,document:{getElementById:id=>id==='brote-preview'?root:data[id]?{textContent:data[id]}:null},TextEncoder,requestAnimationFrame:callback=>callback()});
+  const document=new EventTarget();
+  document.getElementById=id=>id==='brote-preview'?root:data[id]?{textContent:data[id]}:null;
+  if(onXp)document.addEventListener('ochavo:xp',onXp);
+  vm.runInNewContext(source,{window,document,CustomEvent,TextEncoder,requestAnimationFrame:callback=>callback()});
   return {course:window.BroteCourse,main,root,calls,afterAction,node,window,
     get saved(){return saved;},get attempted(){return attempted;},
     set saveOK(value){saveOK=value;},set flush(value){flush=value;},set answer(value){answer=value;},set exam(value){exam=value;},set loadCase(value){loadCase=value;},
@@ -139,7 +142,25 @@ test('exam celebrations reflect this confirmed attempt, not a previous passing r
  failed.exam.drafts=exams[0].steps.map(s=>s.type==='choice'?{c:(s.answer+1)%s.options.length}:correctDraft(s));
  // Make at least three answers incorrect, including any non-choice exercises.
  for(let i=0;i<3;i++){const s=exams[0].steps[i];failed.exam.drafts[i]=s.type==='choice'?{c:(s.answer+1)%s.options.length}:s.type==='numeric'?{n:'999999'}:s.type==='multi'?{s:[(s.answers[0]+1)%s.options.length]}:s.type==='order'?{o:[...s.answer].reverse()}:{m:Object.fromEntries(s.pairs.map((_,j)=>[j,String((j+1)%s.pairs.length)]))};}
- const other=mount(failed);other.window.OchavoMotion={milestone:kind=>motion.push(kind)};openExam(other,0);other.click({examNext:''});await settle();assert.deepEqual(motion,['exam']);
+ const other=mount(failed);other.window.OchavoMotion={milestone:kind=>motion.push(kind)};openExam(other,0);other.click({examNext:''});await settle();assert.deepEqual(motion,['exam','exam-retry']);
+});
+test('a level reached at lesson or exam completion is reported in a single milestone',async()=>{
+ const lesson=lessons[0],drafts=lesson.steps.map(()=>({p:1,a:1}));
+ const snapshot={...emptySnapshot(),sessions:[[0,lesson.steps.length-1,drafts]],activeId:0};
+ const milestones=[];
+ const onXp=event=>{event.detail.levelUp=true;};
+ const motion={milestone:(kind,{levelUp})=>milestones.push([kind,levelUp])};
+ const point=mount(snapshot,{onXp});
+ point.window.OchavoMotion=motion;
+ openLesson(point,0);
+ point.click({next:''});
+ await settle();
+ const exam=mount(examFixture(),{onXp});
+ exam.window.OchavoMotion=motion;
+ openExam(exam,0);
+ exam.click({examNext:''});
+ await settle();
+ assert.deepEqual(milestones,[['point',true],['exam',true]]);
 });
 test('finishing a point celebrates once and keeps its next button available immediately',async()=>{
  const lesson=lessons[0],drafts=lesson.steps.map(()=>({p:1,a:1})),snapshot={...emptySnapshot(),sessions:[[0,lesson.steps.length-1,drafts]],activeId:0};
@@ -265,6 +286,8 @@ test('rapid correct answers are confirmed in order without blocking questions or
 
 test('a lost correct acknowledgement preserves the UUID, retry action and unconfirmed progress after navigating',async()=>{
  const {lesson,step,snapshot}=lessonFixture(),app=mount(snapshot),remote=deferred();
+ const cues=[];
+ app.window.OchavoMotion={answer:good=>cues.push(good)};
  snapshot.sessions[0][2][step]={c:lesson.steps[step].answer};app.course.restore(snapshot);openLesson(app,lesson.id);
  app.answer=async()=>{await remote.promise;throw Error('Lost correct acknowledgement');};
  app.click({check:''});app.click({next:''});remote.resolve();await settle();
@@ -272,6 +295,7 @@ test('a lost correct acknowledgement preserves the UUID, retry action and unconf
  app.click({prev:''});assert.match(app.node('#br-actions').innerHTML,/Reintentar comprobación/);
  app.answer=async()=>{};app.click({check:''});await settle();
  assert.equal(app.calls.length,2);assert.equal(app.calls[1].attemptId,first.q);assert.equal(app.saved.sessions[0][2][step].p,1);
+ assert.deepEqual(cues,[true],'confirming a previously celebrated answer is silent');
 });
 
 test('late correct confirmation cannot touch a new account or replay its feedback',async()=>{

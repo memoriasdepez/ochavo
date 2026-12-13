@@ -11,13 +11,17 @@ public class OchavoSensoryPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "play", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stop", returnType: CAPPluginReturnPromise)
     ]
+    private let kinds: Set<String> = ["correct", "wrong", "reward", "chest", "badge", "lesson", "exam", "level"]
+    private var players: [String: AVAudioPlayer] = [:]
     private var player: AVAudioPlayer?
     private var observers: [NSObjectProtocol] = []
 
     public override func load() {
-        for name in [UIApplication.willResignActiveNotification, AVAudioSession.interruptionNotification] {
+        for name in [UIApplication.willResignActiveNotification, AVAudioSession.interruptionNotification,
+                     AVAudioSession.mediaServicesWereResetNotification] {
             observers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
                 self?.stopSound()
+                self?.players.removeAll()
             })
         }
     }
@@ -31,11 +35,28 @@ public class OchavoSensoryPlugin: CAPPlugin, CAPBridgedPlugin {
         call.resolve(["played": played, "hapticPlayed": haptic, "reason": reason])
     }
 
+    @MainActor private func pulse(_ kind: String) {
+        switch kind {
+        case "wrong":
+            UINotificationFeedbackGenerator().notificationOccurred(.warning)
+        case "badge", "exam", "level":
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        case "chest":
+            UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+        case "lesson":
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        case "reward":
+            UISelectionFeedbackGenerator().selectionChanged()
+        default:
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        }
+    }
+
     @objc func play(_ call: CAPPluginCall) {
         DispatchQueue.main.async { [weak self] in
             guard let self = self else { return }
+            self.stopSound()
             guard call.getBool("enabled") == true else {
-                self.stopSound()
                 self.resolve(call, played: false, reason: "disabled")
                 return
             }
@@ -43,12 +64,15 @@ public class OchavoSensoryPlugin: CAPPlugin, CAPBridgedPlugin {
                 self.resolve(call, played: false, reason: "background")
                 return
             }
-            guard let kind = call.getString("kind"), ["correct", "chest", "badge"].contains(kind) else {
+            guard let kind = call.getString("kind"), self.kinds.contains(kind) else {
                 self.resolve(call, played: false, reason: "invalid_kind")
                 return
             }
-            guard let soundURL = Bundle.main.url(forResource: kind, withExtension: "wav", subdirectory: "public/sounds") else {
-                self.resolve(call, played: false, reason: "missing_sample")
+            // The haptic preference is independent of audio output and the Silent switch.
+            let haptic = call.getBool("haptics", false)
+            if haptic { self.pulse(kind) }
+            guard call.getBool("sound", true) else {
+                self.resolve(call, played: false, haptic: haptic, reason: "sound_disabled")
                 return
             }
             do {
@@ -57,29 +81,27 @@ public class OchavoSensoryPlugin: CAPPlugin, CAPBridgedPlugin {
                 try session.setCategory(.ambient, mode: .default, options: [])
                 try session.setActive(true)
                 guard session.outputVolume > 0, UIApplication.shared.applicationState == .active else {
-                    self.resolve(call, played: false, reason: "volume_zero_or_background")
+                    self.resolve(call, played: false, haptic: haptic, reason: "volume_zero_or_background")
                     return
                 }
-                self.stopSound()
-                let effect = try AVAudioPlayer(contentsOf: soundURL)
-                effect.volume = 0.48
-                effect.numberOfLoops = 0
-                effect.prepareToPlay()
+                let effect: AVAudioPlayer
+                if let cached = self.players[kind] {
+                    effect = cached
+                } else {
+                    guard let url = Bundle.main.url(forResource: kind, withExtension: "wav", subdirectory: "public/sounds") else {
+                        self.resolve(call, played: false, haptic: haptic, reason: "missing_sample")
+                        return
+                    }
+                    effect = try AVAudioPlayer(contentsOf: url)
+                    self.players[kind] = effect
+                }
+                effect.currentTime = 0
                 self.player = effect
                 let started = effect.play()
-                // Explicit device opt-in only. Ambient audio can be silent while haptics are enabled.
-                let haptic = started && call.getBool("haptics", false)
-                if haptic {
-                    if kind == "badge" {
-                        UINotificationFeedbackGenerator().notificationOccurred(.success)
-                    } else {
-                        UIImpactFeedbackGenerator(style: kind == "chest" ? .medium : .light).impactOccurred()
-                    }
-                }
+                if !started { self.players[kind] = nil }
                 self.resolve(call, played: started, haptic: haptic, reason: started ? "ambient_system_controls_silence" : "audio_unavailable")
             } catch {
-                self.stopSound()
-                self.resolve(call, played: false, reason: "audio_unavailable")
+                self.resolve(call, played: false, haptic: haptic, reason: "audio_unavailable")
             }
         }
     }

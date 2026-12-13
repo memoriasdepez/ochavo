@@ -28,7 +28,7 @@ test('daily XP is per account, resets each day and keeps the chosen goal', ()=>{
   s.setItem('ochavo:hud:uid-b','{broken');assert.equal(b.get().xp,0);
 });
 
-test('a pending daily goal notification is discarded when learning access is lost', t => {
+function hudFixture(t) {
   t.mock.timers.enable({apis: ['setTimeout']});
   const classes = new Set();
   const toast = {
@@ -58,19 +58,44 @@ test('a pending daily goal notification is discarded when learning access is los
   let uid = 'uid-a';
   let hasAccess = true;
   const controls = mountGameHud({root: document, getUser: () => ({uid}), canLearn: () => hasAccess, storage});
-  const completeGoal = () => document.dispatchEvent(new CustomEvent('ochavo:xp', {detail: {amount: 80}}));
+  function earn(amount){
+    const detail={amount};
+    document.dispatchEvent(new CustomEvent('ochavo:xp',{detail}));
+    return detail;
+  }
+  return {controls,storage,classes,hud,toast,earn,xp:nodes['#br-xp'],
+    access:value=>{hasAccess=value;}, switchUser:value=>{uid=value;}};
+}
+
+test('only an earned level gets the level cue, once and during the completion event', t=>{
+  const {controls,xp,earn,toast}=hudFixture(t);
+  xp.textContent='80';
+  controls.render();
+  xp.textContent='120';
+  assert.equal(earn(40).levelUp,true);
+  assert.match(toast.innerHTML,/Nivel 2/);
+  assert.equal(earn(10).levelUp,undefined);
+  xp.textContent='250';
+  controls.render();
+  assert.doesNotMatch(toast.innerHTML,/Nivel 3/);
+  assert.equal(earn(10).levelUp,undefined);
+});
+
+test('a pending daily goal notification is discarded when learning access is lost', t => {
+  const {controls,storage,classes,hud,toast,earn,access,switchUser}=hudFixture(t);
+  const completeGoal=()=>earn(80);
 
   completeGoal();
-  hasAccess = false;
+  access(false);
   controls.render();
   assert.equal(hud.hidden, true);
-  hasAccess = true;
+  access(true);
   controls.render();
   t.mock.timers.tick(900);
   assert.equal(classes.has('show'), false);
   assert.equal(createDailyStore(storage, 'uid-a').get().xp, 80);
 
-  uid = 'uid-b';
+  switchUser('uid-b');
   controls.render();
   completeGoal();
   t.mock.timers.tick(900);

@@ -6,7 +6,10 @@ const copy=value=>structuredClone(value);
  * collecting a chest acknowledges its display, never grants money again. */
 export function createRewardMotion({storage=null,present=()=>{},clear=()=>{},onChange=()=>{},onError=()=>{}}={}){
  let owner=null,epoch=0,home=false,state=fresh(),active=null,invalid=false,tail=Promise.resolve();
- const emit=()=>{if(active)present(copy(active));else clear();onChange();};
+ // Only newly earned rewards get a cue. Restoring a saved queue, reopening
+ // the map or retrying a failed acknowledgement must not replay it.
+ const unannounced=new Set();
+ const emit=(announce=false)=>{if(active)present(copy(active),announce);else clear();onChange();};
  const persist=(value=state,uid=owner)=>{
   if(!storage||!uid||invalid)return Promise.resolve();
   const encoded=JSON.stringify(value);
@@ -18,11 +21,12 @@ export function createRewardMotion({storage=null,present=()=>{},clear=()=>{},onC
   if(state.badges.length)active={kind:'badge',id:state.badges[0],remaining:state.badges.length+(state.gems?1:0),saving:false};
   else if(state.gems)active={kind:'gems',phase:'closed',gems:state.gems,remaining:1,saving:false};
   else return false;
-  emit();return true;
+  const key=active.kind==='badge'?'badge-'+active.id:'gems';
+  emit(unannounced.delete(key));return true;
  }
  function setOwner(uid){
   uid=typeof uid==='string'&&uid?uid:null;if(uid===owner)return false;
-  ++epoch;owner=uid;home=false;active=null;state=fresh();invalid=false;clear();
+  ++epoch;owner=uid;home=false;active=null;state=fresh();invalid=false;unannounced.clear();clear();
   if(uid&&storage){try{
    const raw=storage.getItem(rewardStorageKey(uid));
    if(raw){const saved=JSON.parse(raw);
@@ -40,12 +44,16 @@ export function createRewardMotion({storage=null,present=()=>{},clear=()=>{},onC
   if(!gems&&!badge)return false;
   if(!Number.isSafeInteger(state.gems+gems))return false;
   state.seen.push(r.id);state.seen=state.seen.slice(-10000);state.gems+=gems;
-  if(badge&&!state.badges.includes(badge))state.badges.push(badge);
+  if(gems)unannounced.add('gems');
+  if(badge&&!state.badges.includes(badge)){
+   state.badges.push(badge);
+   unannounced.add(r.target);
+  }
   void persist().catch(onError);onChange();return true;
  }
  function setHome(value){home=value===true;if(!home&&active){active=null;emit();}}
  function reset(){++epoch;home=false;active=null;clear();}
- function openChest(){if(!home||active?.kind!=='gems'||active.phase!=='closed'||active.saving)return false;active.phase='open';emit();return true;}
+ function openChest(){if(!home||active?.kind!=='gems'||active.phase!=='closed'||active.saving)return false;active.phase='open';emit(true);return true;}
  async function advance(){
   if(!home||!active||active.saving||active.kind==='gems'&&active.phase!=='open')return false;
   const ticket=epoch,uid=owner,current=active;current.saving=true;current.error='';emit();

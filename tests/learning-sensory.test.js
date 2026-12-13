@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createLearningSensory,createWebCueDriver,SENSORY_KEY} from '../src/learning-sensory.js';
+import {createLearningSensory,createWebCueDriver,SENSORY_KEY,CUE_KINDS} from '../src/learning-sensory.js';
 import {readFileSync} from 'node:fs';
 
 function fixture(options={}){
@@ -25,7 +25,7 @@ test('native mode delegates effects to the OS driver and stop is immediate when 
 });
 test('unavailable feedback and pending audio never delay grading or introduce unhandled errors',async()=>{
   const f=fixture({native:true,driver:{play:()=>new Promise(()=>{}),stop(){}}});assert.equal(f.controller.play('correct'),true);
-  assert.equal(f.controller.play('wrong'),false);assert.equal(f.controller.play('correct'),false);f.advance();assert.equal(f.controller.play('correct'),true);
+  assert.equal(f.controller.play('unknown'),false);assert.equal(f.controller.play('correct'),false);f.advance();assert.equal(f.controller.play('correct'),true);
   const failed=fixture({native:true,driver:{play:()=>Promise.reject(Error('missing hardware')),stop:()=>Promise.reject(Error('gone'))}});
   assert.equal(failed.controller.play('badge'),true);failed.controller.stop();await new Promise(r=>setImmediate(r));
 });
@@ -47,7 +47,8 @@ test('muting cancels a sound still being downloaded and a newer celebration repl
   a.pending.get('chest.wav')();assert.equal(await chest,true);a.pending.get('correct.wav')();assert.equal(await early,false);assert.deepEqual(a.starts,['/sounds/chest.wav']);
 });
 test('sound samples are brief nonempty PCM clips and identical across all platform inputs',()=>{
-  for(const [kind,max] of [['correct',.3],['chest',.9],['badge',.8]]){
+  for(const kind of CUE_KINDS){
+    const max={correct:.3,chest:.9,badge:.8,wrong:.3,reward:.4,lesson:.55,exam:.85,level:1}[kind];
     const bytes=readFileSync(`public/sounds/${kind}.wav`);assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WAVE');
     assert.equal(bytes.readUInt16LE(20),1);assert.equal(bytes.readUInt16LE(22),1);assert.equal(bytes.readUInt32LE(24),44100);assert.equal(bytes.readUInt16LE(34),16);
     const length=bytes.readUInt32LE(40);assert.equal(length,bytes.length-44);assert.ok(length/88200<=max);assert.ok(bytes.subarray(44).some(x=>x!==0));
@@ -57,7 +58,7 @@ test('sound samples are brief nonempty PCM clips and identical across all platfo
 test('web vibration requires opt-in and stops immediately on mute',()=>{
   const pulses=[];
   const f=fixture({device:{vibrate:pattern=>pulses.push(pattern)}});
-  f.controller.setMuted(false);
+  f.controller.setSound(true);
   f.controller.play('correct');
   assert.deepEqual(pulses,[]);
   f.controller.setHaptics(true);
@@ -67,4 +68,48 @@ test('web vibration requires opt-in and stops immediately on mute',()=>{
   f.controller.play('chest');
   assert.equal(pulses.length,2);
   assert.equal(pulses.at(-1),0);
+});
+
+test('native channels work independently, and the header restores the chosen mix',()=>{
+  const calls=[];
+  const f=fixture({native:true,driver:{play:(kind,options)=>calls.push({kind,...options})}});
+  const sensory=f.controller;
+  sensory.play('level');
+  sensory.setSound(false);
+  sensory.play('reward');
+  sensory.setMuted(true);
+  assert.equal(sensory.play('lesson'),false);
+  sensory.setMuted(false);
+  sensory.play('chest');
+  assert.deepEqual(calls,[
+    {kind:'level',enabled:true,sound:true,haptics:true},
+    {kind:'reward',enabled:true,sound:false,haptics:true},
+    {kind:'chest',enabled:true,sound:false,haptics:true},
+  ]);
+  const restored=fixture({native:true,storage:{getItem:key=>f.values.get(key)}}).controller;
+  assert.equal(restored.getView().haptics,true);
+  assert.equal(restored.getView().sound,false);
+  restored.setHaptics(false);
+  assert.equal(restored.getView().muted,true);
+});
+
+test('one explicit web activation enables every supported cue and honours legacy opt-outs',()=>{
+  const pulses=[];
+  const device={vibrate:pattern=>pulses.push(pattern)};
+  const f=fixture({device});
+  f.controller.setMuted(false);
+  for(const kind of CUE_KINDS)f.controller.play(kind);
+  assert.deepEqual(f.calls,CUE_KINDS);
+  assert.equal(pulses.length,CUE_KINDS.length);
+  assert.ok(pulses.every(pattern=>Array.isArray(pattern)||pattern>0));
+  const previous=fixture({device,storage:{getItem:()=>JSON.stringify({muted:false,haptics:false})}});
+  previous.controller.play('level');
+  assert.deepEqual(previous.calls,['level']);
+  assert.equal(pulses.length,CUE_KINDS.length);
+  const vibrationOnly=fixture({device});
+  vibrationOnly.controller.setHaptics(true);
+  vibrationOnly.controller.prime();
+  vibrationOnly.controller.play('level');
+  assert.deepEqual(vibrationOnly.calls,[]);
+  assert.equal(pulses.length,CUE_KINDS.length+1);
 });

@@ -37,7 +37,7 @@ export function mountGameHud({root=document,getUser=()=>null,canLearn=()=>false,
  if(!header||!xpEl)return null;
  const hud=document.createElement('div');hud.className='oc-hud';header.append(hud);
  const toast=document.createElement('div');toast.className='oc-levelup';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');(root.querySelector('#brote-preview')||document.body).append(toast);
- let store=null,uid=null,toastTimer=0,goalTimer=0,open=false,lastEarn=0;
+ let store=null,uid=null,toastTimer=0,goalTimer=0,open=false;
  const user=()=>{const u=getUser();return u&&!u.isAnonymous&&u.uid?u.uid:null;};
  function clearNotifications(){
   clearTimeout(toastTimer);
@@ -45,7 +45,6 @@ export function mountGameHud({root=document,getUser=()=>null,canLearn=()=>false,
   toast.classList.remove('show');
   toast.replaceChildren();
   open=false;
-  lastEarn=0;
  }
  function ensure(){
   const id=canLearn()?user():null;
@@ -58,12 +57,19 @@ export function mountGameHud({root=document,getUser=()=>null,canLearn=()=>false,
  }
  const xp=()=>Number(xpEl.textContent)||0;
  function say(html){toast.innerHTML=html;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),4200);}
- function render(){
+ function render(earnedXp){
   if(!ensure()){hud.hidden=true;hud.innerHTML='';return;}
   hud.hidden=false;
   const lv=levelFromXp(xp()),d=store.get(),dpct=d.xp/d.goal;
   // Levels only go up; a lower value is just progress that has not loaded yet.
-  if(lv.level>d.level){if(d.level&&Date.now()-lastEarn<6000)say(`${mascot('cheer')}<div><strong>¡Nivel ${lv.level}!</strong><span>Ahora eres ${lv.rank}.</span></div>`);store.setLevel(lv.level);}
+  if(lv.level>d.level){
+   // Only the local completion can celebrate. A later sync may also raise the total.
+   if(d.level && earnedXp?.amount>0){
+    earnedXp.levelUp=true;
+    say(`${mascot('cheer')}<div><strong>¡Nivel ${lv.level}!</strong><span>Ahora eres ${lv.rank}.</span></div>`);
+   }
+   store.setLevel(lv.level);
+  }
   hud.innerHTML=`<div class="oc-level" aria-label="Nivel ${lv.level}, ${lv.rank}. ${lv.into} de ${lv.need} XP para el siguiente nivel"><span class="oc-level-badge"><small>NV</small>${lv.level}</span><div class="oc-level-body"><div class="oc-level-row"><strong>${lv.rank}</strong><span>${lv.into} / ${lv.need} XP</span></div><div class="oc-level-track"><i style="width:${lv.pct}%"></i></div></div></div>`
   +`<button type="button" class="oc-daily${dpct>=1?' is-done':''}" aria-expanded="${open}" aria-label="Meta diaria: ${Math.min(d.xp,d.goal)} de ${d.goal} XP hoy. Cambiar meta">${ring(dpct)}<span><b>${Math.min(d.xp,d.goal)}</b>/${d.goal}</span></button>`
   +(open?`<div class="oc-goal-menu" role="group" aria-label="Elige tu meta diaria"><p>Tu meta diaria</p>${GOALS.map(([g,name,hint])=>`<button type="button" data-goal="${g}" aria-pressed="${d.goal===g}"><strong>${name}</strong><span>${g} XP · ${hint}</span></button>`).join('')}<small>Se guarda en este dispositivo.</small></div>`:'');
@@ -77,7 +83,6 @@ export function mountGameHud({root=document,getUser=()=>null,canLearn=()=>false,
  document.addEventListener('click',e=>{if(open&&!hud.contains(e.target)){open=false;render();}});
  document.addEventListener('ochavo:xp',e=>{
   if(!ensure())return;
-  lastEarn=Date.now();
   const before=store.get(),after=store.add(e.detail?.amount||0);
   const card=root.querySelector('.br-celebrate,.br-exam-result,#br-main .br-page');
   if(card&&!card.querySelector('.oc-xp-earned')){
@@ -94,7 +99,7 @@ export function mountGameHud({root=document,getUser=()=>null,canLearn=()=>false,
     say(`${mascot('cheer')}<div><strong>¡Meta diaria cumplida!</strong><span>${after.goal} XP hoy. Así se construye el hábito.</span></div>`);
    },900);
   }
-  render();
+  render(e.detail);
  });
  new MutationObserver(render).observe(xpEl,{childList:true,characterData:true,subtree:true});
  render();

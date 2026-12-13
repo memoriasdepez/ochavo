@@ -68,19 +68,46 @@ test('earned badges play once on presentation, preserving Continue between queue
   f.click();await settle();
   assert.equal(f.motion.getView().id,'streak-3');assert.deepEqual(f.calls,['badge','badge']);
   f.click();await settle();
-  assert.equal(f.motion.getView().phase,'closed');assert.deepEqual(f.calls,['badge','badge']);
+  assert.equal(f.motion.getView().phase,'closed');assert.deepEqual(f.calls,['badge','badge','reward']);
   f.motion.reset();
 });
 
-test('the closed chest is silent and opening it through the button plays exactly once',async()=>{
+test('a chest has distinct cues on presentation and opening, and Continue does not cut it short',async()=>{
   const f=fixture();f.motion.receive(receipt('exercise',1));f.motion.receive(receipt('exam',80));await f.motion.flush();
+  assert.deepEqual(f.calls,[]);
   f.motion.setHome(true);f.motion.showPending();
-  assert.equal(f.motion.getView().phase,'closed');assert.equal(f.dialog.querySelector('button').textContent,'ABRIR COFRE');assert.deepEqual(f.calls,[]);
-  f.click();assert.equal(f.motion.getView().phase,'open');assert.deepEqual(f.calls,['chest']);
-  assert.equal(f.motion.openChest(),false);assert.deepEqual(f.calls,['chest']);
+  assert.equal(f.motion.getView().phase,'closed');assert.equal(f.dialog.querySelector('button').textContent,'ABRIR COFRE');assert.deepEqual(f.calls,['reward']);
+  f.click();assert.equal(f.motion.getView().phase,'open');assert.deepEqual(f.calls,['reward','chest']);
+  assert.equal(f.motion.openChest(),false);assert.deepEqual(f.calls,['reward','chest']);
   assert.equal(f.dialog.querySelector('button').textContent,'CONTINUAR');
+  const beforeContinue=f.stops;
   f.click();await settle();
-  assert.equal(f.motion.getView(),null);assert.equal(f.dialog.open,false);assert.deepEqual(f.calls,['chest']);
+  assert.equal(f.motion.getView(),null);assert.equal(f.dialog.open,false);assert.deepEqual(f.calls,['reward','chest']);
+  assert.equal(f.stops,beforeContinue);
+});
+
+test('reopening the map and restoring a saved queue never replay a reward notification',async()=>{
+  const f=fixture();
+  f.motion.receive(receipt('exercise',1));
+  await f.motion.flush();
+  f.motion.setHome(true);
+  f.motion.showPending();
+  f.motion.setHome(false);
+  f.motion.setHome(true);
+  f.motion.showPending();
+  assert.deepEqual(f.calls,['reward']);
+  f.motion.setOwner('B');
+  f.motion.setOwner('A');
+  f.motion.setHome(true);
+  assert.equal(f.motion.showPending(),true);
+  assert.deepEqual(f.calls,['reward']);
+  f.click();
+  assert.deepEqual(f.calls,['reward','chest'],'a deliberate open still gives feedback');
+  f.motion.receive(receipt('next',2));
+  f.click();await settle();
+  assert.deepEqual(f.calls,['reward','chest','reward']);
+  assert.equal(f.motion.getView().gems,2);
+  f.motion.reset();
 });
 
 test('saving and a failed reward acknowledgement never replay its sound',async()=>{
@@ -91,17 +118,28 @@ test('saving and a failed reward acknowledgement never replay its sound',async()
   assert.equal(f.motion.getView().saving,false);assert.match(f.dialog.querySelector('.och-reward-error').textContent,/reintentarlo/);assert.deepEqual(f.calls,['badge']);
   f.storage.setItem=(key,value)=>f.data.set(key,value);
   f.click();await settle();
-  assert.equal(f.motion.getView().phase,'closed');assert.deepEqual(f.calls,['badge']);
+  assert.equal(f.motion.getView().phase,'closed');assert.deepEqual(f.calls,['badge','reward']);
   f.motion.reset();
 });
 
-test('only a correct answer triggers its short sensory cue and feedback stays immediately usable',()=>{
+test('correct and incorrect answers have distinct cues and feedback stays immediately usable',()=>{
   const f=fixture();
-  f.motion.answer(false);assert.deepEqual(f.calls,[]);
-  f.motion.answer(true);assert.deepEqual(f.calls,['correct']);
+  f.motion.answer(false);assert.deepEqual(f.calls,['wrong']);
+  f.motion.answer(true);assert.deepEqual(f.calls,['wrong','correct']);
   assert.ok(f.feedback.className.includes('och-motion-correct'));
   assert.equal(f.dialog.open,false,'exercise feedback must not open or advance the reward dialog');
   f.motion.reset();
+});
+
+test('milestones give one cue each, even if the decorative mascot is missing or a level is earned',()=>{
+  const f=fixture();
+  f.motion.milestone('point');
+  f.motion.milestone('case');
+  f.motion.milestone('exam');
+  f.motion.milestone('exam-retry');
+  f.motion.milestone('point',{levelUp:true});
+  f.motion.milestone('exam',{levelUp:true});
+  assert.deepEqual(f.calls,['lesson','lesson','exam','wrong','level','level']);
 });
 
 test('resetting or switching owner cancels feedback without presenting another account’s rewards',()=>{

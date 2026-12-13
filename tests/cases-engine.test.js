@@ -24,7 +24,9 @@ function mount(c){
 test('all 129 new protected cases render and accept their solutions through the shared course engine',async()=>{
  assert.equal(cases.length,129);
  for(const c of cases){
-  const app=mount(c),key='case-'+(c.world+1);assert.equal(await app.window.BroteCourse.startCase(c.id),true,c.id);
+  const app=mount(c),key='case-'+(c.world+1),cues=[];
+  app.window.OchavoMotion={answer:correct=>cues.push(correct),milestone:kind=>cues.push(kind)};
+  assert.equal(await app.window.BroteCourse.startCase(c.id),true,c.id);
   for(const s of c.steps){
    assert.equal(app.main.dataset.view,'case-lesson',c.id);
    if(s.figure?.kind==='candles')assert.match(app.node('#br-activity').innerHTML,/Consultar/);
@@ -36,6 +38,7 @@ test('all 129 new protected cases render and accept their solutions through the 
    app.click({next:''});
   }
   assert.equal(app.main.dataset.view,'case-success',c.id);
+  assert.deepEqual(cues,[true,true,true,'case'],c.id);
   assert.equal(app.saved.completedCases[key].firstTry,3,c.id);
   assert.equal(app.saved.completedCases['case-1'].firstTry,2);
   assert.equal(app.saved.caseSessions.some(s=>s[0]===key),false);

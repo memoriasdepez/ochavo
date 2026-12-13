@@ -10,6 +10,7 @@ import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.SoundPool;
 import android.os.Build;
+import android.os.SystemClock;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import com.getcapacitor.JSObject;
@@ -18,6 +19,7 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -26,10 +28,16 @@ import java.util.Set;
 /** Brief local effects. No recording, audio routing changes, or extra permissions. */
 @CapacitorPlugin(name = "OchavoSensory")
 public class OchavoSensoryPlugin extends Plugin {
+    private static final Set<String> KINDS = new HashSet<>(Arrays.asList(
+        "correct", "wrong", "reward", "chest", "badge", "lesson", "exam", "level"
+    ));
+    private static final long MAX_LOAD_DELAY_MS = 250;
     private SoundPool soundPool;
     private final Map<String, Integer> sounds = new HashMap<>();
     private final Set<Integer> ready = new HashSet<>();
     private int playingStream;
+    private int pendingSample;
+    private long pendingUntil;
     private boolean foreground = true;
     private boolean receiverRegistered;
     private final BroadcastReceiver quietReceiver = new BroadcastReceiver() {
@@ -39,21 +47,13 @@ public class OchavoSensoryPlugin extends Plugin {
     };
 
     @Override public void load() {
-        // Sonification is governed by the system-sound stream, not media playback.
-        soundPool = new SoundPool.Builder().setMaxStreams(1).setAudioAttributes(
-            new AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
-        ).build();
-        soundPool.setOnLoadCompleteListener((pool, soundId, status) ->
-            getActivity().runOnUiThread(() -> { if (soundPool == pool && status == 0) ready.add(soundId); })
-        );
-        for (String kind : new String[] { "correct", "chest", "badge" }) {
-            try (AssetFileDescriptor asset = getContext().getAssets().openFd("public/sounds/" + kind + ".wav")) {
-                sounds.put(kind, soundPool.load(asset, 1));
-            } catch (IOException ignored) {
-                // A missing sample disables feedback, never the lesson.
-            }
+        try {
+            loadSounds();
+        } catch (RuntimeException unavailable) {
+            // Even a device without a working audio engine can still give haptic feedback.
+            if (soundPool != null) soundPool.release();
+            soundPool = null;
+            sounds.clear();
         }
         IntentFilter filter = new IntentFilter(AudioManager.RINGER_MODE_CHANGED_ACTION);
         filter.addAction(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED);
@@ -65,16 +65,47 @@ public class OchavoSensoryPlugin extends Plugin {
         receiverRegistered = true;
     }
 
+    private void loadSounds() {
+        AudioAttributes attributes = new AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
+        soundPool = new SoundPool.Builder().setMaxStreams(1).setAudioAttributes(attributes).build();
+        soundPool.setOnLoadCompleteListener((pool, soundId, status) ->
+            getActivity().runOnUiThread(() -> onSampleLoaded(pool, soundId, status))
+        );
+        for (String kind : KINDS) {
+            try (AssetFileDescriptor asset = getContext().getAssets().openFd("public/sounds/" + kind + ".wav")) {
+                int sample = soundPool.load(asset, 1);
+                if (sample != 0) sounds.put(kind, sample);
+            } catch (IOException ignored) {
+                // Only this sound is unavailable. The corresponding haptic still works.
+            }
+        }
+    }
+
+    private void onSampleLoaded(SoundPool pool, int soundId, int status) {
+        if (pool != soundPool) return;
+        if (status == 0) ready.add(soundId);
+        else sounds.values().remove(soundId);
+        if (soundId != pendingSample) return;
+        pendingSample = 0;
+        if (status == 0 && SystemClock.elapsedRealtime() <= pendingUntil && "allowed".equals(quietReason())) {
+            playSound(soundId);
+        }
+    }
+
     /** Recheck immediately before every sound and haptic; never infer from preferences. */
     private String quietReason() {
         if (!foreground || getActivity().isFinishing()) return "background";
         AudioManager audio = (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
         if (audio == null) return "audio_state_unknown";
-        if (audio.getRingerMode() != AudioManager.RINGER_MODE_NORMAL) return "silent";
-        if (audio.getStreamVolume(AudioManager.STREAM_SYSTEM) <= 0 || audio.isStreamMute(AudioManager.STREAM_SYSTEM)) return "volume_zero";
         NotificationManager notifications = (NotificationManager) getContext().getSystemService(Context.NOTIFICATION_SERVICE);
         if (notifications == null) return "audio_state_unknown";
         if (notifications.getCurrentInterruptionFilter() != NotificationManager.INTERRUPTION_FILTER_ALL) return "do_not_disturb";
+        int ringer = audio.getRingerMode();
+        if (ringer == AudioManager.RINGER_MODE_VIBRATE) return "vibrate_only";
+        if (ringer != AudioManager.RINGER_MODE_NORMAL) return "silent";
+        if (audio.getStreamVolume(AudioManager.STREAM_SYSTEM) <= 0 || audio.isStreamMute(AudioManager.STREAM_SYSTEM)) return "volume_zero";
         return "allowed";
     }
 
@@ -88,36 +119,56 @@ public class OchavoSensoryPlugin extends Plugin {
 
     @PluginMethod public void play(PluginCall call) {
         getActivity().runOnUiThread(() -> {
+            stopSound();
             if (!Boolean.TRUE.equals(call.getBoolean("enabled", false))) {
-                stopSound();
                 resolve(call, false, false, "disabled");
                 return;
             }
             String kind = call.getString("kind", "");
-            Integer soundId = sounds.get(kind);
-            if (soundId == null) { resolve(call, false, false, "invalid_or_missing_kind"); return; }
+            if (!KINDS.contains(kind)) { resolve(call, false, false, "invalid_kind"); return; }
             String quiet = quietReason();
-            if (!"allowed".equals(quiet)) { stopSound(); resolve(call, false, false, quiet); return; }
-            if (soundPool == null || !ready.contains(soundId)) { resolve(call, false, false, "audio_loading"); return; }
-            stopSound();
-            playingStream = soundPool.play(soundId, 0.48f, 0.48f, 1, 0, 1f);
-            boolean haptic = false;
-            if (playingStream != 0 && Boolean.TRUE.equals(call.getBoolean("haptics", true)) && "allowed".equals(quietReason())) {
-                View view = getBridge().getWebView();
-                // No ignore flags: respects global/view haptic settings; no VIBRATE permission.
-                int effect = HapticFeedbackConstants.KEYBOARD_TAP;
-                if ("chest".equals(kind)) {
-                    effect = HapticFeedbackConstants.LONG_PRESS;
-                } else if ("badge".equals(kind) && Build.VERSION.SDK_INT >= 30) {
-                    effect = HapticFeedbackConstants.CONFIRM;
-                }
-                haptic = view != null && view.performHapticFeedback(effect);
+            boolean hapticAllowed = "allowed".equals(quiet) || "vibrate_only".equals(quiet) || "volume_zero".equals(quiet);
+            boolean haptic = hapticAllowed && Boolean.TRUE.equals(call.getBoolean("haptics", true)) && pulse(kind);
+            if (!"allowed".equals(quiet)) { resolve(call, false, haptic, quiet); return; }
+            if (!Boolean.TRUE.equals(call.getBoolean("sound", true))) {
+                resolve(call, false, haptic, "sound_disabled");
+                return;
             }
+            Integer soundId = sounds.get(kind);
+            if (soundId == null) { resolve(call, false, haptic, "audio_unavailable"); return; }
+            if (!ready.contains(soundId)) {
+                // The first tap can beat asynchronous decoding. Only the newest sound may play.
+                pendingSample = soundId;
+                pendingUntil = SystemClock.elapsedRealtime() + MAX_LOAD_DELAY_MS;
+                resolve(call, false, haptic, "audio_loading");
+                return;
+            }
+            playSound(soundId);
             resolve(call, playingStream != 0, haptic, playingStream != 0 ? "played" : "audio_unavailable");
         });
     }
 
+    private boolean pulse(String kind) {
+        View view = getBridge().getWebView();
+        if (view == null) return false;
+        // Use the system's touch feedback and honor both view and global preferences.
+        int effect = HapticFeedbackConstants.VIRTUAL_KEY;
+        if ("reward".equals(kind)) {
+            effect = HapticFeedbackConstants.CLOCK_TICK;
+        } else if ("chest".equals(kind) || "level".equals(kind)) {
+            effect = HapticFeedbackConstants.LONG_PRESS;
+        } else if (Build.VERSION.SDK_INT >= 30) {
+            effect = "wrong".equals(kind) ? HapticFeedbackConstants.REJECT : HapticFeedbackConstants.CONFIRM;
+        }
+        return view.performHapticFeedback(effect);
+    }
+
+    private void playSound(int soundId) {
+        playingStream = soundPool.play(soundId, 1f, 1f, 1, 0, 1f);
+    }
+
     private void stopSound() {
+        pendingSample = 0;
         if (soundPool != null && playingStream != 0) soundPool.stop(playingStream);
         playingStream = 0;
     }
