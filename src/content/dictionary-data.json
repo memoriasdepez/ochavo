@@ -2478,7 +2478,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "crypto",
       "technical"
     ]
@@ -4209,6 +4208,7 @@
     "aliases": [],
     "example": "Con 100 € y un 10 % constante, pasas a 110 € el primer año y a 121 € el segundo. El segundo año ganas 11 €, no 10 €.",
     "tracks": [
+      "stocks",
       "etfs",
       "crypto"
     ]
@@ -6667,7 +6667,9 @@
     "definition": "Resultado expresado sin descontar el efecto de la inflación.",
     "aliases": [],
     "example": "Ganar un 5 % nominal no implica aumentar un 5 % lo que puedes comprar.",
-    "tracks": []
+    "tracks": [
+      "stocks"
+    ]
   },
   {
     "term": "Rentabilidad ponderada por dinero",
@@ -7578,7 +7580,9 @@
     "definition": "Rendimiento anual que incorpora la reinversión supuesta.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "stocks"
+    ]
   },
   {
     "term": "Tasa efectiva contable",
