@@ -72,6 +72,21 @@ test('the first five shipped stock worlds contain nine lessons and a case, each 
  }
 });
 
+test('real companies illustrate every idea in 2.3 and each remaining foundation lesson',()=>{
+ const examples=lessons[462].steps.filter(s=>s.type==='learn');
+ assert.equal(examples.length,5);
+ for(const [i,name] of ['Apple','Netflix','Airbnb','Google','LEGO'].entries()){
+  assert.ok(examples[i].body.includes(name));
+  assert.ok(examples[i].sources.some(s=>s.title.includes(name)&&s.url.startsWith('https://')));
+ }
+ for(let id=463;id<=499;id++){
+  const annotated=lessons[id].steps.filter(s=>s.companyExample);
+  assert.equal(annotated.length,1,String(id));
+  assert.equal(annotated[0].type,'learn');
+  assert.ok(annotated[0].sources.every(s=>s.title&&s.url.startsWith('https://')));
+ }
+});
+
 test('the live lesson engine restores and grades all 203 new challenges, including the five cases',()=>{
  let answered=0;
  for(const {worldId:group,lessons:list} of previous){
@@ -85,6 +100,10 @@ test('the live lesson engine restores and grades all 203 new challenges, includi
     assert.equal(app.course.reportContext().stepIndex,i,where);
     const html=app.main.querySelector('#br-activity').innerHTML;
     assert.doesNotMatch(html,/undefined|NaN/,where);
+    if(s.companyExample)assert.ok(html.includes(s.companyExample.replaceAll('&','&amp;')),where);
+    if(s.companyExample||id===462&&s.type==='learn'){
+     for(const source of s.sources)assert.ok(html.includes(source.url),where);
+    }
     if(s.type!=='learn'){
      if(s.activity)assert.ok(html.includes('data-exercise-kind="'+s.activity.kind+'"'),where);
      app.setNumber(s.type==='numeric'&&!s.activity?String(s.answer).replace('.',','):null);

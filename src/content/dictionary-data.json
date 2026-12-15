@@ -197,6 +197,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks",
       "crypto"
     ]
   },

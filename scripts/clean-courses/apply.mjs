@@ -1,6 +1,7 @@
 // Formato limpio (diciembre de 2026) para Acciones, ETFs y Análisis técnico.
 // build-course.mjs aplica estas fuentes como última etapa: los JSON de src/content conservan el
 // contenido anterior (y sus pruebas de integridad), y la app recibe la versión limpia.
+import {attachCompanyExample} from './stocks/company-examples.mjs';
 import {readdir} from 'node:fs/promises';
 import {compileExercise,plainCheck,figureCheck} from '../crypto-v3/compile.mjs';
 export const CLEAN_REVISION='limpio-2026-12';
@@ -35,6 +36,7 @@ export function compileCleanWorld(src,{strict=false}={}){
       const s=compileExercise(raw,sw,fail);plainCheck(s,sw,fail,false);
       return s;
     });
+    if(src.track==='stocks')attachCompanyExample(l.id,compiled);
     steps.set(l.id,compiled);
   }
   return {steps,problems};
