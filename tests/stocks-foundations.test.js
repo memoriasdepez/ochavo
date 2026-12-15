@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {applyCleanCourses,FOUNDATIONS_REVISION} from '../scripts/clean-courses/apply.mjs';
+import {applyCleanCourses,FOUNDATIONS_REVISION,BUSINESS_REVISION} from '../scripts/clean-courses/apply.mjs';
 import {emptySnapshot,makeEnvelope,mergeProgress} from '../src/progress.js';
 import {editorialDrafts} from './editorial-drafts.js';
 import {mount,openExam,openLesson,useCleanCourses} from './current-course-harness.js';
@@ -46,7 +46,7 @@ test('the first five shipped stock worlds contain nine lessons and a case, each 
    assert.equal(/^Caso práctico\b/i.test(l.title),index===9,l.title);
    assert.equal(titles.has(normalized(l.title)),false,l.title);
    titles.add(normalized(l.title));
-   assert.equal(l.editorialRevision,FOUNDATIONS_REVISION);
+   assert.equal(l.editorialRevision,id===46?BUSINESS_REVISION:FOUNDATIONS_REVISION);
    assert.deepEqual(l.prerequisites,old.lessons[index].prerequisites);
    // Odd slots are the existing reward IDs. New formats cannot mint extra claims.
    assert.deepEqual(l.steps.map(s=>s.type==='learn'),old.lessons[index].steps.map(s=>s.type==='learn'));
@@ -55,7 +55,7 @@ test('the first five shipped stock worlds contain nine lessons and a case, each 
    for(const kind of formats)kinds.add(kind);
   }
   assert.ok(kinds.size>=10,groups[id].title);
-  assert.equal(published.exam.editorialRevision,FOUNDATIONS_REVISION);
+  assert.equal(published.exam.editorialRevision,id===46?BUSINESS_REVISION:FOUNDATIONS_REVISION);
   assert.deepEqual(published.exam.steps.map(s=>s.reviewLesson).sort((a,b)=>a-b),ids);
   assert.deepEqual([...new Set(published.exam.steps.map(s=>s.type))].sort(),['choice','match','multi','numeric','order']);
   for(const step of [...published.lessons.flatMap(l=>l.steps),...published.exam.steps]){
@@ -161,4 +161,31 @@ test('a current lesson resumes the same exercise with the prior answer, partial 
  openLesson(app,id);
  assert.equal(app.course.reportContext().stepIndex,3);
  assert.deepEqual(app.saved.sessions.find(s=>s[0]===id)[2],drafts);
+});
+
+test('the business world discards only incompatible old drafts and preserves passes',()=>{
+ const old=JSON.parse(read('public/course/world-46-3c8ad9ae2ca6fb10.json'));
+ const prior=old.lessons[1];
+ const drafts=editorialDrafts(prior);
+ drafts[1].p=1;
+ const app=mount(makeEnvelope({...withExam(pending(old.exam,3)),activeId:461,activeByTrack:{stocks:461},sessions:[[461,3,drafts]]}).snapshot);
+ openLesson(app,461);
+ const current=app.saved.sessions.find(s=>s[0]===461);
+ assert.equal(current[1],0);
+ assert.equal(current[2][0].v.contentRevision,BUSINESS_REVISION);
+ assert.equal(current[2][1].p,undefined);
+ assert.equal(app.saved.exam,null);
+ assert.deepEqual(app.saved.completed,completed);
+ assert.deepEqual(app.saved.passedExams,passedExams);
+ assert.ok(lessons.slice(460,470).every(l=>l.editorialRevision===BUSINESS_REVISION));
+ assert.ok(lessons[461].steps[6].businessChart);
+});
+
+test('business chart compares the same final price for two different purchase prices',async()=>{
+ const {renderBusinessChart}=await import('../src/business-chart.js');
+ const html=renderBusinessChart();
+ assert.equal(html.match(/<summary>/g).length,4);
+ assert.equal(html.match(/Beneficio por acción <b>\+220 %/g).length,2);
+ assert.match(html,/Precio <b>\+216 %/);
+ assert.match(html,/Precio <b>\+58 %/);
 });

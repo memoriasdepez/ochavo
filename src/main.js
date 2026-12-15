@@ -60,6 +60,8 @@ import './path-theme.css';
 import './personality.css';
 import './laboratory.css';
 import './growth-lab.css';
+import './business-chart.css';
+import {renderBusinessChart} from './business-chart.js';
 import './technical-charts.css';
 // Game look: must stay the last stylesheet.
 import './arcade.css';
@@ -224,7 +226,7 @@ window.OchavoMatchArrows=matchArrows;
 window.OchavoCandles=technicalCharts;technicalCharts.mountInspection(document.querySelector('#brote-preview'));
 window.OchavoCryptoVisuals={handles:isCryptoFigure,render:renderCryptoFigure};
 window.OchavoCalculator={render:renderCalculator};mountCalculator(document.querySelector('#brote-preview'));
-window.OchavoGrowthLab={render:renderGrowthLab,readValues:readGrowthLabValues};
+window.OchavoGrowthLab={renderBusinessChart,render:renderGrowthLab,readValues:readGrowthLabValues};
 installGrowthLab(document.querySelector('#brote-preview'),{canUse:()=>window.virutaAccess.canLearn()&&!window.BroteCourse?.isBusy()});
 window.OchavoLaboratory=createLaboratory({
   main:document.getElementById('br-main'),

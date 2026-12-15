@@ -1,5 +1,6 @@
 // Generate a self-contained editorial reading copy from the app's current hashed payloads.
 // Usage: node scripts/clean-courses/review-foundations.mjs <path-to-html>
+import {renderBusinessChart} from '../../src/business-chart.js';
 import {readFileSync, writeFileSync} from 'node:fs';
 const index=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const course=JSON.parse(index.match(/id="br-course"[^>]*>([\s\S]*?)<\/script>/)[1]);
@@ -53,7 +54,7 @@ function section(l,world,n){
  return '<article id="'+code+'"><small>Mundo '+world+' &nbsp; / &nbsp; '+(n===11?'Examen':'Lección '+n+' de 10')+'</small><h1>'+h(l.title)+'</h1><p class="intro">'+h(l.summary)+'</p>'+
  l.steps.map((s,i)=>{
   const reading=s.type==='learn',label=n===11?'Pregunta '+(i+1):reading?'Idea '+(i/2+1):'Reto '+(i+1)/2;
-  return '<section class="'+(reading?'idea':'task')+'"><small>'+label+'</small><h2>'+h(s.title)+'</h2><p>'+prose(s.body)+'</p>'+visual(s.figure)+
+  return '<section class="'+(reading?'idea':'task')+'"><small>'+label+'</small><h2>'+h(s.title)+'</h2><p>'+prose(s.body)+'</p>'+visual(s.figure)+(s.businessChart?renderBusinessChart():'')+
   (s.growthLab?'<blockquote><b>Simulación en la app</b><br>'+h(s.growthLab.prompt)+'</blockquote>':'')+
   (s.sources||[]).map(v=>'<p><a href="'+h(v.url)+'" target="_blank" rel="noopener">'+h(v.title)+'</a></p>').join('')+
   (reading?'':exercise(s))+'</section>';
@@ -66,6 +67,7 @@ const html=`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="vie
 *{box-sizing:border-box}body{margin:0;color:#192f33;background:#f6f9f8;font:17px/1.6 system-ui,sans-serif}body>div{max-width:1060px;margin:auto;display:grid;grid-template-columns:310px minmax(0,1fr);gap:38px;padding:24px}nav{position:sticky;top:15px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:15px;background:white;border:1px solid #dfe8e2;border-radius:20px;padding:20px}nav>b{display:block;color:#126942;font-size:26px;letter-spacing:-.7px}nav>p{margin:5px 0 15px;color:#52666c;font-size:14px}nav a{display:block;line-height:1.35;padding:9px 10px;text-decoration:none;color:#243f45;border-radius:8px}a{color:#116e49}nav a:hover,nav a.active{background:#e5f7e9;color:#125b2b;font-weight:650}nav details{border-top:1px solid #e4ede8}summary{cursor:pointer;padding:12px 0;font-weight:700}section{border:1px solid #dfe8e2;background:white;border-radius:18px;padding:20px 24px;margin:15px 0}article{display:none;overflow-wrap:anywhere}article.current{display:block}small{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;color:#166643;font-weight:800}h1,h2{line-height:1.2;margin:8px 0 12px;letter-spacing:-.45px;text-wrap:balance}h1{font-size:32px}h2{font-size:22px}p{margin:.65em 0}p.intro{color:#46615b;font-size:18px}table{border-collapse:collapse;font-size:15px;width:100%;margin:12px 0}th,td{text-align:left;padding:8px;border-bottom:1px solid #d1e4dc}th{background:#ecf6f0}.task{background:#f0f7ff;border-color:#dbe8f5}.task small,.task summary{color:#225a93}section details{border-top:1px solid #ccddeb;margin-top:12px}blockquote,.flow{margin:10px 0;padding:12px;background:#fff8de;border-radius:10px}.next{display:inline-block;font-weight:700;padding:12px 20px;background:#11653d;color:white;border-radius:14px;text-decoration:none}ul{padding-left:22px}li{margin:4px 0}
 @media(max-width:750px){body>div{display:block;padding:14px}nav{position:static;max-height:none;margin-bottom:24px}section{padding:16px}h1{font-size:26px}th,td{font-size:14px;padding:6px}}
 @media print{body>div{display:block}nav,.next{display:none}article{display:block;break-before:page}section{break-inside:avoid}}
+${readFileSync(new URL('../../src/business-chart.css',import.meta.url),'utf8')}
 </style>
 <div><nav><b>Ochavo · Acciones</b><p>Lectura de revisión. 50 lecciones y 5 exámenes. Abre cada solución cuando quieras comprobar tu respuesta.</p>${toc}</nav><main>${contents}</main></div>
 <script>

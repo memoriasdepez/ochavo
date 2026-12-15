@@ -362,6 +362,15 @@
     ]
   },
   {
+    "term": "Apalancamiento operativo",
+    "definition": "Efecto de los costes fijos que puede amplificar en el beneficio los cambios porcentuales de las ventas.",
+    "aliases": [],
+    "example": "Si el beneficio pasa de 10.000 € a 15.000 € con un 10 % más de ventas, ha crecido un 50 %.",
+    "tracks": [
+      "stocks"
+    ]
+  },
+  {
     "term": "Apertura",
     "definition": "Primer precio registrado del periodo según el mercado y la fuente de datos.",
     "aliases": [],
@@ -1790,10 +1799,15 @@
   },
   {
     "term": "Coste de adquisición por cliente",
-    "definition": "Gasto definido para captar clientes dividido entre las altas atribuibles.",
-    "aliases": [],
-    "example": "",
-    "tracks": []
+    "definition": "Gasto de captación dividido entre los nuevos clientes que se han conseguido con ese gasto.",
+    "aliases": [
+      "CAC",
+      "Coste de adquisición de clientes"
+    ],
+    "example": "Si gastas 600 € para captar 20 clientes, cada uno te cuesta 30 € de media.",
+    "tracks": [
+      "stocks"
+    ]
   },
   {
     "term": "Coste de capital",
@@ -4539,10 +4553,13 @@
   },
   {
     "term": "LTV",
-    "definition": "Relación entre el préstamo y el valor de la garantía (del inglés loan to value). Un 40 % significa que debes el 40 % de lo que vale tu garantía.",
-    "aliases": [],
-    "example": "",
+    "definition": "En un negocio de suscripción, valor estimado que aporta un cliente durante toda la relación (lifetime value). En préstamos, proporción entre lo que se debe y el valor de la garantía (loan to value).",
+    "aliases": [
+      "Valor de vida del cliente"
+    ],
+    "example": "Si cada mes quedan 5 € tras atender al cliente y permanece seis meses, el LTV estimado antes de captación es de 30 €.",
     "tracks": [
+      "stocks",
       "crypto"
     ]
   },

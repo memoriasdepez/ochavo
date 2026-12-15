@@ -1,523 +1,141 @@
-// Acciones · segundo mundo. Importes y ejercicios ficticios, en euros.
-// Las posiciones se miden antes de impuestos. Las operaciones sin gastos indicados se suponen gratuitas.
-const learn=(title,body,takeaway,extra={})=>({type:'learn',title,body,takeaway,...extra});
-const table=(headers,rows)=>({figure:{kind:'table',headers,rows,caption:'Ejemplo inventado'}});
-const flow=(...items)=>({figure:{kind:'flow',items}});
-const options=values=>values.map(text=>({text}));
-const pairs=rows=>rows.map(([left,right])=>({left,right}));
-const pick=(title,body,items,answer,hint,explanation,extra={})=>({type:'choice',title,body,options:options(items),answer,hint,explanation,...extra});
-const number=(title,body,answer,unit,hint,explanation,extra={})=>({type:'numeric',title,body,answer,unit,tolerance:0.001,hint,explanation,...extra});
-const link=(title,body,rows,hint,explanation)=>({type:'match',title,body,pairs:pairs(rows),matchStyle:'arrows',hint,explanation});
-const task=(title,body,activity,hint,explanation,extra={})=>({type:'choice',title,body,activity,hint,explanation,...extra});
-const row=(label,options,answer)=>({label,options,answer});
-const source=(title,url,period)=>({title,url,period,checkedAt:'2026-12-13'});
+// Acciones · Mundo 2. Negocios y cifras simulados salvo las referencias indicadas.
+import {lesson,learn,table,flow,reference,ask,exam,choose,multi,num,match,order,activity,classify,truth,repair,cells,slide} from './practice.mjs';
 
-export default {
- track:'stocks',world:46,
- group:{title:'Ganancias y pérdidas de tus acciones',sub:'Cómo reconstruir el resultado de una inversión a partir de tus movimientos.'},
+export default {track:'stocks',world:46,
+ group:{title:'El negocio detrás de la acción',short:'Precio y negocio',sub:'Sigue el dinero desde la primera venta hasta el valor de tu parte de la empresa.'},
  lessons:[
-  {
-   id:460,title:'Del precio al valor de tu posición',
-   summary:'Una misma bajada de precio puede costarte unos céntimos o varios cientos de euros. Aprende a traducirla a tu cuenta.',
-   takeaway:'Cada acción que mantienes añade una vez el cambio de precio al resultado.',
-   steps:[
-    learn('Lo que tienes hoy',
-     'En tu cuenta ves 14 € junto al nombre de una empresa. Es el precio de una acción. Tu **posición** reúne todas las que tienes de esa empresa.\n\nSi conservas seis, tu posición vale hoy 6 × 14 = 84 €, aunque las comprases hace meses a otro precio.',
-     'El valor actual se calcula con las unidades que conservas y el precio actual.'),
-    task('Completa el extracto','Tienes acciones de la misma empresa en dos cuentas. Hoy cada acción vale 9 €.',
-     {kind:'table',instruction:'Completa el dato que falta.',columnLabels:['Cuenta','Dato que falta'],rows:[
-      row('A · 7 acciones',['63 €','16 €','49 €'],0),
-      row('B · Posición de 108 €',['9 acciones','12 acciones','18 acciones'],1)]},
-     'Puedes multiplicar para valorar o dividir para recuperar el número de acciones.',
-     'En A tienes 7 × 9 = 63 €. El valor de la posición en B se reparte entre 108 ÷ 9 = 12 acciones.',{calculator:true}),
+ lesson(460,'Si la bolsa cerrase diez años',
+ 'Compras una parte de una cafetería y desaparece la pantalla de precios. ¿Cómo averiguarías si acertaste?',
+ 'La última compraventa te dice cuánto pagó alguien. Para saber cómo va tu inversión, investiga qué ha pasado en la empresa.',
+ learn('Diez años sin poder vender','Imagina que compras acciones de una cadena de cafeterías. Al día siguiente, la bolsa, el mercado donde se compran y venden esas acciones, cierra durante diez años.\n\nEl lunes los locales abren como siempre. Entra el primer cliente, pide un café y paga. Aunque nadie pueda comprar tus acciones en bolsa, sigues siendo dueño de una parte de lo que ocurre allí.','La actividad del negocio puede continuar mientras la compraventa de acciones está parada.'),
+ ask('El primer lunes sin bolsa','La cadena tiene dinero en el banco. ¿Qué dos cosas puede seguir haciendo durante el cierre?',multi([0,2],'Pagar a su proveedor de leche','Vender acciones en la bolsa cerrada','Contratar a otra persona para la barra'),'Piensa qué actividad necesita que la bolsa esté abierta.','El banco puede tramitar pagos y la cafetería puede contratar. Lo que se ha interrumpido es la negociación en esa bolsa.'),
+ learn('Un precio que se ha quedado antiguo','La última vez que dos inversores intercambiaron una acción pagaron 10 €. A ese precio al que se negocia una acción lo llamamos **cotización**.\n\nTres años después, tu aplicación sigue mostrando 10 €. En ese tiempo la cadena ha abierto dos locales y ha perdido otro por una inundación. ¿Cuánto pagaría hoy alguien por tu acción? La pantalla no puede decírtelo.','Una cifra sin fecha puede dar una falsa sensación de estabilidad.'),
+ ask('¿Qué sabes con seguridad?','El último precio fue de 14 € hace cinco años. Desde entonces la fábrica ha duplicado su producción.',truth(['Hubo una compraventa a 14 €',true],['Hoy alguien pagaría 28 €',false],['La fábrica produce más que antes',true]),'Separa lo observado de lo que tendría que ofrecer un comprador.','Conoces el precio antiguo y la producción actual. Duplicar la producción no permite deducir a qué precio se vendería la acción.'),
+ learn('La carta que esperas cada año','La dirección te escribe para celebrar que ahora sirve el doble de cafés. Antes de brindar, preguntas por el alquiler de los nuevos locales, los sueldos y el precio del grano.\n\nLo que queda de los ingresos después de restar todos los gastos es el **beneficio**. Si servir el doble exige gastar más de lo que ingresas, la expansión puede salirte cara.','Pregunta cuánto queda después de atender a todos esos clientes.'),
+ ask('La carta llega incompleta','«Este año hemos vendido 40.000 entradas por 400.000 €». ¿Qué dato falta para saber si el teatro ganó dinero?',choose(1,'El número de butacas','Los gastos totales del año','El precio de la última acción vendida'),'El teatro podría haber gastado más de lo que ingresó.','Con los gastos puedes calcular si los 400.000 € dejaron beneficio. El aforo indica capacidad y el precio de la acción refleja otra transacción.'),
+ learn('La víspera de la reapertura','El último año la cadena ganó 60.000 €. Al leer la carta descubres que 50.000 € proceden de vender un local que ya no usaba.\n\nSi alguien te ofrece comprar tus acciones mañana, probablemente te preguntará cuánto puede volver a ganar la empresa. Puedes servir cafés todos los días, pero solo puedes vender ese local una vez.','Al pensar en el futuro, separa los ingresos habituales de los hechos excepcionales.'),
+ ask('¿Qué podría repetirse?','Una editorial ha vendido un almacén y sigue vendiendo libros. Clasifica los ingresos según su origen.',classify(['Habitual','Excepcional'],['Ventas mensuales en librerías',0],['Venta del único almacén',1],['Renovaciones anuales de lectores',0]),'Busca qué podría seguir cobrando la editorial el próximo año.','Puede seguir vendiendo libros y renovando suscripciones. Para volver a vender el almacén, antes tendría que recuperarlo.')),
 
-    learn('Una caída también cuenta',
-     'Para medir el efecto del precio en una posición fija, resta el precio inicial al final y multiplica la diferencia por las unidades.\n\nSi tenías ocho acciones y cada una pierde 50 céntimos, tu posición vale 4 € menos. Esa pérdida ya afecta a lo que tienes, aunque sigas siendo accionista.',
-     'Una diferencia negativa se multiplica por todas las acciones que sigues teniendo.',
-     table(['8 acciones','Cada una','Conjunto'],[['Antes','12 €','96 €'],['Después','11,50 €','92 €'],['Cambio','−0,50 €','−4 €']])),
-    link('Une cada movimiento con su efecto','Mantienes cinco acciones en cada situación. Mide el cambio de valor en euros.',
-     [['De 6 € a 8 €','Ganas 10 €'],['De 15 € a 14 €','Pierdes 5 €'],['De 4 € a 4,20 €','Ganas 1 €']],
-     'Resta el precio anterior al nuevo antes de multiplicar por cinco.',
-     'Cada acción cambia +2 €, −1 € o +0,20 €. Cinco acciones amplifican cada movimiento cinco veces.'),
+ lesson(461,'¿Por qué suben las acciones a largo plazo?',
+ 'Una cafetería gana cuatro veces más que hace diez años. ¿Qué tendría que pasar para que tu parte también valiera más?',
+ 'Con el tiempo importa cuánto puede ganar el negocio por acción, cuánto reparte y qué precio pagaste por esas posibilidades.',
+ learn('¿Aceptarías la misma oferta?','Compraste una cafetería por 100.000 € cuando ganaba 10.000 € al año. Diez años después gana 40.000 € anuales y alguien te ofrece los mismos 100.000 €.\n\nSi esperas que esos beneficios duren y el riesgo es parecido, tienes motivos para pedir más. Quien la compre tendrá derecho a quedarse con un negocio capaz de generar cuatro veces más beneficio cada año.','Una empresa puede valer más porque permite a su dueño obtener más dinero en el futuro.'),
+ ask('¿Qué cambia tu respuesta?','Un hotel ha duplicado sus beneficios este año. ¿Qué dato te haría dudar de que pueda mantenerlos?',choose(2,'Ha renovado sus contratos por cinco años','Sus costes por habitación apenas varían','Acogió un festival que se traslada a otra ciudad'),'Busca un motivo por el que los huéspedes podrían dejar de venir.','La ocupación extraordinaria del festival podría desaparecer. Para valorar el hotel importa qué parte de sus ganancias puede repetirse.'),
+ learn('Tu parte de la cafetería','Imagina que la cafetería está dividida en 10.000 acciones iguales. Cuando ganaba 10.000 € al año, a cada acción le correspondía 1 € de beneficio. Ahora gana 40.000 €, así que le corresponden 4 €.\n\nEl **beneficio por acción** se obtiene aquí dividiendo el beneficio entre las acciones. La empresa puede guardar ese dinero para crecer aunque tú no recibas ningún ingreso en tu cuenta.','El beneficio que corresponde a una acción y el dinero que cobras pueden ser distintos.',table(['Año','Beneficio','Por acción'],['Inicio','10.000 €','1 €'],['Diez años después','40.000 €','4 €'])),
+ ask('¿Cuánto corresponde a cada acción?','Una empresa gana 36.000 € en un año. Tiene 3.000 acciones iguales y guarda el beneficio para ampliar el taller.',num(12),'Divide la ganancia de la empresa entre todas sus acciones.','Son 36.000 ÷ 3.000 = 12 € por acción. La decisión de guardar el dinero afecta al pago al accionista.'),
+ learn('¿Y si ahora hay más propietarios?','La cafetería abre una segunda tienda y pasa de ganar 40.000 € a ganar 60.000 €. Para pagar las obras tuvo que emitir 10.000 acciones nuevas. Ahora hay 20.000 en total.\n\nAntes te correspondían 4 € por acción. Ahora son 60.000 ÷ 20.000 = 3 €. La empresa ha crecido, pero el beneficio que corresponde a cada una de tus acciones ha bajado.','Comprueba si el negocio crece más deprisa que el número de acciones.'),
+ ask('Elige las dos ampliaciones favorables','Partes de 2 € de beneficio por acción. ¿En qué dos escenarios aumenta esa cifra?',multi([0,2],'9.000 € de beneficio y 3.000 acciones','12.000 € de beneficio y 6.000 acciones','5.000 € de beneficio y 2.000 acciones'),'Calcula cuántos euros de beneficio corresponden a una acción en cada caso.','Los resultados son 3 €, 2 € y 2,50 €. La empresa que más gana en total queda justo en los 2 € de partida.',{calculator:true}),
+ learn('Cuando el precio se aleja del negocio','Un rumor sobre el alquiler hunde la cotización. La semana siguiente se renueva el contrato y el precio se recupera. En esos días, la cafetería ha seguido sirviendo los mismos desayunos.\n\nA largo plazo, el precio suele guardar relación con lo que el negocio puede ganar por acción. Pero las expectativas cambian y el precio puede adelantarse a los resultados o tardar en reflejarlos.','Compara periodos largos y fíjate también en el precio de partida.',{...reference('Berkshire Hathaway · Carta de 1996 sobre el negocio y la cotización','https://www.berkshirehathaway.com/letters/1996.html'),businessChart:true}),
+ ask('¿Qué conclusión admite el gráfico?','En diez años el beneficio por acción se duplicó y la cotización subió un 60 %.',repair('El precio tenía que subir un 100 %.','tenía que',1,'nunca podía','no tenía por qué','solo podía'),'¿Quién garantiza que los compradores pagarán la misma proporción dentro de diez años?','El negocio ha mejorado por acción, pero los compradores pueden pagar una proporción distinta por los beneficios que esperan.')),
 
-    learn('La misma subida, distinto impacto',
-     'Imagina que repartes 120 € por igual entre dos empresas. De la primera compras dos acciones de 30 € y de la segunda, seis de 10 €.\n\nSi ambas suben 1 € por acción, ganas 2 € en la primera y 6 € en la segunda. Para comparar subidas distintas, multiplica cada una por su cantidad de acciones.',
-     'Con el mismo dinero inicial puedes tener distinta cantidad de acciones.'),
-    task('Señala la mayor ganancia en euros','Las barras muestran cuántas acciones tienes. Junto al nombre aparece cuánto sube cada acción.',
-     {kind:'hotspot',instruction:'Toca una barra.',axis:'Cantidad y subida por acción',unit:'acciones',options:['Senda +1 €','Lino +5 €','Mora +1 €'],values:[8,3,11],answer:1},
-     'Multiplica las unidades de cada barra por la subida de su empresa.',
-     'Las tres acciones de Lino aportan 3 × 5 = 15 €. Las ocho de Senda aportan 8 € y las once de Mora, 11 €.'),
+ lesson(462,'¿Cómo gana dinero una empresa?',
+ 'Abres un buscador, reservas un viaje y escuchas música. ¿A quién le has pagado y quién ha cobrado por cada servicio?',
+ 'Para entender un modelo de negocio identifica al cliente que paga, lo que recibe y qué tiene que ocurrir para volver a cobrar.',
+ learn('La venta de un producto','Imagina que compras una cafetera por 80 €. La tienda cobra al entregártela. Si quiere volver a cobrarte por otra cafetera, tendrá que esperar a que necesites una nueva.\n\nEl **modelo de negocio** describe cómo una empresa ofrece algo útil y consigue ingresos a cambio. Una buena forma de descubrirlo es seguir el dinero desde el bolsillo del cliente.','Averigua qué entrega la empresa cada vez que cobra.'),
+ ask('Sigue el dinero del pedido','Una tienda compra una mesa por 90 € y te la vende por 150 €. ¿Qué ingreso registra cada vendedor?',match(['Fabricante que vende a la tienda','90 €'],['Tienda que te vende la mesa','150 €']),'Fíjate en lo que cobra cada vendedor antes de restar sus costes.','El fabricante cobra 90 € de la tienda. La tienda ingresa los 150 € que tú le pagas, aunque luego tenga que cubrir sus gastos.'),
+ learn('Pagar por seguir entrando','En una librería puedes comprar una novela por 18 €. También puedes pagar 8 € al mes para leer todo el catálogo digital mientras mantengas la **suscripción**.\n\nLa librería puede cobrarte la cuota incluso si un mes no lees nada. A cambio, tiene que mantener un catálogo que te apetezca seguir pagando cuando toque renovar.','Con una suscripción, el cobro depende de que mantengas el acceso contratado.'),
+ ask('Un mes sin visitas','Un gimnasio cobra una cuota mensual y una piscina cobra por entrada. No acudes a ninguno, pero sigues inscrito.',cells(['Gimnasio',0,'Cobra la cuota','No cobra'],['Piscina',1,'Cobra una entrada','No cobra']),'¿Qué pago se activa solo cuando cruzas la puerta?','La cuota mantiene el acceso al gimnasio. La piscina necesita que compres una entrada para ingresar dinero.'),
+ learn('Reservar una habitación','Pagas 100 € por una noche de hotel a través de una aplicación. La aplicación pone en contacto al hotel contigo y cobra 12 € por conseguirle la reserva. El hotel recibe los otros 88 €.\n\nEn este acuerdo, la aplicación actúa como **intermediaria**. Aunque los 100 € pasen por su cuenta, lo que gana por prestar el servicio antes de sus gastos son 12 €.','Distingue el dinero que gestiona la plataforma de la comisión que le pertenece.'),
+ ask('La aplicación vende entradas','Una plataforma tramita reservas por 2.000 €. Retiene un 10 % por intermediar y entrega el resto. ¿Cuánto ingresa por su servicio?',num(200),'Calcula qué parte se queda la plataforma.','La comisión asciende a 200 €. Los 1.800 € restantes corresponden a quienes ofrecen los espectáculos.'),
+ learn('¿Quién paga por tu búsqueda?','Buscas «cafetera italiana» en Google y entre los resultados aparece el anuncio de una tienda. Tú puedes consultar el buscador gratis. La tienda está dispuesta a pagar por llegar a alguien que busca justo lo que vende.\n\nEn esta operación publicitaria tú eres el usuario y el cliente de Google es el **anunciante**. En otros servicios de Google sí puedes ser tú quien pague.','Quien usa un servicio y quien paga por él pueden ser personas distintas.',reference('Google · Cómo se financia el buscador','https://about.google/company-info/how-our-business-works/')),
+ ask('¿Quién financia el episodio?','Una marca paga a un pódcast por mencionar su producto. Los oyentes escuchan gratis. ¿Quién compra el espacio publicitario?',choose(1,'La audiencia','La marca','El pódcast'),'Busca quién contrata la mención.','La marca paga por llegar a la audiencia. El pódcast vende el espacio y los oyentes reciben el contenido.'),
+ learn('Cobrar por dar permiso','Un ilustrador permite que una fábrica imprima sus dibujos en camisetas durante dos años. A cambio, recibe 1 € por cada camiseta vendida. Ese permiso para usar su obra bajo ciertas condiciones es una **licencia**.\n\nEl ilustrador puede cobrar por miles de camisetas sin fabricar ninguna. Para estimar sus ingresos necesitas conocer las condiciones del acuerdo y las unidades vendidas.','Una licencia permite cobrar por el uso de una obra o tecnología.'),
+ ask('¿De dónde viene cada ingreso?','Una revista digital combina tres fuentes de ingresos. Identifica el acuerdo que genera cada una.',classify(['Licencia','Publicidad','Suscripción'],['Una marca paga por aparecer en portada',1],['Un lector paga por acceder cada mes',2],['Un editor paga por reutilizar las fotos',0]),'Identifica si se compra acceso, visibilidad o permiso de uso.','La marca busca visibilidad, el lector mantiene el acceso y el editor compra permiso para volver a publicar las fotos.')),
 
-    learn('Una comprobación al revés',
-     'El extracto, el documento que resume tu cuenta, indica que diez acciones han perdido 15 € en conjunto. Cada una bajó 15 ÷ 10 = 1,50 €.\n\nSi otra pantalla muestra una caída menor, comprueba que estás mirando las mismas fechas y que conservaste las diez acciones.',
-     'El cambio del conjunto dividido por las unidades permite comprobar el cambio por acción.'),
-    number('¿A qué precio empezó el día?','Sin comprar ni vender, tus 12 acciones han ganado 18 € en conjunto. Al cierre valen 10 € cada una.',
-     8.5,'€','Deshaz la subida después de calcular cuánto ganó una sola acción.',
-     'Cada acción ganó 18 ÷ 12 = 1,50 €. Al principio valía 10 − 1,50 = 8,50 €.')
-   ]
-  },
-  {
-   id:461,title:'Comprar a varios precios',
-   summary:'Has comprado la misma acción dos veces. Descubre qué precio representa el conjunto y qué oculta esa media.',
-   takeaway:'El coste medio pondera cada compra por el número de acciones adquiridas.',
-   steps:[
-    learn('Dos compras, dos lotes',
-     'Un **lote** reúne las acciones de una misma compra. El martes adquieres dos a 8 € y el jueves otras tres a 12 €.\n\nCada lote añade dos datos al historial. Conserva tanto el importe que has pagado como la cantidad de acciones.',
-     'Cada lote aporta a la vez un número de acciones y un importe.',
-     table(['Lote','Unidades','Importe'],[['Martes','2','16 €'],['Jueves','3','36 €'],['Total','5','52 €']])),
-    task('Selecciona los dos lotes de Lino','Reconstruye tu posición en Lino. Tienes doce acciones, gastaste 78 € y nunca vendiste. Revisa los justificantes.',
-     {kind:'all',instruction:'Elige las compras que encajan.',options:['Otra empresa, 3 a 8 €','Lino, 3 a 8 €','Lino, 9 a 6 €','Lino, 6 a 9 €'],answers:[1,2]},
-     'Empieza por la empresa y las unidades. Luego verifica el importe.',
-     'Suman doce las tres de Lino a 8 € y las nueve de Lino a 6 €. El coste es 24 + 54 = 78 €.',{calculator:true}),
+ lesson(463,'Vender más y perder más dinero',
+ 'Una tienda bate su récord de pedidos. Al terminar el mes tiene que pedir dinero para pagar las facturas. ¿Qué ha pasado?',
+ 'Antes de celebrar una subida de las ventas, calcula cuánto cuesta conseguir y atender cada pedido adicional.',
+ learn('La cifra del escaparate','Imagina que vendes 100 cajas de fruta a 20 € cada una. Tu **facturación** es el importe de esas ventas, 2.000 €. En estos ejemplos dejamos aparte los impuestos.\n\nEntre la fruta, el reparto y el alquiler has gastado 2.100 €. Cuando te preguntan cómo ha ido el mes, puedes contar dos cosas ciertas. Has vendido por 2.000 € y has perdido 100 €.','El beneficio depende tanto de lo que vendes como de lo que gastas.'),
+ ask('Elige el titular correcto','Un festival vende 500 entradas a 20 € y gasta 11.000 € en organizarlo.',choose(1,'Gana 10.000 €','Factura 10.000 € y pierde 1.000 €','Pierde 11.000 €'),'Multiplica las entradas por el precio y compara el total con los gastos.','Las entradas aportan 10.000 €. Faltan 1.000 € para cubrir el coste del festival.',{calculator:true}),
+ learn('Una caja más a domicilio','Para atraer clientes bajas el precio de la caja a 15 € y prometes envío gratuito. Cada caja te cuesta 12 € en fruta y embalaje. El repartidor te cobra otros 5 € por entrega.\n\nCada pedido nuevo aporta 15 € y te cuesta 17 €. Pierdes 2 € más cada vez que suena el teléfono, incluso antes de pagar el alquiler.','Un envío gratis para el cliente puede resultar caro para la tienda.'),
+ ask('¿Qué oferta empeora el resultado?','Tienes capacidad libre. Cada opción trae un pedido nuevo, sin efectos sobre otras ventas.',activity('intruder','Descarta el pedido que genera pérdidas.',{options:['Cobras 18 € y atenderlo cuesta 17 €','Cobras 22 € y atenderlo cuesta 24 €','Cobras 13 € y atenderlo cuesta 10 €'],answer:1}),'Busca dónde supera el coste adicional a lo que cobras.','En el segundo pedido salen 2 € más de los que entran. Los otros dos dejan 1 € y 3 € para cubrir el resto de gastos.'),
+ learn('El descuento también afecta a los demás','Antes vendías 100 cajas a 20 €. Ahora vendes 120 a 18 €. Preparar cada caja te cuesta 12 € y los demás gastos siguen iguales.\n\nCon el descuento, las ventas pasan de 2.000 € a 2.160 €. Sin embargo, antes te quedaban 800 € tras preparar las cajas y ahora solo 720 €. También has rebajado las 100 cajas que ya vendías.','Mide el efecto de una rebaja sobre todas las unidades que vendes.',table(['Concepto','Antes','Después'],['Cajas','100','120'],['Queda por caja','8 €','6 €'],['Queda en total','800 €','720 €'])),
+ ask('¿Cuánto te cuesta la rebaja?','Rebajas un producto de 12 € a 10 €. Cincuenta clientes habrían comprado igualmente una unidad. ¿Cuánto dejas de ingresar por esas ventas?',num(100),'Cuenta únicamente las unidades que ya vendías.','Cobras 2 € menos a cada uno de los 50 clientes habituales. Necesitas compensar 100 € antes de que la promoción mejore tu resultado.'),
+ learn('La oferta que llena la agenda','Un restaurante sirve un menú de 10 € que deja 3 € después de pagar la comida y la bebida. En una mesa vacía, esos 3 € ayudan a pagar el local.\n\nEl sábado hay cola. Si ese menú ocupa la última mesa y desplaza una cena que habría dejado 9 €, aceptar el pedido supone renunciar a 6 €. La misma oferta cambia de atractivo según la hora.','Cuando falta espacio, pregunta qué otra venta perderías.'),
+ ask('¿Qué harías con la última plaza?','Una excursión deja 15 € por reserva normal y 6 € por reserva rebajada. Los demás costes son iguales.',truth(['Con plazas vacías, la rebaja puede aportar 6 €',true],['Sustituir una reserva normal mejora el resultado',false],['Al sustituirla renuncias a 9 €',true]),'Compara el descuento con la alternativa disponible en cada caso.','Con espacio libre puedes sumar 6 €. Si ya tenías una reserva normal, pasas de obtener 15 € a obtener 6 €, una diferencia de 9 €.')),
 
-    learn('El precio que representa al conjunto',
-     'Si las cinco acciones hubieran costado lo mismo, ¿qué precio te habría dejado el mismo gasto de 52 €? El **coste medio** es 52 ÷ 5 = 10,40 € por acción.\n\nLa media simple de 8 € y 12 € daría 10 €. Aquí no sirve porque da el mismo peso a ambos precios, aunque compraste tres acciones a 12 € y solo dos a 8 €.',
-     'Divide todo lo pagado entre todas las acciones compradas.'),
-    number('¿Cuál es tu coste medio?','Sin gastos, compras una acción a 20 € y otras cuatro de la misma empresa a 10 € cada una.',
-     12,'€','Calcula lo que habrías pagado por cinco unidades idénticas.',
-     'Pagaste 20 + 40 = 60 € por cinco acciones. El coste medio es 12 €, más cerca del precio al que compraste cuatro.'),
+ lesson(464,'¿Por qué te regalan el primer mes?',
+ 'Una aplicación de música gasta dinero antes de cobrarte un céntimo. ¿Cuántos meses necesitas seguir pagando para que le compense?',
+ 'Compara el coste de conseguir un cliente con lo que deja mientras sigue pagando y el tiempo que tardas en recuperar el gasto.',
+ learn('Lo que cuesta conseguir un cliente','Imagina que una aplicación de música gasta 4.000 € en anuncios y pruebas gratuitas. Mil personas la prueban, pero solo cien acaban pagando.\n\nEl **coste de adquisición de clientes**, o CAC, indica cuánto has gastado de media en conseguir cada cliente nuevo. Aquí dividimos 4.000 € entre los cien que pagan. Cada uno ha costado 40 €.','Define qué consideras un cliente y cuenta todos los gastos de captación de ese grupo.',reference('Stripe · Recuperar el coste de adquisición','https://stripe.com/es/resources/more/what-is-the-cac-payback-period')),
+ ask('¿Cuánto cuesta cada cliente de pago?','Gastas 1.200 € en captar usuarios. De las 600 personas que se registran, 80 contratan la versión de pago.',num(15),'Usa como divisor el número de nuevos clientes que pagan.','El registro cuesta 2 € de media, pero el coste por cliente de pago es 1.200 ÷ 80 = 15 €.'),
+ learn('Lo que deja cada mensualidad','Pagas 10 € al mes. La aplicación dedica 5 € a derechos musicales y otros costes de darte servicio. Le quedan 5 € mensuales para recuperar los 40 € que gastó en conseguirte.\n\nTras cuatro meses ya has pagado 40 €, pero la aplicación solo ha recuperado 20 €. Necesita **ocho meses de pago** para cubrir el coste de captación.','Para saber cuándo recuperas la inversión, descuenta lo que cuesta atender al cliente.'),
+ ask('Marca el primer mes que cubre el CAC','Conseguir un cliente cuesta 36 €. Paga 11 € al mes y atenderlo cuesta 5 € mensuales. Empieza a pagar hoy.',slide(1,12,1,6,'meses'),'Calcula primero lo que queda de cada mensualidad.','Cada mes quedan 6 €. Tras cinco pagos llevas 30 €. Con el sexto alcanzas los 36 € que costó captar al cliente.'),
+ learn('¿Y si te das de baja antes?','Los clientes de la aplicación pagan durante seis meses de media. Si cada mes dejan 5 €, aportan unos 30 € durante toda su relación con la empresa.\n\nEsa estimación del **valor de vida del cliente**, o LTV, la calculamos aquí antes de restar la captación y los gastos generales. Si conseguir cada cliente cuesta 40 €, faltan 10 € por cliente.','El LTV es una estimación que cambia si los clientes se quedan más o menos tiempo.'),
+ ask('La campaña consigue el doble de altas','Cada cliente cuesta 40 € y deja 30 € en toda su estancia. Pasas de 100 a 200 clientes.',cells(['Pérdida por cliente',1,'5 €','10 €','20 €'],['Pérdida total con 200',2,'500 €','1.000 €','2.000 €']),'Calcula el resultado por cliente antes de multiplicar por las altas.','Cada alta deja 10 € sin recuperar. Al duplicar las altas, la pérdida prevista pasa de 1.000 € a 2.000 €.'),
+ learn('Una media con trampa','Los primeros clientes llegaron por recomendación y se quedaron dos años. Los últimos llegaron por un descuento y llevan dos meses. ¿Tiene sentido suponer que también pagarán durante dos años?\n\nSepara a los clientes según cuándo y cómo llegaron. Compara cuántos seguían pagando en ambos grupos tras sus primeros dos meses. Así podrás revisar tu previsión sin darle ventaja al grupo más antiguo.','Compara grupos con la misma antigüedad antes de proyectar su comportamiento.'),
+ ask('¿Qué dato pedirías a la aplicación?','Quieres comparar la permanencia inicial de quienes llegaron en enero y en junio.',choose(2,'El total que ha pagado cada grupo hasta hoy','El número de anuncios que vio cada grupo','El porcentaje que seguía pagando al segundo mes'),'Usa un plazo que ambos grupos hayan tenido tiempo de completar.','El grupo de enero lleva más tiempo acumulando pagos. Comparar porcentajes al segundo mes iguala el plazo y permite grupos de distinto tamaño.')),
 
-    learn('Qué esconde la media',
-     'Compras dos acciones a 4 € y una a 10 €. La media es de 6 €. Las dos primeras costaron 2 € menos que la media cada una. La última costó 4 € más.\n\nLa diferencia de las más baratas compensa exactamente la de las más caras. Si te falta el tamaño de un lote, puedes deducirlo buscando ese equilibrio.',
-     'Suma las distancias a la media de cada lado para comprobar que coinciden.',
-     table(['Precio','Frente a 6 €','Lote entero'],[['4 €','2 € menos','4 € menos'],['10 €','4 € más','4 € más']])),
-    task('Averigua el tamaño del segundo lote','Tu media es 10 €. Compraste seis acciones a 9 € y otras a 12 €. Sin gastos.',
-     {kind:'diagram',instruction:'Equilibra los importes de los lotes.',rows:[
-      row('¿Cuánto suman las diferencias por debajo de 10 €?',['1 €','6 €','9 €'],1),
-      row('¿Cuántas acciones a 12 € las compensan?',['3','6','2'],0)]},
-     'Cada compra a 12 € está 2 € por encima de la media.',
-     'Seis acciones a 1 € por debajo suman 6 € de diferencia. A 2 € por encima necesitas tres acciones para compensarlos.',{calculator:true}),
+ lesson(465,'¿Cuántos cafés tienes que vender para ganar dinero?',
+ 'Abres una cafetería y haces la primera venta. ¿Cuántas tazas necesitas servir antes de empezar a ganar dinero ese mes?',
+ 'Cada café deja una cantidad para cubrir los gastos fijos. Una vez cubiertos, lo que deja el siguiente aumenta el beneficio.',
+ learn('Antes de levantar la persiana','Imagina que pagas 1.200 € al mes por el local y el equipo. Aunque mañana no entre nadie, tendrás que pagar lo mismo. Son tus **costes fijos** mientras mantengas ese local y ese equipo.\n\nEn cambio, si sirves más cafés, necesitarás comprar más grano, leche y vasos. Esos costes varían con las ventas. Supón que suman 1 € por café.','Elige un plazo y pregunta qué gastos cambian al servir una taza más.'),
+ ask('Clasifica los gastos del mes','El alquiler es mensual y el proveedor cobra cada vaso utilizado. La aseguradora cobra una cuota mensual constante.',classify(['Fijo','Variable'],['Alquiler del local',0],['Vasos utilizados',1],['Seguro del local',0]),'Imagina que sirves el doble sin ampliar el local.','El consumo de vasos aumenta con las ventas. El alquiler y la cuota del seguro se mantienen este mes.'),
+ learn('¿Dónde van los tres euros del café?','Vendes cada café a 3 €. El primer euro paga los ingredientes y el vaso. Los otros 2 € ayudan a cubrir los 1.200 € mensuales del local y el equipo.\n\nEsos 2 € son el **margen de contribución** de cada café. Para calcularlo, resta al precio lo que te cuesta servir una taza más.','El margen por taza indica cuánto aporta cada venta a cubrir los costes fijos.',flow('Cobras 3 €','Gastas 1 € en servirlo','Quedan 2 €')),
+ ask('¿Qué bebida deja más por unidad?','Cada bebida tarda lo mismo en prepararse. Compara lo que queda tras pagar sus ingredientes.',activity('hotspot','Toca la bebida que deja más.',{options:['Té · coste 1 €','Batido · coste 4 €','Zumo · coste 1,50 €'],values:[3,5,4],answer:2,unit:'€',axis:'Precio de venta'}),'A cada barra réstale el coste indicado en el nombre.','El té deja 2 €, el batido 1 € y el zumo 2,50 €. La bebida más cara es la que menos aporta.'),
+ learn('La taza número 601','Si cada café deja 2 €, necesitas vender 1.200 ÷ 2 = 600 cafés al mes para cubrir todos los gastos. En ese momento has llegado al **punto de equilibrio**. El beneficio es cero.\n\nCon la taza 601 ganas tus primeros 2 €. Si abres veinte días al mes, servir treinta cafés diarios de media te permite cubrir los gastos.','Divide los costes fijos entre el margen por unidad. Si sale una fracción, necesitas completar la siguiente venta.',reference('OpenStax · Costes y punto de equilibrio','https://openstax.org/books/principles-managerial-accounting/pages/3-key-terms')),
+ ask('¿Cuántos bocadillos hacen falta?','Pagas 901 € fijos al mes. Vendes cada bocadillo por 6 € y prepararlo cuesta 3 €. ¿Cuántos necesitas para cubrir todos los costes?',num(301,'bocadillos',0),'Comprueba si con 300 cubres hasta el último euro.','Con 300 bocadillos cubres 900 €. Todavía falta 1 €. El bocadillo 301 aporta otros 3 € y deja 2 € de beneficio.'),
+ learn('¿Y si no caben tantos clientes?','Encuentras un local en la estación. Cuesta 2.000 € al mes y cada café sigue dejando 2 €. Necesitarías vender 1.000 cafés mensuales.\n\nSolo puedes abrir veinte días y la máquina prepara como máximo cuarenta cafés al día. Incluso con cola todo el mes, solo podrías servir 800. Antes de firmar, comprueba si puedes alcanzar el punto de equilibrio.','Compara las ventas necesarias con las que realmente puedes atender.'),
+ ask('¿Qué dos cambios permitirían cubrirlo?','Puedes servir 400 menús al mes. Cada menú deja 3 € y pagas 1.500 € fijos. Evalúa cada cambio aisladamente.',multi([0,2],'Subir el margen a 4 € por menú','Aumentar la capacidad a 450 menús','Bajar los costes fijos a 1.200 €'),'Calcula el máximo que podrías aportar en cada alternativa.','Con 4 € puedes cubrir 1.600 €. Con 450 menús a 3 € solo cubres 1.350 €. Con 400 a 3 € llegas justo a 1.200 €.',{calculator:true})),
 
-    learn('Qué cambia al comprar más barato',
-     'Compraste una acción a 20 € y ahora vale 10 €. Al comprar otra por 10 €, el coste medio baja a 15 €. Has pagado en total 30 € por dos acciones que hoy valen 20 €.\n\nTu pérdida sigue siendo de 10 €. Mientras no vendas, esa cifra puede cambiar. Ahora cada subida o bajada del precio afecta a dos acciones.',
-     'Al bajar el coste medio puedes seguir perdiendo lo mismo y tener más dinero en juego.',
-     table(['Dato','Antes','Después'],[['Coste total','20 €','30 €'],['Valor actual','10 €','20 €'],['Resultado','−10 €','−10 €']])),
-    task('Marca las dos consecuencias','Tienes tres acciones compradas a 9 € y añades otras tres al precio actual de 5 €, sin gastos.',
-     {kind:'grid',instruction:'Elige dos consecuencias.',options:['Pierdes 12 € en total','Tu coste medio sube a 14 €','Si sube 1 €, tu posición valdrá 6 € más','Ya has recuperado 6 €'],answers:[0,2]},
-     'Separa la pérdida acumulada hasta hoy de lo que ocurriría mañana.',
-     'Las tres primeras acciones pierden 4 € cada una. Las nuevas entran a 5 €. Desde ahora tienes seis acciones expuestas al precio.')
-   ]
-  },
-  {
-   id:462,title:'El recorrido de un dividendo',
-   summary:'Sigue un reparto en efectivo desde que se anuncia hasta que aparece en tu cuenta. El calendario determina quién puede cobrar.',
-   takeaway:'Al separarse el derecho de cobro, cambia lo que incluye el precio de la acción.',
-   steps:[
-    learn('Un pago por cada acción',
-     'Un **dividendo en efectivo** es dinero que la empresa decide repartir entre sus accionistas. El anuncio del dividendo indica cuánto corresponde a cada acción con derecho al pago.\n\nSi tienes 40 acciones con ese derecho y se reparten 0,30 € por acción, te corresponden 12 €. El siguiente dividendo dependerá de que se acuerde otro reparto.',
-     'Usa las acciones que dan derecho al reparto concreto.',
-     {sourceLabel:'Ver la explicación de la CNMV',sources:[source('CNMV · Derechos del accionista','https://www.cnmv.es/portal/inversor/Acciones?lang=es','El derecho a recibir dividendos')]}),
-    task('¿Cuántas acciones daban derecho?','Tu justificante indica 9 € antes de descuentos. La empresa acordó distribuir 0,60 € por acción.',
-     {kind:'slider',instruction:'Ajusta el número de acciones.',unit:'acciones',min:5,max:25,step:1,initial:8,answer:15,tolerance:0},
-     '¿Cuántas veces cabe un pago de 60 céntimos en 9 €?',
-     'Las 15 acciones daban derecho a 15 × 0,60 = 9 €. Tu número de acciones actual podría ser distinto.',{calculator:true}),
+ lesson(466,'Vender un 10 % más y ganar un 50 % más',
+ 'El negocio crece un poco y el beneficio se dispara. Averigua por qué la misma estructura puede volverse en tu contra.',
+ 'Cuanto más cerca estés de cubrir los gastos fijos, más puede cambiar tu beneficio en porcentaje con una pequeña variación de las ventas.',
+ learn('Un negocio con poco margen de error','Una panadería factura 100.000 € al año. La harina, los envases y otros costes variables se llevan la mitad. De los 50.000 € restantes, dedica 40.000 € a pagar el local y el equipo.\n\nAl cerrar el año, le quedan 10.000 € de beneficio. Fíjate en esa cifra. Será el punto de partida para medir cuánto crece lo que gana.','Calcula el beneficio de partida antes de medir su crecimiento.',table(['Concepto','Importe'],['Ventas','100.000 €'],['Costes variables','50.000 €'],['Costes fijos','40.000 €'],['Beneficio','10.000 €'])),
+ ask('Reconstruye el año anterior','Una imprenta facturó 80.000 €. Los costes variables fueron 32.000 € y ganó 8.000 €. ¿Cuánto pagó en costes fijos?',num(40000),'De lo que queda tras los costes variables, separa el beneficio.','Quedaron 48.000 € tras imprimir los pedidos. Si ganó 8.000 €, los otros 40.000 € cubrieron los costes fijos.'),
+ learn('El horno ya estaba pagado','La panadería vende un 10 % más al mismo precio. De los 10.000 € adicionales, 5.000 € pagan los ingredientes y envases. El mismo horno puede con todos los pedidos.\n\nEl beneficio pasa de 10.000 a 15.000 €. Es una subida del 50 %. A este efecto de los costes fijos sobre la sensibilidad del beneficio a las ventas lo llamamos **apalancamiento operativo**.','Compara los 5.000 € adicionales con el beneficio anterior.',table(['Concepto','Antes','Después'],['Ventas','100.000 €','110.000 €'],['Variables','50.000 €','55.000 €'],['Fijos','40.000 €','40.000 €'],['Beneficio','10.000 €','15.000 €'])),
+ ask('¿Cuánto crece el beneficio?','Ganabas 4.000 €. Las ventas adicionales dejan 1.000 € tras cubrir los costes variables. Los fijos siguen iguales.',slide(0,100,5,25,'%'),'Calcula qué porcentaje suponen los 1.000 € sobre los 4.000 € iniciales.','Ahora ganas 5.000 €. El aumento es de 1.000 ÷ 4.000 = 0,25, es decir, un 25 %.'),
+ learn('El mismo efecto en sentido contrario','¿Y si la panadería hubiera vendido un 10 % menos? Con unas ventas de 90.000 € habría gastado 45.000 € en costes variables. El alquiler y el equipo seguirían costando 40.000 €.\n\nEl beneficio habría caído de 10.000 a 5.000 €. Una bajada de las ventas del 10 % se habría llevado la mitad del beneficio. Ahora imagina que tienes acciones de esa panadería.','Para entender el riesgo de una empresa, prueba qué ocurre si vende menos.'),
+ ask('¿Cuál resiste mejor la caída?','Cada taller gana 10.000 €. Ambos venden 8.000 € menos. A ahorra 2.000 € en costes y B, 5.000 €.',cells(['Beneficio de A',0,'4.000 €','6.000 €'],['Beneficio de B',1,'5.000 €','7.000 €']),'Resta las ventas perdidas y suma lo que cada uno se ahorra.','A pierde 6.000 € de beneficio y B pierde 3.000 €. B puede reducir más sus costes cuando hay menos pedidos.'),
+ learn('El pedido que exige otro horno','La panadería ya trabaja al máximo. Para servir el siguiente pedido anual tiene que alquilar otro horno por 6.000 € al año. El pedido dejaría 5.000 € después de pagar los ingredientes y envases.\n\nAhora aceptar el pedido reduciría el beneficio en 1.000 €. Un coste puede mantenerse fijo durante años y dar un salto cuando se agota la capacidad del negocio.','Antes de proyectar el beneficio, comprueba cuándo hará falta ampliar las instalaciones.'),
+ ask('¿Qué pregunta harías antes de firmar?','Un almacén quiere aceptar un contrato que aumentaría un 20 % sus envíos. El presupuesto mantiene el alquiler actual.',choose(0,'¿Caben los pedidos en las instalaciones actuales?','¿A cuánto cotizaba la acción hace un año?','¿Cuántos socios fundaron el almacén?'),'Busca qué podría hacer que el alquiler previsto cambiara.','Si hace falta otra nave, el cálculo debe incluir el nuevo alquiler. La fecha de fundación y la cotización anterior no resuelven esa duda.')),
 
-    learn('¿Desde cuándo compras sin ese dividendo?',
-     'La **fecha exdividendo** es el día a partir del cual las acciones que compras ya no dan derecho a cobrar ese dividendo. Si tenías la acción al cierre anterior y la vendes ese día, el cobro sigue correspondiéndote.\n\nLa fecha exdividendo no tiene por qué coincidir con la fecha de pago del dividendo.',
-     'El día del ingreso puede ser posterior al día que determina quién cobra.',
-     {...table(['Calendario ficticio','Qué ocurre'],[['Día 8','Última compra con derecho'],['Día 9','Fecha exdividendo'],['Día 12','Abono en cuenta']]),
-      sourceLabel:'Consultar el calendario de un dividendo',sources:[source('Investor.gov · Fecha exdividendo','https://www.investor.gov/introduction-investing/investing-basics/glossary/ex-dividend-dates-when-are-you-entitled-stock-and','Dividendo ordinario en efectivo, fuente en inglés')]}),
-    task('¿En qué situaciones cobras?','La fecha exdividendo es el día 14. La empresa paga el 18. Considera cada operación por separado.',
-     {kind:'classify',instruction:'Clasifica las operaciones.',rows:[
-      row('Compras el 14',['Cobras','No cobras'],1),
-      row('Compras el 13 y conservas',['Cobras','No cobras'],0),
-      row('Compras el 10 y vendes el 15',['Cobras','No cobras'],0)]},
-     'Reconstruye quién tenía las acciones al cierre del día 13.',
-     'Las compras del 10 y del 13 daban derecho al dividendo. El día 14 la acción ya venía sin ese pago.'),
+ lesson(467,'¿Qué hace una empresa con el dinero que gana?',
+ 'La cafetería tiene 30.000 € disponibles. Como accionista, ¿preferirías recibir tu parte o abrir otro local?',
+ 'Asignar capital exige elegir entre usos del dinero. Compara qué obtiene el accionista y qué tendría que sacrificar en cada opción.',
+ learn('Beneficio y dinero disponible','Tu cafetería ha ganado 30.000 € este año. Un hotel todavía le debe parte de los desayunos que ha servido y dentro de un mes toca pagar a los proveedores.\n\nAntes de decidir qué hacer con las ganancias, comprueba cuánto dinero se ha cobrado y cuánto hay que reservar para seguir funcionando. Elegir a qué dedicar los recursos se llama **asignación de capital**.','Comprueba cuánto dinero puede comprometer la empresa sin desatender sus pagos.'),
+ ask('¿Cuánto puedes comprometer hoy?','Tienes 18.000 € en el banco. Reservas 12.000 € para pagos próximos. Un cliente aún debe 5.000 €. ¿Cuánto queda disponible ahora?',num(6000),'El cliente aún no ha pagado.','De los 18.000 € disponibles reservas 12.000 €. Los 5.000 € pendientes todavía no están en la cuenta.'),
+ learn('Construir o comprar','Imagina que, una vez cubiertos los pagos, quedan 30.000 €. Puedes usar ese dinero para abrir un nuevo local. A esto lo llamamos **reinvertir** en el negocio.\n\nTambién podrías comprar una cafetería que ya funciona. Ganarías tiempo y tendrías clientes desde el primer día. Antes de decidir, querrás saber si esos clientes seguirán viniendo cuando se marche el antiguo dueño.','Comprar un negocio en marcha puede ahorrar tiempo, pero conviene comprobar qué conservarás.'),
+ ask('¿Qué opción está estudiando la cadena?','Clasifica cada decisión según el destino del dinero.',classify(['Reinvertir','Adquirir','Devolver deuda'],['Instalar una cocina en el local propio',0],['Comprar una cadena rival',1],['Amortizar un préstamo bancario',2]),'Distingue ampliar lo que tienes de comprar otra empresa y pagar al banco.','La cocina amplía el negocio propio. Comprar la cadena incorpora otro negocio. Amortizar significa devolver parte o todo lo prestado.'),
+ learn('Ahorrarse los intereses','El banco te prestó 30.000 € al 6 % anual. Puedes devolverlos hoy sin penalización o mantener el préstamo un año más y pagar 1.800 € de intereses.\n\nSi devuelves la deuda, te ahorras ese pago. Si abres otro local, esperas ganar 2.000 € en un año. ¿Te compensan los 200 € de diferencia si aún desconoces cuántos clientes entrarán?','Compara tanto el importe previsto como la incertidumbre de cada alternativa.'),
+ ask('¿Qué ahorro puedes asegurar?','Puedes cancelar una deuda sin penalización. Si esperas un año pagarás 900 € de intereses. Una reforma promete 1.100 €.',choose(2,'La reforma garantiza 200 € extra','Cancelar la deuda genera ventas de 900 €','Cancelar la deuda evita 900 € de intereses'),'Distingue una previsión de un pago que ya está pactado.','Conoces el interés que evitarías al pagar hoy. El resultado de la reforma depende de que se cumpla la previsión.'),
+ learn('Repartir el dinero entre los dueños','La cadena decide repartir 10.000 € entre sus 5.000 acciones iguales. Este pago a los accionistas se llama **dividendo**. Recibirías 2 € por cada acción con derecho al reparto, antes de impuestos.\n\nDespués del pago, la empresa tiene 10.000 € menos para otros proyectos. Para saber cómo te ha ido como propietario, ten en cuenta tanto lo que vale tu acción como lo que has cobrado.','Un reparto traslada dinero de la empresa a los accionistas.',reference('Investor.gov · Acciones y dividendos','https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks')),
+ ask('Distribuye el dinero de la cafetería','Quedan 12.000 €. Se destinan 5.000 € a obras, 3.000 € al banco y el resto a dividendos.',activity('allocate','Reparte las doce fichas.',{labels:['Obras','Deuda','Dividendos'],budget:12,tokenUnit:'1.000 €',answer:[5,3,4]}),'Cada ficha corresponde a 1.000 €. Reserva primero las obras y el préstamo.','Tras invertir 5.000 € y devolver 3.000 €, quedan 4.000 € para los accionistas. El mismo dinero solo puede tener un destino.')),
 
-    learn('La acción pierde un derecho',
-     'Ayer, los 30 € que costaba la acción incluían el derecho a cobrar 2 €. Hoy ese derecho se separa de la acción. Si todo lo demás siguiera igual, su precio bajaría a unos 28 €.\n\nPara quien ya la tenía, los 28 € y los 2 € pendientes de cobro suman los mismos 30 €. El ajuste puede ser distinto si otras noticias afectan al precio al mismo tiempo.',
-     'El ajuste teórico aísla el efecto del reparto. El precio real también recoge otros cambios.'),
-    pick('¿Dónde queda el precio observado?','La acción valía 50 €. Al separarse un dividendo de 3 €, observas un precio de 48 €.',
-     ['Nada, coincide con el ajuste','Está 1 € por encima del ajuste','Está 2 € por debajo del ajuste'],1,
-     'Calcula primero el precio teórico de la acción sin el derecho.',
-     'El ajuste aislado daría 47 €. A 48 €, la diferencia con esa referencia es favorable en 1 €.'),
+ lesson(468,'Una gran empresa puede ser una mala inversión',
+ 'La cadena duplica sus beneficios y tú pierdes dinero. La explicación empieza el día en que decidiste comprar.',
+ 'Para juzgar una inversión compara lo que puede conseguir la empresa con lo que ya exige el precio que pagas.',
+ learn('¿Cuánto pagarías por la misma tienda?','Dos personas visitan una librería en venta. Una espera que conserve sus lectores. La otra cree que pronto recibirá pedidos de todos los colegios del barrio. La segunda ofrece mucho más.\n\nEl **precio** es la cantidad que se paga. El valor que cada persona atribuye al negocio depende de cuánto espera recibir en el futuro y de la confianza que tiene en esas previsiones.','Dos personas pueden conocer las mismas ventas de hoy y discrepar sobre el futuro.'),
+ ask('Distingue el acuerdo de la previsión','Compras una tienda por 80.000 €. Esperas vender el doble el año próximo y abrir otra sucursal.',classify(['Hecho','Previsión'],['Has pagado 80.000 €',0],['Las ventas se duplicarán',1],['Podrás abrir otra sucursal',1]),'Pregunta qué puedes demostrar hoy con el contrato firmado.','El contrato acredita el precio. Las ventas futuras y la apertura dependen de acontecimientos que todavía no se han producido.'),
+ learn('Pagar hoy por una expansión futura','Una cadena tiene diez locales. A 15 € por acción, tus cálculos solo salen si consigue abrir otros diez tan rentables como los actuales. A 9 €, te bastaría con que mantuviera los que ya tiene.\n\nImagina que abre seis. La empresa ha crecido mucho, pero si pagaste 15 €, se ha quedado por debajo de lo que necesitabas para justificar tu compra.','Cuanto más crecimiento das por hecho al comprar, menos margen tienes si el plan se retrasa.'),
+ ask('¿Qué plan exige más del negocio?','Tres precios de compra necesitan distintos resultados para compensarte. Ordena los planes por locales nuevos necesarios.',activity('sort','Empieza por el menos exigente.',{items:['Pasar de 8 a 14 locales','Mantener los 8 locales','Pasar de 8 a 10 locales'],answer:[1,2,0]}),'Cuenta las aperturas que exige cada plan.','El primer plan ordenado puede salir sin aperturas. El siguiente requiere dos y el más exigente necesita seis.'),
+ learn('Un buen negocio comprado muy caro','Imagina que pagas 50 € por una acción cuando la empresa gana 1 € por acción al año. Diez años después gana 2 € por acción, pero los compradores solo ofrecen 40 € porque esperan un crecimiento menor.\n\nSi vendes por 40 € y nunca cobraste dividendos, pierdes 10 €. La empresa duplicó su beneficio por acción mientras tú perdiste un 20 % de lo invertido.','Una mejora del negocio puede quedar más que compensada por un precio de entrada excesivo.',table(['Dato','Al comprar','Al vender'],['Beneficio por acción','1 €','2 €'],['Precio','50 €','40 €'])),
+ ask('¿Quién ganó con la misma empresa?','Comprasteis en fechas distintas. Vendéis a 30 € y cada uno cobró 2 € por acción. Sin gastos ni impuestos.',cells(['Compró a 25 €',1,'Gana 5 €','Gana 7 €','Pierde 7 €'],['Compró a 35 €',2,'Pierde 5 €','Gana 3 €','Pierde 3 €']),'Suma primero lo que reciben por la venta y por el dividendo.','Ambas recuperan 32 € por acción. Frente a los 25 € de la primera son 7 € de ganancia. Frente a los 35 € de la segunda faltan 3 €.'),
+ learn('Pon a prueba tu precio de compra','Antes de comprar, escribe qué tendría que ocurrir para que te compensara pagar el precio que ves. Intenta describirlo con algo que puedas comprobar, como clientes que renuevan o locales que abren.\n\nDespués cambia una condición. Si el primer local nuevo tarda dos años más en abrir, ¿seguirías pagando lo mismo? Acabas de descubrir de qué parte del plan depende tu decisión.','Identifica qué supuesto tendría que fallar para que cambiaras de opinión.'),
+ ask('¿Qué dos datos revisarías primero?','Tu oferta depende de que dos nuevos locales abran en junio y atiendan 200 clientes diarios cada uno.',multi([0,2],'El estado de las licencias de apertura','El precio máximo de la acción hace cinco años','La afluencia diaria en locales comparables'),'Busca una prueba para la fecha y otra para la demanda.','Las licencias afectan al calendario y la afluencia permite contrastar los 200 clientes. El precio antiguo no comprueba ninguno de esos supuestos.')),
 
-    learn('Del importe bruto al ingreso',
-     'El dividendo **bruto** es la cantidad que te corresponde antes de impuestos. Si te retienen una parte a cuenta de impuestos, se resta del bruto y te llega el neto.\n\nPor ejemplo, de 25 € brutos podrían descontarse 4 € y llegarte 21 €. La retención del ejemplo es ficticia. El impuesto definitivo depende de tu situación.',
-     'El importe ingresado es el que queda después de la retención.',
-     {...table(['Justificante','Importe'],[['Bruto','25 €'],['Retención','4 €'],['Neto ingresado','21 €']]),
-      sourceLabel:'Consultar el ejemplo de retención',sources:[source('CNMV · Dividendos en efectivo','https://www.cnmv.es/DocPortal/Publicaciones/Guias/FiscalidadAccionesCotizadasEnElIRPF.pdf#page=10','Concepto de retención a cuenta en España, con importes distintos a los del ejercicio')]}),
-    task('Reparte el importe bruto','De 18 € brutos llegan 14 € al banco. La única deducción es una retención ficticia.',
-     {kind:'allocate',instruction:'Asigna los 18 € del justificante.',labels:['Ingreso','Retención'],budget:9,tokenUnit:'2 €',answer:[7,2]},
-     'Cada ficha representa dos euros del importe bruto.',
-     'Siete fichas suman los 14 € ingresados. Otras dos completan los 4 € retenidos, hasta los 18 € brutos.'),
-
-    learn('¿Cuántas acciones tenías en cada fecha?',
-     'Imagina que en abril cobras 0,40 € por cada una de tus diez acciones. En verano vendes cuatro. En octubre te corresponden 0,60 € por cada una de las seis que conservas.\n\nCobras 4 € en abril y 3,60 € en octubre. Si multiplicas el dividendo de todo el año por las seis acciones que te quedan, te faltarán los 1,60 € que recibiste por las otras cuatro.',
-     'Reconstruye cada reparto con sus propias unidades antes de sumar los ingresos.',
-     table(['Reparto','Acciones','Cobro'],[['Abril','10','4 €'],['Octubre','6','3,60 €'],['Total','Dos pagos','7,60 €']])),
-    task('Comprueba los dos cobros','Tienes derecho a 0,50 € por cada una de ocho acciones en marzo y de doce en septiembre.',
-     {kind:'truth',instruction:'Evalúa las dos conclusiones.',rows:[
-      row('En septiembre cobras 2 € más que en marzo.',['Verdadero','Falso'],0),
-      row('El cobro bruto conjunto es de 12 €.',['Verdadero','Falso'],1)]},
-     'La cantidad de acciones cambia entre marzo y septiembre.',
-     'Recibes 8 × 0,50 = 4 € en marzo y 12 × 0,50 = 6 € en septiembre. El total bruto es 10 €. Con doce acciones en ambas fechas sí serían 12 €.')
-   ]
-  },
-  {
-   id:463,title:'Vender solo una parte',
-   summary:'¿Cómo puedes cerrar una venta con beneficios y seguir perdiendo dinero en el conjunto? Sigue por separado las acciones vendidas y las que conservas.',
-   takeaway:'Reparte lo que pagaste entre las acciones que vendes y las que conservas. Así podrás calcular ambos resultados.',
-   steps:[
-    learn('¿Cuánto has ganado al vender?',
-     'Imagina que vendes por 36 € tres acciones que te costaron 30 €. De los 36 € que ingresas en tu cuenta, recuperas los 30 € que pagaste y ganas 6 €.\n\nLa ganancia o pérdida que queda fijada al vender se llama **resultado realizado**. Si hubieras vendido las tres por 27 €, habrías perdido 3 €. En este ejemplo no hay gastos.',
-     'Resta al importe de la venta el coste de las acciones vendidas.'),
-    task('Corrige el titular de la venta','Compraste seis acciones a 8 € y las has vendido todas por 60 € en total, sin gastos.',
-     {kind:'repair',instruction:'Sustituye la cantidad equivocada.',rows:[
-      {...row('Mi ganancia realizada es de 60 €.',['48 €','12 €','52 €'],1),wrongWord:'60 €'}]},
-     'Identifica cuánto de lo cobrado ya habías puesto tú.',
-     'De los 60 € recuperas 48 € invertidos. La diferencia de 12 € es la ganancia realizada.'),
-
-    learn('El coste de las acciones que vendes',
-     'Compraste diez acciones por 80 € en total. Si vendes tres, ¿cuánto de esos 80 € corresponde a las que acabas de vender?\n\nPara llevar tus propias cuentas, aquí usaremos el coste medio de 8 € por acción. Las tres que vendes costaron 24 € y las siete que conservas, 56 €. Para calcular impuestos pueden aplicarse otras reglas.',
-     'La parte de coste que queda permite medir después el resultado de las acciones conservadas.',
-     table(['Acciones','Coste medio','Coste asignado'],[['3 vendidas','8 €','24 €'],['7 restantes','8 €','56 €']])),
-    number('¿Cuánto coste queda en la posición?','Pagaste 36 € por tres acciones y 24 € por otras dos iguales. Vendes una. Usa el coste medio, sin gastos.',
-     48,'€','Primero calcula el coste medio de las cinco. Después cuenta las que quedan.',
-     'Las cinco costaron 60 €, a 12 € de media. Las cuatro que conservas llevan asociados 48 €.'),
-
-    learn('Ganas al vender y aun así pierdes dinero',
-     'Imagina que has ganado 5 € al vender parte de tus acciones. Las que aún conservas te costaron 50 € y hoy valen 42 €. ¿Cómo va la inversión en conjunto?\n\nA la ganancia de 5 € tienes que restarle los 8 € que pierdes en las demás. En total pierdes 3 €. La pérdida de 8 € es tu **resultado pendiente**. Puede variar mientras conserves las acciones.',
-     'Suma con su signo el resultado realizado y el pendiente para ver el efecto total del precio.'),
-    task('Completa las dos partes del resultado','Compraste diez a 6 € y vendes cuatro a 5 €. Cada acción restante vale 8 €.',
-     {kind:'table',instruction:'Elige el resultado de cada grupo.',columnLabels:['Parte','Resultado'],rows:[
-      row('Venta de cuatro',['−4 €','−10 €','+20 €'],0),
-      row('Las seis restantes',['+48 €','+8 €','+12 €'],2)]},
-     'Las vendidas perdieron 1 € cada una. ¿Qué ocurre con las que quedan?',
-     'Realizas una pérdida de 4 € y mantienes una ganancia pendiente de 12 €. El conjunto gana 8 €.',{calculator:true}),
-
-    learn('¿A qué compra asignas la venta?',
-     'Compraste una acción a 8 € y otra a 12 €. Vendes una por 11 € y la otra vale 11 €. ¿Has ganado 3 € o has perdido 1 € al vender?\n\nEn tu hoja de cálculo, la respuesta depende de qué compra asignes a la venta. Prueba ambas opciones. Al sumar lo vendido y lo que conservas, tienes 22 € frente a los 20 € que pagaste.',
-     'Repartir el mismo coste de otra forma cambia las partes del resultado, manteniendo el total antes de impuestos.',
-     table(['Coste asignado','Realizado','Pendiente'],[['8 €','+3 €','−1 €'],['12 €','−1 €','+3 €'],['Media de 10 €','+1 €','+1 €']])),
-    task('Elige dos pares de resultados posibles','Dos acciones costaron 16 €. Vendes una por 9 € y conservas otra valorada en 10 €.',
-     {kind:'grid',instruction:'Toca dos repartos compatibles.',options:['+1 € y +2 €','−1 € y +2 €','+4 € y −1 €','+3 € y +3 €'],answers:[0,2]},
-     'Comprueba cuánto pagaste en total y cuánto suman la venta y la acción que conservas.',
-     'Ahora tienes 19 € entre venta y posición. Frente a 16 €, ganas 3 €. Tanto 1 + 2 como 4 − 1 suman 3 €.')
-   ]
-  },
-  {
-   id:464,title:'El dinero que pones y el que retiras',
-   summary:'Un saldo mayor puede esconder una pérdida. Separa tus transferencias de lo que ha generado la inversión.',
-   takeaway:'Al cambio de saldo total réstale las aportaciones y súmale las retiradas.',
-   steps:[
-    learn('El saldo de tu cuenta de inversión',
-     'Imagina que tienes 100 € en tu cuenta de inversión y compras acciones por 70 €. Al terminar, ves que solo te quedan 30 € en **efectivo**, el dinero que tienes disponible sin invertir.\n\n¿Has perdido 70 €? Si el precio se mantiene y no hay gastos, sigues teniendo 100 € en la cuenta. Ahora tienes 70 € en acciones y 30 € en efectivo.',
-     'Cuenta a la vez el efectivo y el valor de las acciones que conservas.',
-     table(['Cuenta','Antes','Después'],[['Efectivo','100 €','30 €'],['Acciones','0 €','70 €'],['Total','100 €','100 €']])),
-    link('Recupera los datos borrados','El extracto ha perdido una casilla por cuenta. Une cada línea con el valor que falta.',
-     [['90 € en acciones y 30 € en efectivo','120 €'],['110 € en total y 50 € en efectivo','60 €'],['150 € en total y 150 € en acciones','0 €']],
-     'Si ya tienes el total, resta el componente conocido para hallar el otro.',
-     'Las dos partes suman 120 € en la primera. En la segunda, 110 − 50 = 60 € en acciones. La tercera está invertida por completo.'),
-
-    learn('Tres ingresos de 50 €',
-     'Esta semana ves tres ingresos de 50 € en tu cuenta de inversión. El primero lo enviaste desde tu cuenta corriente, el segundo viene de vender acciones y el tercero es un dividendo.\n\nSolo el primero es una **aportación**. Es dinero que has añadido de tu bolsillo. Si lo transfieres de vuelta a tu cuenta corriente, haces una retirada.',
-     'Importa averiguar de dónde sale el dinero que llega a la cuenta.'),
-    task('Clasifica cada movimiento','Distingue el dinero que añades o retiras de las operaciones que haces dentro de tu cuenta de inversión.',
-     {kind:'classify',instruction:'Elige una categoría por tarjeta.',rows:[
-      row('Cobro por venta de acciones',['Aportación','Retirada','Otro'],2),
-      row('Transferencia desde tu cuenta corriente',['Aportación','Retirada','Otro'],0),
-      row('Envío al banco para pagar el alquiler',['Aportación','Retirada','Otro'],1)]},
-     'Fíjate en qué movimientos pasan dinero de una cuenta tuya a otra.',
-     'Al vender, el dinero se queda en la cuenta. El envío desde tu cuenta corriente es una aportación y la salida para pagar el alquiler es una retirada.'),
-
-    learn('Un saldo mayor que esconde una pérdida',
-     'Empiezas con 400 €, añades 100 € y acabas con 480 €. Tu saldo ha subido 80 €, pero tú has puesto 100 € más. En realidad, has perdido 20 €.\n\n¿Y si hubieras retirado dinero? Para calcular el resultado, suma al saldo final lo que ya te llevaste. Después, resta lo que tenías al principio y lo que aportaste durante el periodo.',
-     'El resultado en euros es el saldo final más lo retirado, menos el saldo inicial y lo aportado.'),
-    number('¿Cuánto ganaste o perdiste?','Empiezas con 300 €, aportas 90 €, retiras 40 € y terminas con 335 €. Escribe el resultado con su signo.',
-     -15,'€','Compara lo que queda y lo que te llevaste con todo lo que pusiste.',
-     'Entre los 335 € que te quedan y los 40 € que retiraste tienes 375 €. Pusiste 300 + 90 = 390 €. Has perdido 15 €.'),
-
-    learn('Una página perdida del extracto',
-     'Tu cuenta ha pasado de 200 € a 250 €. Falta una página del extracto y no recuerdas si hiciste alguna transferencia. ¿Puedes asegurar que ganaste 50 €?\n\nEncuentras un informe que confirma que tus inversiones ganaron 12 €. Ya puedes reconstruir el dato que falta. De los 50 € de aumento, 38 € salieron de tu bolsillo. Habías aportado 38 € más de lo que retiraste.',
-     'Los saldos por sí solos dejan abierta más de una explicación.'),
-    task('¿Qué pregunta resuelve el descuadre?','Tenías 500 € y ahora tienes 590 €. Según el informe, tus inversiones ganaron 30 €.',
-     {kind:'reverse',instruction:'Elige la pregunta que comprueba el informe.',response:'Los otros 60 € tendrían que proceder de mis transferencias.',options:[
-      '¿Qué parte del saldo actual está en acciones?','¿Aporté 60 € más de lo que retiré?','¿Cuánto cobré al vender acciones?'],answer:1},
-     'Busca el origen de la diferencia entre el crecimiento y la ganancia.',
-     'De los 90 € de aumento, solo 30 € son resultado. Las aportaciones menos las retiradas deben explicar los otros 60 €.')
-   ]
-  },
-  {
-   id:465,title:'Tu rentabilidad por cada cien euros',
-   summary:'¿Te ha ido mejor al ganar 50 € o al ganar 20 €? Para comparar las dos inversiones, averigua cuánto pusiste en cada una.',
-   takeaway:'La rentabilidad total relaciona la ganancia o pérdida completa con el dinero inicial.',
-   steps:[
-    learn('Dos formas de ganar un euro',
-     'Imagina que compras dos acciones de empresas distintas a 10 € cada una. La primera sube a 11 €. La segunda baja a 9 €, pero te ha pagado 2 € en dividendos.\n\nCon cada una has ganado 1 €. Para calcular el **resultado total**, suma al cambio de precio los dividendos que has cobrado aparte. De momento dejamos fuera los gastos y los impuestos.',
-     'Si has cobrado dividendos, inclúyelos al calcular cuánto has ganado o perdido.',
-     {...table(['Inversión','Cambio de precio','Cobros'],[['A','+1 €','0 €'],['B','−1 €','2 €']]),
-      sourceLabel:'Ver el ejemplo de la CNMV',sources:[source('CNMV · La rentabilidad de la acción','https://www.cnmv.es/Portal/Inversor/Acciones-Rentabilidad?lang=es','Cambio de precio y dividendos')]}),
-    task('Ordena de menor a mayor ganancia','Pagaste 20 € por cada acción. Ordena el resultado total con los cobros indicados, sin gastos.',
-     {kind:'sort',instruction:'Coloca el peor resultado arriba.',items:['Acaba a 19 € y paga 4 €','Acaba a 18 € y paga 1 €','Acaba a 21 € y paga 0 €'],answer:[1,2,0]},
-     'Suma al precio final lo que recibes aparte antes de comparar.',
-     'La que suma 18 + 1 = 19 € pierde 1 €. La de 21 € sin cobros gana 1 €. La que suma 19 + 4 = 23 € gana 3 €.'),
-
-    learn('¿Cuánto ganas por cada 100 €?',
-     'Has ganado 12 € al invertir 80 €. Para comparar tu inversión con otra de distinto tamaño, puedes expresar cuánto ganas o pierdes por cada 100 € invertidos. Eso es la **rentabilidad en porcentaje**.\n\nSi no añadiste ni retiraste dinero, divide el resultado entre el importe inicial y multiplica por 100. En tu caso, 12 ÷ 80 × 100 = 15 %.',
-     'Si pierdes dinero, el porcentaje de rentabilidad será negativo.'),
-    number('Calcula tu rentabilidad total','Inviertes 200 €. Tus acciones acaban valiendo 190 € y has cobrado 16 € aparte. Sin gastos ni otras operaciones.',
-     3,'%','Calcula primero el resultado en euros. Después exprésalo por cada cien.',
-     'Tus acciones valen 10 € menos, pero cobraste 16 €. En conjunto ganas 6 € sobre los 200 € invertidos. Eso supone un 3 %.'),
-
-    learn('Ganar más euros o ganar más por euro',
-     'Este año has ganado 50 € en una inversión de 1.000 € y 20 € en otra de 200 €. Si miras los euros que has ganado, la primera sale mejor parada.\n\nAhora compara lo que has ganado por cada 100 € invertidos. La primera te ha dado 5 € y la segunda, 10 €. Con la segunda has obtenido el doble de rentabilidad.',
-     'El beneficio en euros y el porcentaje responden a preguntas distintas.',
-     table(['Capital','Ganancia','Rentabilidad'],[['1.000 €','50 €','5 %'],['200 €','20 €','10 %']])),
-    pick('¿Qué inversión rindió más en porcentaje?','Las tres inversiones duraron lo mismo y las ganancias ya incluyen los cobros.',
-     ['21 € sobre 300 €','16 € sobre 200 €','30 € sobre 500 €'],1,
-     'Divide cada ganancia entre su propio capital inicial.',
-     'Obtienes respectivamente un 7 %, un 8 % y un 6 %. Ganas más euros con la tercera inversión y más por cada cien con la segunda.',{calculator:true}),
-
-    learn('El porcentaje que ves en la ficha',
-     'Compras una acción a 40 €, cobras 2 € de dividendo y la acción baja a 36 €. Sobre los 40 € iniciales, pierdes un 10 % por la caída y ganas un 5 % por el dividendo. En total pierdes un 5 %.\n\nTu aplicación muestra un 5,56 % de rentabilidad por dividendo porque divide los 2 € entre los 36 € de hoy.',
-     'Solo se pueden sumar las dos contribuciones si se calculan sobre la misma base.'),
-    task('¿Qué parte viene del dividendo?','Pagaste 50 € por acción, cobraste 3 € y el precio terminó en 45 €. Calcula sobre los 50 €.',
-     {kind:'diagram',instruction:'Calcula cada porcentaje.',rows:[
-      row('Efecto del precio',['−5 %','−10 %','−11,11 %'],1),
-      row('Efecto del cobro',['+6,67 %','+3 %','+6 %'],2),
-      row('Rentabilidad total',['−4 %','−7 %','+16 %'],0)]},
-     'Usa 50 € como denominador en ambas divisiones.',
-     'Sobre 50 €, perder 5 € resta un 10 % y recibir 3 € aporta un 6 %. En total pierdes 2 €, un 4 %.',{calculator:true})
-   ]
-  },
-  {
-   id:466,title:'El precio al que sales sin perder',
-   summary:'Partiendo de las cantidades que ya has pagado y cobrado, averigua qué importe de venta dejaría tu resultado en cero.',
-   takeaway:'En el punto de equilibrio, la venta y los cobros cubren la inversión y todos los gastos.',
-   steps:[
-    learn('Lo que pagas y lo que recibes',
-     'Imagina que compras acciones por 60 € y en el banco ves un cargo de 62 €. Los 2 € de diferencia son la **comisión**, lo que te cobran por tramitar la compra.\n\nAl vender ocurre al revés. Si vendes por 70 € y te cobran 1 €, recibes 69 €. Cuando uses los 69 € del extracto para hacer tus cuentas, recuerda que ya te han descontado la comisión.',
-     'Usa el dinero que realmente sale o entra y cuenta cada gasto una sola vez.',
-     table(['Operación','Importe','En cuenta'],[['Compra con 2 € de gasto','60 €','−62 €'],['Venta con 1 € de gasto','70 €','+69 €']])),
-    task('Elige los dos apuntes bancarios','Compras por 80 € más 3 € de gastos. Después recibes 95 € por vender, ya descontados 2 €.',
-     {kind:'all',instruction:'Marca los dos movimientos correctos.',options:['Cargo de 80 €','Abono de 95 €','Cargo de 83 €','Abono de 93 €'],answers:[1,2]},
-     'Busca qué importe viene con los gastos ya descontados.',
-     'Los 3 € de compra se añaden a los 80 €. Los 95 € de la venta ya son el abono final.'),
-
-    learn('El precio al que recuperas lo invertido',
-     'Compraste diez acciones por 102 €, incluidos los gastos. Si las vendes por esos mismos 102 € y te cobran 3 € por vender, solo recuperarás 99 €.\n\nPara recuperar todo lo invertido necesitas venderlas por 105 €, a 10,50 € cada una. A ese precio ni ganas ni pierdes dinero. Es tu **punto de equilibrio**.',
-     'Divide lo que necesitas obtener de la venta entre las unidades que venderás.'),
-    task('Fija el precio de equilibrio','Compraste cinco acciones a 8 € y pagaste 2 € adicionales. Vender el lote cuesta 3 €. Sin otros cobros ni gastos.',
-     {kind:'slider',instruction:'Ajusta el precio por acción.',min:6,max:12,step:0.5,initial:7,answer:9,tolerance:0.001,unit:'€'},
-     '¿Cuánto debe sumar la venta antes de pagar los últimos 3 €?',
-     'Hace falta recuperar 40 + 2 + 3 = 45 € con cinco acciones. A 9 € cada una, quedas en equilibrio.',{calculator:true}),
-
-    learn('Cuando ya has cobrado dividendos',
-     'Pagaste 100 € por cuatro acciones y después cobraste 8 € en dividendos. Como ya tienes esos 8 € en tu cuenta, te basta con recibir 92 € al vender para recuperar los 100 € iniciales.\n\nSi vender te cuesta 4 €, necesitas que te paguen 96 € por las cuatro acciones. Puedes vender a 24 € cada una y quedar en equilibrio aunque compraste a 25 €.',
-     'Los cobros anteriores reducen lo que necesitas recuperar al vender.',
-     flow('Coste total de compra','Resta cobros recibidos aparte','Añade el gasto de vender','Divide entre acciones vendidas')),
-    number('¿Cuánto necesitas por acción?','Las ocho acciones te costaron 124 € en total. Conservas 16 € cobrados aparte. Venderlas todas cuesta 4 €. Ignora impuestos.',
-     14,'€','Resta lo que ya cobraste y añade lo que te va a costar vender.',
-     'Debes obtener 124 − 16 + 4 = 112 € antes de pagar la venta. Al dividir entre ocho salen 14 € por acción.'),
-
-    learn('¿Cuánto puedes pagar en comisiones?',
-     'Te ofrecen 110 € por unas acciones que te costaron 104 € en total. Si aceptas, tienes 6 € de margen para pagar la venta sin perder dinero. Con 7 € de comisión ya perderías 1 €.\n\nImagina que tu hermana compró el mismo número de acciones por 100 €. A ella le quedarían 10 € de margen con la misma oferta. Cada comprador tiene su propio punto de equilibrio.',
-     'Una misma oferta puede cubrir los gastos de un accionista y dejar a otro con pérdidas.'),
-    pick('¿Qué lote cubre 5 € de gastos de venta?','Puedes vender dos lotes por 90 € cada uno. Conservas los cobros en efectivo. Evalúa cada venta por separado.',
-     ['Solo el lote A','Ambos lotes','Solo el lote B'],2,
-     'Calcula el margen de cada lote antes de pagar la venta.',
-     'El lote A tiene 90 + 2 − 88 = 4 € de margen. El B tiene 90 + 9 − 93 = 6 €, suficiente para cubrir 5 €.',
-     {...table(['Lote','Coste total','Cobros'],[['A','88 €','2 €'],['B','93 €','9 €']]),calculator:true})
-   ]
-  },
-  {
-   id:467,title:'Cómo detectar una ganancia duplicada',
-   summary:'Aprende a comprobar si un informe ya incluye los pagos recibidos y qué ocurre cuando vuelves a invertirlos.',
-   takeaway:'Sigue el destino de cada cobro antes de añadirlo al resultado.',
-   steps:[
-    learn('Un dividendo que aparece tres veces',
-     'Te llega un justificante de que has cobrado 6 € de dividendo. Abres la aplicación, ves un ingreso de 6 € en el historial y compruebas que tienes 6 € más en efectivo.\n\n¿Cuánto ha entrado en tu cuenta? Solo 6 €. El justificante y el historial te explican por qué ha cambiado el saldo. Si partes del saldo actualizado, ya estás contando ese dinero.',
-     'Los justificantes y el historial sirven para explicar las cifras del saldo actual.'),
-    task('¿Qué línea sobra en la suma?','Tu efectivo de 35 € incluye el último dividendo. Solo tienes acciones y efectivo.',
-     {kind:'intruder',instruction:'Descarta la línea duplicada.',options:['Valor de las acciones, 240 €','Efectivo actual, 35 €','Dividendo ya abonado, 5 €'],answer:2},
-     '¿Qué importe ya está dentro de otra partida?',
-     'El total es 240 + 35 = 275 €. Añadir el dividendo de nuevo inflaría el saldo hasta 280 €.'),
-
-    learn('Del dividendo a las nuevas acciones',
-     'Imagina que recibes 23 € de dividendo y usas 20 € para comprar dos acciones de 10 € cada una. A esto se le llama **reinvertir**. Te quedan 3 € en efectivo.\n\nSi mañana cada acción vale 9 €, ¿cuánto te quedará de aquellos 23 €? Tendrás 18 € en acciones y 3 € en efectivo. En total, 21 €.',
-     'El dinero reinvertido pasa a formar parte del valor de las nuevas acciones.',
-     table(['Destino de 23 €','Importe al comprar'],[['Dos acciones','20 €'],['Efectivo sobrante','3 €']])),
-    task('Localiza el dinero reinvertido','Cobras 18 € y compras dos acciones a 8 €. Guardas el resto. Hoy valen 9 € cada una.',
-     {kind:'table',instruction:'Completa el valor actual.',columnLabels:['Destino','Valor de hoy'],rows:[
-      row('Acciones nuevas',['16 €','18 €','20 €'],1),
-      row('Efectivo sobrante',['0 €','1 €','2 €'],2)]},
-     'Separa el sobrante del día de compra y el valor actual de las dos acciones.',
-     'Quedaron 2 € tras gastar 16 €. Las acciones valen hoy 18 €. Esa parte de la cuenta suma ahora 20 €.'),
-
-    learn('Qué incluye el gráfico',
-     'Buscas la evolución de una empresa y encuentras dos gráficos. Uno muestra solo el precio de la acción. El otro muestra la **rentabilidad total** y supone que usas los dividendos para comprar más acciones.\n\nAntes de sumar los dividendos, lee qué incluye cada gráfico. Si solo pone «precio ajustado», todavía te falta averiguar qué se ha ajustado.',
-     'La descripción de la serie indica si ya recoge el efecto de los dividendos.',
-     {sourceLabel:'Ver dos series con distinto tratamiento',sources:[source('BME · Estadísticas de bolsa','https://www.bolsasymercados.es/es/bme-exchange/mercados-y-cotizaciones/estadisticas.html','Comparación del IBEX 35 con y sin dividendos')]}),
-    task('¿Qué incluye cada informe?','Decide si cada gráfico incorpora dividendos a partir de su descripción.',
-     {kind:'classify',instruction:'Clasifica las tres notas.',rows:[
-      row('Solo variación del precio sin cobros',['Sí','No','Falta saberlo'],1),
-      row('Datos ajustados',['Sí','No','Falta saberlo'],2),
-      row('Supone que reinviertes lo cobrado',['Sí','No','Falta saberlo'],0)]},
-     'Busca una referencia expresa a los cobros o a su ausencia.',
-     'La tercera serie incluye los pagos al reinvertirlos. La primera los excluye y la segunda deja el ajuste sin especificar.'),
-
-    learn('Por qué el gráfico y tu cuenta difieren',
-     'Cobras 10 € de dividendo y los dejas en efectivo. El gráfico supone que compraste otra acción por 10 € ese día. Un mes después, esa acción vale 7 €.\n\nTú conservas los 10 €. El gráfico refleja una pérdida de 3 € por una compra que nunca hiciste. Si la acción hubiera subido a 13 €, el gráfico mostraría una ganancia de 3 € que tampoco obtuviste.',
-     'Para comparar tu cuenta con el gráfico, comprueba qué supone que hiciste con los dividendos.'),
-    task('Marca las dos diferencias correctas','Guardas 12 €. El informe simula comprar tres acciones a 4 € que hoy valen 5 € cada una.',
-     {kind:'all',instruction:'Marca dos afirmaciones.',options:['La simulación da 3 € más por reinvertir','Tú conservas los 12 € líquidos','El informe debe añadir otros 12 €','Tienes las tres acciones adicionales'],answers:[0,1]},
-     'Compara el valor actual de las tres acciones con el dinero que guardaste.',
-     'Las tres acciones del informe suman 15 €. Tú sigues teniendo los 12 € en efectivo. La diferencia es de 3 €.')
-   ]
-  },
-  {
-   id:468,title:'¿Desde la compra o desde enero?',
-   summary:'El mismo extracto puede mostrar una pérdida este año y una ganancia desde que invertiste. Averigua qué fecha explica cada cifra.',
-   takeaway:'Antes de comparar resultados, comprueba las fechas y cuántas acciones tenías en cada momento.',
-   steps:[
-    learn('Ganar desde la compra y perder este año',
-     'Hace dos años compraste una acción por 10 €. Al empezar este año ya valía 15 € y hoy vale 13 €. Abres la aplicación y ves una ganancia de 3 €. En el informe de este año aparece una pérdida de 2 €.\n\nLas dos cifras son correctas. La aplicación compara los 13 € con el precio de compra. El informe los compara con los 15 € de enero.',
-     'Marca en el calendario el principio y el final de la comparación.',
-     table(['Fecha','Por acción'],[['Compra','10 €'],['Inicio de año','15 €'],['Hoy','13 €']])),
-    task('¿Qué pregunta contesta el informe?','Pagaste 24 €. La acción empezó enero a 18 € y cerró junio a 21 €. Sin otros movimientos.',
-     {kind:'reverse',instruction:'Elige la pregunta adecuada.',response:'He ganado 3 € por acción.',options:[
-      '¿Qué gané de enero a junio?','¿Qué gané desde que compré hasta junio?','¿Qué gané desde la compra hasta enero?'],answer:0},
-     'Localiza el único tramo en que el valor final supera al inicial.',
-     'De enero a junio pasó de 18 € a 21 €. Desde la compra a 24 € aún acumulas una pérdida de 3 € por acción.'),
-
-    learn('Un dividendo entre diciembre y enero',
-     'En diciembre ya tienes derecho a cobrar 2 € por acción, pero el dinero llegará en enero. Tu informe de fin de año incluye esos 2 € como un cobro pendiente.\n\nEn enero, cuando te pagan, el efectivo aumenta 2 € por acción y desaparece el cobro pendiente. Si lo anotaras como una ganancia nueva, contarías el mismo dividendo en dos años distintos.',
-     'Si ya contaste el derecho a cobrar en diciembre, el ingreso de enero no añade otra ganancia.'),
-    task('Completa el cambio de mes','Cierras marzo con derecho a 7 € ya incluido en el saldo. El 3 de abril recibes el dinero.',
-     {kind:'diagram',instruction:'Sigue el derecho al cobrar.',rows:[
-      row('Derecho pendiente tras cobrar',['7 €','0 €'],1),
-      row('Cambio del efectivo el día 3',['+7 €','0 €'],0),
-      row('Cambio del total por ese abono',['+7 €','0 €'],1)]},
-     'Piensa qué ocurre con un derecho de cobro cuando por fin te pagan.',
-     'En abril entran 7 € en efectivo y desaparece un derecho valorado en 7 €. El abono por sí solo deja el total igual.'),
-
-    learn('La segunda acción llegó en marzo',
-     'En enero tienes una acción que vale 20 €. En marzo compras otra a 25 €. En junio ambas valen 28 € cada una.\n\nSi aplicas la subida de 8 € a las dos acciones, te saldrán 16 € de ganancia. Recuerda que en enero solo tenías una. Ganaste 5 € hasta marzo y después 3 € por cada una de las dos acciones. En total, 11 €.',
-     'Si cambia el número de acciones, mide cada tramo con las que tenías entonces.',
-     table(['Tramo','Acciones','Efecto'],[['Enero a marzo','1','+5 €'],['Marzo a junio','2','+6 €']])),
-    pick('¿Cuándo compraste las otras tres?','Empiezas con una acción. Compras tres más al cerrar un mes. Ganas 18 € entre enero y marzo, sin gastos.',
-     ['Al cierre de febrero','Al cierre de enero','Al cierre de marzo'],1,
-     'La primera acción gana 9 €. Las nuevas aportan entre las tres los otros 9 €.',
-     'Cada acción nueva tuvo que ganar 3 €. Solo comprando al cerrar enero participas en los 2 € de febrero y el euro de marzo.',
-     {...table(['Mes','Subida por acción'],[['Enero','6 €'],['Febrero','2 €'],['Marzo','1 €']]),calculator:true}),
-
-    learn('¿Cuándo invertiste la aportación?',
-     'Dos cuentas empiezan con 100 €, reciben otros 100 € y terminan con 220 €. En ambas ganas 20 €. Solo hubo una subida. En la primera invertiste el dinero nuevo antes de la subida y en la segunda, después.\n\nEn la primera ganaste 20 € sobre 200 € invertidos, un 10 %. En la segunda ganaste 20 € sobre 100 €, un 20 %.',
-     'Con aportaciones intermedias, conocer las fechas puede cambiar la interpretación de la rentabilidad.',
-     table(['Ingreso','Capital durante la subida','Ganancia'],[['Antes','200 €','20 €'],['Después','100 €','20 €']])),
-    pick('¿Qué dato pedirías para comparar?','Dos cuentas de 60 € ganan 12 € cada una. Ambas reciben otros 60 € el día de la subida.',
-     ['El saldo final después de las aportaciones','Cuánto dinero se ingresó en total','Si los 60 € se invirtieron antes del cambio'],2,
-     'Identifica cuánto dinero participó realmente en el movimiento.',
-     'Los 12 € representan un 20 % sobre 60 € o un 10 % sobre 120 €. Saber cuándo se invirtió el ingreso permite distinguirlos.')
-   ]
-  },
-  {
-   id:469,title:'Caso práctico: las cuentas de Bruma',
-   summary:'Revisa tus justificantes. Has vendido parte de tus acciones y sospechas que el informe te atribuye una ganancia excesiva.',
-   takeaway:'Compara el resultado de los movimientos con el cambio del saldo y localiza cualquier diferencia.',
-   steps:[
-    learn('Tu primera compra de Bruma',
-     'Imagina que ingresas 200 € en tu nueva cuenta de inversión. El primer día compras doce acciones de la editorial ficticia Bruma a 10 € cada una. Te cobran 2 € de comisión y dejas el resto en efectivo.\n\nAl cerrar el día, las acciones siguen a 10 €, pero tu cuenta vale menos de 200 €. ¿Qué parte del pago explica la diferencia?',
-     'El primer día ya puedes comprobar cuánto te ha costado la compra al sumar tus acciones y tu efectivo.',
-     table(['Día 1','Operación'],[['Ingreso inicial','200 €'],['Compra','12 acciones a 10 €'],['Gasto de compra','2 €']])),
-    task('Reconstruye el cierre del día 1','Partes de 200 €. Las doce acciones de Bruma siguen a 10 € y has pagado 2 € de gastos.',
-     {kind:'table',instruction:'Completa el primer cierre.',columnLabels:['Concepto','Importe'],rows:[
-      row('Efectivo restante',['80 €','78 €','82 €'],1),
-      row('Valor de las acciones',['120 €','122 €','118 €'],0),
-      row('Total de la cuenta',['200 €','196 €','198 €'],2)]},
-     'El gasto reduce el efectivo sin aumentar el precio de las acciones.',
-     'Conservas 78 € en efectivo y acciones por 120 €. Del ingreso de 200 € solo han salido de la cuenta los 2 € de gasto.'),
-
-    learn('El dividendo de las acciones vendidas',
-     'El día 8 es la fecha exdividendo de Bruma. Todavía tienes las doce acciones. El día 9 vendes cinco a 11 € cada una y pagas 1 € de comisión.\n\nEl día 12 recibes el dividendo de 0,50 € por acción. En la cuenta solo te quedan siete acciones, pero en el recibo del dividendo aparecen doce. ¿Se ha equivocado la editorial?',
-     'Comprueba las acciones en la fecha que da derecho al reparto.',
-     table(['Día','Suceso'],[['7','Conservas 12 acciones'],['8','Fecha exdividendo'],['9','Vendes 5 a 11 €'],['12','Pago de 0,50 € por acción']])),
-    pick('¿Qué abono encaja con las fechas?','Tenías doce acciones en la fecha exdividendo. Luego vendiste cinco. Bruma paga 0,50 € por acción sin retención.',
-     ['3,50 € por las siete que quedan','2,50 € por las cinco vendidas','6 € por las doce acciones'],2,
-     'La venta fue posterior a la fecha exdividendo.',
-     'Las doce acciones ya daban derecho al pago. Aunque conservas siete cuando llega el dinero, recibes 12 × 0,50 = 6 €.'),
-
-    learn('Una transferencia sin importe',
-     'Has hecho una transferencia desde tu banco a la cuenta de inversión. En el extracto se lee el concepto, pero falta la cantidad.\n\nDespués de comprar las acciones te quedaron 78 € en efectivo. Por la venta recibiste 54 € tras pagar la comisión y por el dividendo, 6 €. Ahora tienes 158 € en efectivo. Con esos datos puedes reconstruir cuánto transferiste.',
-     'La diferencia entre el efectivo que esperabas tener y el que tienes te da el importe de la transferencia.'),
-    number('¿Cuánto añadiste desde el banco?','El efectivo pasó de 78 € a 158 €. Solo entraron 54 € netos de la venta, 6 € del dividendo y la transferencia.',
-     20,'€','Suma los importes conocidos y busca qué falta hasta el saldo final.',
-     'Sin la transferencia tendrías 78 + 54 + 6 = 138 €. Para llegar a 158 € tuviste que aportar otros 20 €.'),
-
-    learn('¿De verdad has ganado 7 €?',
-     'Al cierre, cada acción de Bruma vale 9 €. Conservas siete acciones y tienes 158 € en efectivo. La aplicación te felicita por haber ganado 7 €.\n\nAntes de darlo por bueno, recuerda que ingresaste 200 € al abrir la cuenta y otros 20 € después. Compara tus aportaciones con lo que tienes ahora. ¿En qué línea del informe está el error?',
-     'Cuando una ganancia parece demasiado alta, comprueba si el saldo ya incluye los cobros.'),
-    task('Marca las dos correcciones','El informe da 7 € de ganancia. Dejaste el dividendo en la cuenta. Revisa la suma.',
-     {kind:'all',instruction:'Señala dos conclusiones válidas.',options:['Sumar los 6 € otra vez','Quitar la línea separada del dividendo','Informar de una pérdida de 5 €','Corregir la ganancia a 1 €'],answers:[1,3]},
-     'Contrasta el valor de las dos partes de la cuenta con los ingresos bancarios.',
-     'Tienes 158 + 63 = 221 € frente a 220 € aportados. El informe duplicó los 6 € ya cobrados y elevó de 1 € a 7 € tu ganancia.',
-     table(['Resumen automático','Importe'],[['7 acciones a 9 €','63 €'],['Efectivo final','158 €'],['Dividendo','6 €'],['Aportaciones','−220 €']]))
-   ]
-  }
+ lesson(469,'Caso práctico · El imperio del café',
+ 'Vuelves a abrir la aplicación después de diez años. Tu cafetería se ha convertido en una cadena. ¿Ha merecido la pena ser accionista?',
+ 'Sigue el recorrido completo desde lo que deja cada café hasta el resultado de quien compró una acción.',
+ learn('Año 1 · El primer local','Compras una acción de Café del Puerto por 12 €. La empresa tiene un único local y 10.000 acciones iguales. Cada año vende 50.000 cafés a 3 € y servir cada uno cuesta 1 €.\n\nEl alquiler, los sueldos y el resto de gastos suman 80.000 € al año. Antes de mirar cuánto vale tu acción, reconstruye lo que gana el local.','Todas las cifras del caso son ficticias. Dejamos fuera impuestos y gastos de compraventa.'),
+ ask('¿Cuánto gana el primer local al año?','Vende 50.000 cafés a 3 €. Cada café cuesta 1 € y los demás gastos anuales suman 80.000 €.',num(20000),'Calcula lo que dejan las tazas y resta los gastos anuales.','Los cafés dejan 50.000 × 2 = 100.000 €. Al descontar 80.000 €, el beneficio es de 20.000 €.'),
+ learn('Año 3 · El abono de desayunos','La cadena prueba una tarifa mensual. Conseguir cada abonado cuesta 24 €. La cuota es de 18 € y atenderlo cuesta 12 € al mes. El equipo quiere anunciar la oferta en toda la ciudad.\n\nLos primeros abonados se quedan tres meses de media. Antes de invertir más, calcula cuánto han dejado durante esos tres meses y compáralo con lo que costó convencerlos.','El abono se prueba antes de extenderlo al resto de locales.'),
+ ask('Elige dos conclusiones para el equipo','Cada alta cuesta 24 € y deja 6 € mensuales durante tres meses de media.',multi([1,2],'Cada alta deja 18 € tras pagar la captación','Faltan 6 € por cliente para recuperar la captación','Hacen falta cuatro pagos para cubrir los 24 €'),'Compara tres mensualidades con el coste de conseguir el alta.','Tres pagos dejan 18 € antes de la captación. Frente a los 24 € invertidos faltan 6 €. Con cuatro pagos se cubriría el gasto.'),
+ learn('Año 7 · De una tienda a cuatro','La empresa abandona la promoción y usa las ganancias acumuladas para abrir locales. También vende a nuevos socios 10.000 acciones recién emitidas. Tú conservas la que compraste al principio.\n\nCon cuatro locales, el beneficio anual llega a 60.000 €. La dirección celebra que se ha triplicado. Antes de celebrar lo mismo, comprueba entre cuántas acciones hay que repartirlo ahora.','Para comparar tu parte en dos fechas, usa el número de acciones de cada año.'),
+ ask('Comprueba el anuncio de la dirección','Al principio ganaba 20.000 € con 10.000 acciones. Ahora gana 60.000 € con 20.000 acciones.',cells(['Beneficio inicial por acción',1,'1 €','2 €','3 €'],['Beneficio actual por acción',0,'3 €','4 €','6 €']),'Divide cada beneficio entre las acciones de ese año.','Tu parte del beneficio pasa de 2 € a 3 €. Ha crecido un 50 %, aunque las ganancias del negocio se hayan triplicado.',{calculator:true}),
+ learn('Diez años después · La oferta','Café del Puerto gana ahora 80.000 € al año y mantiene 20.000 acciones. El beneficio por acción ha pasado de 2 € a 4 €. Te ofrecen 21 € por tu acción y durante estos años has cobrado 3 € en dividendos.\n\nTú pagaste 12 €. Otra persona compró más tarde por 26 €, justo antes del primer dividendo. Si ambos vendéis hoy, ¿os habrá ido igual de bien?','El precio de compra termina de explicar por qué dos accionistas pueden contar historias distintas.'),
+ ask('La última página de tu informe','Vendéis a 21 € y cobrasteis 3 € por acción. Tú pagaste 12 € y la otra persona, 26 €.',truth(['Tú has ganado 12 €',true],['La otra persona ha perdido 5 € en total',false],['Ambos recibís 24 € sumando venta y dividendos',true]),'Compara todo lo recibido por cada uno con su propio precio de compra.','Cada uno recibe 21 + 3 = 24 €. Tú duplicas tus 12 €. La otra persona pierde 2 € pese a invertir en el mismo negocio.'))
  ],
+ examTitle:'¿Entiendes el negocio que estás comprando?',
  exam:[
-  {
-   reviewLesson:460,type:'match',title:'¿Cuántas acciones hay en cada cuenta?',
-   body:'Mantienes tres posiciones. Relaciona el cambio por acción y el resultado del conjunto con la cantidad de acciones.',
-   pairs:pairs([['Pierde 0,25 € por acción y 5 € en total','20 acciones'],['Gana 2 € por acción y 6 € en total','3 acciones'],['Gana 0,50 € por acción y 4 € en total','8 acciones']]),
-   explanation:'Divide cada cambio total entre el cambio por acción. Obtienes 5 ÷ 0,25 = 20, 6 ÷ 2 = 3 y 4 ÷ 0,50 = 8.'
-  },
-  {
-   reviewLesson:461,type:'numeric',title:'¿Qué pérdida oculta la media simple?',
-   body:'Compraste seis acciones a 14 € y dos a 6 €. Tu hoja usa una media simple de 10 € y dice que estás en equilibrio al precio actual de 10 €. ¿Cuántos euros pierdes realmente? Escribe la pérdida sin signo.',
-   answer:16,unit:'€',tolerance:0,
-   explanation:'Gastaste 84 + 12 = 96 €, a 12 € por acción. Hoy tienes ocho acciones de 10 €, en total 80 €. La pérdida es de 16 €.'
-  },
-  {
-   reviewLesson:462,type:'choice',title:'¿Qué importe te abonan?',
-   body:'Conservas 30 acciones al cierre del día 5. Compras otras 10 en la fecha exdividendo, el día 6. El reparto ordinario es de 0,50 € por acción y el justificante descuenta 2 € en total.',
-   options:options(['13 €','15 €','18 €']),answer:0,
-   explanation:'Solo cuentan las primeras 30 acciones. Son 15 € brutos y el ingreso queda en 13 € tras el descuento.'
-  },
-  {
-   reviewLesson:463,type:'multi',title:'Elige los dos resultados correctos',
-   body:'Compraste seis acciones a 14 €. Vendes dos por 34 € en total y hoy las restantes valen 12 € cada una. Sin gastos ni dividendos.',
-   options:options(['Ganancia realizada de 34 €','Ganancia realizada de 6 €','Pérdida pendiente de 8 €','Ganancia conjunta de 4 €']),answers:[1,2],
-   explanation:'Las vendidas costaron 28 € y dejan 6 € de ganancia. Las otras cuatro pierden 2 € cada una, así que el conjunto pierde 2 €.'
-  },
-  {
-   reviewLesson:464,type:'order',title:'Ordena de peor a mejor resultado',
-   body:'Las tres cuentas empezaron con 100 €. Los únicos movimientos de dinero propio durante el periodo son los que se indican.',
-   items:['Acaba con 80 € tras retirar 30 €','Acaba con 118 € tras aportar 25 €','Acaba con 101 € sin transferencias'],
-   answer:[1,2,0],
-   explanation:'Los resultados son −7 € en la cuenta con aportación, +1 € sin transferencias y +10 € en la cuenta con retirada.'
-  },
-  {
-   reviewLesson:465,type:'numeric',title:'¿Qué rentabilidad obtuviste?',
-   body:'Compras 10 acciones a 8 € y las vendes todas a 7,60 €. Mientras las tenías, recibiste en total 10 € en efectivo. Sin gastos ni impuestos.',
-   answer:7.5,unit:'%',tolerance:0.001,
-   explanation:'La caída resta 4 € y los cobros suman 10 €. Los 6 € de ganancia sobre 80 € iniciales representan un 7,5 %.'
-  },
-  {
-   reviewLesson:466,type:'choice',title:'¿Con qué oferta evitas perder dinero?',
-   body:'Tus cinco acciones costaron 82 € en total. Has cobrado 4 € de dividendos. Te ofrecen 77 € por el lote con los gastos ya descontados o 16 € por acción con 2 € de gastos por toda la venta.',
-   options:options(['Solo la de 77 € finales por el lote','Solo la de 16 € por acción con 2 € de gastos en total','Ambas ofertas']),answer:1,calculator:true,
-   explanation:'Necesitas recibir 78 € tras gastos. Con 77 € faltaría 1 €. La segunda ofrece 5 × 16 − 2 = 78 €, justo lo necesario.'
-  },
-  {
-   reviewLesson:467,type:'multi',title:'¿Qué dos cálculos reproducen tu caso?',
-   body:'Conservaste todas tus acciones y guardaste los dividendos en efectivo. ¿Qué dos cálculos te permiten saber cuánto ganaste o perdiste en euros? No hubo gastos ni transferencias.',
-   options:options(['Cambio de valor de tus acciones más dividendos guardados','Serie que reinvierte cada pago','Solo cambios de precio, sin los cobros','Saldo final con el efectivo menos el saldo inicial']),answers:[0,3],
-   explanation:'Puedes sumar los cobros al cambio de precio o incluir el efectivo en el saldo final. Reinvertir los pagos supondría compras que tú nunca hiciste.'
-  },
-  {
-   reviewLesson:468,type:'match',title:'Asigna la ganancia de cada tramo',
-   body:'Compraste dos acciones a 10 €. Cuando alcanzaron 14 € compraste otra. Hoy valen 16 € cada una. Relaciona cada tramo con la ganancia de tu posición, sin cobros ni gastos.',
-   pairs:pairs([['Hasta la segunda compra','8 €'],['Desde la segunda compra','6 €'],['Recorrido completo','14 €']]),
-   explanation:'Hasta los 14 € ganaste 2 × 4 = 8 €. Desde entonces ganaste 3 × 2 = 6 €. Tus dos tramos aportan 14 € en conjunto.'
-  },
-  {
-   reviewLesson:469,type:'numeric',title:'Comprueba el cierre de otra cuenta',
-   body:'Ingresas 150 € y compras diez acciones a 12 €. Vendes seis a 14 € y pagas 2 € por vender. Cobras 5 € aparte y retiras 20 €. Las cuatro restantes valen 11 € cada una. ¿Cuánto has ganado en total?',
-   answer:11,unit:'€',tolerance:0.001,
-   explanation:'Quedan 30 + 84 − 2 + 5 − 20 = 97 € en efectivo y 44 € en acciones. Al sumar la retirada y restar lo aportado, ganas 11 €.'
-  }
- ]
-};
+ exam(460,'¿Qué mirarías al volver a abrir la bolsa?','La última compraventa fue hace cinco años. ¿Qué dos datos ayudan a estimar lo que puede seguir ganando la empresa?',multi([0,2],'Los pedidos que se han renovado','El color del último gráfico de precios','El coste actual de atender esos pedidos'),'Las renovaciones dan pistas sobre las ventas futuras y los costes permiten estimar cuánto quedará.'),
+ exam(461,'¿Qué ha pasado con tu parte?','Un taller pasa de ganar 30.000 € con 10.000 acciones a ganar 48.000 € con 24.000 acciones. ¿Qué ocurre con el beneficio por acción?',choose(1,'Sube 1 €','Baja 1 €','Se mantiene en 3 €'),'El beneficio anual sube, pero al dividirlo entre más acciones pasa de 3 € a 2 € por acción.',{calculator:true}),
+ exam(462,'¿Por qué cobra cada empresa?','Relaciona cada operación con su fuente de ingresos.',match(['Una agencia cobra por conectar a dos partes','Intermediación'],['Un estudio cobra por permitir usar su música','Licencia'],['Una publicación cobra por mostrar una marca','Publicidad']),'La agencia facilita el acuerdo, el estudio cede un permiso y la publicación vende visibilidad.'),
+ exam(463,'¿Qué ha costado el envío gratuito?','Cada pedido aporta 4 € antes del envío. La tienda asume 6 € de reparto por pedido. ¿Cuánto empeora el resultado si llegan 150 pedidos nuevos? Indica el importe sin signo.',num(300),'Cada pedido deja 4 € y consume 6 € de transporte. La pérdida adicional es de 150 × 2 = 300 €.'),
+ exam(464,'¿En qué orden harías las cuentas?','Conoces el coste de captación y quieres saber cuándo lo cubres. Todos los clientes pagan la misma cuota mensual.',order([1,2,0],'Dividir el coste de captación entre lo que deja cada mes','Averiguar la cuota y el coste mensual de prestar el servicio','Restar el coste mensual a la cuota'),'Primero necesitas los dos importes mensuales. Su diferencia indica cuánto recuperas por mes y permite calcular el plazo.'),
+ exam(465,'¿Basta con llenar el cine?','Una sala puede vender 800 entradas al mes. Cada entrada cuesta 9 € y atender a cada espectador cuesta 2 €. Los gastos fijos son 5.800 €. ¿Qué ocurre si vende todas las entradas?',choose(2,'Gana 1.400 €','Cubre exactamente los gastos','Le faltan 200 €'),'Las 800 entradas aportan 800 × 7 = 5.600 €. Quedan 200 € de gastos sin cubrir.',{calculator:true}),
+ exam(466,'¿Cuánto aumenta el beneficio?','La fábrica ganaba 6.000 €. Ahora factura 5.000 € más y los costes variables aumentan 3.000 €. Los costes fijos no cambian. ¿En cuántos euros crece el beneficio?',num(2000),'Las ventas adicionales dejan 5.000 − 3.000 = 2.000 € más. El beneficio final es 8.000 €, pero el aumento es 2.000 €.'),
+ exam(467,'Dos usos para el mismo dinero','Una empresa dispone de 8.000 €. Puede pagar un dividendo de 2 € a cada una de sus 4.000 acciones o devolver una deuda de 8.000 €. ¿Qué dos afirmaciones son correctas?',multi([0,1],'El dividendo consumiría los 8.000 €','Pagar la deuda reduciría lo que debe la empresa','Puede hacer ambas cosas con los mismos 8.000 €'),'Ambas alternativas agotan el dinero disponible. Para hacer las dos necesitaría otros 8.000 €.'),
+ exam(468,'La empresa ha cumplido su plan','La empresa abre los cinco locales previstos y aumenta sus beneficios. ¿Por qué podrías perder dinero con sus acciones?',choose(0,'Pagaste un precio que exigía diez aperturas rentables','Cada apertura obliga a bajar la cotización','El beneficio fija el precio exacto de la acción'),'Incluso un buen resultado puede quedarse corto si pagaste contando con una expansión mucho mayor.'),
+ exam(469,'Una década en una sola cifra','Compraste una acción por 18 €. Hoy la empresa gana el triple y tiene el doble de acciones. Vendes por 23 € y cobraste 4 € en dividendos en total. Sin gastos ni impuestos, ¿cuántos euros has ganado?',num(9),'Has recibido 23 + 4 = 27 €. Restando los 18 € que pagaste, ganas 9 €. El crecimiento del negocio no sustituye a tus cobros reales.')
+ ]};

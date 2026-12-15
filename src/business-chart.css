@@ -1,0 +1,10 @@
+.ob-chart{background:#f6faf9;color:#173c37;padding:16px;border:1px solid #cfe2de;border-radius:18px;font:500 16px/1.45 system-ui,sans-serif;text-align:left;margin:12px auto;max-width:480px}
+.ob-chart p{margin:10px 0;font:inherit;color:inherit}
+.ob-chart summary{cursor:pointer;padding:10px 0;font-weight:700}
+.ob-chart details{border-top:1px solid #cfe2de}
+.ob-chart svg{display:block;width:100%;height:auto;fill:#355953;font-size:12px}
+.ob-chart input[type=checkbox]{appearance:auto;width:20px;height:20px;vertical-align:middle;accent-color:#008358}
+.ob-chart label{cursor:pointer;font-weight:650;display:inline}
+.ob-chart .ob-series{padding-bottom:10px}
+.ob-chart .ob-high,.ob-chart input:checked~details .ob-base{display:none}
+.ob-chart input:checked~.ob-high,.ob-chart input:checked~details .ob-high{display:block}
