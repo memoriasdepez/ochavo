@@ -60,11 +60,11 @@ test('contextual examples cover all 45 remaining worlds with dated primary sourc
  const airbnb=lookup(851).steps[4].figure;assert.deepEqual(airbnb.rows.map(r=>r[1]),['81.784','11.102']);
 });
 
-test('sources remain optional to open and simulated practice is clearly separate from the real example',()=>{
+test('references stay out of the explanation and simulated practice is clearly separate from the real example',()=>{
  const completed=Object.fromEntries(course.lessons.map(l=>[l.id,{firstTry:4}]));
  const passedExams=Object.fromEntries(course.exams.map(e=>[e.id,{best:10,attempts:1,passed:true}]));
  const app=mount({...emptySnapshot(),completed,passedExams});openLesson(app,501);
- assert.match(app.main.querySelector('#br-activity').innerHTML,/<details class="br-terms"><summary[^>]*>Ver fuentes del ejemplo real/);
+ assert.doesNotMatch(app.main.querySelector('#br-activity').innerHTML,/br-source-list|Ver fuentes|https?:/i);
  assert.match(app.main.querySelector('#br-activity').innerHTML,/US02079K3059/);
  app.click({next:''});assert.match(app.main.innerHTML,/Identificadores y clases reales/);
  openLesson(app,540);app.click({next:''});

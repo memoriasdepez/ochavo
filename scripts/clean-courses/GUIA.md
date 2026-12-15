@@ -2,7 +2,7 @@
 
 ## Navegación dentro de Ochavo
 
-Las lecciones, los ejercicios, los exámenes, los casos y las copias de lectura deben poder recorrerse sin salir de Ochavo. No añadas enlaces externos ni botones que abran el navegador. Cita cada fuente en texto con la entidad, el documento y el periodo cuando proceda. Guarda las direcciones web solo como metadatos de verificación editorial. El alumno debe tener en la propia pantalla toda la información necesaria para resolver cada reto.
+Las lecciones, los ejercicios, los exámenes, los casos y las copias de lectura deben poder recorrerse sin salir de Ochavo. No añadas enlaces externos ni botones que abran el navegador. Conserva las referencias y sus direcciones como metadatos de verificación editorial. No muestres enlaces, citas ni desplegables de fuentes al final de las explicaciones. El alumno debe tener en la propia pantalla toda la información necesaria para resolver cada reto.
 
 ## Acciones, mundos 1–5 · Revisión 0.36.9
 

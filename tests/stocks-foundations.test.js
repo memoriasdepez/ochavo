@@ -110,7 +110,7 @@ test('the live lesson engine restores and grades all 203 new challenges, includi
     if(s.companyExample)assert.ok(html.includes(s.companyExample.replaceAll('&','&amp;')),where);
     if(s.companyExample||id===462&&s.type==='learn'){
      assert.doesNotMatch(html,/<a\b|https?:\/\/|target="_blank"/i,where);
-     for(const source of s.sources)assert.ok(html.includes(source.title.replaceAll('&','&amp;')),where);
+     assert.doesNotMatch(html,/br-source-list|Consultar la fuente|Ver fuentes/i,where);
     }
     if(s.type!=='learn'){
      if(s.activity)assert.ok(html.includes('data-exercise-kind="'+s.activity.kind+'"'),where);
