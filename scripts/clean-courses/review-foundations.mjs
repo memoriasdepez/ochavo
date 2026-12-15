@@ -57,7 +57,7 @@ function section(l,world,n){
   return '<section class="'+(reading?'idea':'task')+'"><small>'+label+'</small><h2>'+h(s.title)+'</h2><p>'+prose(s.body)+'</p>'+visual(s.figure)+(s.businessChart?renderBusinessChart():'')+
   (s.growthLab?'<blockquote><b>Simulación en la app</b><br>'+h(s.growthLab.prompt)+'</blockquote>':'')+
   (s.companyExample?'<blockquote><b>En la práctica</b><br>'+h(s.companyExample)+'</blockquote>':'')+
-  (s.sources||[]).map(v=>'<p><a href="'+h(v.url)+'" target="_blank" rel="noopener">'+h(v.title)+'</a></p>').join('')+
+  (s.sources||[]).map(v=>'<p><small>Fuente · '+h(v.title)+'</small></p>').join('')+
   (reading?'':exercise(s))+'</section>';
  }).join('')+'<a class="next" href="#'+(n<11?'m'+world+'-'+(n+1):world<5?'m'+(world+1)+'-1':'m1-1')+'">'+(n===11?(world<5?'Mundo siguiente':'Volver al inicio'):n===10?'Ver el examen':'Siguiente lección')+' →</a></article>';
 }

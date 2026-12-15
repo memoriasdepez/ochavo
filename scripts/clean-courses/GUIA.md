@@ -1,5 +1,9 @@
 # Formato limpio de Acciones, ETFs y Análisis técnico (diciembre de 2026)
 
+## Navegación dentro de Ochavo
+
+Las lecciones, los ejercicios, los exámenes, los casos y las copias de lectura deben poder recorrerse sin salir de Ochavo. No añadas enlaces externos ni botones que abran el navegador. Cita cada fuente en texto con la entidad, el documento y el periodo cuando proceda. Guarda las direcciones web solo como metadatos de verificación editorial. El alumno debe tener en la propia pantalla toda la información necesaria para resolver cada reto.
+
 ## Acciones, mundos 1–5 · Revisión 0.36.9
 
 Para los puntos 450–499 prevalece esta revisión sobre las notas históricas que siguen. Los archivos `stocks/world-45.mjs` a `stocks/world-49.mjs` son la fuente de títulos, resúmenes, explicaciones, retos, casos finales y exámenes. Se conservan las diez posiciones por mundo, incluidos el caso práctico en la décima, las claves de recompensa y el orden de desbloqueo. Los estudios de empresa de la pestaña Casos son independientes.

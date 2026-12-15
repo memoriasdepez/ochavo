@@ -247,7 +247,7 @@
 #brote-preview .br-glossary details{border-bottom:1px solid var(--br-line);padding:13px 0}
 #brote-preview .br-glossary summary{font-size:14px;font-weight:800;min-height:28px}
 #brote-preview .br-glossary p{font-size:13px;line-height:1.6;color:var(--br-muted);padding:9px 0}
-#brote-preview .br-source-list a{display:block;color:var(--br-purple-ink);font-size:13px;line-height:1.4;padding:10px 0}
+#brote-preview .br-source-list span{display:block;overflow-wrap:anywhere;color:var(--br-ink);font-size:13px;line-height:1.4;padding:10px 0}
 #brote-preview .br-level-detail .br-topics{font-size:13px}
 #brote-preview .br-detail-box{background:var(--br-purple);padding:20px;border-radius:var(--br-radius);margin:12px 0 20px}
 #brote-preview .br-detail-box h1{font-size:26px;margin:10px 0}

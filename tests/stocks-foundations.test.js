@@ -72,6 +72,13 @@ test('the first five shipped stock worlds contain nine lessons and a case, each 
  }
 });
 
+test('course navigation stays inside Ochavo, including references and case results',()=>{
+ for(const path of ['src/course.js','scripts/clean-courses/review-foundations.mjs']){
+  const code=read(path);
+  assert.doesNotMatch(code,/<a\b[^>]*\bhref\s*=\s*(?!["']#)|window\.open\s*\(|target=["']_blank/i,path);
+ }
+});
+
 test('real companies illustrate every idea in 2.3 and each remaining foundation lesson',()=>{
  const examples=lessons[462].steps.filter(s=>s.type==='learn');
  assert.equal(examples.length,5);
@@ -102,7 +109,8 @@ test('the live lesson engine restores and grades all 203 new challenges, includi
     assert.doesNotMatch(html,/undefined|NaN/,where);
     if(s.companyExample)assert.ok(html.includes(s.companyExample.replaceAll('&','&amp;')),where);
     if(s.companyExample||id===462&&s.type==='learn'){
-     for(const source of s.sources)assert.ok(html.includes(source.url),where);
+     assert.doesNotMatch(html,/<a\b|https?:\/\/|target="_blank"/i,where);
+     for(const source of s.sources)assert.ok(html.includes(source.title.replaceAll('&','&amp;')),where);
     }
     if(s.type!=='learn'){
      if(s.activity)assert.ok(html.includes('data-exercise-kind="'+s.activity.kind+'"'),where);

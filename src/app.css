@@ -81,7 +81,7 @@ summary:focus-visible, a:focus-visible { outline: 3px solid #88b654; outline-off
 #brote-preview .br-order-controls button, #brote-preview input,
 #brote-preview input[type="range"], #brote-preview .br-glossary summary,
 #brote-preview .br-reading-help summary, #brote-preview .br-prerequisites summary,
-#brote-preview .br-exam-corrections summary, #brote-preview .br-source-list a {
+#brote-preview .br-exam-corrections summary {
   min-height: 44px;
 }
 #brote-preview input, #brote-preview select { scroll-margin-block: 16px; }
