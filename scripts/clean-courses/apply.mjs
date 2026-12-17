@@ -8,11 +8,13 @@ export const CLEAN_REVISION='limpio-2026-12';
 export const FOUNDATIONS_REVISION='acciones-inicio-2026-12-13';
 export const BUSINESS_REVISION='acciones-negocio-2026-12-15';
 export const MARKET_REVISION='acciones-mercado-2026-12-17';
-// Cambian los retos de 3.4–3.6, el primer reto del caso y el examen.
+export const VOLUME_REVISION='acciones-volumen-2026-12-17';
+// Se conservan las respuestas compatibles del caso (misma selección correcta).
 // La edición de texto en 3.1 y 3.3 permite conservar las respuestas en curso.
 function stockRevision(world,id){
   if(world===46)return BUSINESS_REVISION;
-  if(world===47 && (id===undefined||[473,474,475,479].includes(id)))return MARKET_REVISION;
+  if(world===47 && (id===undefined||id===476))return VOLUME_REVISION;
+  if(world===47 && [473,474,475,479].includes(id))return MARKET_REVISION;
   return FOUNDATIONS_REVISION;
 }
 export const CLEAN_TRACKS=['stocks','etfs','technical'];
