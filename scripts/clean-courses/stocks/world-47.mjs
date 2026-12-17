@@ -1,4 +1,4 @@
-// Acciones · Mundo 3. Los ejercicios usan datos ficticios. Los ejemplos de empresas se identifican aparte.
+// Acciones · Mundo 1. Los ejercicios usan datos ficticios. Los ejemplos de empresas se identifican aparte.
 // Cada ejercicio se puede resolver con la información de su propia pantalla tras la explicación.
 const table=(headers,rows,caption='Ejemplo inventado')=>({kind:'table',headers,rows,caption});
 const flow=(...items)=>({kind:'flow',items});

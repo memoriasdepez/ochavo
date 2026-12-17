@@ -1,3 +1,4 @@
+import {beforeMarketOrder} from './before-market-order.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -25,13 +26,13 @@ test('every historical and current case cover has an icon registered by the real
 test('all 129 current worlds have a new case aligned to their ten stable lesson IDs',()=>{
  const current=activeCases(all),worlds=[...TRACKS[0].groupIds,...TRACKS[1].groupIds,...TRACKS[3].groupIds,...TRACKS[2].groupIds];
  assert.equal(CASE_COUNT,204);assert.equal(current.length,129);assert.equal(historic.length,45);assert.equal(archived2025.length,30);
- assert.deepEqual(CASE_WORLD_IDS,[...range(0,45),...TRACKS[0].groupIds,...TRACKS[1].groupIds,...range(115,30),...TRACKS[3].groupIds,...TRACKS[2].groupIds]);
+ assert.deepEqual(CASE_WORLD_IDS,[...range(0,95),...TRACKS[1].groupIds,...range(115,30),...TRACKS[3].groupIds,...TRACKS[2].groupIds]);
  assert.deepEqual(archived2025.map(c=>c.id),range(11,30).map(n=>'crypto-'+n));assert.deepEqual(CASE_IDS,CASE_WORLD_IDS.map(id=>'case-'+(id+1)));
  assert.equal(CASE_IDS.includes('case-148'),false);
- assert.deepEqual(current.map(c=>c.world),worlds);
+ assert.deepEqual(orderedCases(all).map(c=>c.world),TRACKS.flatMap(t=>t.groupIds));
  for(const item of current){
   const track=TRACKS.find(t=>t.groupIds.includes(item.world));
-  assert.equal(item.id,`${track.id}-v2-${worldNumber(item.world)}`);
+  assert.equal(item.id,`${track.id}-v2-${track.id==='stocks'?item.world-44:worldNumber(item.world)}`);
   assert.equal(item.revision,'cases-2026-10');assert.deepEqual(item.lessonIds,range(item.world*10,10));
   assert.ok(item.lessonIds.every(id=>track.lessonIds.includes(id)));assert.ok(item.learningGoals.length>=2);
  }
@@ -64,7 +65,7 @@ test('game catalogue only adds the 258 new case entries and retains every old pu
  assert.equal(catalog['case-148'],undefined);assert.equal(catalog['complete-case-148'],undefined);
  const previous=Object.fromEntries(Object.entries(catalog).filter(([key])=>!newIds.has(key)&&!crypto2026Keys.has(key)&&!['answer-453-9','answer-462-9','answer-471-9'].includes(key)).sort(([a],[b])=>a.localeCompare(b)));
  assert.equal(Object.keys(previous).length,9379);
- assert.equal(hash(previous),'8b94256061fccf6e4ea36f8ffa9075cc47c2957741e782d03acb7adaa6c795a7');
+ assert.equal(hash(beforeMarketOrder(previous)),'8b94256061fccf6e4ea36f8ffa9075cc47c2957741e782d03acb7adaa6c795a7');
  for(const world of CASE_WORLD_IDS)assert.equal(catalog['case-'+(world+1)].requiredClaim,'exam-'+world);
 });
 

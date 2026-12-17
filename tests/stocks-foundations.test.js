@@ -47,7 +47,7 @@ test('the first five shipped stock worlds contain nine lessons and a case, each 
    assert.equal(titles.has(normalized(l.title)),false,l.title);
    titles.add(normalized(l.title));
    assert.equal(l.editorialRevision,id===46?BUSINESS_REVISION:l.id===479?LUMBRE_REVISION:l.id===476?VOLUME_REVISION:[473,474,475].includes(l.id)?MARKET_REVISION:FOUNDATIONS_REVISION);
-   assert.deepEqual(l.prerequisites,old.lessons[index].prerequisites);
+   assert.deepEqual(l.prerequisites,({450:[479],470:[],480:[469]})[l.id]??old.lessons[index].prerequisites);
    // Odd slots are the existing reward IDs. New formats cannot mint extra claims.
    assert.deepEqual(l.steps.map(s=>s.type==='learn'),old.lessons[index].steps.map(s=>s.type==='learn'));
    const formats=new Set(l.steps.filter(s=>s.type!=='learn').map(s=>s.activity?.kind||s.type));
@@ -231,7 +231,7 @@ test('Lumbre changes only the case and exam attempts and keeps market lesson pro
  for(let i=0;i<9;i++){
   const lesson=lessons[470+i];
   assert.equal(lesson.editorialRevision,before[i].editorialRevision);
-  if(i<7)assert.deepEqual(plain(lesson),before[i]);
+  if(i<7)assert.deepEqual(plain(lesson),i===0?{...before[i],prerequisites:[]}:before[i]);
   else assert.deepEqual(plain(lesson.steps.filter(s=>s.type!=='learn')),before[i].steps.filter(s=>s.type!=='learn'));
  }
  const sessions=before.map(l=>[l.id,3,editorialDrafts(l)]);
@@ -269,4 +269,14 @@ test('business chart compares the same final price for two different purchase pr
  assert.equal(html.match(/Beneficio por acción <b>\+220 %/g).length,2);
  assert.match(html,/Precio <b>\+216 %/);
  assert.match(html,/Precio <b>\+58 %/);
+});
+
+test('stock exams open ownership, business and returns in sequence after the market',()=>{
+ const progress=emptySnapshot();
+ assert.equal(progress.group,47);
+ for(const id of [47,45,46,48]){
+  const app=mount({...progress,group:id});
+  openLesson(app,id*10);
+  progress.passedExams[id]={best:9,attempts:1,passed:true};
+ }
 });

@@ -1,4 +1,4 @@
-// Acciones · Mundo 2. Negocios y cifras simulados salvo las referencias indicadas.
+// Acciones · Mundo 3. Negocios y cifras simulados salvo las referencias indicadas.
 import {lesson,learn,table,flow,reference,ask,exam,choose,multi,num,match,order,activity,classify,truth,repair,cells,slide} from './practice.mjs';
 
 export default {track:'stocks',world:46,

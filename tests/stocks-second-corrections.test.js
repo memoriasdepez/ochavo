@@ -1,3 +1,4 @@
+import {beforeMarketOrder} from './before-market-order.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -21,7 +22,7 @@ test('only Acciones 11–15 change, with unchanged identities, exams and old rew
  for(const old of baseline.lessons){const l=lesson(old.id);if(!SECOND_CORRECTIONS_IDS.includes(old.id))assert.equal(hash(l),old.hash,`Unrelated point ${old.id-449}`);}
  for(const e of baseline.exams)assert.equal(hash(course.exams.find(x=>x.id===e.id)),e.hash);
  assert.equal(hash(course.groups),baseline.groups);
- const catalog=read('src/content/game-catalog.json');assert.deepEqual(catalog['answer-462-9'],{kind:'answer',amount:1});
+ const catalog=beforeMarketOrder(read('src/content/game-catalog.json'));assert.deepEqual(catalog['answer-462-9'],{kind:'answer',amount:1});
  delete catalog['answer-462-9'];delete catalog['answer-471-9'];assert.deepEqual(catalog,baseline.catalog);
  for(const id of [463,464])for(let i=0;i<8;i++)if(!(id===463&&[4,5].includes(i))&&!(id===464&&[4,5,6].includes(i)))assert.equal(hash(lesson(id).steps[i]),baseline.lessons.find(l=>l.id===id).steps[i],`Unrequested ${id}/${i}`);
 });

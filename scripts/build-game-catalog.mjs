@@ -13,7 +13,7 @@ const isCrypto2026=key=>{const n=Number((key.match(/-(\d+)(?:-\d+)?$/)||[])[1]);
 const base={},extension={};
 // Shortcuts keep the order in which they were first published (2025 crypto worlds after ETFs).
 const legacy2025=LEGACY_TRACKS.find(t=>t.lessonIds[0]===1150);
-const skipOrder=[...TRACKS[0].groupIds,...TRACKS[1].groupIds,...legacy2025.groupIds,...TRACKS[3].groupIds,...LEGACY_TRACKS.filter(t=>t!==legacy2025).flatMap(t=>t.groupIds)];
+const skipOrder=[...TRACKS[0].groupIds.slice().sort((a,b)=>a-b),...TRACKS[1].groupIds,...legacy2025.groupIds,...TRACKS[3].groupIds,...LEGACY_TRACKS.filter(t=>t!==legacy2025).flatMap(t=>t.groupIds)];
 const ordered=[...skipOrder.map(id=>'skip-world-'+id).filter(key=>key in catalog),...Object.keys(catalog).filter(key=>!key.startsWith('skip-world-'))];
 for(const key of new Set([...ordered,...Object.keys(catalog)]))(isCrypto2026(key)?extension:base)[key]=catalog[key];
 await writeFile(new URL('game-catalog.json',root),JSON.stringify(base,null,2)+'\n');

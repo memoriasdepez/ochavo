@@ -29,11 +29,11 @@ export function createReferralBackend(db,api={doc,getDocFromServer,getDocs,colle
       const code=normalizeInvite(input);if(!code)throw Error('Revisa el código de invitación.');
       const receiptId=hex();
       return api.runTransaction(db,async tx=>{
-        await active(uid,tx);const [owner,previous,...lessons]=await Promise.all([tx.get(codeRef(code)),tx.get(attribution(uid)),...[0,100,150,450,950,1150,1450].map(id=>tx.get(api.doc(db,'users',uid,'gameClaims','lesson-'+id)))]);
+        await active(uid,tx);const [owner,previous,wallet]=await Promise.all([tx.get(codeRef(code)),tx.get(attribution(uid)),tx.get(api.doc(db,'users',uid,'game','main'))]);
         if(previous.exists()){if(previous.data().code===code)return {linked:true,already:true};throw Error('Esta cuenta ya tiene otra invitación vinculada.');}
         if(!owner.exists())throw Error('No encontramos esa invitación.');
         const inviterUid=owner.data().uid;if(inviterUid===uid)throw Error('No puedes usar tu propia invitación.');
-        if(lessons.some(d=>d.exists()))throw Error('La invitación se vincula antes de completar la primera lección.');
+        if(wallet.exists()&&wallet.data().completedLessons!==0)throw Error('La invitación se vincula antes de completar la primera lección.');
         tx.set(attribution(uid),{inviterUid,code,receiptId,createdAt:api.serverTimestamp(),qualified:false});return {linked:true,already:false};
       });
     },
@@ -41,7 +41,7 @@ export function createReferralBackend(db,api={doc,getDocFromServer,getDocs,colle
       return api.runTransaction(db,async tx=>{
         await active(uid,tx);const record=await tx.get(attribution(uid));if(!record.exists()||record.data().qualified)return false;
         const data=record.data();
-        const lessons=await Promise.all([0,100,150,450,950,1150,1450].map(id=>tx.get(api.doc(db,'users',uid,'gameClaims','lesson-'+id))));if(!lessons.some(d=>d.exists()))return false;
+        const lessons=await Promise.all([0,100,150,450,470,950,1150,1450].map(id=>tx.get(api.doc(db,'users',uid,'gameClaims','lesson-'+id))));if(!lessons.some(d=>d.exists()))return false;
         const target=api.doc(db,'users',data.inviterUid,'referrals',data.receiptId);
         tx.set(target,{qualifiedAt:api.serverTimestamp()});
         tx.update(attribution(uid),{qualified:true,qualifiedAt:api.serverTimestamp()});return true;

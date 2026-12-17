@@ -42,52 +42,52 @@ function mount(snapshot=emptySnapshot()){
 }
 
 test('first two worlds load; each scroll adds two in order without duplicate downloads',async()=>{
- const app=mount();assert.deepEqual(app.worlds,[45,46]);await settle();assert.equal(app.requests.length,2);
- app.nearEnd();app.nearEnd();await settle();assert.deepEqual(app.worlds,[45,46,47,48]);assert.equal(app.requests.length,4);
- app.nearEnd();await settle();assert.deepEqual(app.worlds,[45,46,47,48,49,50]);
+ const app=mount();assert.deepEqual(app.worlds,[47,45]);await settle();assert.equal(app.requests.length,2);
+ app.nearEnd();app.nearEnd();await settle();assert.deepEqual(app.worlds,[47,45,46,48]);assert.equal(app.requests.length,4);
+ app.nearEnd();await settle();assert.deepEqual(app.worlds,[47,45,46,48,49,50]);
  app.click({track:'etfs'});await settle();assert.deepEqual(app.worlds,[95,96]);
  app.click({track:'crypto'});await settle();assert.deepEqual(app.worlds,[175,176]);
- const count=app.requests.length;app.click({track:'stocks'});await settle();assert.deepEqual(app.worlds,[45,46]);assert.equal(app.requests.length,count);
+ const count=app.requests.length;app.click({track:'stocks'});await settle();assert.deepEqual(app.worlds,[47,45]);assert.equal(app.requests.length,count);
 });
 test('initial or repeated observer notifications do not load worlds without a new downward scroll near the footer',async()=>{
  const app=mount();await settle();app.footerTop=744;
- app.notify();app.notify();await settle();assert.deepEqual(app.worlds,[45,46]);assert.equal(app.requests.length,2);
- app.scroll(0,744);app.notify();await settle();assert.deepEqual(app.worlds,[45,46]);
- app.scroll(100,6000);app.notify();await settle();assert.deepEqual(app.worlds,[45,46]);assert.equal(app.requests.length,2);
- app.scroll(50,744);app.notify();await settle();assert.deepEqual(app.worlds,[45,46]);
- app.nearEnd();await settle();assert.deepEqual(app.worlds,[45,46,47,48]);assert.equal(app.requests.length,4);
- app.notify();app.notify();app.scroll(app.scrollY,744);await settle();assert.deepEqual(app.worlds,[45,46,47,48]);assert.equal(app.requests.length,4);
- app.nearEnd();await settle();assert.deepEqual(app.worlds,[45,46,47,48,49,50]);assert.equal(app.requests.length,6);
+ app.notify();app.notify();await settle();assert.deepEqual(app.worlds,[47,45]);assert.equal(app.requests.length,2);
+ app.scroll(0,744);app.notify();await settle();assert.deepEqual(app.worlds,[47,45]);
+ app.scroll(100,6000);app.notify();await settle();assert.deepEqual(app.worlds,[47,45]);assert.equal(app.requests.length,2);
+ app.scroll(50,744);app.notify();await settle();assert.deepEqual(app.worlds,[47,45]);
+ app.nearEnd();await settle();assert.deepEqual(app.worlds,[47,45,46,48]);assert.equal(app.requests.length,4);
+ app.notify();app.notify();app.scroll(app.scrollY,744);await settle();assert.deepEqual(app.worlds,[47,45,46,48]);assert.equal(app.requests.length,4);
+ app.nearEnd();await settle();assert.deepEqual(app.worlds,[47,45,46,48,49,50]);assert.equal(app.requests.length,6);
 });
 test('notifications from a disconnected observer cannot extend the current pair',async()=>{
  const app=mount();await settle();const oldObserver=app.observer;
- app.nearEnd();await settle();assert.deepEqual(app.worlds,[45,46,47,48]);assert.notEqual(app.observer,oldObserver);
+ app.nearEnd();await settle();assert.deepEqual(app.worlds,[47,45,46,48]);assert.notEqual(app.observer,oldObserver);
  app.scroll(app.scrollY+100,6000);app.footerTop=744;
- app.notify(oldObserver);await settle();assert.deepEqual(app.worlds,[45,46,47,48]);assert.equal(app.requests.length,4);
- app.notify();await settle();assert.deepEqual(app.worlds,[45,46,47,48,49,50]);assert.equal(app.requests.length,6);
+ app.notify(oldObserver);await settle();assert.deepEqual(app.worlds,[47,45,46,48]);assert.equal(app.requests.length,4);
+ app.notify();await settle();assert.deepEqual(app.worlds,[47,45,46,48,49,50]);assert.equal(app.requests.length,6);
 });
 test('a synchronization rerender preserves visible worlds and disarms loading until another downward scroll',async()=>{
  const app=mount();await settle();app.nearEnd();await settle();const oldObserver=app.observer;
- app.rerender();await settle();assert.deepEqual(app.worlds,[45,46,47,48]);assert.equal(app.requests.length,4);
+ app.rerender();await settle();assert.deepEqual(app.worlds,[47,45,46,48]);assert.equal(app.requests.length,4);
  app.footerTop=744;app.notify(oldObserver);app.notify();app.scroll(app.scrollY,744);await settle();
- assert.deepEqual(app.worlds,[45,46,47,48]);assert.equal(app.requests.length,4);
- app.nearEnd();await settle();assert.deepEqual(app.worlds,[45,46,47,48,49,50]);assert.equal(app.requests.length,6);
+ assert.deepEqual(app.worlds,[47,45,46,48]);assert.equal(app.requests.length,4);
+ app.nearEnd();await settle();assert.deepEqual(app.worlds,[47,45,46,48,49,50]);assert.equal(app.requests.length,6);
 });
 test('Aprende and returning from another page start with two worlds without discarding saved learning progress or cached content',async()=>{
  const drafts=Array.from({length:8},()=>({}));drafts[0]={v:{contentRevision:revisionOf(456)}};
  const snapshot={...emptySnapshot(),introSkipped:true,mapTarget:'br-point-456',sessions:[[456,1,drafts]],activeId:456,activeByTrack:{stocks:456},completed:{7:{firstTry:3}}};
  const app=mount(snapshot);await settle();app.nearEnd();await settle();app.nearEnd();await settle();
- assert.deepEqual(app.worlds,[45,46,47,48,49,50]);assert.equal(app.requests.length,6);
- app.click({nav:'map'});await settle();assert.deepEqual(app.worlds,[45,46]);assert.equal(app.requests.length,6);
+ assert.deepEqual(app.worlds,[47,45,46,48,49,50]);assert.equal(app.requests.length,6);
+ app.click({nav:'map'});await settle();assert.deepEqual(app.worlds,[47,45]);assert.equal(app.requests.length,6);
  assert.equal(app.saved.introSkipped,true);assert.deepEqual(app.saved.completed,snapshot.completed);assert.deepEqual(app.saved.sessions[0],snapshot.sessions[0]);
- app.nearEnd();await settle();assert.deepEqual(app.worlds,[45,46,47,48]);assert.equal(app.requests.length,6);
- app.click({nav:'lab'});app.click({nav:'map'});await settle();assert.deepEqual(app.worlds,[45,46]);assert.equal(app.requests.length,6);
+ app.nearEnd();await settle();assert.deepEqual(app.worlds,[47,45,46,48]);assert.equal(app.requests.length,6);
+ app.click({nav:'lab'});app.click({nav:'map'});await settle();assert.deepEqual(app.worlds,[47,45]);assert.equal(app.requests.length,6);
  assert.equal(app.saved.introSkipped,true);assert.deepEqual(app.saved.completed,snapshot.completed);assert.deepEqual(app.saved.sessions[0],snapshot.sessions[0]);
 });
 test('the manual footer button adds only one pair even without scrolling and idle observers do not append another',async()=>{
  const app=mount();await settle();app.footerTop=744;
- app.click({pathNext:''});await settle();assert.deepEqual(app.worlds,[45,46,47,48]);assert.equal(app.requests.length,4);
- app.notify();app.notify();await settle();assert.deepEqual(app.worlds,[45,46,47,48]);assert.equal(app.requests.length,4);
+ app.click({pathNext:''});await settle();assert.deepEqual(app.worlds,[47,45,46,48]);assert.equal(app.requests.length,4);
+ app.notify();app.notify();await settle();assert.deepEqual(app.worlds,[47,45,46,48]);assert.equal(app.requests.length,4);
 });
 test('advanced users start near their saved point and can prepend earlier worlds without changing progress',async()=>{
  const snapshot={...emptySnapshot(),mapTarget:'br-point-550',mapTargets:{stocks:'br-point-550'}};
@@ -106,21 +106,21 @@ test('the last saved stocks point still opens two worlds and prepends previous p
 });
 test('failed scrolling exposes retry and retries the failed pair instead of losing the path',async()=>{
  const app=mount();await settle();let fail=true;app.fetchHook=async()=>{if(fail)throw Error('offline');};
- app.nearEnd();await settle();assert.deepEqual(app.worlds,[45,46]);assert.match(app.main.querySelector('[data-path-sentinel]').innerHTML,/Reintentar carga/);
- fail=false;app.click({pathRetry:''});await settle();assert.deepEqual(app.worlds,[45,46,47,48]);
+ app.nearEnd();await settle();assert.deepEqual(app.worlds,[47,45]);assert.match(app.main.querySelector('[data-path-sentinel]').innerHTML,/Reintentar carga/);
+ fail=false;app.click({pathRetry:''});await settle();assert.deepEqual(app.worlds,[47,45,46,48]);
 });
 test('late content cannot append to another path or a different signed-in account',async()=>{
  const app=mount();await settle();let release;const pending=new Promise(resolve=>release=resolve);
- app.fetchHook=url=>/world-4[78]-/.test(url)?pending:Promise.resolve();app.nearEnd();app.click({track:'etfs'});await settle();
+ app.fetchHook=url=>/world-4[68]-/.test(url)?pending:Promise.resolve();app.nearEnd();app.click({track:'etfs'});await settle();
  release();await settle();assert.deepEqual(app.worlds,[95,96]);
- app.click({track:'stocks'});await settle();assert.deepEqual(app.worlds,[45,46]);
+ app.click({track:'stocks'});await settle();assert.deepEqual(app.worlds,[47,45]);
  let finish;const stalled=new Promise(resolve=>finish=resolve);app.fetchHook=()=>stalled;app.nearEnd();app.admitted=false;app.course.restore(emptySnapshot());
  finish();await settle();assert.equal(app.main.dataset.view,'locked');assert.equal(app.main.innerHTML,'');
- app.admitted=true;app.course.restore(emptySnapshot());await settle();assert.deepEqual(app.worlds,[45,46]);
+ app.admitted=true;app.course.restore(emptySnapshot());await settle();assert.deepEqual(app.worlds,[47,45]);
 });
 test('an unloaded lesson shows loading and cannot render an exercise until its world is valid',async()=>{
  const app=mount();await settle();let release;app.fetchHook=()=>new Promise(resolve=>release=resolve);
- app.click({detail:'470'});assert.equal(app.main.dataset.view,'content-loading');assert.ok(!app.main.innerHTML.includes('data-start'));
+ app.click({detail:'460'});assert.equal(app.main.dataset.view,'content-loading');assert.ok(!app.main.innerHTML.includes('data-start'));
  release();await settle();assert.equal(app.main.dataset.view,'detail');assert.ok(!app.main.innerHTML.includes('undefined'));
 });
 
@@ -134,15 +134,15 @@ test('an existing lesson draft survives metadata hydration and opens at the same
 });
 
 test('an available unloaded point bypasses its repeated introduction only after a valid download',async()=>{
- const completed=Object.fromEntries(Array.from({length:20},(_,i)=>[450+i,{firstTry:4}]));
- const passedExams={45:{best:10,attempts:1,passed:true},46:{best:10,attempts:1,passed:true}};
+ const completed=Object.fromEntries(Array.from({length:20},(_,i)=>[(i<10?470:440)+i,{firstTry:4}]));
+ const passedExams={47:{best:10,attempts:1,passed:true},45:{best:10,attempts:1,passed:true}};
  const app=mount({...emptySnapshot(),completed,passedExams,mapTarget:'br-point-450'});
- await settle();assert.deepEqual(app.worlds,[45,46]);let release;
+ await settle();assert.deepEqual(app.worlds,[47,45]);let release;
  app.fetchHook=()=>new Promise(resolve=>release=resolve);
- app.click({detail:'470'});assert.equal(app.main.dataset.view,'content-loading');
+ app.click({detail:'460'});assert.equal(app.main.dataset.view,'content-loading');
  assert.equal(app.course.reportContext().stepIndex,-1);
  release();await settle();assert.equal(app.main.dataset.view,'lesson');
- assert.equal(app.course.reportContext().lessonId,470);assert.equal(app.course.reportContext().stepIndex,0);
+ assert.equal(app.course.reportContext().lessonId,460);assert.equal(app.course.reportContext().stepIndex,0);
  assert.equal(app.requests.length,3);assert.deepEqual(app.saved.completed,completed);
 });
 

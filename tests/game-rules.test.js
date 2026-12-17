@@ -227,15 +227,15 @@ check('commerce rules: passing premium exam at zero lives grants first rewards w
 
 check('skip rules: free first stock world is atomic at zero balance and permits the next paid shortcut',async()=>{
  const a=backend('A'),b=backend('A');await environment.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'users','A','game','main'),{...emptyGame(),gems:0,updatedAt:Timestamp.now()}));
- const command={kind:'skip-world',target:'skip-world-45'},results=await Promise.allSettled([a.commit('A',command),b.commit('A',command)]);
+ const command={kind:'skip-world',target:'skip-world-47'},results=await Promise.allSettled([a.commit('A',command),b.commit('A',command)]);
  for(const result of results)assert.equal(result.status,'fulfilled',result.reason?.message);
- assert.equal((await a.read('A')).gems,0);assert.deepEqual(await b.readSkips('A'),[45]);assert.equal((await a.read('A')).passedExams,0);assert.deepEqual((await a.read('A')).badges,[]);
+ assert.equal((await a.read('A')).gems,0);assert.deepEqual(await b.readSkips('A'),[47]);assert.equal((await a.read('A')).passedExams,0);assert.deepEqual((await a.read('A')).badges,[]);
  await environment.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'users','A','game','main'),{...emptyGame(),gems:200,revision:2,updatedAt:Timestamp.now()}));
- await a.commit('A',{kind:'skip-world',target:'skip-world-46'});assert.equal((await a.read('A')).gems,0);assert.deepEqual(await b.readSkips('A'),[45,46]);
+ await a.commit('A',{kind:'skip-world',target:'skip-world-45'});assert.equal((await a.read('A')).gems,0);assert.deepEqual(await b.readSkips('A'),[47,45]);
 });
 check('skip rules: forged free price on another world or charging for the free first world is rejected',async()=>{
  const database=db('A');
- for(const [id,cost] of [[95,0],[45,200]]){
+ for(const [id,cost] of [[95,0],[47,200]]){
   const entry={...catalog['skip-world-'+id],cost};
   await environment.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'gameCatalog','skip-world-'+id),entry));
   const original=applyGameCommand(emptyGame(),{kind:'skip-world',target:'skip-world-0'},{day,entry:catalog['skip-world-0']});

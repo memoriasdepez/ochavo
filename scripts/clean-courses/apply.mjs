@@ -2,6 +2,7 @@
 // build-course.mjs aplica estas fuentes como última etapa: los JSON de src/content conservan el
 // contenido anterior (y sus pruebas de integridad), y la app recibe la versión limpia.
 import {attachCompanyExample} from './stocks/company-examples.mjs';
+import {TRACKS,worldNumber} from '../../src/tracks.js';
 import {readdir} from 'node:fs/promises';
 import {compileExercise,plainCheck,figureCheck} from '../crypto-v3/compile.mjs';
 export const CLEAN_REVISION='limpio-2026-12';
@@ -72,7 +73,7 @@ export function applyCleanCourses(lessons,worlds,exams,groups){
         figureCheck(step.figure,where,fail);
         return step;
       });
-      exams[world]={id:world,title:src.examTitle||'Examen '+(world-44)+' · '+group.title,summary:group.sub,editorialRevision:stockRevision(world),steps};
+      exams[world]={id:world,title:src.examTitle||'Examen '+worldNumber(world)+' · '+group.title,summary:group.sub,editorialRevision:stockRevision(world),steps};
     }
     // Las correcciones de redacción del examen no cambian claves ni puntuación.
     if(exams)for(const [i,copy] of Object.entries(src.examCopy||{})){
@@ -95,8 +96,9 @@ export function applyCleanCourses(lessons,worlds,exams,groups){
       if(rewrite){
         // Retain progress keys and the reward slots, never the previous topic's copy or citations.
         const {title,summary,takeaway}=source;
+        const previous=TRACKS[0].lessonIds[TRACKS[0].lessonIds.indexOf(id)-1];
         lessons[id]={id,title,short:source.short||title,subtitle:src.group.title,summary,takeaway,
-          minutes:source.minutes||lesson.minutes,prerequisites:lesson.prerequisites,clean:true,directStart:true,
+          minutes:source.minutes||lesson.minutes,prerequisites:previous===undefined?[]:[previous],clean:true,directStart:true,
           story:{scene:title,text:source.hook||summary,hideDuringPractice:true},steps:list,editorialRevision:stockRevision(src.world,id)};
         continue;
       }

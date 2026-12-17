@@ -23,12 +23,12 @@ function fixture(){
 
 test('free intro is atomic across devices, preserves a zero balance and supports subsequent paid shortcuts',async()=>{
  const f=fixture();f.data.set('users/A/game/main',{...emptyGame(),gems:0});
- const free={kind:'skip-world',target:'skip-world-45'};
+ const free={kind:'skip-world',target:'skip-world-47'};
  const results=await Promise.all([f.backend.commit('A',free),f.backend.commit('A',free)]);
- assert.equal(results.filter(r=>r.duplicate).length,1);assert.equal((await f.backend.read('A')).gems,0);assert.deepEqual(await f.backend.readSkips('A'),[45]);
+ assert.equal(results.filter(r=>r.duplicate).length,1);assert.equal((await f.backend.read('A')).gems,0);assert.deepEqual(await f.backend.readSkips('A'),[47]);
  assert.equal((await f.backend.read('A')).passedExams,0);assert.deepEqual((await f.backend.read('A')).badges,[]);
- f.data.set('users/A/game/main',{...await f.backend.read('A'),gems:200});await f.backend.commit('A',{kind:'skip-world',target:'skip-world-46'});
- assert.equal((await f.backend.read('A')).gems,0);assert.deepEqual(await f.backend.readSkips('A'),[45,46]);
+ f.data.set('users/A/game/main',{...await f.backend.read('A'),gems:200});await f.backend.commit('A',{kind:'skip-world',target:'skip-world-45'});
+ assert.equal((await f.backend.read('A')).gems,0);assert.deepEqual(await f.backend.readSkips('A'),[47,45]);
 });
 
 test('new account starts with exactly 200; skip debits atomically, preserves learning counts and retries for free',async()=>{

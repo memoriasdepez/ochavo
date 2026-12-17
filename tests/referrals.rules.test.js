@@ -29,7 +29,7 @@ async function seedCode(uid = INVITER, code = CODE) {
   await seed({ [`inviteCodes/${code}`]: { uid, createdAt: Timestamp.fromMillis(1) }, [pointer(uid)]: { code, createdAt: Timestamp.fromMillis(1) } });
 }
 const seedAttribution = (overrides = {}) => seed({ [attribution(INVITED)]: invitationData({ createdAt: Timestamp.fromMillis(2), ...overrides }) });
-const seedFirst = (uid = INVITED, lesson = 0) => seed({ [`users/${uid}/gameClaims/lesson-${lesson}`]: { eventId: 'verified-fixture-claim' } });
+const seedFirst = (uid = INVITED, lesson = 0) => seed({ [`users/${uid}/game/main`]: { completedLessons: 1 }, [`users/${uid}/gameClaims/lesson-${lesson}`]: { eventId: 'verified-fixture-claim' } });
 const seedDeletion = uid => seed({ [marker(uid)]: { deletedAt: Timestamp.fromMillis(3) } });
 function issue(client = db(), uid = INVITER, code = CODE, codeExtra = {}, pointerExtra = {}) {
   const batch = writeBatch(client);
@@ -134,7 +134,7 @@ describe('Private referral rules', { concurrency: false }, () => {
     await assertFails(updateDoc(ref, { receiptId: OTHER_RECEIPT }));
     await assertFails(deleteDoc(ref));
   });
-  for (const lesson of [0, 100, 150, 450, 950, 1150, 1450]) {
+  for (const lesson of [0, 100, 150, 450, 470, 950, 1150, 1450]) {
     test(`completing the first lesson ${lesson} before linkage prevents late attribution`, async () => {
       await seedCode(); await seedFirst(INVITED, lesson);
       await assertFails(setDoc(doc(db(INVITED), attribution(INVITED)), invitationData()));

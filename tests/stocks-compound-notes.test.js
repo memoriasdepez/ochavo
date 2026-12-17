@@ -1,3 +1,4 @@
+import {beforeMarketOrder} from './before-market-order.js';
 import test from 'node:test';
 import {beforeRiskNotes} from './risk-notes-utils.js';
 import assert from 'node:assert/strict';
@@ -32,7 +33,7 @@ test('confirmed topic placement preserves point 33, the other 492 points, all ex
  }
  assert.equal(hash(current.groups),old.groups);
  for(const exam of old.exams)assert.equal(hash(current.exams.find(e=>e.id===exam.id)),exam.hash);
- assert.equal(hash(read('src/content/game-catalog.json')),old.catalog);
+ assert.equal(hash(beforeMarketOrder(read('src/content/game-catalog.json'))),old.catalog);
  assert.equal(hash(lesson(482)),old.lessons.find(l=>l.id===482).hash);
 });
 test('inflation calculator moves intact to screen 3 and no longer appears on screen 5',()=>{

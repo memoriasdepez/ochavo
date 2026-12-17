@@ -43,7 +43,7 @@ test('sanitizeSnapshot rejects invalid versions and out-of-range identifiers', (
     sessions: [session(-1), session(0), session(2050)],
   }));
   assert.equal(clean.page, 'map');
-  assert.equal(clean.group, 45);
+  assert.equal(clean.group, 47);
   assert.equal(clean.mapTarget, null);
   assert.equal(clean.activeId, null);
   assert.deepEqual(Object.keys(clean.completed), ['0', '49']);

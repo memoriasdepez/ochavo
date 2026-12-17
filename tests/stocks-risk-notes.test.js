@@ -1,3 +1,4 @@
+import {beforeMarketOrder} from './before-market-order.js';
 import test from 'node:test';
 import {beforeClearWriting} from './clear-writing-utils.js';
 import assert from 'node:assert/strict';
@@ -20,7 +21,7 @@ test('risk explanation changes preserve other points, every exam, identity and r
   else for(let i=0;i<8;i++)if(!changes[now.id].includes(i))assert.equal(hash(now.steps[i]),before.steps[i],`${now.id}/${i}`);
  }
  for(const before of old.exams)assert.equal(hash(course.exams.find(e=>e.id===before.id)),before.hash);
- assert.equal(hash(course.groups),old.groups);assert.equal(hash(read('src/content/game-catalog.json')),old.catalog);
+ assert.equal(hash(course.groups),old.groups);assert.equal(hash(beforeMarketOrder(read('src/content/game-catalog.json'))),old.catalog);
  assert.equal(hash(l(496)),old.lessons.find(x=>x.id===496).hash);
  assert.equal(l(494).steps[5].type,'order');assert.deepEqual(l(494).steps[5].answer,[1,2,0]);
  assert.equal(l(494).steps[7].type,'choice');assert.equal(l(494).steps[7].answer,2);

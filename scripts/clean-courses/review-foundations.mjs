@@ -4,7 +4,8 @@ import {renderBusinessChart} from '../../src/business-chart.js';
 import {readFileSync, writeFileSync} from 'node:fs';
 const index=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const course=JSON.parse(index.match(/id="br-course"[^>]*>([\s\S]*?)<\/script>/)[1]);
-const data=course.worldFiles.filter(w=>w.id>=45&&w.id<=49).map(w=>{
+const data=course.tracks.find(t=>t.id==='stocks').groupIds.slice(0,5).map(id=>{
+ const w=course.worldFiles.find(file=>file.id===id);
  const part=JSON.parse(readFileSync(new URL('../../public'+w.url,import.meta.url),'utf8'));
  return {...part,group:course.groups[w.id]};
 });

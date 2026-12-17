@@ -190,7 +190,9 @@ function worldCleared(id){return !!state.passedExams[id]?.passed||worldSkipped(i
 function blockOpen(group){const t=trackOfExam(group);return !!t&&!t.archived&&worldIds(t).slice(0,worldIds(t).indexOf(group)).every(i=>worldCleared(i));}
 
 // A free introductory shortcut is a learning preference, not a completed lesson or reward.
-function introSkipped(id){return state.introSkipped===true&&Number.isInteger(id)&&id>=firstStockLesson&&id<firstStockLesson+6;}
+// A saved six-lesson shortcut predates the full-world skip and stays with ownership.
+const oldIntroStart=freeIntroWorld?450:firstStockLesson;
+function introSkipped(id){return state.introSkipped===true&&Number.isInteger(id)&&id>=oldIntroStart&&id<oldIntroStart+6;}
 function lessonCovered(id){return !!state.completed[id]||introSkipped(id);}
 function introductionMarkup(id){
  if(freeIntroWorld){

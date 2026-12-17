@@ -1,3 +1,4 @@
+import {beforeMarketOrder} from './before-market-order.js';
 import test from 'node:test';
 import {beforeCompoundNotes} from './compound-notes-utils.js';
 import assert from 'node:assert/strict';
@@ -31,7 +32,7 @@ test('all changes stay inside the requested screens of 21–29; the other 491 po
   assert.deepEqual(l,previous,'Metadata/identity changed '+l.id);
  }
  assert.equal(hash(course.groups),old.groups);for(const e of old.exams)assert.equal(hash(course.exams.find(x=>x.id===e.id)),e.hash);
- const catalog=read('src/content/game-catalog.json');assert.deepEqual(catalog['answer-471-9'],{kind:'answer',amount:1});delete catalog['answer-471-9'];assert.deepEqual(catalog,old.catalog);
+ const catalog=beforeMarketOrder(read('src/content/game-catalog.json'));assert.deepEqual(catalog['answer-471-9'],{kind:'answer',amount:1});delete catalog['answer-471-9'];assert.deepEqual(catalog,old.catalog);
  assert.equal(lesson(471).steps.length,10);assert.match(lesson(471).steps[8].body,/Oferta Pública de Venta.*actuales propietarios/);
  for(const id of Object.keys(requested).map(Number)){const l=lesson(id);assert.ok(new Set(l.steps.filter(s=>s.type!=='learn').map(s=>s.activity?.kind||s.type)).size>=3);assert.doesNotMatch(JSON.stringify(l),/&#x|undefined|NaN/);}
 });

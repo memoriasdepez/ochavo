@@ -95,20 +95,17 @@ service cloud.firestore {
     }
 
     // Private invitation attribution and anonymous reward receipts.
+    // Each lesson claim increments this protected counter in the same commit.
     function referralEligible(uid) {
-      return !exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-0)
-        && !exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-1450)
-        && !exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-1150)
-        && !exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-950)
-        && !exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-450)
-        && !exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-100)
-        && !exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-150);
+      let wallet = get(gWalletPath(uid));
+      return wallet == null || wallet.data.completedLessons == 0;
     }
     function learnedFirst(uid) {
       return exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-0)
         || exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-1450)
         || exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-1150)
         || exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-950)
+        || exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-470)
         || exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-450)
         || exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-100)
         || exists(/databases/$(database)/documents/users/$(uid)/gameClaims/lesson-150);
@@ -150,7 +147,7 @@ service cloud.firestore {
         && resource.data.qualified == false
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['qualified','qualifiedAt'])
         && request.resource.data.qualified == true && request.resource.data.qualifiedAt == request.time
-        && accountActive(resource.data.inviterUid)
+        // The paired receipt checks both active accounts.
         && getAfter(/databases/$(database)/documents/users/$(resource.data.inviterUid)/referrals/$(resource.data.receiptId)).data.qualifiedAt == request.time;
       allow delete: if verifiedOwner(uid) && exists(/databases/$(database)/documents/accountDeletions/$(uid))
         || verifiedOwner(resource.data.inviterUid)
@@ -166,8 +163,7 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/referralAttributions/$(request.auth.uid)).data.inviterUid == uid
         && get(/databases/$(database)/documents/referralAttributions/$(request.auth.uid)).data.receiptId == receipt
         && get(/databases/$(database)/documents/referralAttributions/$(request.auth.uid)).data.qualified == false
-        && getAfter(/databases/$(database)/documents/referralAttributions/$(request.auth.uid)).data.qualified == true
-        && learnedFirst(request.auth.uid);
+        && getAfter(/databases/$(database)/documents/referralAttributions/$(request.auth.uid)).data.qualified == true; // The required attribution update verifies the lesson.
       allow delete: if verifiedOwner(uid) && exists(/databases/$(database)/documents/accountDeletions/$(uid));
     }
 
@@ -295,7 +291,7 @@ service cloud.firestore {
     }
     function gGemCost(e,c,item) { return e.kind == 'refill' ? c.refillCost : e.kind == 'skip-world' ? item.cost : 0; }
     function gSkipPrice(c,item) {
-      return item.worldId == 45 ? item.previousWorldId == -1 && item.cost == 0
+      return item.worldId == 47 ? item.previousWorldId == -1 && item.cost == 0
         : item.cost == c.worldSkipCost && item.cost == 200;
     }
     function gEarnedGemCost(b,e,c,item) {

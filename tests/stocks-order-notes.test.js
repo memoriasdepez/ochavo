@@ -1,3 +1,4 @@
+import {oldFile} from './before-market-order.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -22,7 +23,7 @@ test('only the three requested points change; other 497 points, exams, identitie
   if(old.sources)restored.sources=old.sources;
   assert.deepEqual(restored,old,'Unrequested metadata '+old.id);
  }
- for(const [file,expected] of Object.entries(baseline.otherFiles))assert.equal(hash(read('src/content/'+file)),expected,file);
+ for(const [file,expected] of Object.entries(baseline.otherFiles))assert.equal(hash(oldFile('src/content/'+file,read('src/content/'+file))),expected,file);
 });
 
 test('all nine requested texts retain exact words and emphasis with explicit paragraph breaks and coherent visual labels',()=>{

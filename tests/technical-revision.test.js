@@ -1,3 +1,4 @@
+import {beforeMarketOrder} from './before-market-order.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -31,7 +32,7 @@ test('the fourth path retains stable IDs and rewards while hiding the redundant 
  assert.equal(hash(lessons.slice(0,450)),editorialBaseline.historicalLessons);
  assert.equal(hash(exams.slice(0,45)),editorialBaseline.historicalExams);
  assert.equal(hash(groupsBeforeFoundations(course.groups.slice(0,145))),'aa13e62403e59f1b8db3c2f41e1038c17535f3c154ac5d1e8772e78845a66f92');
- const historical=Object.entries(catalog).filter(([key])=>{
+ const historical=Object.entries(beforeMarketOrder(catalog)).filter(([key])=>{
   if(['answer-453-9','answer-462-9','answer-471-9'].includes(key))return false; // Separately requested fifth exercises in points 4, 13 and 22.
   const study=key.match(/^(?:case-|complete-case-)(\d+)$/);if(study)return Number(study[1])<=45;
   const lesson=key.match(/^(?:lesson-|answer-)(\d+)/);if(lesson)return Number(lesson[1])<1450;

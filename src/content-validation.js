@@ -49,7 +49,7 @@ export function validateCourse({lessons,exams,course}){
     for(const key of ['title','short','subtitle','summary','takeaway'])check(text(l[key]),where+' '+key);
     check(l.story&&text(l.story.scene)&&text(l.story.text),where+' story');
     check(Number.isFinite(l.minutes)&&l.minutes>0,where+' duration');
-    check(Array.isArray(l.prerequisites)&&l.prerequisites.every(p=>Number.isInteger(p)&&p<id&&trackForLesson(p)?.id===trackForLesson(id).id),where+' prerequisites');
+    check(Array.isArray(l.prerequisites)&&l.prerequisites.every(p=>Number.isInteger(p)&&(l.clean&&id>=450&&id<500?trackForLesson(id).lessonIds.indexOf(p)<trackForLesson(id).lessonIds.indexOf(id):p<id)&&trackForLesson(p)?.id===trackForLesson(id).id),where+' prerequisites');
     check(l.steps.length===([453,462,471].includes(id)?10:8),where+' expected screen count');
     l.steps.forEach((s,i)=>{check((s.type==='learn')===(i%2===0),where+' alternating explanation/exercise');step(s,where+' step '+i);});
     check(new Set(l.steps.filter(s=>s.type!=='learn').map(s=>trackForLesson(id)?.id==='technical'||l.editorialRevision?(s.activity?.kind||s.type):s.type)).size>=3,where+' exercise variety');

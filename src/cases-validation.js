@@ -60,8 +60,10 @@ export function validateCase(item, { lessons = [], bodies = new Set() } = {}) {
     const where = 'Case ' + item.id;
     const track = trackForExam(item.world)?.id;
     const local = worldNumber(item.world);
+    // Published stock case document IDs remain independent of display order.
+    const caseNumber = track==='stocks' && item.world>=45 ? item.world-44 : local;
     const active=!trackForExam(item.world)?.archived;
-    check(CASE_WORLD_IDS.includes(item.world) && item.track === track && item.id === `${track}-${active?'v2-':''}${local}`, where + ' world/track identity');
+    check(CASE_WORLD_IDS.includes(item.world) && item.track === track && item.id === `${track}-${active?'v2-':''}${caseNumber}`, where + ' world/track identity');
     if(active){
       check(item.revision==='cases-2026-10',where+' revision');
       const expected=Array.from({length:10},(_,i)=>item.world*10+i);

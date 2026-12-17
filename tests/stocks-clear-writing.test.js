@@ -1,3 +1,4 @@
+import {beforeMarketOrder} from './before-market-order.js';
 import {beforeOrderNotes} from './order-notes-utils.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,7 +19,7 @@ test('style pass preserves all 490 identities, questions, answers, exercises, so
   assert.deepEqual(omitTeaching(now),omitTeaching(previous),`Only teaching prose may change in point ${now.id-449}`);
   if(now.summary!==previous.summary)assert.equal(now.summary,now.steps[0].body,'Summary mirrors explanation, never new curriculum metadata');
  }
- assert.equal(hash(course.exams),old.exams);assert.equal(hash(course.groups),old.groups);assert.equal(hash(read('src/content/game-catalog.json')),old.catalog);
+ assert.equal(hash(course.exams),old.exams);assert.equal(hash(course.groups),old.groups);assert.equal(hash(beforeMarketOrder(read('src/content/game-catalog.json'))),old.catalog);
 });
 test('points 11–49 retain every word and punctuation; long requested text in 24/1 gains paragraph breaks',()=>{
  let changed=0;

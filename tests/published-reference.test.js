@@ -38,6 +38,8 @@ test('the rebuilt curriculum and all 175 world payloads reproduce the published 
   const cleanWorld=w=>rewritten(w.id)||w.lessonIds.some(id=>cleanIds.has(id));
   assert.deepEqual(newCourse.worldFiles.filter(w=>w.id<175&&!cleanWorld(w)),oldCourse.worldFiles.filter(w=>!cleanWorld(w)),'course.worldFiles');
   assert.deepEqual(newCourse.worldFiles.filter(w=>w.id<175).map(w=>[w.id,w.lessonIds]),oldCourse.worldFiles.map(w=>[w.id,w.lessonIds]),'course.worldFiles ids');
+  const stocks=oldCourse.tracks.find(t=>t.id==='stocks');
+  stocks.groupIds.splice(0,3,47,45,46);stocks.lessonIds=[...stocks.lessonIds.slice(20,30),...stocks.lessonIds.slice(0,20),...stocks.lessonIds.slice(30)];stocks.start=470;stocks.groupStart=47;
   assert.deepEqual(newCourse.tracks.filter(t=>t.id!=='crypto'),oldCourse.tracks.filter(t=>t.id!=='crypto'),'course.tracks');
   assert.deepEqual(newCourse.legacyTracks.filter(t=>t.lessonIds[0]!==1150),oldCourse.legacyTracks,'course.legacyTracks');
   assert.deepEqual(newCourse.legacyTracks.find(t=>t.lessonIds[0]===1150).lessonIds,oldCourse.tracks.find(t=>t.id==='crypto').lessonIds,'Cripto 2025 kept as history');

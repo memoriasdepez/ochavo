@@ -2,8 +2,8 @@
   "skip-world-45": {
     "kind": "skip-world",
     "worldId": 45,
-    "previousWorldId": -1,
-    "cost": 0,
+    "previousWorldId": 47,
+    "cost": 200,
     "amount": 0
   },
   "skip-world-46": {
@@ -16,14 +16,14 @@
   "skip-world-47": {
     "kind": "skip-world",
     "worldId": 47,
-    "previousWorldId": 46,
-    "cost": 200,
+    "previousWorldId": -1,
+    "cost": 0,
     "amount": 0
   },
   "skip-world-48": {
     "kind": "skip-world",
     "worldId": 48,
-    "previousWorldId": 47,
+    "previousWorldId": 46,
     "cost": 200,
     "amount": 0
   },

@@ -21,7 +21,7 @@ test('initial HTML contains metadata, not exercise bodies; 205 hashed worlds pre
  // Raised in December 2026: 300 new Cripto lessons are added while the 2025 ones stay as history.
  assert.ok(Buffer.byteLength(html)-caseBytes<1_180_000, 'The lesson metadata budget must not grow with the cases');
  for(const track of TRACKS){
-   const files=course.worldFiles.filter(f=>track.groupIds.includes(f.id));
+   const files=track.groupIds.map(id=>course.worldFiles.find(f=>f.id===id));
    assert.deepEqual(files.map(f=>f.id),track.groupIds);
    assert.deepEqual(files.flatMap(f=>f.lessonIds),track.lessonIds);
    for(const file of files){const data=filePayload(file.url);assert.equal(data.worldId,file.id);assert.deepEqual(data.lessons.map(l=>l.id),file.lessonIds);assert.equal(data.exam.steps.length,10);}

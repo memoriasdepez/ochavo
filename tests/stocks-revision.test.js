@@ -7,7 +7,7 @@ import {TRACKS,LEGACY_TRACKS} from '../src/tracks.js';
 import {emptySnapshot,makeEnvelope,mergeProgress} from '../src/progress.js';
 import {createGameCatalog,emptyGame,applyGameCommand} from '../src/game-domain.js';
 const outline=JSON.parse(readFileSync(new URL('../src/content/stocks-outline-v2.json',import.meta.url)));
-const stocks=TRACKS[0],current=stocks.lessonIds.map(id=>lessons[id]);
+const stocks={...TRACKS[0],groupIds:TRACKS[0].groupIds.slice().sort((a,b)=>a-b),lessonIds:TRACKS[0].lessonIds.slice().sort((a,b)=>a-b)},current=stocks.lessonIds.map(id=>lessons[id]);
 const pending=(id,step=0)=>({id,step,order:[0,1,2,3,4,5,6,7,8,9],drafts:packedSteps(exams[id]),submitted:false});
 const completed=Object.fromEntries(current.map(l=>[l.id,{firstTry:0}]));
 const passedExams=Object.fromEntries(stocks.groupIds.map(id=>[id,{best:8,attempts:1,passed:true}]));

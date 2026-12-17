@@ -30,7 +30,7 @@ test('1750 current and historical completions, 175 exams and 45 cases fit the cl
 test('previous stock progress and drafts remain historical; current navigation starts from the new first world',()=>{
  const old={version:5,page:'map',group:4,introSkipped:true,mapTarget:'br-point-49',completed:Object.fromEntries(Array.from({length:49},(_,id)=>[id,{firstTry:4}])),sessions:[session(49,6)],activeId:49,passedExams:Object.fromEntries(Array.from({length:4},(_,id)=>[id,{best:9,attempts:2,passed:true}])),exam:exam(3,7)};
  const result=sanitizeSnapshot(old);
- assert.equal(result.track,'stocks');assert.equal(result.group,45);assert.equal(result.introSkipped,false);assert.equal(result.mapTarget,null);assert.equal(result.activeId,null);assert.equal(result.exam,null);
+ assert.equal(result.track,'stocks');assert.equal(result.group,47);assert.equal(result.introSkipped,false);assert.equal(result.mapTarget,null);assert.equal(result.activeId,null);assert.equal(result.exam,null);
  assert.deepEqual(result.completed,old.completed);assert.deepEqual(result.sessions,old.sessions);assert.deepEqual(result.passedExams,old.passedExams);
  assert.equal(result.activeByTrack.stocks,undefined);assert.equal(result.archivedExamSessions[3].step,7);
  assert.deepEqual(mergeProgress(null,{schema:1,snapshot:old,modifiedAt:10,sessionTimes:{49:10},examTime:10}).snapshot,result);

@@ -1,4 +1,4 @@
-// Acciones · mundo 1. Los nombres, las cifras y los acuerdos son ficticios.
+// Acciones · Mundo 2. Los nombres, las cifras y los acuerdos son ficticios.
 // Cada reto se plantea antes de ver su respuesta y conserva su propia pista y corrección.
 const learn=(title,body,takeaway,extra={})=>({type:'learn',title,body,takeaway,...extra});
 const choice=(options,answer)=>({type:'choice',options,answer});
