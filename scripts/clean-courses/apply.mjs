@@ -7,6 +7,14 @@ import {compileExercise,plainCheck,figureCheck} from '../crypto-v3/compile.mjs';
 export const CLEAN_REVISION='limpio-2026-12';
 export const FOUNDATIONS_REVISION='acciones-inicio-2026-12-13';
 export const BUSINESS_REVISION='acciones-negocio-2026-12-15';
+export const MARKET_REVISION='acciones-mercado-2026-12-17';
+// Cambian los retos de 3.4–3.6, el primer reto del caso y el examen.
+// La edición de texto en 3.1 y 3.3 permite conservar las respuestas en curso.
+function stockRevision(world,id){
+  if(world===46)return BUSINESS_REVISION;
+  if(world===47 && (id===undefined||[473,474,475,479].includes(id)))return MARKET_REVISION;
+  return FOUNDATIONS_REVISION;
+}
 export const CLEAN_TRACKS=['stocks','etfs','technical'];
 const root=new URL('../../',import.meta.url);
 
@@ -61,7 +69,7 @@ export function applyCleanCourses(lessons,worlds,exams,groups){
         figureCheck(step.figure,where,fail);
         return step;
       });
-      exams[world]={id:world,title:src.examTitle||'Examen '+(world-44)+' · '+group.title,summary:group.sub,editorialRevision:src.world===46?BUSINESS_REVISION:FOUNDATIONS_REVISION,steps};
+      exams[world]={id:world,title:src.examTitle||'Examen '+(world-44)+' · '+group.title,summary:group.sub,editorialRevision:stockRevision(world),steps};
     }
     // Las correcciones de redacción del examen no cambian claves ni puntuación.
     if(exams)for(const [i,copy] of Object.entries(src.examCopy||{})){
@@ -86,7 +94,7 @@ export function applyCleanCourses(lessons,worlds,exams,groups){
         const {title,summary,takeaway}=source;
         lessons[id]={id,title,short:source.short||title,subtitle:src.group.title,summary,takeaway,
           minutes:source.minutes||lesson.minutes,prerequisites:lesson.prerequisites,clean:true,directStart:true,
-          story:{scene:title,text:source.hook||summary,hideDuringPractice:true},steps:list,editorialRevision:src.world===46?BUSINESS_REVISION:FOUNDATIONS_REVISION};
+          story:{scene:title,text:source.hook||summary,hideDuringPractice:true},steps:list,editorialRevision:stockRevision(src.world,id)};
         continue;
       }
       if(source.summaryFromIntro)lesson.summary=list[0].body;

@@ -2458,7 +2458,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "etfs",
       "crypto",
       "technical"
@@ -3943,6 +3942,7 @@
     ],
     "example": "Cerrar ayer a 20 € y abrir hoy a 22 € deja un salto de 2 €. No demuestra que se pudiera operar a 21 €.",
     "tracks": [
+      "stocks",
       "technical"
     ]
   },
@@ -6211,7 +6211,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "technical"
     ]
   },
@@ -6510,9 +6509,7 @@
     "definition": "Relación de movimientos con identidad, fecha, estado y contexto.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Registro del ensayo",

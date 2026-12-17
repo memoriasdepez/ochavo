@@ -12,7 +12,7 @@ Para los puntos 450–499 prevalece esta revisión sobre las notas históricas q
 |---|---|---|---|
 | 1 | Identificar la sociedad, separar funciones y obligaciones, reconstruir participaciones y decidir según un acuerdo | El cine de la plaza | La lección 2.8 solo menciona los dividendos. Gobierno corporativo y clases de voto se estudian en el 33. |
 | 2 | Conectar la marcha del negocio con el precio de la acción y el resultado del accionista | El imperio del café | La 2.8 introduce la asignación de capital. Reservar el análisis de cada alternativa para un mundo propio. |
-| 3 | Interpretar cruces, una subasta, la profundidad del mercado y el alcance de una noticia | La sesión de Lumbre | Las instrucciones al intermediario y sus tarifas corresponden al 6. |
+| 3 | Entender cómo abre el mercado, qué separa la compra de la venta, cuándo cuesta vender y cómo interpretar una noticia | La sesión de Lumbre | Priorizar el razonamiento en 3.4–3.6. Evitar desempates de subasta, cálculos relativos de horquillas y tablas de profundidad. Las instrucciones al intermediario y sus tarifas corresponden al 6. |
 | 4 | Enlazar rendimientos, comparar periodos, identificar el efecto de los flujos y calcular una brecha de ahorro | El horno de Taller Sur | La valoración por descuento se desarrolla en el 26. |
 | 5 | Distinguir déficit, volatilidad y caída máxima y comprobar si un pago sigue siendo viable bajo tensión | La gira de Orilla | La diversificación de la cartera se desarrolla en el 7. |
 
