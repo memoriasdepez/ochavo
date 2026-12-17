@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {applyCleanCourses,FOUNDATIONS_REVISION,BUSINESS_REVISION,MARKET_REVISION,VOLUME_REVISION,LUMBRE_REVISION} from '../scripts/clean-courses/apply.mjs';
+import {applyCleanCourses,TIME_REVISION,FOUNDATIONS_REVISION,BUSINESS_REVISION,MARKET_REVISION,VOLUME_REVISION,LUMBRE_REVISION} from '../scripts/clean-courses/apply.mjs';
 import {emptySnapshot,makeEnvelope,mergeProgress} from '../src/progress.js';
 import {editorialDrafts} from './editorial-drafts.js';
 import {mount,openExam,openLesson,useCleanCourses} from './current-course-harness.js';
@@ -46,7 +46,7 @@ test('the first five shipped stock worlds contain nine lessons and a case, each 
    assert.equal(/^Caso práctico\b/i.test(l.title),index===9,l.title);
    assert.equal(titles.has(normalized(l.title)),false,l.title);
    titles.add(normalized(l.title));
-   assert.equal(l.editorialRevision,id===46?BUSINESS_REVISION:l.id===479?LUMBRE_REVISION:l.id===476?VOLUME_REVISION:[473,474,475].includes(l.id)?MARKET_REVISION:FOUNDATIONS_REVISION);
+   assert.equal(l.editorialRevision,id===48?TIME_REVISION:id===46?BUSINESS_REVISION:l.id===479?LUMBRE_REVISION:l.id===476?VOLUME_REVISION:[473,474,475].includes(l.id)?MARKET_REVISION:FOUNDATIONS_REVISION);
    assert.deepEqual(l.prerequisites,({450:[479],470:[],480:[469]})[l.id]??old.lessons[index].prerequisites);
    // Odd slots are the existing reward IDs. New formats cannot mint extra claims.
    assert.deepEqual(l.steps.map(s=>s.type==='learn'),old.lessons[index].steps.map(s=>s.type==='learn'));
@@ -55,7 +55,7 @@ test('the first five shipped stock worlds contain nine lessons and a case, each 
    for(const kind of formats)kinds.add(kind);
   }
   assert.ok(kinds.size>=10,groups[id].title);
-  assert.equal(published.exam.editorialRevision,id===46?BUSINESS_REVISION:id===47?LUMBRE_REVISION:FOUNDATIONS_REVISION);
+  assert.equal(published.exam.editorialRevision,id===48?TIME_REVISION:id===46?BUSINESS_REVISION:id===47?LUMBRE_REVISION:FOUNDATIONS_REVISION);
   assert.deepEqual(published.exam.steps.map(s=>s.reviewLesson).sort((a,b)=>a-b),ids);
   assert.deepEqual([...new Set(published.exam.steps.map(s=>s.type))].sort(),['choice','match','multi','numeric','order']);
   for(const step of [...published.lessons.flatMap(l=>l.steps),...published.exam.steps]){
@@ -279,4 +279,21 @@ test('stock exams open ownership, business and returns in sequence after the mar
   openLesson(app,id*10);
   progress.passedExams[id]={best:9,attempts:1,passed:true};
  }
+});
+
+test('the time world replaces old drafts without erasing passed exams or touching the business world',()=>{
+ const old=JSON.parse(read('public/course/world-48-202bafd4f60774ec.json'));
+ const sessions=[lessons[469],...old.lessons].map(l=>[l.id,3,editorialDrafts(l)]);
+ const app=mount(makeEnvelope({...withExam(pending(old.exam,5)),activeId:480,activeByTrack:{stocks:480},sessions}).snapshot);
+ openLesson(app,480);
+ const restarted=app.saved.sessions.find(s=>s[0]===480);
+ assert.equal(restarted[1],0);
+ assert.equal(restarted[2][0].v.contentRevision,TIME_REVISION);
+ assert.equal(app.saved.sessions.find(s=>s[0]===469)[1],3);
+ assert.equal(app.saved.exam,null);
+ assert.deepEqual(app.saved.completed,completed);
+ assert.deepEqual(app.saved.passedExams,passedExams);
+ const contributions=(first,last)=>Array.from({length:last-first+1},(_,i)=>1000*1.08**(65-first-i)).reduce((a,b)=>a+b);
+ assert.equal(Math.round(contributions(25,34)/1000),157);
+ assert.equal(Math.round(contributions(35,64)/1000),122);
 });

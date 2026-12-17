@@ -12,7 +12,9 @@ export const MARKET_REVISION='acciones-mercado-2026-12-17';
 export const VOLUME_REVISION='acciones-volumen-2026-12-17';
 export const LUMBRE_REVISION='acciones-lumbre-2026-12-17';
 // La edición de texto en 3.1 y 3.3 permite conservar las respuestas en curso.
+export const TIME_REVISION='acciones-tiempo-2026-12-17';
 function stockRevision(world,id){
+  if(world===48)return TIME_REVISION;
   if(world===46)return BUSINESS_REVISION;
   if(world===47 && (id===undefined||id===479))return LUMBRE_REVISION;
   if(world===47 && id===476)return VOLUME_REVISION;

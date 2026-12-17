@@ -4083,6 +4083,7 @@
     "aliases": [],
     "example": "",
     "tracks": [
+      "stocks",
       "etfs"
     ]
   },
@@ -6219,6 +6220,7 @@
     "aliases": [],
     "example": "Pasar del 5 % al 7 % son 2 puntos porcentuales y un aumento relativo del 40 %.",
     "tracks": [
+      "stocks",
       "etfs"
     ]
   },
@@ -6700,7 +6702,6 @@
     "aliases": [],
     "example": "",
     "tracks": [
-      "stocks",
       "etfs"
     ]
   },
@@ -7175,7 +7176,9 @@
     "definition": "Cantidad que queda después de los movimientos indicados.",
     "aliases": [],
     "example": "",
-    "tracks": []
+    "tracks": [
+      "stocks"
+    ]
   },
   {
     "term": "Salida no gastada",
@@ -7594,9 +7597,7 @@
     "definition": "Rendimiento anual que incorpora la reinversión supuesta.",
     "aliases": [],
     "example": "",
-    "tracks": [
-      "stocks"
-    ]
+    "tracks": []
   },
   {
     "term": "Tasa efectiva contable",
